@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Crown, Check, Globe, ShieldCheck } from "lucide-react";
+import { Crown, Check, Globe, ShieldCheck, LogIn, LogOut } from "lucide-react";
 import { NAV_SECTIONS } from "./nav-items";
 import { PWAInstallButton } from "@/components/shared/pwa-install-button";
 import { isOwnerAccount, useLearnovaStore } from "@/lib/learnova-store";
@@ -9,7 +9,7 @@ import { useAppAuth } from "@/lib/auth-context";
 export default function Sidebar() {
   const [location] = useLocation();
   const { profile } = useLearnovaStore();
-  const { user } = useAppAuth();
+  const { user, isSignedIn, signOut } = useAppAuth();
   const isOwner = isOwnerAccount(user.email || profile.email);
   const hasPremium = isOwner || profile.plan === "Premium";
 
@@ -112,6 +112,25 @@ export default function Sidebar() {
             Website
           </Link>
         </div>
+
+        {isSignedIn ? (
+          <button
+            type="button"
+            onClick={() => signOut("/")}
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 py-2 text-xs font-semibold text-slate-100 transition hover:bg-white/[0.14]"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out
+          </button>
+        ) : (
+          <Link
+            href="/login"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#c2923e]/40 bg-[#c2923e]/15 px-2.5 py-2 text-xs font-semibold text-[#f3d89c] transition hover:bg-[#c2923e]/25"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            Sign In / Join Free
+          </Link>
+        )}
 
         <Link
           href="/premium"

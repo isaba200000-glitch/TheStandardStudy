@@ -366,6 +366,23 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
       }
     }
 
+    if (!full.trim()) {
+      const fb = await openai.chat.completions.create({
+        model: PREMIUM_AI_MODEL,
+        max_completion_tokens: 3000,
+        messages: [
+          { role: "system", content: systemPrompt(tier, educationLevel, cleanMode, cleanBoard, cleanCode) },
+          ...history.map((m) => ({ role: m.role, content: m.content }) as const),
+          { role: "user", content: text },
+        ],
+      });
+      const fbText = fb.choices[0]?.message?.content?.trim() ?? "";
+      if (fbText) {
+        full = fbText;
+        res.write(`data: ${JSON.stringify({ delta: fbText })}\n\n`);
+      }
+    }
+
     if (full.trim()) {
       await db
         .insert(assistantMessagesTable)
@@ -377,13 +394,18 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
     }
 
     const used = tier === "free" ? await questionsUsedToday(userId) : 0;
-    res.write(
-      `data: ${JSON.stringify({
-        done: true,
-        conversationId: conversation.id,
-        limits: limitsFor(tier, used),
-      })}\n\n`,
-    );
+    if (!full.trim()) {
+      if (charged) await refundQuestion(userId, chargedDay).catch(() => {});
+      res.write(`data: ${JSON.stringify({ error: "The tutor did not return an answer. Please try again." })}\n\n`);
+    } else {
+      res.write(
+        `data: ${JSON.stringify({
+          done: true,
+          conversationId: conversation.id,
+          limits: limitsFor(tier, used),
+        })}\n\n`,
+      );
+    }
     res.end();
   } catch (err: unknown) {
     const e = err as { message?: string; status?: number; error?: unknown };

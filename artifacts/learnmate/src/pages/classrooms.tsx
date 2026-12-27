@@ -6,8 +6,10 @@ import {
   Copy,
   Crown,
   Flame,
+  Layers,
   LogOut,
   MessageSquare,
+  ShieldAlert,
   Pause,
   Play,
   Plus,
@@ -35,9 +37,11 @@ import {
   type StudyFriend,
 } from "@/lib/learnova-store";
 import { LiveBatchChat } from "@/components/classrooms/live-batch-chat";
+import { ClassroomFlashcardsTab } from "@/components/classrooms/classroom-flashcards-tab";
+import { FocusShieldCard } from "@/components/focus/focus-shield-card";
 import { cn } from "@/lib/utils";
 
-type Tab = "classrooms" | "chat" | "friends" | "leaderboard";
+type Tab = "classrooms" | "chat" | "focus" | "flashcards" | "friends" | "leaderboard";
 
 export default function ClassroomsPage() {
   const { toast } = useToast();
@@ -71,7 +75,7 @@ export default function ClassroomsPage() {
   const [customChatCode, setCustomChatCode] = useState<string>("");
 
   // Shared Study Together Focus Timer (25m / 50m Pomodoro sprint)
-  const [timerPreset, setTimerPreset] = useState<25 | 50>(25);
+  const [timerPreset, setTimerPreset] = useState<number>(25);
   const [timerSecondsLeft, setTimerSecondsLeft] = useState<number>(25 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
 
@@ -81,6 +85,10 @@ export default function ClassroomsPage() {
       setTimerSecondsLeft((prev) => {
         if (prev <= 1) {
           setTimerRunning(false);
+          updateLearnovaStore((s) => ({
+            ...s,
+            focusShield: { ...s.focusShield, isActive: false },
+          }));
           return 0;
         }
         return prev - 1;
@@ -384,6 +392,8 @@ export default function ClassroomsPage() {
             [
               { id: "classrooms", label: "Classrooms & Batch Codes", icon: Users },
               { id: "chat", label: "Live Batch Chat", icon: MessageSquare },
+              { id: "focus", label: "Focus & Blocker", icon: Timer },
+              { id: "flashcards", label: "Flashcards", icon: Layers },
               { id: "friends", label: "Study Friends", icon: UserPlus },
               { id: "leaderboard", label: "Batch Leaderboard", icon: Trophy },
             ] as { id: Tab; label: string; icon: typeof Users }[]
@@ -1037,6 +1047,128 @@ export default function ClassroomsPage() {
           </div>
         </div>
       )}
+      {/* ── TAB: FOCUS STUDIO & SOCIAL MEDIA BLOCKER ── */}
+      {tab === "focus" && (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-5 lg:col-span-6">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary mb-1.5">
+                  <Timer className="h-3.5 w-3.5" /> Classroom Focus Studio
+                </div>
+                <h2 className="text-xl font-extrabold font-display text-foreground">
+                  Study Timer &amp; Distraction Lock
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                  Start the timer to automatically activate your Social Media Shield. The shield stays on while studying and turns off only when you stop or complete the timer.
+                </p>
+              </div>
+              <Badge
+                className={
+                  timerRunning
+                    ? "bg-rose-500 text-white shrink-0"
+                    : "bg-muted text-muted-foreground shrink-0"
+                }
+              >
+                <ShieldAlert className="mr-1 h-3 w-3" />
+                {timerRunning ? "Shield Active" : "Shield Idle"}
+              </Badge>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-gradient-to-br from-[#132540] to-[#1e3f6b] p-8 text-center text-white shadow-inner">
+              <div className="font-mono text-5xl sm:text-6xl font-extrabold tabular-nums tracking-tight">
+                {timerDisplay}
+              </div>
+              <p className="mt-2 text-xs text-indigo-100/85">
+                {timerRunning
+                  ? "Stay focused — social media distractions are blocked until this session ends."
+                  : "Pick a study block length and press Start Focus."}
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {[15, 25, 45, 60].map((mins) => (
+                  <button
+                    key={mins}
+                    type="button"
+                    disabled={timerRunning}
+                    onClick={() => {
+                      setTimerPreset(mins);
+                      setTimerSecondsLeft(mins * 60);
+                    }}
+                    className={cn(
+                      "rounded-xl px-3.5 py-1.5 text-xs font-bold transition",
+                      timerPreset === mins
+                        ? "bg-[#c2923e] text-white"
+                        : "bg-white/15 text-white hover:bg-white/25",
+                      timerRunning && "opacity-50 cursor-not-allowed",
+                    )}
+                  >
+                    {mins} min
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {!timerRunning ? (
+                <Button
+                  className="flex-1 rounded-xl gap-2"
+                  onClick={() => {
+                    setTimerRunning(true);
+                    updateLearnovaStore((prev) => ({
+                      ...prev,
+                      focusShield: { ...prev.focusShield, isActive: true },
+                    }));
+                    toast({
+                      title: "Focus Shield turned ON",
+                      description: "Distraction sites stay blocked until you stop the timer.",
+                    });
+                  }}
+                >
+                  <Play className="h-4 w-4" /> Start Focus &amp; Lock Social Media
+                </Button>
+              ) : (
+                <Button
+                  variant="destructive"
+                  className="flex-1 rounded-xl gap-2"
+                  onClick={() => {
+                    setTimerRunning(false);
+                    updateLearnovaStore((prev) => ({
+                      ...prev,
+                      focusShield: { ...prev.focusShield, isActive: false },
+                    }));
+                    toast({
+                      title: "Timer paused — Social Media Shield turned OFF",
+                    });
+                  }}
+                >
+                  <Pause className="h-4 w-4" /> Stop Timer &amp; Unlock Shield
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                className="rounded-xl gap-1.5"
+                onClick={() => {
+                  setTimerRunning(false);
+                  setTimerSecondsLeft(timerPreset * 60);
+                  updateLearnovaStore((prev) => ({
+                    ...prev,
+                    focusShield: { ...prev.focusShield, isActive: false },
+                  }));
+                }}
+              >
+                <RotateCcw className="h-4 w-4" /> Reset
+              </Button>
+            </div>
+          </div>
+
+          <div className="space-y-4 lg:col-span-6">
+            <FocusShieldCard />
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB: CLASSROOM FLASHCARDS (AI + CUSTOM) ── */}
+      {tab === "flashcards" && <ClassroomFlashcardsTab />}
     </div>
   );
 }

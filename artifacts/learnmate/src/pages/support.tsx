@@ -7,44 +7,52 @@ import { cn } from "@/lib/utils";
 
 const faqs = [
   {
-    q: "How do I upgrade to Premium?",
-    a: "Go to the Premium page inside the app and tap 'Upgrade to Premium'. You'll be taken to our secure payment page powered by Whop. Once payment is confirmed, Premium is activated instantly.",
+    q: "Do I need to sign in to use TheStandardStudy?",
+    a: "Yes. Sign in with Google or your email and password to enter your dashboard, save your study progress, access your roadmaps, and keep your streak synced across phone and computer.",
   },
   {
-    q: "What's included in the free plan?",
-    a: "The free plan gives you access to the AI Tutor (limited sessions), basic Notes, Flashcards, and the Planner. Premium unlocks unlimited AI sessions, Smart Notes, Language Practice, Tech Courses, Focus Studio, and more.",
+    q: "How do I install TheStandardStudy on my iPhone or Android phone?",
+    a: "On Android (Chrome), tap the Install App button or the ⋮ menu → Install app / Add to Home screen. On iPhone or iPad (Safari), tap the Share icon (square with arrow up) → Add to Home Screen → Add. TheStandardStudy then opens full-screen like a real app.",
+  },
+  {
+    q: "What if the AI Tutor shows an error or takes too long?",
+    a: "Check your internet connection and tap Retry. If you use Photo Explainer, make sure the photo is bright, focused, and clearly shows text or math. If the issue keeps happening, send a quick screenshot to our WhatsApp (01711388418) so we can check right away.",
+  },
+  {
+    q: "Are the IGCSE, A-Level, SSC, and HSC past papers genuine?",
+    a: "Yes. We link directly to official Cambridge International, Pearson Edexcel, AQA, OCR, and NCTB portals so you always download genuine question papers, mark schemes, and official textbooks — never invented or altered PDFs.",
+  },
+  {
+    q: "How do I buy a Full-Year Plan or live IELTS / SAT course?",
+    a: "Our Starter Free plan is free forever (with a 1-day trial of Topic 1 in exam roadmaps and IELTS Mock #1 free). Full-Year Standard is ৳700/month (৳8,400/year) and Full-Year Premium is ৳1,200/month (৳14,400/year). Message 01711388418 on WhatsApp to enrol or talk directly to a teacher.",
+  },
+  {
+    q: "How do I upgrade to Premium?",
+    a: "Go to the Premium page inside the app after signing in, choose your plan, or message us directly on WhatsApp (01711388418) for instant manual activation after payment.",
   },
   {
     q: "My payment went through but I'm still on the free plan. What should I do?",
-    a: "This can happen if the payment confirmation was delayed. Please wait a few minutes and refresh the app. If your Premium isn't activated after 10 minutes, contact us on WhatsApp with your payment receipt and we'll sort it out immediately.",
+    a: "Please wait a few minutes and refresh the app. If your Premium isn't active after 10 minutes, send your payment receipt to WhatsApp 01711388418 and our team will activate it right away.",
   },
   {
-    q: "How do I cancel my Premium subscription?",
-    a: "You can cancel anytime from your Whop account at whop.com. After cancelling, you'll keep Premium access until the end of your current billing period.",
+    q: "How does Focus Mode handle screen lock and breaks?",
+    a: "Screen lock is intentionally excluded from distraction counting. Only switching away to another tab or app counts toward the 3-strike limit during a focus block.",
   },
   {
-    q: "Is my study data safe?",
-    a: "Yes. All data is stored securely and encrypted in transit. We never sell your personal data. See our Privacy Policy for full details.",
-  },
-  {
-    q: "The Focus Mode keeps counting distractions when I lock my screen. Is that a bug?",
-    a: "No — screen lock is intentionally excluded from distraction counting. Only switching to another app counts. This is by design so you can lock your screen without being penalised.",
-  },
-  {
-    q: "The AI gave me a wrong answer. What should I do?",
-    a: "AI can occasionally make mistakes, especially for complex topics. Always cross-check important answers with a textbook or teacher. You can report incorrect AI responses to us via WhatsApp so we can improve.",
+    q: "The AI gave a confusing or incorrect answer. What should I do?",
+    a: "Switch the AI mode to 'Simple' or 'Step-by-Step' for a clearer breakdown, and always double-check final exam facts against your textbook or official mark scheme. You can report any bad answer on WhatsApp (01711388418).",
   },
   {
     q: "Can I use TheStandardStudy offline?",
-    a: "Most features (AI Tutor, Language Practice, Smart Notes) require an internet connection because they use AI processing. Basic notes and flashcard review may work partially offline.",
+    a: "Installed app screens and recently viewed materials load smoothly even on slow connections. AI Tutor, Photo Explainer, Speaking Coach, and live sync require an internet connection.",
   },
   {
-    q: "How do I delete my account?",
-    a: "To delete your account and all associated data, contact us via WhatsApp or email. We'll process the deletion within 30 days as per our Privacy Policy.",
+    q: "How do I cancel my subscription or delete my account?",
+    a: "To cancel a subscription or permanently delete your account and saved study data, message us on WhatsApp (01711388418) or email support and we will process your request promptly.",
   },
   {
     q: "I have a feature suggestion. Where can I share it?",
-    a: "We love hearing from students! Send your ideas via WhatsApp or email. Mohammed personally reads every suggestion.",
+    a: "We love hearing from students! Send your ideas via WhatsApp (01711388418) or email — our team personally reads every suggestion.",
   },
 ];
 
@@ -139,7 +147,7 @@ export default function SupportPage() {
         <div className="mt-12 p-6 rounded-xl border border-border bg-muted/30 text-center">
           <p className="font-semibold mb-1">Still can't find what you need?</p>
           <p className="text-sm text-muted-foreground mb-4">
-            Message Mohammed directly on WhatsApp — he personally handles all support.
+            Message our support team directly on WhatsApp (01711388418) for quick assistance.
           </p>
           <a href="https://wa.me/8801711388418" target="_blank" rel="noopener noreferrer">
             <Button className="gap-2">
@@ -151,7 +159,7 @@ export default function SupportPage() {
 
       <footer className="border-t border-border py-6 mt-12">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} TheStandardStudy · Mohammed Isaba Islam · All rights reserved. ·{" "}
+          © {new Date().getFullYear()} TheStandardStudy · All rights reserved. ·{" "}
           <Link href="/privacy-policy" className="underline hover:text-foreground">Privacy Policy</Link>
         </div>
       </footer>

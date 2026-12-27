@@ -28,6 +28,7 @@ import {
   type AnalyticalSolution,
   type SolverMode,
 } from "@/lib/analytical-solver";
+import { EXTRA_PRACTICE_QUESTIONS } from "@/lib/extra-questions";
 
 interface SolverEntry {
   id: string;
@@ -542,12 +543,22 @@ Question: ${prompt}`,
         })}
       </div>
 
-      {/* Compact Sample Bank */}
+      {/* Rich Exam Question Bank (IGCSE, A-Level, SSC, HSC, IELTS, SAT) */}
+      <ExtraQuestionBankSection
+        onPick={(qExam, qSubject, qPrompt) => {
+          setSelectedExam(qExam);
+          setSubject(qSubject);
+          setQuestion(qPrompt);
+          void runSolve(qPrompt, mode);
+        }}
+      />
+
+      {/* Compact Analytical Sample Bank */}
       <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-3">
         <div className="flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-primary" />
           <h2 className="text-sm font-bold font-display text-foreground">
-            Try a Sample Exam Problem
+            Instant Step-by-Step Worked Problems
           </h2>
         </div>
         <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
@@ -571,6 +582,83 @@ Question: ${prompt}`,
             </button>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function ExtraQuestionBankSection({
+  onPick,
+}: {
+  onPick: (exam: string, subject: string, prompt: string) => void;
+}) {
+  const [filter, setFilter] = useState<string>("All");
+  const tabs = ["All", "IGCSE", "A-Level", "SSC", "HSC", "IELTS", "SAT"];
+  const visible =
+    filter === "All"
+      ? EXTRA_PRACTICE_QUESTIONS
+      : EXTRA_PRACTICE_QUESTIONS.filter((q) => q.exam === filter);
+
+  return (
+    <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Target className="h-4 w-4 text-primary" />
+          <h2 className="text-base font-bold font-display text-foreground">
+            Exam Practice Question Bank ({visible.length})
+          </h2>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setFilter(tab)}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                filter === tab
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "bg-muted text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-2">
+        {visible.map((q) => (
+          <div
+            key={q.id}
+            className="flex flex-col justify-between rounded-xl border border-border bg-background/60 p-4 space-y-2.5 hover:border-primary/40 transition"
+          >
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                <span className="rounded bg-primary/10 px-2 py-0.5 text-primary font-mono">
+                  {q.exam} · {q.subject}
+                </span>
+                <span className="text-muted-foreground">
+                  {q.difficulty} · {q.marks}
+                </span>
+              </div>
+              <div className="text-xs font-bold text-foreground/80">{q.topic}</div>
+              <p className="text-xs sm:text-[13px] leading-relaxed text-foreground">{q.question}</p>
+              <p className="rounded-lg bg-accent/60 px-2.5 py-1.5 text-[11px] text-foreground/80">
+                <strong>Hint:</strong> {q.quickHint}
+              </p>
+            </div>
+            <div className="pt-1">
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => onPick(q.exam, q.subject, q.question)}
+                className="w-full rounded-lg bg-primary text-primary-foreground text-xs font-semibold"
+              >
+                Solve Step-by-Step with AI Teacher
+              </Button>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -58,10 +58,11 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     label: "Courses & Practice",
     items: [
-      { label: "Study Material", href: "/study-materials", icon: FolderOpen, description: "Guides, notes & flashcards", iconColor: "bg-emerald-500" },
-      { label: "IELTS Speaking", href: "/ielts-speaking", icon: Mic, description: "Voice coach & AI feedback", iconColor: "bg-pink-500" },
-      { label: "SAT Courses", href: "/sat", icon: Target, description: "Digital SAT diagnostic & prep", iconColor: "bg-violet-600" },
-      { label: "Tech Courses", href: "/courses?type=TECH", icon: Cpu, description: "Beginner PDF handbooks", iconColor: "bg-slate-600" },
+      { label: "IELTS Courses", href: "/ielts", icon: BookOpen, description: "Mocks, AI skills & live teachers", iconColor: "bg-teal-600" },
+      { label: "IELTS Speaking", href: "/ielts-speaking", icon: Mic, description: "Voice coach & AI feedback", iconColor: "bg-rose-500" },
+      { label: "SAT Courses", href: "/sat", icon: Target, description: "Digital SAT, AI drills & teachers", iconColor: "bg-indigo-600" },
+      { label: "Tech Courses", href: "/courses?type=TECH", icon: Cpu, description: "Robo Kids & PDF handbooks", iconColor: "bg-slate-600" },
+      { label: "Study Material", href: "/study-materials", icon: FolderOpen, description: "Guides, notes & flashcards", iconColor: "bg-emerald-600" },
     ],
   },
   {

@@ -9,9 +9,10 @@ import { setAuthTokenGetter, setBaseUrl } from "@workspace/api-client-react";
 import { ThemeProvider } from "./components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { LocalAuthProvider, ClerkAuthBridge } from "./lib/auth-context";
+import { LocalAuthProvider, ClerkAuthBridge, useAppAuth } from "./lib/auth-context";
 import { resolveApiBaseUrl } from "./lib/api-url";
 import { FocusModeProvider } from "./components/focus/focus-mode";
+import { OfflineIndicator } from "./components/shared/offline-indicator";
 import AppLayout from "./components/layout/app-layout";
 
 // Eager landing & fallback
@@ -47,6 +48,7 @@ const PrivacyPolicyPage = lazy(() => import("./pages/privacy-policy"));
 const SupportPage = lazy(() => import("./pages/support"));
 const ExamCalendarPage = lazy(() => import("./pages/exam-calendar"));
 const PresentationsPage = lazy(() => import("./pages/presentations"));
+const AuthPage = lazy(() => import("./pages/auth"));
 
 function PageLoader() {
   return (
@@ -116,7 +118,7 @@ const clerkAppearance = {
 };
 
 function SignInPage() {
-  if (!isClerkConfigured) return <Redirect to="/dashboard" />;
+  if (!isClerkConfigured) return <AuthPage defaultMode="login" />;
   return (
     <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#142642] px-4">
       <div className="w-full max-w-md">
@@ -127,7 +129,7 @@ function SignInPage() {
 }
 
 function SignUpPage() {
-  if (!isClerkConfigured) return <Redirect to="/dashboard" />;
+  if (!isClerkConfigured) return <AuthPage defaultMode="signup" />;
   return (
     <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#142642] px-4">
       <div className="w-full max-w-md">
@@ -138,40 +140,32 @@ function SignUpPage() {
 }
 
 function HomeRoute() {
-  if (!isClerkConfigured) {
-    return <LandingPage />;
+  const { isSignedIn, authReady } = useAppAuth();
+  if (!authReady) return <PageLoader />;
+  if (isSignedIn) {
+    return <Redirect to="/dashboard" />;
   }
-  return (
-    <>
-      <Show when="signed-in">
-        <Redirect to="/dashboard" />
-      </Show>
-      <Show when="signed-out">
-        <LandingPage />
-      </Show>
-    </>
-  );
+  return <LandingPage />;
 }
 
 function ProtectedRoute({ component: Component }: { component: ComponentType<any> }) {
-  if (!isClerkConfigured) {
-    return (
-      <AppLayout>
-        <Component />
-      </AppLayout>
-    );
+  const { isSignedIn, authReady } = useAppAuth();
+  if (!authReady) return <PageLoader />;
+  if (!isSignedIn) {
+    const nextPath =
+      typeof window !== "undefined"
+        ? window.location.pathname + window.location.search
+        : "/dashboard";
+    const safeNext =
+      nextPath.startsWith("/") && !nextPath.startsWith("//") && nextPath !== "/login"
+        ? `?next=${encodeURIComponent(nextPath)}`
+        : "";
+    return <Redirect to={`/login${safeNext}`} />;
   }
   return (
-    <>
-      <Show when="signed-in">
-        <AppLayout>
-          <Component />
-        </AppLayout>
-      </Show>
-      <Show when="signed-out">
-        <Redirect to="/" />
-      </Show>
-    </>
+    <AppLayout>
+      <Component />
+    </AppLayout>
   );
 }
 
@@ -191,12 +185,13 @@ function ClerkAuthConfigurator() {
 }
 
 function ClerkBridgeWrapper({ children }: { children: ReactNode }) {
-  const { user, isSignedIn } = useUser();
+  const { user, isSignedIn, isLoaded } = useUser();
   const { signOut } = useClerk();
   const firstName = user?.firstName || user?.fullName?.split(" ")[0] || "Student";
   return (
     <ClerkAuthBridge
       isSignedIn={Boolean(isSignedIn)}
+      authReady={isLoaded}
       user={{
         id: user?.id || "guest",
         fullName: user?.fullName || firstName,
@@ -237,6 +232,9 @@ function AppRoutes() {
     <Suspense fallback={<PageLoader />}>
       <Switch>
         <Route path="/" component={HomeRoute} />
+        <Route path="/login" component={SignInPage} />
+        <Route path="/register" component={SignUpPage} />
+        <Route path="/signup" component={() => <Redirect to="/register" />} />
         <Route path="/sign-in/*?" component={SignInPage} />
         <Route path="/sign-up/*?" component={SignUpPage} />
         <Route path="/admin" component={AdminPage} />
@@ -248,12 +246,17 @@ function AppRoutes() {
         <Route path="/ssc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="SSC" />} />} />
         <Route path="/hsc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="HSC" />} />} />
         <Route path="/ielts" component={() => <ProtectedRoute component={IeltsHubPage} />} />
+        <Route path="/ielts-hub" component={() => <Redirect to="/ielts" />} />
+        <Route path="/ielts-courses" component={() => <Redirect to="/ielts" />} />
         <Route path="/sat" component={() => <ProtectedRoute component={SatHubPage} />} />
+        <Route path="/sat-hub" component={() => <Redirect to="/sat" />} />
+        <Route path="/sat-courses" component={() => <Redirect to="/sat" />} />
         <Route path="/past-papers" component={() => <ProtectedRoute component={PastPapersPage} />} />
         <Route path="/study-materials" component={() => <ProtectedRoute component={StudyMaterialsPage} />} />
         <Route path="/question-solver" component={() => <ProtectedRoute component={QuestionSolverPage} />} />
         <Route path="/ielts-speaking" component={() => <ProtectedRoute component={IeltsSpeakingPage} />} />
         <Route path="/tutor" component={() => <ProtectedRoute component={FocusStudioPage} />} />
+        <Route path="/focus-studio" component={() => <Redirect to="/tutor" />} />
         <Route path="/notes" component={() => <ProtectedRoute component={NotesPage} />} />
         <Route path="/flashcards" component={() => <Redirect to="/study-materials?tab=flashcards" />} />
         <Route path="/quizzes" component={() => <ProtectedRoute component={QuizzesPage} />} />
@@ -330,6 +333,7 @@ function App() {
           </QueryClientProvider>
         )}
       </WouterRouter>
+      <OfflineIndicator />
     </ThemeProvider>
   );
 }

@@ -40,10 +40,10 @@ interface RoadmapChecklistProps {
 }
 
 const PHASE_ACCENT_STYLES = [
-  "border-l-4 border-l-[#1a3357]",
-  "border-l-4 border-l-emerald-600",
-  "border-l-4 border-l-amber-500",
-  "border-l-4 border-l-sky-600",
+  "border border-[#13294b]/20 bg-card",
+  "border border-emerald-700/20 bg-card",
+  "border border-amber-600/25 bg-card",
+  "border border-sky-700/20 bg-card",
 ];
 
 function loadDoneIds(key: string): string[] {

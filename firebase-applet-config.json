@@ -3,6 +3,7 @@
   "appId": "1:881140785640:web:0f6470032240abf223045d",
   "apiKey": "AIzaSyBVcnxBBKWOSOzhvraPOQsk9MWdCThHemU",
   "authDomain": "crypto-bazaar-jw2pc.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-learnmateai-98095eaa-a88e-4b47-a9aa-8c8c0eba939f",
   "storageBucket": "crypto-bazaar-jw2pc.firebasestorage.app",
   "messagingSenderId": "881140785640",
   "measurementId": "",

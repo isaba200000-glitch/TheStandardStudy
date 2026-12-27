@@ -15,77 +15,107 @@ import { Crown, Flame, MonitorX, Play, ShieldAlert, Timer } from "lucide-react";
 
 const DURATIONS = [10, 15, 25, 30, 45, 60, 90, 120];
 
+const FREE_FALLBACK_OVERVIEW = {
+  limits: { plan: "free" as const, maxMinutes: 25 },
+  todaySessions: 0,
+  stats: null,
+  sessions: [] as Array<{
+    id: string | number;
+    completedAt: string | Date;
+    focusedSeconds: number;
+    distractions: number;
+    failed: boolean;
+    score: number;
+  }>,
+};
+
 export function FocusModeCard() {
   const { startFocus } = useFocusMode();
-  const overview = useGetFocusOverview({ query: { queryKey: getGetFocusOverviewQueryKey() } });
+  const overview = useGetFocusOverview({
+    query: {
+      queryKey: getGetFocusOverviewQueryKey(),
+      retry: false,
+      staleTime: 60_000,
+    },
+  });
   const [minutes, setMinutes] = useState(25);
 
-  if (overview.isLoading || !overview.data) {
+  if (overview.isLoading && !overview.isError) {
     return <Skeleton className="h-48 w-full rounded-3xl" />;
   }
 
-  const { limits, todaySessions, stats, sessions } = overview.data;
+  const isSignedOut = overview.isError || !overview.data;
+  const { limits, todaySessions, stats, sessions } = overview.data ?? FREE_FALLBACK_OVERVIEW;
   const premiumish = limits.plan !== "free";
 
   return (
-    <div className="space-y-6">
-      <Card className="rounded-3xl" data-testid="card-focus-mode">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MonitorX className="h-5 w-5 text-primary" /> Focus Mode
+    <div className="space-y-4">
+      <Card className="rounded-3xl border-border bg-card shadow-sm" data-testid="card-focus-mode">
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 font-display text-lg">
+            <MonitorX className="h-5 w-5 text-[#13294b] dark:text-[#f0cf86]" />
+            Fullscreen Focus Mode
           </CardTitle>
           <CardDescription>
-            Fullscreen study session that catches you when you switch tabs or leave — every escape counts
-            as a distraction. {todaySessions > 0 && <>You've done {todaySessions} session{todaySessions === 1 ? "" : "s"} today.</>}
+            Lock in for a distraction-free study block — switching tabs or leaving counts as a strike.
+            {todaySessions > 0 && <> You have completed {todaySessions} session{todaySessions === 1 ? "" : "s"} today.</>}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <p className="mb-2 text-sm font-medium">Session length</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Session length</p>
             <div className="flex flex-wrap gap-2">
               {DURATIONS.map((d) => {
                 const locked = d > limits.maxMinutes;
                 return (
                   <button
                     key={d}
+                    type="button"
                     onClick={() => !locked && setMinutes(d)}
                     disabled={locked}
                     className={cn(
-                      "rounded-full border px-4 py-1.5 text-sm transition-colors",
-                      minutes === d && !locked && "border-primary bg-primary/10 font-semibold",
-                      locked ? "cursor-not-allowed opacity-50" : "hover:bg-accent",
+                      "rounded-xl border px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+                      minutes === d && !locked
+                        ? "border-[#13294b] bg-[#13294b] text-white dark:border-[#f0cf86] dark:bg-[#f0cf86] dark:text-[#13294b]"
+                        : "border-border bg-background hover:bg-accent",
+                      locked && "cursor-not-allowed opacity-50 hover:bg-background",
                     )}
                     data-testid={`button-duration-${d}`}
                   >
-                    {d}m{locked && <Crown className="ml-1 inline h-3 w-3 text-amber-500" />}
+                    {d}m{locked && <Crown className="ml-1 inline h-3 w-3 text-[#b8862d]" />}
                   </button>
                 );
               })}
             </div>
             {!premiumish && (
-              <p className="mt-1 text-xs text-muted-foreground">
-                Sessions over {limits.maxMinutes} minutes are a Premium feature.
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                Sessions over {limits.maxMinutes} minutes unlock with Premium.
               </p>
             )}
           </div>
 
-          <div className="flex items-center gap-2 rounded-lg border p-3">
-            <ShieldAlert className="h-4 w-4 shrink-0 text-destructive" />
-            <p className="text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">3-strike rule (always on):</span> leaving
-              the app counts as a distraction — {STRICT_MAX_DISTRACTIONS} and the session fails. Turning
-              the screen off is fine.
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3.5 py-2.5">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#b8862d]" />
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">3-strike rule:</span> leaving the app counts as a distraction — {STRICT_MAX_DISTRACTIONS} strikes and the session ends. Locking your screen is always fine.
             </p>
           </div>
 
-          <Button
-            className="w-full"
-            size="lg"
-            onClick={() => startFocus({ minutes, strict: true })}
-            data-testid="button-start-focus"
-          >
-            <Play className="mr-1 h-4 w-4" /> Start Focus Mode ({minutes} min)
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              className="flex-1 min-w-[210px] rounded-xl bg-[#13294b] text-white hover:bg-[#1d3a68] dark:bg-[#f0cf86] dark:text-[#13294b] dark:hover:bg-[#e3be6d]"
+              size="lg"
+              onClick={() => startFocus({ minutes, strict: true })}
+              data-testid="button-start-focus"
+            >
+              <Play className="mr-1.5 h-4 w-4" /> Start Focus Mode ({minutes} min)
+            </Button>
+            {isSignedOut && (
+              <Button asChild variant="outline" size="lg" className="rounded-xl whitespace-nowrap">
+                <Link href="/login">Sign in to save streaks</Link>
+              </Button>
+            )}
+          </div>
         </CardContent>
       </Card>
 
@@ -101,7 +131,7 @@ export function FocusModeCard() {
               <Stat label="Sessions" value={String(stats.totalSessions)} />
               <Stat label="Focused" value={`${stats.totalFocusedMinutes}m`} />
               <Stat label="Avg score" value={String(stats.avgScore)} />
-              <Stat label="Streak" value={`${stats.streak}🔥`} testid="text-focus-streak" />
+              <Stat label="Streak" value={`${stats.streak} days`} testid="text-focus-streak" />
               <Stat label="Best streak" value={String(stats.bestStreak)} />
             </div>
             {sessions.length > 0 && (
@@ -131,26 +161,26 @@ export function FocusModeCard() {
             )}
           </CardContent>
         </Card>
-      ) : (
-        <Card className="rounded-3xl border-primary/30 bg-primary/5" data-testid="card-focus-upgrade">
+      ) : !isSignedOut ? (
+        <Card className="rounded-3xl border-[#b8862d]/25 bg-[#b8862d]/[0.06]" data-testid="card-focus-upgrade">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
-              <Flame className="h-8 w-8 text-primary" />
+              <Flame className="h-7 w-7 text-[#b8862d]" />
               <div>
-                <p className="text-sm font-semibold">Focus history &amp; streaks</p>
+                <p className="text-sm font-semibold">Focus history &amp; daily streaks</p>
                 <p className="text-xs text-muted-foreground">
-                  Premium tracks your focus over time: stats, daily streaks and longer sessions.
+                  Premium saves your focus stats, daily streaks, and longer 45–120 minute study blocks.
                 </p>
               </div>
             </div>
-            <Button asChild size="sm" data-testid="button-focus-upgrade">
+            <Button asChild size="sm" className="rounded-xl bg-[#b8862d] text-[#0f1d33] hover:bg-[#ca9638] font-semibold" data-testid="button-focus-upgrade">
               <Link href="/premium">
                 <Crown className="mr-1 h-4 w-4" /> Upgrade
               </Link>
             </Button>
           </CardContent>
         </Card>
-      )}
+      ) : null}
     </div>
   );
 }

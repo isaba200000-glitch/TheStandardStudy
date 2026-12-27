@@ -1121,7 +1121,7 @@ export default function IeltsSpeakingPage() {
                 Track daily speaking, writing, reading, and listening milestones with XP rewards inside the IELTS Hub.
               </p>
               <Button asChild size="sm" variant="outline" className="w-full rounded-xl justify-between">
-                <Link href="/ielts-hub">
+                <Link href="/ielts">
                   Open IELTS Roadmap <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>

@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { RoadmapChecklist, type RoadmapPhase } from "@/components/shared/roadmap-checklist";
+import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
 
@@ -193,67 +194,80 @@ export default function SatHubPage() {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#132540] via-[#1b365d] to-[#234875] p-5 sm:p-6 text-white shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#f3d89c]">
-              Digital SAT Preparation Hub · Reading &amp; Writing + Math
+      {/* Photographic Digital SAT Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl bg-[#10233d] text-white shadow-md min-h-[250px]">
+        <img
+          src="/banners/sat-hero.jpg"
+          alt="Warm collegiate study desk with graphing calculator and open math notebook"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10233d]/94 via-[#13294b]/82 to-[#10233d]/48" />
+        <div className="relative z-10 p-5 sm:p-8 flex flex-col gap-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#f0cf86]">
+                <span>Digital SAT Courses &amp; Practice</span>
+                <span aria-hidden="true">·</span>
+                <span>Reading &amp; Writing + Math</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight [text-wrap:balance]">
+                Digital SAT Courses &amp; Practice Studio
+              </h1>
+              <p className="text-sm text-slate-100/90 leading-relaxed">
+                Work through every adaptive Reading &amp; Writing and Math domain with friendly AI coaching, run a diagnostic, or join a live teacher-led SAT batch.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-              Digital SAT Courses &amp; Practice Studio
-            </h1>
-            <p className="text-sm text-indigo-100/90 leading-relaxed">
-              Structured around the current Digital SAT format (Reading &amp; Writing + Math adaptive modules). Run a quick diagnostic to spot weak domains, launch targeted AI explanations, and browse admin-verified SAT teachers.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <Button
-              onClick={() => setTab("diagnostic")}
-              className="rounded-xl bg-white text-slate-900 hover:bg-white/90 font-bold"
-            >
-              <Target className="mr-1.5 h-4 w-4" />
-              Start Diagnostic
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20"
-            >
-              <Link href="/courses?type=SAT">View Course Directory</Link>
-            </Button>
-          </div>
-        </div>
-
-        {/* Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          {(
-            [
-              { id: "overview", label: "Overview", icon: BookOpen },
-              { id: "roadmap", label: "8-Week Roadmap", icon: Map },
-              { id: "diagnostic", label: "Diagnostic Assessment", icon: Target },
-              { id: "studios", label: "Math & R&W Studios", icon: Calculator },
-              { id: "courses", label: "Teacher Courses & Plans", icon: Users },
-            ] as { id: SatTab; label: string; icon: typeof BookOpen }[]
-          ).map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id)}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition whitespace-nowrap",
-                  tab === item.id
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "bg-white/10 text-white/90 hover:bg-white/20",
-                )}
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Button
+                onClick={() => setTab("diagnostic")}
+                className="rounded-xl bg-[#b8862d] text-[#0f1d33] hover:bg-[#ca9638] font-bold whitespace-nowrap"
               >
-                <Icon className="h-3.5 w-3.5" />
-                {item.label}
-              </button>
-            );
-          })}
+                <Target className="mr-1.5 h-4 w-4" />
+                Start Diagnostic
+              </Button>
+              <a
+                href="https://wa.me/8801711388418?text=Hello%20TheStandardStudy%2C%20I%20want%20to%20talk%20to%20an%20SAT%20teacher%20about%20courses%20and%20batches."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-700 transition whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Talk to a Teacher
+              </a>
+            </div>
+          </div>
+
+          {/* Tabs on a calm dark glass strip */}
+          <div className="inline-flex w-fit max-w-full flex-wrap gap-1.5 rounded-2xl border border-white/15 bg-[#0d1d33]/55 p-1.5 backdrop-blur-sm">
+            {(
+              [
+                { id: "overview", label: "Overview", icon: BookOpen },
+                { id: "roadmap", label: "8-Week Roadmap", icon: Map },
+                { id: "diagnostic", label: "Diagnostic Assessment", icon: Target },
+                { id: "studios", label: "Topic-Wise AI Studios", icon: Calculator },
+                { id: "courses", label: "Teacher Courses & Plans", icon: Users },
+              ] as { id: SatTab; label: string; icon: typeof BookOpen }[]
+            ).map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTab(item.id)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap shrink-0",
+                    tab === item.id
+                      ? "bg-white text-[#13294b] shadow-sm"
+                      : "text-white/90 hover:bg-white/15 hover:text-white",
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -278,50 +292,91 @@ export default function SatHubPage() {
 
       {/* TAB: OVERVIEW */}
       {tab === "overview" && (
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-2.5">
-            <Badge variant="secondary">64 Minutes · 54 Questions</Badge>
-            <h2 className="text-base font-bold font-display text-foreground">
-              Reading &amp; Writing (2 Modules)
-            </h2>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Short single-passage prompts covering Craft &amp; Structure, Information &amp; Ideas, Standard English Conventions, and Expression of Ideas.
-            </p>
-            <ul className="space-y-1 text-xs text-foreground/85 pt-1">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Words in Context</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Boundaries &amp; Punctuation</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Rhetorical Synthesis</li>
-            </ul>
-          </div>
-
-          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-2.5">
-            <Badge variant="secondary">70 Minutes · 44 Questions</Badge>
-            <h2 className="text-base font-bold font-display text-foreground">
-              Math (2 Modules · Calculator Allowed)
-            </h2>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Focuses on Algebra (35%), Advanced Math (35%), Problem-Solving &amp; Data Analysis (15%), and Geometry &amp; Trigonometry (15%).
-            </p>
-            <ul className="space-y-1 text-xs text-foreground/85 pt-1">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Linear &amp; Quadratic Systems</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Desmos Graphing Strategy</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Percentages &amp; Ratios</li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col justify-between rounded-2xl border border-primary/25 bg-primary/[0.05] p-5 shadow-sm space-y-3">
-            <div className="space-y-2">
+        <div className="space-y-6">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-2.5">
+              <Badge variant="secondary">64 Minutes · 54 Questions</Badge>
               <h2 className="text-base font-bold font-display text-foreground">
-                Quick Diagnostic Check
+                Reading &amp; Writing (2 Modules)
               </h2>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Complete 6 original Digital SAT questions across R&amp;W and Math to reveal which domains need immediate focus.
+                Short single-passage prompts covering Craft &amp; Structure, Information &amp; Ideas, Standard English Conventions, and Expression of Ideas.
               </p>
+              <ul className="space-y-1 text-xs text-foreground/85 pt-1">
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Words in Context (contrast &amp; tone clues)</li>
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Boundaries, Commas, Semicolons &amp; Colons</li>
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Rhetorical Synthesis &amp; Evidence</li>
+              </ul>
+              <Button size="sm" variant="outline" onClick={() => setTab("studios")} className="w-full rounded-xl mt-2">
+                Open R&amp;W Practice Studio
+              </Button>
             </div>
-            <Button onClick={() => setTab("diagnostic")} className="w-full rounded-xl justify-between">
-              Take 6-Question Diagnostic <ArrowRight className="h-4 w-4" />
-            </Button>
+
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-2.5">
+              <Badge variant="secondary">70 Minutes · 44 Questions</Badge>
+              <h2 className="text-base font-bold font-display text-foreground">
+                Math (2 Modules · Calculator Allowed)
+              </h2>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Focuses on Algebra (35%), Advanced Math (35%), Problem-Solving &amp; Data Analysis (15%), and Geometry &amp; Trigonometry (15%).
+              </p>
+              <ul className="space-y-1 text-xs text-foreground/85 pt-1">
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Linear &amp; Quadratic Systems</li>
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Desmos Graphing Strategy</li>
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Percentages, Ratios &amp; Geometry</li>
+              </ul>
+              <Button size="sm" variant="outline" onClick={() => setTab("studios")} className="w-full rounded-xl mt-2">
+                Open Math Practice Studio
+              </Button>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-primary/25 bg-primary/[0.05] p-5 shadow-sm space-y-3">
+              <div className="space-y-2">
+                <h2 className="text-base font-bold font-display text-foreground">
+                  Quick Diagnostic Check
+                </h2>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Complete 6 original Digital SAT questions across R&amp;W and Math to reveal which domains need immediate focus, then follow your 8-week roadmap.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Button onClick={() => setTab("diagnostic")} className="w-full rounded-xl justify-between">
+                  Take 6-Question Diagnostic <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button onClick={() => setTab("roadmap")} variant="outline" className="w-full rounded-xl justify-between">
+                  Open 8-Week Roadmap <Map className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
           </div>
+
+          {/* Regular vs Full Premium Study Plan */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-2.5">
+              <Badge variant="outline">Regular Study Plan (60 min/day)</Badge>
+              <h3 className="text-base font-bold font-display text-foreground">Steady School-Friendly Routine</h3>
+              <ul className="space-y-1.5 text-xs text-foreground/85">
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" /> 20 min Reading &amp; Writing rules + 10 practice prompts</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" /> 30 min Math domain drills (Algebra or Quadratics)</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" /> 10 min Error Log review before finishing</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border-2 border-[#c2923e]/50 bg-[#faf5e8]/60 dark:bg-[#c2923e]/10 p-5 shadow-sm space-y-2.5">
+              <Badge className="bg-[#1a3357] text-[#f3d89c]">Full Premium Study Plan (120 min/day)</Badge>
+              <h3 className="text-base font-bold font-display text-foreground">High-Score Adaptive Mastery Routine</h3>
+              <ul className="space-y-1.5 text-xs text-foreground/85">
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#b8862e] shrink-0 mt-0.5" /> 40 min Timed R&amp;W module simulation + AI teacher explanation</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#b8862e] shrink-0 mt-0.5" /> 50 min Hard Module 2 Math with Desmos shortcuts</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#b8862e] shrink-0 mt-0.5" /> 30 min Spaced-repetition mistake redo &amp; live teacher check-in</li>
+              </ul>
+            </div>
+          </div>
+
+          <LiveTeacherCoursesSection
+            filter="SAT"
+            heading="Digital SAT Real-Life Teacher Courses"
+            subtitle="Combine the 8-week SAT roadmap & AI tutor with a real teacher (৳6,000 Complete Course or ৳2,000–৳2,300/month Starter Batch). Book on WhatsApp 01711388418."
+          />
         </div>
       )}
 
@@ -484,45 +539,90 @@ export default function SatHubPage() {
 
       {/* TAB: STUDIOS */}
       {tab === "studios" && (
-        <div className="grid gap-4 md:grid-cols-2">
-          {[
-            {
-              title: "Digital SAT Math Studio",
-              desc: "Step-by-step algebra, discriminant, nonlinear systems, percentages, and Desmos graphing shortcuts.",
-              solverPrompt: "Solve a hard Digital SAT Module 2 quadratic system problem with step-by-step explanation",
-              tutorPrompt: "Coach me on Digital SAT Math Module 2 time management and Desmos graphing techniques with 2 worked examples.",
-            },
-            {
-              title: "Reading & Writing Studio",
-              desc: "Master Standard English Conventions, punctuation boundaries, rhetorical synthesis, and evidence inference.",
-              solverPrompt: "Explain Digital SAT semicolon vs comma vs em-dash boundary rules with examples",
-              tutorPrompt: "Give me 3 original Digital SAT Reading & Writing Words in Context practice items with full elimination explanations.",
-            },
-          ].map((s) => (
-            <div
-              key={s.title}
-              className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-4"
-            >
-              <h2 className="text-lg font-bold font-display text-foreground">
-                {s.title}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {s.desc}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Button asChild size="sm" className="rounded-xl gap-1.5">
-                  <Link href={`/assistant?prompt=${encodeURIComponent(s.tutorPrompt)}`}>
-                    <Bot className="h-3.5 w-3.5" /> Launch in AI Tutor
-                  </Link>
-                </Button>
-                <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5">
-                  <Link href={`/question-solver?q=${encodeURIComponent(s.solverPrompt)}`}>
-                    Open Question Solver
-                  </Link>
-                </Button>
+        <div className="space-y-5">
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              {
+                title: "Digital SAT Math Studio",
+                desc: "Step-by-step algebra, discriminant, nonlinear systems, percentages, and Desmos graphing shortcuts.",
+                solverPrompt: "Solve a hard Digital SAT Module 2 quadratic system problem with step-by-step explanation",
+                tutorPrompt: "Coach me on Digital SAT Math Module 2 time management and Desmos graphing techniques with 2 worked examples.",
+              },
+              {
+                title: "Reading & Writing Studio",
+                desc: "Master Standard English Conventions, punctuation boundaries, rhetorical synthesis, and evidence inference.",
+                solverPrompt: "Explain Digital SAT semicolon vs comma vs em-dash boundary rules with examples",
+                tutorPrompt: "Give me 3 original Digital SAT Reading & Writing Words in Context practice items with full elimination explanations.",
+              },
+            ].map((s) => (
+              <div
+                key={s.title}
+                className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-4"
+              >
+                <h2 className="text-lg font-bold font-display text-foreground">
+                  {s.title}
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {s.desc}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild size="sm" className="rounded-xl gap-1.5">
+                    <Link href={`/assistant?prompt=${encodeURIComponent(s.tutorPrompt)}`}>
+                      <Bot className="h-3.5 w-3.5" /> Launch in AI Tutor
+                    </Link>
+                  </Button>
+                  <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5">
+                    <Link href={`/question-solver?q=${encodeURIComponent(s.solverPrompt)}`}>
+                      Open Question Solver
+                    </Link>
+                  </Button>
+                </div>
               </div>
+            ))}
+          </div>
+
+          <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <div className="text-xs font-semibold text-primary">
+                Complete Digital SAT Syllabus Map
+              </div>
+              <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
+                Practice All 8 Official Domains Topic by Topic
+              </h2>
             </div>
-          ))}
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                { area: "Math · 35%", topic: "Algebra", detail: "Linear equations, slope, systems & inequalities" },
+                { area: "Math · 35%", topic: "Advanced Math", detail: "Quadratics, polynomials, exponentials & functions" },
+                { area: "Math · 15%", topic: "Problem-Solving & Data", detail: "Ratios, percentages, probability & statistics" },
+                { area: "Math · 15%", topic: "Geometry & Trig", detail: "Circles, triangles, radians & SOH-CAH-TOA" },
+                { area: "R&W · 28%", topic: "Craft & Structure", detail: "Words in Context, text purpose & cross-text links" },
+                { area: "R&W · 26%", topic: "Information & Ideas", detail: "Central ideas, command of evidence & inferences" },
+                { area: "R&W · 26%", topic: "English Conventions", detail: "Boundaries, semicolons, subject-verb & modifiers" },
+                { area: "R&W · 20%", topic: "Expression of Ideas", detail: "Rhetorical synthesis & logical transitions" },
+              ].map((d) => (
+                <Link
+                  key={d.topic}
+                  href={`/assistant?prompt=${encodeURIComponent(
+                    `Give me a short topic lesson and 3 original Digital SAT practice questions for "${d.topic}" (${d.area}: ${d.detail}) with clear step-by-step explanations.`,
+                  )}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-background/60 p-4 transition hover:border-primary/40 hover:bg-card"
+                >
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-primary tabular-nums">{d.area}</div>
+                    <div className="text-sm font-bold font-display text-foreground group-hover:text-primary transition-colors">
+                      {d.topic}
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{d.detail}</p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <span>Drill with AI</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
       )}
 
@@ -573,9 +673,15 @@ export default function SatHubPage() {
             </div>
           </div>
 
+          <LiveTeacherCoursesSection
+            filter="SAT"
+            heading="Digital SAT Real-Life Teacher Courses"
+            subtitle="Structured SAT classes with a real teacher — ৳6,000 Complete Course or ৳2,000–৳2,300/month Starter Batch. Contact WhatsApp 01711388418."
+          />
+
           <div className="space-y-3">
             <h2 className="text-base font-bold font-display text-foreground">
-              Teacher-Led SAT Courses ({satTeachers.length})
+              Additional Admin-Listed SAT Batches ({satTeachers.length})
             </h2>
             {satTeachers.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center space-y-2">

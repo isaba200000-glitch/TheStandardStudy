@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { RoadmapChecklist, type RoadmapPhase } from "@/components/shared/roadmap-checklist";
+import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
 import { IeltsMockTests } from "@/components/ielts/ielts-mock-tests";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
@@ -257,43 +258,54 @@ export default function IeltsHubPage() {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#132540] via-[#1c3961] to-[#234978] p-5 sm:p-6 text-white shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#f3d89c]">
-              IELTS Preparation Hub · Academic &amp; General Training
+      {/* Photographic IELTS Courses Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl bg-[#10233d] text-white shadow-md min-h-[250px]">
+        <img
+          src="/banners/ielts-hero.jpg"
+          alt="Warm sunlit English study desk with headphones and essay notebook"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10233d]/94 via-[#13294b]/82 to-[#10233d]/50" />
+        <div className="relative z-10 p-5 sm:p-8 flex flex-col gap-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#f0cf86]">
+                <span>IELTS Courses &amp; Practice</span>
+                <span aria-hidden="true">·</span>
+                <span>Academic &amp; General Training</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight [text-wrap:balance]">
+                IELTS Courses, Full Mocks &amp; AI Skills Studio
+              </h1>
+              <p className="text-sm text-slate-100/90 leading-relaxed">
+                Practice Speaking, Writing, Reading, and Listening topic by topic with friendly AI coaching, sit full timed mocks, or enroll with a real live IELTS teacher.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-              IELTS Courses, Full Mocks &amp; Skills Studio
-            </h1>
-            <p className="text-sm text-slate-100/90 leading-relaxed">
-              Take realistic 4-section IELTS mock tests, train Speaking, Writing, Reading, and Listening with honest practice feedback, and follow our science-backed 8-week roadmap.
-            </p>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Button
+                asChild
+                className="rounded-xl bg-[#b8862d] text-[#0f1d33] hover:bg-[#ca9638] font-bold whitespace-nowrap"
+              >
+                <Link href="/ielts-speaking">
+                  <Mic className="mr-1.5 h-4 w-4" />
+                  Speaking Voice Coach
+                </Link>
+              </Button>
+              <a
+                href="https://wa.me/8801711388418?text=Hello%20TheStandardStudy%2C%20I%20want%20to%20talk%20to%20an%20IELTS%20teacher%20about%20courses%20and%20batches."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-700 transition whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Talk to a Teacher
+              </a>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <Button
-              asChild
-              className="rounded-xl bg-[#c2923e] text-[#0f1d33] hover:bg-[#d3a34d] font-bold"
-            >
-              <Link href="/ielts-speaking">
-                <Mic className="mr-1.5 h-4 w-4" />
-                Launch Speaking Studio
-              </Link>
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => setTab("mocks")}
-              className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20"
-            >
-              <FileCheck2 className="mr-1.5 h-4 w-4" />
-              Take Free Mock Test
-            </Button>
-          </div>
-        </div>
 
-        {/* Mobile-friendly scrollable tabs */}
-        <div className="mt-5 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        {/* Mobile-friendly tabs on a calm dark glass strip */}
+        <div className="inline-flex w-fit max-w-full flex-wrap gap-1.5 rounded-2xl border border-white/15 bg-[#0d1d33]/55 p-1.5 backdrop-blur-sm">
           {(
             [
               { id: "overview", label: "Overview", icon: BookOpen },
@@ -312,10 +324,10 @@ export default function IeltsHubPage() {
                 type="button"
                 onClick={() => setTab(item.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition whitespace-nowrap shrink-0",
+                  "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap shrink-0",
                   tab === item.id
-                    ? "bg-white text-[#142642] shadow-sm"
-                    : "bg-white/10 text-white/90 hover:bg-white/20",
+                    ? "bg-white text-[#13294b] shadow-sm"
+                    : "text-white/90 hover:bg-white/15 hover:text-white",
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -323,6 +335,7 @@ export default function IeltsHubPage() {
               </button>
             );
           })}
+        </div>
         </div>
       </section>
 
@@ -350,7 +363,8 @@ export default function IeltsHubPage() {
 
       {/* TAB: OVERVIEW */}
       {tab === "overview" && (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-6">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
             {
               title: "Speaking (11–14 min)",
@@ -427,6 +441,60 @@ export default function IeltsHubPage() {
               </div>
             );
           })}
+          </div>
+
+          {/* Topic-Wise & Syllabus-Wise IELTS AI Drills */}
+          <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <div className="text-xs font-semibold text-primary">
+                  Syllabus-Wise AI Practice
+                </div>
+                <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
+                  Drill Every IELTS Topic Step by Step
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                  Jump straight into focused AI teacher practice for any high-yield IELTS topic.
+                </p>
+              </div>
+              <Button size="sm" onClick={() => setTab("mocks")} className="rounded-xl whitespace-nowrap">
+                Open Full Mock Tests
+              </Button>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {[
+                { skill: "Speaking · Part 1–3", topic: "Hometown, Tech, Education & Culture", prompt: "Give me an IELTS Speaking mock drill on Technology & Education with 3 Part 1 questions, 1 Part 2 cue card, and 2 Part 3 follow-ups plus Band 7+ phrases." },
+                { skill: "Writing · Task 1", topic: "Line Graphs, Bar Charts & Maps", prompt: "Teach me step by step how to write a clear IELTS Academic Task 1 overview paragraph for a line graph showing trends over 15 years." },
+                { skill: "Writing · Task 2", topic: "Agree/Disagree & Both Views Essays", prompt: "Show me a clean 4-paragraph IELTS Task 2 essay plan on remote work vs office work with topic sentences and natural linking words." },
+                { skill: "Reading · Academic", topic: "True / False / Not Given Mastery", prompt: "Give me 4 practice IELTS Reading True/False/Not Given statements with a short passage and explain exactly how to spot the traps." },
+                { skill: "Reading · Academic", topic: "Matching Headings & Synonyms", prompt: "Teach me how to match paragraph headings quickly in IELTS Reading without getting fooled by repeated keywords." },
+                { skill: "Listening · Sections 3–4", topic: "Distractors, Numbers & Spelling", prompt: "Give me a practical IELTS Listening Section 3 & 4 checklist for catching speaker corrections, numbers, and academic spelling." },
+              ].map((item) => (
+                <Link
+                  key={item.topic}
+                  href={`/assistant?prompt=${encodeURIComponent(item.prompt)}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-background/60 p-4 transition hover:border-primary/40 hover:bg-card"
+                >
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-primary">{item.skill}</div>
+                    <div className="text-sm font-bold font-display text-foreground group-hover:text-primary transition-colors">
+                      {item.topic}
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <span>Practice with AI Tutor</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <LiveTeacherCoursesSection
+            filter="IELTS"
+            heading="IELTS Real-Life Teacher Courses"
+            subtitle="Buy your course directly or chat with a real teacher on WhatsApp (01711388418): Guided Batch (৳2,000–৳2,300/mo), Complete IELTS (৳6,000), or Intensive + 1-to-1 Speaking (৳7,000)."
+          />
         </div>
       )}
 
@@ -799,10 +867,16 @@ export default function IeltsHubPage() {
             </div>
           </div>
 
+          <LiveTeacherCoursesSection
+            filter="IELTS"
+            heading="IELTS Real-Life Teacher Courses"
+            subtitle="Learn directly with an experienced live IELTS teacher (৳6,000 Complete Course, ৳7,000 Intensive + 1-to-1 Speaking, or ৳2,000–৳2,300/month Starter Batch). Message WhatsApp 01711388418 to enroll."
+          />
+
           {/* Admin-Managed Teacher Listings (Zero Fake Teachers) */}
           <div className="space-y-3">
             <h2 className="text-base font-bold font-display text-foreground">
-              Teacher-Led IELTS Courses ({ieltsTeachers.length})
+              Additional Admin-Listed IELTS Batches ({ieltsTeachers.length})
             </h2>
             {ieltsTeachers.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center space-y-2">

@@ -35,61 +35,81 @@ export default function AboutPage() {
       {/* Page header */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl font-display">
-          About TheStandardStudy & Founder
+          About TheStandardStudy
         </h1>
         <p className="mt-1 text-muted-foreground">
-          Built by a young innovator to give students smarter, syllabus-aligned learning tools worldwide.
+          Built to give students calm, syllabus-aligned learning tools and real exam confidence worldwide.
         </p>
       </div>
 
-      {/* Founder Card */}
+      {/* Mission & Founder Card */}
       <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-          <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-[#5f47f5] to-[#0ea5e9] flex items-center justify-center text-3xl font-extrabold text-white shadow-lg select-none shrink-0">
-            MI
-          </div>
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary mb-2">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Founder & Owner
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="h-20 w-20 rounded-2xl bg-white border border-border p-2 flex items-center justify-center shadow-sm shrink-0">
+                <img src="/brand-logo.jpeg" alt="TheStandardStudy" className="h-full w-full object-contain" />
+              </div>
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary mb-2">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  Official Learning Platform
+                </div>
+                <h2 className="text-2xl font-extrabold tracking-tight font-display">TheStandardStudy</h2>
+                <p className="text-primary font-semibold text-sm mt-0.5">
+                  Learn Smarter, Achieve Further
+                </p>
+                <p className="text-foreground/80 font-medium text-sm">
+                  In partnership with Robo Kids Academy
+                </p>
+              </div>
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight font-display">{OWNER_NAME}</h2>
-            <p className="text-primary font-semibold text-sm mt-0.5">
-              CEO & Founder — TheStandardStudy
-            </p>
-            <p className="text-foreground/80 font-medium text-sm">
-              Co-Founder & CEO — Robo Kids Academy · Vice President — Sylhet Club
-            </p>
-          </div>
-        </div>
 
-        <p className="text-muted-foreground leading-relaxed">
-          {OWNER_NAME} is a 16-year-old young entrepreneur and innovator originally from Bangladesh and currently living in{" "}
-          <span className="text-foreground font-semibold">Portugal</span>. He serves as the{" "}
-          <span className="text-foreground font-semibold">Vice President of Sylhet Club</span>,{" "}
-          <span className="text-foreground font-semibold">Co-Founder & CEO of Robo Kids Academy</span>, and{" "}
-          <span className="text-foreground font-semibold">CEO & Founder of TheStandardStudy</span>.
-        </p>
-        <p className="text-muted-foreground leading-relaxed">
-          His mission is to combine real AI tools, verified exam-board resources (Cambridge IGCSE, A-Level, Pearson Edexcel, SSC & HSC), and hands-on Robotics, Electronics, Python &amp; C++ education so every student can learn smarter and build real-world skills.
-        </p>
+            <p className="text-muted-foreground leading-relaxed">
+              TheStandardStudy brings together official exam-board links (Cambridge IGCSE, A-Level, Pearson Edexcel, SSC &amp; HSC English Version), friendly teacher-style AI tutoring, full IELTS mock tests, speaking practice, and structured 4-phase roadmaps in one distraction-free school workspace.
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              Our mission is to help every student understand topics clearly in plain English — never confused by cluttered menus — while building practical skills in Robotics, Electronics, Python &amp; C++ through Robo Kids Academy.
+            </p>
 
-        <div className="flex flex-wrap gap-2.5">
-          {[
-            { icon: MapPin, text: "Living in Portugal 🇵🇹 · From Bangladesh 🇧🇩" },
-            { icon: GraduationCap, text: "16 Years Old (Born 23 May 2010)" },
-            { icon: Rocket, text: "CEO & Founder — TheStandardStudy" },
-            { icon: Cpu, text: "Co-Founder & CEO — Robo Kids Academy" },
-            { icon: Zap, text: "Vice President — Sylhet Club" },
-          ].map(({ icon: Icon, text }) => (
-            <div
-              key={text}
-              className="flex items-center gap-2 rounded-xl bg-muted/70 border border-border px-3 py-1.5 text-xs font-medium text-foreground"
-            >
-              <Icon className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span>{text}</span>
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                { icon: MapPin, text: "Living in Portugal · From Bangladesh" },
+                { icon: GraduationCap, text: "Student-Built Academic Platform" },
+                { icon: Rocket, text: "CEO & Founder — TheStandardStudy" },
+                { icon: Cpu, text: "Co-Founder & CEO — Robo Kids Academy" },
+                { icon: Zap, text: "Vice President — Sylhet Club" },
+              ].map(({ icon: Icon, text }) => (
+                <div
+                  key={text}
+                  className="flex items-center gap-2 rounded-xl bg-muted/70 border border-border px-3 py-1.5 text-xs font-medium text-foreground"
+                >
+                  <Icon className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>{text}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-md">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-[#132540]">
+                <img
+                  src="/founder-photo.jpeg"
+                  alt="CEO & Founder of TheStandardStudy"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="border-t border-border bg-card px-4 py-3 text-center">
+                <div className="text-xs font-bold uppercase tracking-wider text-primary">
+                  CEO &amp; Founder
+                </div>
+                <div className="text-sm font-bold font-display text-foreground mt-0.5">
+                  TheStandardStudy &amp; Robo Kids Academy
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -161,7 +181,7 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className="text-xl font-bold font-display">Robo Kids Academy</h2>
-            <p className="text-sm text-muted-foreground">Co-founded & led by {OWNER_NAME}</p>
+            <p className="text-sm text-muted-foreground">Hands-on Robotics, Electronics, Python &amp; C++</p>
           </div>
         </div>
         <p className="text-muted-foreground leading-relaxed text-sm">
@@ -192,10 +212,10 @@ export default function AboutPage() {
           <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
             <MessageCircle className="h-5 w-5 text-emerald-500" />
           </div>
-          <h2 className="text-xl font-bold font-display">Direct Founder Contact</h2>
+          <h2 className="text-xl font-bold font-display">Direct Course &amp; Support Desk</h2>
         </div>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          Have questions about TheStandardStudy, Premium plans, verified teachers, or Robo Kids Academy? Contact {OWNER_NAME} directly.
+          Have questions about TheStandardStudy, Full-Year plans, verified teachers, or Robo Kids Academy? Message our team directly on WhatsApp ({OWNER_WHATSAPP_DISPLAY}).
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <a

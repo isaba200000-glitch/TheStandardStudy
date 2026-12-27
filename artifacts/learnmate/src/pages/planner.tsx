@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { apiUrl } from "@/lib/api-url";
 import { FocusModeButton } from "@/components/focus/focus-mode-card";
+import { RoutineCreator } from "@/components/planner/routine-creator";
 import {
   CalendarDays, Plus, Calendar as CalendarIcon, CheckCircle2, Circle,
   Clock, Target, Crown, Sparkles, Lock, ChevronRight,
@@ -179,7 +180,7 @@ export default function PlannerPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Study Planner</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            Set your exam date and subjects — AI builds a structured month-long schedule for you.
+            Build a practical weekly study routine or generate a month-long AI schedule.
           </p>
         </div>
 

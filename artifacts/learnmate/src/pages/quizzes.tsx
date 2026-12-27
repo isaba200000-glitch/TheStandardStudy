@@ -22,6 +22,7 @@ import {
   useLearnovaStore,
   type SyllabusQuizAttempt,
 } from "@/lib/learnova-store";
+import { PhotoToQuizCard } from "@/components/shared/photo-to-quiz-card";
 
 const BOARDS = ["All", "Cambridge CAIE", "Edexcel", "CISCE", "NCTB"] as const;
 const QUALS = ["All", "IGCSE", "A-Level", "ICSE", "SSC", "HSC"] as const;
@@ -324,17 +325,19 @@ export default function QuizzesPage() {
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="rounded-2xl bg-gradient-to-br from-[#12183f] via-[#4c1d95] to-[#be123c] p-6 text-white shadow-sm">
+      <PhotoToQuizCard />
+
+      <div className="rounded-2xl bg-gradient-to-br from-[#132540] via-[#1b365d] to-[#234875] p-6 text-white shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="text-xs font-semibold text-rose-200">
-              100% Syllabus-Based · ZERO Generic Trivia
+            <div className="text-xs font-semibold text-[#f3d89c]">
+              Optional Syllabus-Code Practice Bank
             </div>
             <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-              Exam-Board Quizzes
+              Board-Aligned Practice Questions
             </h1>
-            <p className="mt-1.5 text-sm text-rose-50/90">
-              Drills mapped directly to Cambridge IGCSE (0625/0580/0620), Pearson Edexcel IGCSE (4PH1/4MA1/4CH1), A-Level (9702/9709), ICSE Class 10, and NCTB SSC/HSC English Version.
+            <p className="mt-1.5 text-sm text-indigo-100/90">
+              Extra topic drills mapped directly to Cambridge IGCSE (0625/0580/0620), Pearson Edexcel IGCSE (4PH1/4MA1/4CH1), A-Level (9702/9709), ICSE Class 10, and NCTB SSC/HSC English Version.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

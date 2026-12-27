@@ -33,24 +33,49 @@ import {
   OWNER_CALL_LINK,
   OWNER_WHATSAPP_DISPLAY,
 } from "@/lib/learnova-store";
+import { ANNUAL_PLANS, buildCourseWhatsAppLink, formatBdt } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 const FAQS = [
   {
+    q: "Do I need to sign in before entering the dashboard?",
+    a: "Yes. Tap Sign In to log in with Google or your email and password. Signing in unlocks your homepage dashboard, AI tutor, mock tests, saved notes, and study streaks across your phone and computer.",
+  },
+  {
+    q: "Is TheStandardStudy a phone app I can download?",
+    a: "Yes! You can install TheStandardStudy straight to your phone home screen. On iPhone (Safari), tap Share → Add to Home Screen. On Android (Chrome), tap Install App or the ⋮ menu → Install app / Add to Home screen.",
+  },
+  {
     q: "Are the IGCSE, A-Level, SSC, and HSC past papers genuine?",
-    a: "Yes. TheStandardStudy links directly to official Cambridge International (cambridgeinternational.org), Pearson Edexcel (qualifications.pearson.com), and NCTB (nctb.gov.bd) portals so students always get genuine question papers, mark schemes, and textbooks — never fake PDFs.",
+    a: "Yes. TheStandardStudy links directly to official Cambridge International (cambridgeinternational.org), Pearson Edexcel (qualifications.pearson.com), AQA, OCR, and NCTB (nctb.gov.bd) portals so students always get genuine question papers, mark schemes, and textbooks — never fake PDFs.",
   },
   {
-    q: "Who has access to the Premium plan and course listings?",
-    a: "Every student starts on the Starter Free plan and gets a 1-day free trial of Topic 1 in our science-backed exam roadmaps, plus Full IELTS Mock Test 1 free. Course listings and teacher contacts are managed solely by the TheStandardStudy owner — zero fake teacher numbers.",
+    q: "What if the AI Assistant Tutor shows an error or takes too long?",
+    a: "Tap Retry if your internet briefly drops. For Photo Explainer, take a bright, clear picture of your textbook or notes. If any AI feature keeps showing an error, message 01711388418 on WhatsApp and we will check it immediately.",
   },
   {
-    q: "What is Robo Kids Academy?",
-    a: "Co-founded and led by Mohammed Isaba Islam, Robo Kids Academy offers Beginner-to-Pro tracks in Robotics, Electronics, Python, and C++. Message 01711-388418 on WhatsApp to enrol.",
+    q: "Can I get IELTS and SAT courses with a real teacher?",
+    a: "Yes! Inside the app, IELTS Courses and SAT Courses each have their own dedicated section with topic-wise AI practice, full mocks/diagnostics, and direct WhatsApp access (01711388418) to speak with a real teacher and join live batches.",
   },
   {
-    q: "How do I install TheStandardStudy on my phone?",
-    a: "Click the Install App button in the header or browser menu to add TheStandardStudy to your iPhone or Android home screen.",
+    q: "What are the Full-Year Standard and Full-Year Premium prices?",
+    a: "Starter Free is ৳0 forever with a 1-day trial of Topic 1 in our exam roadmaps and Full IELTS Mock Test 1 free. Full-Year Standard is ৳700/month (৳8,400/year). Full-Year Premium is ৳1,200/month (৳14,400/year) with full roadmaps, mocks, and priority support.",
+  },
+  {
+    q: "How do I buy a full course or upgrade to Premium?",
+    a: "Message us directly on WhatsApp at 01711388418 to buy any full course or activate your yearly plan. We confirm your schedule, share course materials, and unlock your account promptly.",
+  },
+  {
+    q: "What is included in Robo Kids Academy?",
+    a: "Robo Kids Academy offers Beginner-to-Pro tracks in Robotics, Electronics, Python, and C++ with structured PDFs and guided projects. Message 01711388418 on WhatsApp to enrol.",
+  },
+  {
+    q: "Does the IELTS Speaking Voice Coach listen and give feedback?",
+    a: "Yes. Tap the microphone in Speaking Voice Coach to answer Part 1, 2, or 3 questions aloud. The tutor listens, replies like a real examiner, and shares practical fluency, vocabulary, and grammar feedback (practice estimates only, not official IELTS scores).",
+  },
+  {
+    q: "Can I use TheStandardStudy offline on my phone?",
+    a: "Once installed to your home screen, core screens load quickly even on weak connections. Live AI tutoring, photo reading, speaking practice, and cloud sync need an active internet connection.",
   },
 ];
 
@@ -83,7 +108,6 @@ export default function LandingPage() {
             <a href="#features" className="hover:text-foreground transition whitespace-nowrap">Features</a>
             <a href="#papers" className="hover:text-foreground transition whitespace-nowrap">Past Papers</a>
             <a href="#teachers" className="hover:text-foreground transition whitespace-nowrap">Courses</a>
-            <a href="#founder" className="hover:text-foreground transition whitespace-nowrap">Founder</a>
             <a href="#pricing" className="hover:text-foreground transition whitespace-nowrap">Pricing</a>
           </nav>
 
@@ -91,9 +115,14 @@ export default function LandingPage() {
             <div className="hidden sm:block">
               <PWAInstallButton variant="outline" />
             </div>
-            <Link href="/dashboard">
+            <Link href="/register">
+              <Button variant="outline" size="sm" className="hidden sm:inline-flex rounded-xl whitespace-nowrap">
+                Create Account
+              </Button>
+            </Link>
+            <Link href="/login">
               <Button size="sm" className="rounded-xl whitespace-nowrap gap-1.5 bg-primary text-primary-foreground hover:opacity-95">
-                Open App
+                Sign In
                 <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
@@ -108,7 +137,7 @@ export default function LandingPage() {
             <div className="space-y-5 lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-xl border border-[#c2923e]/40 bg-[#c2923e]/15 px-3 py-1 text-xs font-semibold text-[#f3d89c]">
                 <Sparkles className="h-3.5 w-3.5 text-[#f0c76e]" />
-                By {OWNER_NAME} · TheStandardStudy &amp; Robo Kids Academy
+                TheStandardStudy &amp; Robo Kids Academy
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl font-display leading-[1.12]">
                 Learn Smarter,{" "}
@@ -121,18 +150,18 @@ export default function LandingPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link href="/dashboard">
+                <Link href="/login">
                   <Button size="lg" className="h-12 rounded-xl bg-[#c2923e] px-6 text-sm font-bold text-[#0f1d33] hover:bg-[#d3a34d] shadow-md">
-                    Open Student Dashboard
+                    Sign In to Study
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
                 <PWAInstallButton variant="outline" className="h-12 border-white/25 bg-white/10 text-white hover:bg-white/20 px-5" />
-                <Link href="/past-papers">
+                <a href="#faq">
                   <Button size="lg" variant="ghost" className="h-12 rounded-xl text-white hover:bg-white/10">
-                    Official Past Papers
+                    Read FAQs
                   </Button>
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -195,7 +224,7 @@ export default function LandingPage() {
               color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
             },
           ].map(({ icon: Icon, title, desc, href, color }) => (
-            <Link key={title} href={href}>
+            <Link key={title} href={`/login?next=${encodeURIComponent(href)}`}>
               <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md cursor-pointer">
                 <div className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl", color)}>
                   <Icon className="h-5 w-5" />
@@ -224,9 +253,9 @@ export default function LandingPage() {
                 Access genuine Question Papers, Mark Schemes, and official textbooks directly from the boards.
               </p>
             </div>
-            <Link href="/past-papers">
+            <Link href="/login?next=%2Fpast-papers">
               <Button variant="outline" className="rounded-xl gap-1.5">
-                Open Full Library
+                Sign In to Library
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
@@ -234,7 +263,7 @@ export default function LandingPage() {
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {samplePapers.map((paper) => (
-              <Link key={paper.id} href="/past-papers">
+              <Link key={paper.id} href="/login?next=%2Fpast-papers">
                 <div className="h-full rounded-2xl border border-border bg-muted/35 p-4 transition hover:border-primary/40 hover:bg-muted/60 cursor-pointer">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="secondary" className="rounded-lg text-[10px] font-semibold">
@@ -268,9 +297,9 @@ export default function LandingPage() {
               Message us directly on WhatsApp ({OWNER_WHATSAPP_DISPLAY}) to confirm schedule, fee, and verified batch details.
             </p>
           </div>
-          <Link href="/courses">
+          <Link href="/login?next=%2Fcourses">
             <Button variant="outline" className="rounded-xl gap-1.5">
-              View All Tracks
+              Sign In to Courses
               <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
@@ -322,7 +351,7 @@ export default function LandingPage() {
             </Badge>
             <h3 className="text-base font-bold">Robo Kids Academy</h3>
             <p className="mt-1.5 text-xs text-slate-100/90 flex-1">
-              Robotics, Electronics, Python &amp; C++ tracks led by {OWNER_NAME}.
+              Hands-on Beginner-to-Pro tracks in Robotics, Electronics, Python &amp; C++.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 pt-3 border-t border-white/15">
               <a
@@ -334,7 +363,7 @@ export default function LandingPage() {
                 <MessageCircle className="h-3.5 w-3.5" />
                 {OWNER_WHATSAPP_DISPLAY}
               </a>
-              <Link href="/courses?type=TECH">
+              <Link href="/login?next=%2Fcourses%3Ftype%3DTECH">
                 <Button size="sm" variant="secondary" className="h-9 w-full rounded-xl bg-white/15 text-white hover:bg-white/25 border-0 text-xs">
                   Explore Tracks
                 </Button>
@@ -344,128 +373,138 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Meet the Founder */}
-      <section id="founder" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-sm">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4 flex flex-col items-start">
-              <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#142642] to-[#c2923e] text-4xl font-extrabold text-white shadow-xl">
-                MI
-              </div>
-              <h2 className="mt-4 text-2xl font-extrabold tracking-tight font-display">
-                {OWNER_NAME}
-              </h2>
-              <p className="mt-1 text-sm font-semibold text-primary">
-                CEO &amp; Founder — TheStandardStudy
-              </p>
-              <p className="text-xs font-medium text-muted-foreground">
-                Co-Founder &amp; CEO — Robo Kids Academy
-              </p>
-            </div>
-
-            <div className="lg:col-span-8 space-y-4">
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                At just <strong className="text-foreground">16 years old</strong> and currently living in{" "}
-                <strong className="text-foreground">Portugal</strong>, {OWNER_NAME} is the{" "}
-                <strong className="text-foreground">Vice President of Sylhet Club</strong>,{" "}
-                <strong className="text-foreground">Co-Founder &amp; CEO of Robo Kids Academy</strong>, and{" "}
-                <strong className="text-foreground">CEO &amp; Founder of TheStandardStudy</strong> — helping students master exams and build real Robotics, Electronics, Python &amp; C++ skills.
-              </p>
-
-              <div className="flex flex-wrap gap-2.5 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-muted px-3 py-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-primary" /> Living in Portugal · From Bangladesh
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-muted px-3 py-1.5">
-                  <Zap className="h-3.5 w-3.5 text-amber-500" /> Vice President, Sylhet Club
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-muted px-3 py-1.5">
-                  <Cpu className="h-3.5 w-3.5 text-sky-500" /> BYSIS Gold & Silver Medalist
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href={OWNER_WA_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp {OWNER_WHATSAPP_DISPLAY}
-                </a>
-                <a
-                  href={OWNER_CALL_LINK}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground hover:bg-muted"
-                >
-                  <Phone className="h-4 w-4 text-primary" />
-                  Call Founder
-                </a>
-                <Link href="/about">
-                  <Button variant="ghost" className="h-10 rounded-xl">
-                    Full Story <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing */}
+      {/* Pricing — Free, Full-Year Standard (700tk/mo), Full-Year Premium (1,200tk/mo) */}
       <section id="pricing" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 rounded-xl bg-primary/10 px-3 py-1 text-xs font-semibold text-primary mb-2">
+            <Crown className="h-3.5 w-3.5" />
+            Simple Yearly Plans (BDT)
+          </div>
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl font-display">
-            Start Free, Upgrade When Ready
+            Start Free, Upgrade for the Full Year
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            All students begin on the Starter Free tier and can upgrade to unlock unlimited AI tutoring and advanced exam tools.
+            Clear monthly &amp; annual totals. Buy the full course directly on WhatsApp:{" "}
+            <a href={OWNER_WA_LINK} target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">
+              01711388418
+            </a>
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 max-w-4xl mx-auto">
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-sm space-y-4">
-            <div>
-              <h3 className="text-lg font-bold text-foreground">Starter Free</h3>
-              <p className="text-xs text-muted-foreground">Default plan for every student</p>
-            </div>
-            <div className="text-3xl font-extrabold tabular-nums">$0 <span className="text-xs font-normal text-muted-foreground">/ forever</span></div>
-            <ul className="space-y-2 text-sm text-foreground/85">
-              {["28 GCSE, IGCSE, Edexcel IAL & A-Level PDFs", "Active-recall flashcards & revision notes", "IELTS Speaking Coach & Focus Shield", "Real-time batch discussion chat"].map((f) => (
-                <li key={f} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/dashboard">
-              <Button variant="outline" className="w-full rounded-xl mt-2">Start Free</Button>
-            </Link>
-          </div>
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {ANNUAL_PLANS.map((plan) => (
+            <div
+              key={plan.id}
+              className={cn(
+                "relative flex flex-col justify-between rounded-3xl p-6 sm:p-7 transition",
+                plan.recommended
+                  ? "border-2 border-[#c2923e]/70 bg-gradient-to-br from-[#132540] via-[#1a345a] to-[#21456e] text-white shadow-xl"
+                  : "border border-border bg-card text-foreground shadow-sm",
+              )}
+            >
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-extrabold font-display">{plan.name}</h3>
+                    <p
+                      className={cn(
+                        "text-xs mt-0.5",
+                        plan.recommended ? "text-[#f3d89c]" : "text-muted-foreground",
+                      )}
+                    >
+                      {plan.tagline}
+                    </p>
+                  </div>
+                  {plan.badge && (
+                    <span
+                      className={cn(
+                        "shrink-0 rounded-lg px-2.5 py-1 text-[10.5px] font-bold whitespace-nowrap",
+                        plan.recommended
+                          ? "bg-[#c2923e] text-[#0f1d33]"
+                          : "bg-primary/10 text-primary",
+                      )}
+                    >
+                      {plan.badge}
+                    </span>
+                  )}
+                </div>
 
-          <div className="rounded-3xl border border-[#c2923e]/40 bg-gradient-to-br from-[#132540] to-[#1e4370] p-6 text-white shadow-lg space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-bold">TheStandardStudy Premium</h3>
-                <p className="text-xs text-[#f3d89c]">For serious exam preparation</p>
+                <div className={cn("rounded-2xl p-4", plan.recommended ? "bg-white/10" : "bg-muted/60")}>
+                  <div className="flex items-baseline gap-1.5 tabular-nums">
+                    <span className="text-3xl font-extrabold font-display">
+                      {formatBdt(plan.monthlyBdt)}
+                    </span>
+                    <span className={cn("text-xs font-medium", plan.recommended ? "text-slate-200" : "text-muted-foreground")}>
+                      / month
+                    </span>
+                  </div>
+                  <div
+                    className={cn(
+                      "mt-1 text-xs font-semibold tabular-nums",
+                      plan.recommended ? "text-[#f3d89c]" : "text-foreground/80",
+                    )}
+                  >
+                    {plan.monthlyBdt === 0
+                      ? "৳0 / year — free forever"
+                      : `${formatBdt(plan.monthlyBdt)} × 12 = ${formatBdt(plan.yearlyTotalBdt)} / year`}
+                  </div>
+                </div>
+
+                <ul className="space-y-2 text-xs sm:text-sm">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <CheckCircle2
+                        className={cn(
+                          "mt-0.5 h-4 w-4 shrink-0",
+                          plan.recommended ? "text-[#f0c76e]" : "text-emerald-600",
+                        )}
+                      />
+                      <span className={plan.recommended ? "text-slate-100" : "text-foreground/85"}>{f}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Crown className="h-6 w-6 text-[#f0c76e]" />
+
+              <div className="mt-6 space-y-2">
+                {plan.id === "free" ? (
+                  <Link href="/register">
+                    <Button variant="outline" className="w-full h-11 rounded-xl font-bold">
+                      Create Free Account
+                    </Button>
+                  </Link>
+                ) : (
+                  <>
+                    <a
+                      href={buildCourseWhatsAppLink(plan.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition",
+                        plan.recommended
+                          ? "bg-[#c2923e] text-[#0f1d33] hover:bg-[#d3a34d]"
+                          : "bg-primary text-primary-foreground hover:opacity-95",
+                      )}
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      {plan.ctaLabel} · 01711388418
+                    </a>
+                    <Link href="/premium">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className={cn(
+                          "w-full text-xs",
+                          plan.recommended ? "text-slate-200 hover:text-white hover:bg-white/10" : "text-muted-foreground",
+                        )}
+                      >
+                        Compare full details
+                      </Button>
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="text-3xl font-extrabold">Upgrade Plan</div>
-            <ul className="space-y-2 text-sm text-slate-100">
-              {["Full science-backed exam roadmaps (all 4 phases)", "All IELTS Full Mock Tests (Mocks #1–#3+)", "Unlimited AI Tutor & live voice coaching", "Priority support via WhatsApp"].map((f) => (
-                <li key={f} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-300 shrink-0" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/premium">
-              <Button className="w-full rounded-xl mt-2 bg-[#c2923e] text-[#0f1d33] font-bold hover:bg-[#d3a34d]">
-                Upgrade to Premium
-              </Button>
-            </Link>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -502,10 +541,11 @@ export default function LandingPage() {
               <img src="/brand-logo.jpeg" alt="TheStandardStudy" className="h-full w-full object-contain" />
             </div>
             <span className="text-sm font-bold text-foreground">TheStandardStudy</span>
-            <span className="text-xs text-muted-foreground">— Founded by {OWNER_NAME}</span>
+            <span className="text-xs text-muted-foreground">— Learn Smarter, Achieve Further</span>
           </div>
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-muted-foreground">
-            <Link href="/about" className="hover:text-foreground">About Founder</Link>
+            <Link href="/about" className="hover:text-foreground">About</Link>
+            <Link href="/login" className="hover:text-foreground">Sign In</Link>
             <Link href="/support" className="hover:text-foreground">Support</Link>
             <Link href="/privacy-policy" className="hover:text-foreground">Privacy Policy</Link>
             <a href={OWNER_WA_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 font-semibold">

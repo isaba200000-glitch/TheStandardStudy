@@ -1,5 +1,14 @@
-const CACHE_NAME = "learnova-ai-v2";
-const APP_SHELL = ["/", "/manifest.json", "/favicon.svg"];
+const CACHE_NAME = "thestandardstudy-v3";
+const APP_SHELL = [
+  "/",
+  "/manifest.json",
+  "/favicon.svg",
+  "/favicon.png",
+  "/pwa-192x192.png",
+  "/pwa-512x512.png",
+  "/apple-touch-icon.png",
+  "/brand-logo.jpeg",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

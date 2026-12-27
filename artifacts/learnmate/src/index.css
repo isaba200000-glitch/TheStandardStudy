@@ -87,71 +87,71 @@
 }
 
 :root {
-  /* Warm, cheerful sunlit cream canvas + crisp white notebook cards */
-  --background: 40 33% 97%;              /* #faf8f4 */
-  --foreground: 217 42% 14%;             /* #152132 */
+  /* Warm, calm sunlit notebook canvas + crisp white paper cards */
+  --background: 42 38% 97%;              /* #faf8f2 */
+  --foreground: 215 44% 14%;             /* #142236 */
 
   --card: 0 0% 100%;
-  --card-foreground: 217 42% 14%;
-  --card-border: 38 24% 89%;
+  --card-foreground: 215 44% 14%;
+  --card-border: 38 22% 88%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 217 42% 14%;
-  --popover-border: 38 24% 89%;
+  --popover-foreground: 215 44% 14%;
+  --popover-border: 38 22% 88%;
 
-  /* Deep Academic Navy matching The Standard Study crest */
-  --primary: 216 54% 22%;                /* #1a3357 */
+  /* Deep Oxford Navy matching The Standard Study crest */
+  --primary: 215 58% 19%;                /* #13294b */
   --primary-foreground: 0 0% 100%;
-  --primary-border: 216 56% 16%;
+  --primary-border: 215 60% 14%;
 
-  --secondary: 40 30% 93%;
-  --secondary-foreground: 216 42% 18%;
+  --secondary: 40 28% 93%;
+  --secondary-foreground: 215 44% 17%;
   --secondary-border: 38 22% 85%;
 
   --muted: 40 24% 94%;
-  --muted-foreground: 216 14% 40%;
+  --muted-foreground: 215 16% 39%;
   --muted-border: 38 20% 87%;
 
-  /* Gentle warm-gold + sky tint accent for calm school warmth */
-  --accent: 39 58% 92%;                  /* soft honey-gold tint */
-  --accent-foreground: 216 54% 20%;
-  --accent-border: 39 48% 80%;
+  /* Gentle honey-gold & warm paper highlight */
+  --accent: 40 60% 93%;
+  --accent-foreground: 215 56% 18%;
+  --accent-border: 39 46% 80%;
 
-  --destructive: 0 68% 48%;
+  --destructive: 4 68% 48%;
   --destructive-foreground: 0 0% 100%;
-  --destructive-border: 0 68% 42%;
+  --destructive-border: 4 68% 42%;
 
-  --success: 158 56% 32%;
+  --success: 164 56% 28%;                /* calm academic sage-emerald #1f6e5d */
   --success-foreground: 0 0% 100%;
-  --success-border: 158 56% 26%;
+  --success-border: 164 56% 22%;
 
-  /* Brand deep academic navy + warm gold accents */
-  --brand: 216 54% 17%;                  /* #142642 */
-  --brand-foreground: 40 33% 97%;
-  --brand-deep: 216 58% 13%;
+  /* Brand Oxford navy + warm brass gold */
+  --brand: 215 58% 18%;
+  --brand-foreground: 42 38% 97%;
+  --brand-deep: 215 62% 13%;
   --brand-deep-foreground: 0 0% 100%;
 
-  --border: 38 20% 87%;
-  --input: 38 18% 84%;
-  --ring: 216 54% 24%;
+  --border: 38 18% 87%;
+  --input: 38 16% 83%;
+  --ring: 215 58% 22%;
 
-  --chart-1: 216 54% 28%;
-  --chart-2: 38 52% 50%;                 /* #c2923e gold */
-  --chart-3: 162 52% 34%;                /* calm sage-emerald */
-  --chart-4: 199 68% 42%;                /* friendly sky */
-  --chart-5: 344 58% 54%;                /* soft rose */
+  --chart-1: 215 58% 24%;
+  --chart-2: 38 61% 45%;                 /* #b8862d warm brass */
+  --chart-3: 164 56% 29%;                /* calm sage-teal */
+  --chart-4: 201 64% 40%;                /* quiet sky */
+  --chart-5: 348 54% 52%;                /* muted terracotta rose */
 
-  /* Deep academic navy sidebar */
-  --sidebar: 216 54% 16%;                /* #132540 */
+  /* Oxford navy sidebar */
+  --sidebar: 215 58% 15%;                /* #10233d */
   --sidebar-foreground: 40 28% 94%;
-  --sidebar-border: 216 40% 23%;
-  --sidebar-primary: 38 55% 50%;         /* warm gold active highlight */
-  --sidebar-primary-foreground: 216 60% 10%;
-  --sidebar-primary-border: 38 55% 42%;
-  --sidebar-accent: 216 42% 22%;
+  --sidebar-border: 215 38% 22%;
+  --sidebar-primary: 38 60% 48%;
+  --sidebar-primary-foreground: 215 64% 10%;
+  --sidebar-primary-border: 38 60% 40%;
+  --sidebar-accent: 215 44% 21%;
   --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-accent-border: 216 36% 28%;
-  --sidebar-ring: 38 55% 50%;
+  --sidebar-accent-border: 215 36% 27%;
+  --sidebar-ring: 38 60% 48%;
 
   --app-font-sans: 'DM Sans', system-ui, sans-serif;
   --app-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;

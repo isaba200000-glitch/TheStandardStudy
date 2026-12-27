@@ -269,7 +269,7 @@ export default function DashboardPage() {
 
             {/* IELTS Live */}
             <Link
-              href="/ielts-hub"
+              href="/ielts"
               className="group relative overflow-hidden rounded-xl bg-[#4f4338] p-3.5 text-white min-h-[82px] flex flex-col justify-between transition hover:-translate-y-0.5"
             >
               <div className="relative flex items-start justify-between gap-2">
@@ -283,7 +283,7 @@ export default function DashboardPage() {
 
             {/* SAT Live */}
             <Link
-              href="/sat-hub"
+              href="/sat"
               className="group relative overflow-hidden rounded-xl bg-[#2c3a4a] p-3.5 text-white min-h-[82px] flex flex-col justify-between transition hover:-translate-y-0.5"
             >
               <div className="relative flex items-start justify-between gap-2">

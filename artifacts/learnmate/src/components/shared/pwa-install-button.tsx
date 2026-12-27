@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Download, Smartphone, X } from "lucide-react";
 import { usePWAInstall } from "@/hooks/use-pwa-install";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ interface PWAInstallButtonProps {
 export function PWAInstallButton({ variant = "header", className = "" }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
+  const [tab, setTab] = useState<"ios" | "android">(isIOS ? "ios" : "android");
 
   if (isInstalled) return null;
 
@@ -19,6 +21,7 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
       await install();
       return;
     }
+    setTab(isIOS ? "ios" : "android");
     setShowGuide(true);
   };
 
@@ -50,9 +53,9 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
         </Button>
       )}
 
-      {showGuide && (
+      {showGuide && typeof document !== "undefined" && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
           onClick={() => setShowGuide(false)}
         >
           <div
@@ -61,9 +64,9 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-bold font-display">Install TheStandardStudy</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Get the same synced student experience as an app on your phone or computer.
+                <h3 className="text-lg font-bold font-display">Download TheStandardStudy App</h3>
+                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                  Add TheStandardStudy to your home screen — it opens full-screen like a real phone app, no app store wait needed.
                 </p>
               </div>
               <button
@@ -76,38 +79,55 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
               </button>
             </div>
 
-            {isIOS ? (
+            <div className="mt-4 flex gap-1 rounded-xl bg-muted p-1">
+              <button
+                type="button"
+                onClick={() => setTab("android")}
+                className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
+                  tab === "android" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Android (Chrome)
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("ios")}
+                className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
+                  tab === "ios" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                iPhone / iPad
+              </button>
+            </div>
+
+            {tab === "ios" ? (
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl bg-primary/10 px-3 py-2 text-xs font-semibold text-primary">
-                  Install on iPhone or iPad (Safari)
-                </div>
-                <ol className="space-y-2 text-sm text-foreground/90 list-decimal pl-5">
-                  <li>Tap the <strong>Share</strong> button (square with arrow up) at the bottom of Safari.</li>
-                  <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-                  <li>Tap <strong>Add</strong> in the top corner to install TheStandardStudy like a native app.</li>
+                <ol className="space-y-2.5 text-sm text-foreground/90 list-decimal pl-5 leading-relaxed">
+                  <li>Open this page in <strong>Safari</strong> on your iPhone or iPad.</li>
+                  <li>Tap the <strong>Share</strong> icon (square with arrow up) at the bottom.</li>
+                  <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
                 </ol>
               </div>
             ) : (
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  Install on Android (Chrome) or Desktop
-                </div>
-                <ol className="space-y-2 text-sm text-foreground/90 list-decimal pl-5">
-                  <li>Tap the browser menu (<strong>⋮</strong> three dots) in Chrome or Edge.</li>
-                  <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
-                  <li>Open TheStandardStudy anytime straight from your home screen.</li>
+                <ol className="space-y-2.5 text-sm text-foreground/90 list-decimal pl-5 leading-relaxed">
+                  <li>Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on Android.</li>
+                  <li>Tap the menu button (<strong>⋮</strong> three dots) at the top right.</li>
+                  <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>, then confirm.</li>
                 </ol>
-                <p className="text-[11px] text-muted-foreground border-t border-border pt-2">
-                  On iPhone? Open this site in <strong>Safari</strong>, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.
-                </p>
               </div>
             )}
 
-            <Button onClick={() => setShowGuide(false)} className="mt-5 w-full rounded-xl">
+            <p className="mt-4 border-t border-border pt-2.5 text-[11px] text-muted-foreground">
+              Need help installing? Message us on WhatsApp at <strong>01711388418</strong>.
+            </p>
+
+            <Button onClick={() => setShowGuide(false)} className="mt-4 w-full rounded-xl">
               Got it
             </Button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

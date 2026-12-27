@@ -19,6 +19,7 @@ import { useTheme } from "@/components/theme-provider";
 import { PWAInstallButton } from "@/components/shared/pwa-install-button";
 import { updateLearnovaStore, useLearnovaStore } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
+import { usePremium } from "@/hooks/use-premium";
 import {
   getBrowserPushState,
   requestBrowserPushPermission,
@@ -36,6 +37,7 @@ export default function Header() {
   const { toast } = useToast();
   const { user } = useAppAuth();
   const { profile, papers, revisionTopics, teacherListings, notifications } = useLearnovaStore();
+  const { isPremium, isOwner } = usePremium();
   const [pushState, setPushState] = useState(() => getBrowserPushState());
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -197,8 +199,18 @@ export default function Header() {
       </div>
 
       {/* Right actions */}
-      <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-        <div className="hidden sm:block">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        {!isPremium && !isOwner && (
+          <Link
+            href="/premium"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#b8862e] to-[#d4a34b] px-3 sm:px-3.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 whitespace-nowrap"
+          >
+            <Crown className="h-3.5 w-3.5 shrink-0" />
+            <span className="hidden xs:inline sm:hidden">Premium</span>
+            <span className="hidden sm:inline">Start Premium</span>
+          </Link>
+        )}
+        <div className="hidden md:block">
           <PWAInstallButton variant="outline" />
         </div>
 

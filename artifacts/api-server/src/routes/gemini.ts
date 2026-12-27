@@ -179,6 +179,7 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
     res.flushHeaders?.();
     res.write(": connected\n\n");
 
+    let gotDelta = false;
     try {
       if (activeAiProvider === "gemini" && geminiAi) {
         const input =
@@ -209,6 +210,7 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
             event?.delta?.type === "text" &&
             event?.delta?.text
           ) {
+            gotDelta = true;
             res.write(`data: ${JSON.stringify({ delta: event.delta.text })}\n\n`);
           }
         }
@@ -226,17 +228,52 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
         for await (const chunk of stream) {
           const delta = chunk.choices[0]?.delta?.content ?? "";
           if (delta) {
+            gotDelta = true;
             res.write(`data: ${JSON.stringify({ delta })}\n\n`);
           }
         }
       }
 
-      res.write(
-        `data: ${JSON.stringify({ done: true, provider: activeAiProvider, model: PREMIUM_AI_MODEL })}\n\n`,
-      );
+      if (!gotDelta) {
+        const fallbackText = await generateAiText(
+          systemInstruction,
+          [
+            ...history.map((m) => `${m.role === "assistant" ? "Teacher" : "Student"}: ${m.content}`),
+            `Student: ${message}`,
+          ].join("\n\n"),
+          { temperature: 0.5 },
+        );
+        if (fallbackText) {
+          gotDelta = true;
+          res.write(`data: ${JSON.stringify({ delta: fallbackText })}\n\n`);
+        }
+      }
+
+      if (!gotDelta) {
+        res.write(`data: ${JSON.stringify({ error: "The tutor did not return an answer. Please try again." })}\n\n`);
+      } else {
+        res.write(
+          `data: ${JSON.stringify({ done: true, provider: activeAiProvider, model: PREMIUM_AI_MODEL })}\n\n`,
+        );
+      }
       res.end();
     } catch (err) {
       logger.error({ err }, "gemini/tutor stream failed");
+      if (!gotDelta) {
+        try {
+          const fallbackText = await generateAiText(systemInstruction, message, { temperature: 0.5 });
+          if (fallbackText) {
+            res.write(`data: ${JSON.stringify({ delta: fallbackText })}\n\n`);
+            res.write(
+              `data: ${JSON.stringify({ done: true, provider: activeAiProvider, model: PREMIUM_AI_MODEL })}\n\n`,
+            );
+            res.end();
+            return;
+          }
+        } catch (fbErr) {
+          logger.error({ err: fbErr }, "gemini/tutor non-stream fallback failed");
+        }
+      }
       const info = extractAiErrorMessage(err);
       res.write(`data: ${JSON.stringify({ error: info.message })}\n\n`);
       res.end();
@@ -590,14 +627,18 @@ router.post("/gemini/quiz-generate", async (req, res): Promise<void> => {
   const board =
     typeof body.board === "string" ? body.board.trim().slice(0, 40) : "Cambridge CAIE";
   const subject =
-    typeof body.subject === "string" ? body.subject.trim().slice(0, 60) : "Physics";
+    typeof body.subject === "string" && body.subject.trim().toLowerCase() !== "all"
+      ? body.subject.trim().slice(0, 60)
+      : "";
 
   if (!topic) {
     res.status(400).json({ error: "Please enter a quiz topic." });
     return;
   }
 
-  const systemInstruction = `You are a syllabus quiz author for ${board} ${qualification} ${subject}.
+  const subjectLine = subject ? ` ${subject}` : "";
+  const systemInstruction = `You are a syllabus quiz author for ${board} ${qualification}${subjectLine}.
+Always write questions STRICTLY about the topic "${topic}" (if the topic belongs to a specific subject like Biology, Chemistry, Math, or English, match that subject accurately).
 Return ONLY valid JSON:
 {
   "questions": [
@@ -614,7 +655,7 @@ Create exactly 5 multiple-choice questions on "${topic}".`;
   try {
     const raw = await generateAiText(
       systemInstruction,
-      `Generate 5 ${board} ${qualification} ${subject} MCQs about "${topic}".`,
+      `Generate 5 ${board} ${qualification}${subjectLine} MCQs strictly about "${topic}".`,
       { json: true, temperature: 0.5 },
     );
     const parsed = safeParseJson<{ questions?: Array<Record<string, unknown>> }>(raw);
@@ -629,7 +670,7 @@ Create exactly 5 multiple-choice questions on "${topic}".`;
         board,
         qualification,
         syllabusCode: "AI-TOPIC",
-        subject,
+        subject: subject || "General",
         topic,
         difficulty: "Extended",
         question: String(q.question || ""),
@@ -806,6 +847,146 @@ Treat GCSE, IGCSE, A-Level, SSC, HSC, IB, ICSE, IELTS, and Digital SAT with equa
 const ALLOWED_IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const MAX_IMAGE_BASE64_LEN = 8 * 1024 * 1024; // ~6 MB decoded
 
+function extractInteractionText(interaction: unknown): string {
+  const obj = interaction as {
+    output_text?: string;
+    steps?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>;
+  };
+  if (typeof obj?.output_text === "string" && obj.output_text.trim()) {
+    return obj.output_text.trim();
+  }
+  if (Array.isArray(obj?.steps)) {
+    const parts: string[] = [];
+    for (const step of obj.steps) {
+      if (step?.type === "model_output" && Array.isArray(step.content)) {
+        for (const item of step.content) {
+          if (item?.type === "text" && typeof item.text === "string" && item.text.trim()) {
+            parts.push(item.text.trim());
+          }
+        }
+      }
+    }
+    if (parts.length > 0) return parts.join("\n").trim();
+  }
+  return "";
+}
+
+async function runVisionCompletion(params: {
+  mimeType: string;
+  base64Data: string;
+  systemInstruction: string;
+  promptText: string;
+  wantJson?: boolean;
+}): Promise<{ reply: string; provider: string; model: string }> {
+  const errors: string[] = [];
+
+  if (geminiAi) {
+    const geminiModels = ["gemini-3.5-flash-lite", "gemini-helium"];
+    for (const model of geminiModels) {
+      try {
+        const interaction = await geminiAi.interactions.create({
+          model,
+          input: [
+            { type: "image", mime_type: params.mimeType, data: params.base64Data },
+            { type: "text", text: params.promptText },
+          ] as any,
+          system_instruction: params.systemInstruction,
+          store: false,
+        });
+        const text = extractInteractionText(interaction);
+        if (text) return { reply: text, provider: "gemini", model };
+        errors.push(`gemini-interactions:${model}: empty output`);
+      } catch (err) {
+        errors.push(`gemini-interactions:${model}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+
+    try {
+      const fallbackModel = "gemini-3.5-flash-lite";
+      const result = await geminiAi.models.generateContent({
+        model: fallbackModel,
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: `${params.systemInstruction}\n\n${params.promptText}` },
+              { inlineData: { mimeType: params.mimeType, data: params.base64Data } },
+            ],
+          },
+        ],
+      });
+      const text = result.text?.trim() ?? "";
+      if (text) return { reply: text, provider: "gemini", model: fallbackModel };
+      errors.push(`gemini-generateContent:${fallbackModel}: empty output`);
+    } catch (err) {
+      errors.push(`gemini-generateContent: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  } else {
+    errors.push("geminiAi: not configured in server runtime");
+  }
+
+  if (activeAiProvider === "groq" || activeAiProvider === "openai") {
+    const visionModels =
+      activeAiProvider === "groq"
+        ? [
+            "qwen/qwen3.8-27b",
+            "meta-models/muse-spark-open",
+            "meta-llama/llama-4-scout-17b-16e-instruct",
+            "meta-llama/llama-4-maverick-17b-128e-instruct",
+          ]
+        : [PREMIUM_AI_MODEL || "gpt-4o-mini"];
+
+    for (const model of visionModels) {
+      try {
+        const completion = await openai.chat.completions.create({
+          model,
+          max_tokens: 1600,
+          ...(params.wantJson ? { response_format: { type: "json_object" } } : {}),
+          messages: [
+            { role: "system", content: params.systemInstruction },
+            {
+              role: "user",
+              content: [
+                { type: "text", text: params.promptText },
+                {
+                  type: "image_url",
+                  image_url: { url: `data:${params.mimeType};base64,${params.base64Data}` },
+                },
+              ] as any,
+            },
+          ],
+        });
+        const text = completion.choices[0]?.message?.content?.trim() ?? "";
+        if (text) return { reply: text, provider: activeAiProvider, model };
+        errors.push(`${activeAiProvider}:${model}: empty output`);
+      } catch (err) {
+        errors.push(`${activeAiProvider}:${model}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  }
+
+  logger.warn({ errors }, "All vision providers failed");
+  throw new Error(errors.join(" | ") || "No vision provider succeeded");
+}
+
+function parseImagePayload(imageDataUrl: unknown): { mimeType: string; base64Data: string } | { error: string } {
+  const raw = typeof imageDataUrl === "string" ? imageDataUrl.trim() : "";
+  const match = raw.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,([A-Za-z0-9+/=\s]+)$/);
+  if (!match) {
+    return { error: "Please upload a valid photo (JPG, PNG, or WebP)." };
+  }
+  const rawMime = match[1].toLowerCase();
+  const mimeType = rawMime === "image/jpg" ? "image/jpeg" : rawMime;
+  if (!ALLOWED_IMAGE_MIME_TYPES.has(rawMime)) {
+    return { error: "Only JPG, PNG, and WebP photos are supported." };
+  }
+  const base64Data = match[2].replace(/\s+/g, "");
+  if (base64Data.length < 20 || base64Data.length > MAX_IMAGE_BASE64_LEN) {
+    return { error: "Photo file is too large or empty. Please pick a clearer smaller photo." };
+  }
+  return { mimeType, base64Data };
+}
+
 router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
   if (!isOpenAIConfigured) {
     res.status(503).json({
@@ -816,35 +997,21 @@ router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
   }
 
   const body = (req.body ?? {}) as Record<string, unknown>;
-  const imageDataUrl = typeof body.imageDataUrl === "string" ? body.imageDataUrl.trim() : "";
+  const parsedImg = parseImagePayload(body.imageDataUrl);
+  if ("error" in parsedImg) {
+    res.status(400).json({ error: parsedImg.error });
+    return;
+  }
+
   const question = typeof body.question === "string" ? body.question.trim().slice(0, 1200) : "";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 60) : "General Study";
   const board = typeof body.board === "string" ? body.board.trim().slice(0, 60) : "";
   const qualification =
     typeof body.qualification === "string" ? body.qualification.trim().slice(0, 40) : "";
 
-  const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,([A-Za-z0-9+/=\s]+)$/);
-  if (!match) {
-    res.status(400).json({ error: "Please upload a valid photo (JPG, PNG, or WebP)." });
-    return;
-  }
-
-  const rawMime = match[1].toLowerCase();
-  const mimeType = rawMime === "image/jpg" ? "image/jpeg" : rawMime;
-  if (!ALLOWED_IMAGE_MIME_TYPES.has(rawMime)) {
-    res.status(400).json({ error: "Only JPG, PNG, and WebP photos are supported." });
-    return;
-  }
-
-  const base64Data = match[2].replace(/\s+/g, "");
-  if (base64Data.length < 20 || base64Data.length > MAX_IMAGE_BASE64_LEN) {
-    res.status(400).json({ error: "Photo file is too large or empty. Please pick a clearer smaller photo." });
-    return;
-  }
-
   const systemInstruction = [
     "You are TheStandardStudy's kind, patient school teacher helping a student understand a photo of their textbook, handwritten notes, worksheet, or exam question.",
-    "Always write in simple, clear, everyday English words that a school student can easily follow.",
+    "Always write in simple, clear, everyday English words that a school student can easily follow. NEVER use raw LaTeX like \\(...\\) or \\frac — write clean plain math (e.g., F = m * a, v^2 = u^2 + 2as).",
     "Structure your answer clearly:",
     "1. **What this page/question shows** — 1–2 simple sentences summarizing what you read in the photo (mention exact numbers, formulas, or headings you see).",
     "2. **Step-by-step explanation** — short numbered steps in easy language. Show every math/science line with exact SI units.",
@@ -859,88 +1026,204 @@ router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
     : `Student context: ${contextLabel}.\nRead everything important in this photo carefully and explain it simply like a real teacher sitting next to the student.`;
 
   try {
-    let reply = "";
-    let usedProvider = geminiAi ? "gemini" : activeAiProvider;
-    let usedModel = geminiAi ? GEMINI_MODEL : PREMIUM_AI_MODEL;
-
-    if (geminiAi) {
-      try {
-        const interaction = await geminiAi.interactions.create({
-          model: GEMINI_MODEL,
-          input: [
-            {
-              type: "image",
-              mime_type: mimeType,
-              data: base64Data,
-            },
-            {
-              type: "text",
-              text: promptText,
-            },
-          ] as any,
-          system_instruction: systemInstruction,
-          store: false,
-        });
-        reply = (interaction as { output_text?: string }).output_text?.trim() ?? "";
-      } catch (gemErr) {
-        logger.warn({ err: gemErr, model: GEMINI_MODEL }, "explain-photo interactions failed, trying generateContent fallback");
-        const fallbackModel = "gemini-2.5-flash";
-        usedModel = fallbackModel;
-        const result = await geminiAi.models.generateContent({
-          model: fallbackModel,
-          contents: [
-            {
-              role: "user",
-              parts: [
-                { text: `${systemInstruction}\n\n${promptText}` },
-                { inlineData: { mimeType, data: base64Data } },
-              ],
-            },
-          ],
-        });
-        reply = result.text?.trim() ?? "";
-      }
-    } else if (activeAiProvider === "openai") {
-      usedProvider = "openai";
-      const completion = await openai.chat.completions.create({
-        model: PREMIUM_AI_MODEL,
-        max_tokens: 1400,
-        messages: [
-          { role: "system", content: systemInstruction },
-          {
-            role: "user",
-            content: [
-              { type: "text", text: promptText },
-              {
-                type: "image_url",
-                image_url: { url: `data:${mimeType};base64,${base64Data}` },
-              },
-            ] as any,
-          },
-        ],
-      });
-      reply = completion.choices[0]?.message?.content?.trim() ?? "";
-    } else {
-      res.status(503).json({
-        error: "Photo reading requires Gemini or OpenAI vision to be configured on the server.",
-      });
-      return;
-    }
-
-    if (!reply) {
-      res.status(502).json({ error: "Could not read text from this photo. Try taking a brighter, closer shot." });
-      return;
-    }
-
+    const out = await runVisionCompletion({
+      mimeType: parsedImg.mimeType,
+      base64Data: parsedImg.base64Data,
+      systemInstruction,
+      promptText,
+    });
     res.json({
-      reply,
-      provider: usedProvider,
-      model: usedModel,
+      reply: out.reply,
+      provider: out.provider,
+      model: out.model,
     });
   } catch (err) {
     logger.error({ err }, "gemini/explain-photo failed");
     res.status(502).json({
-      error: "We couldn't read this photo right now. Please try a clearer image, or type the question into the AI Tutor.",
+      error: "We couldn't read this photo right now. Please try a brighter, closer image (JPG or PNG), or ask the AI Tutor directly.",
+    });
+  }
+});
+
+router.post("/gemini/photo-quiz", async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({
+      error: AI_NOT_CONFIGURED_MESSAGE,
+      code: "AI_NOT_CONFIGURED",
+    });
+    return;
+  }
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const parsedImg = parseImagePayload(body.imageDataUrl);
+  if ("error" in parsedImg) {
+    res.status(400).json({ error: parsedImg.error });
+    return;
+  }
+
+  const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 60) : "General Study";
+  const board = typeof body.board === "string" ? body.board.trim().slice(0, 60) : "";
+  const qualification = typeof body.qualification === "string" ? body.qualification.trim().slice(0, 40) : "";
+  const focusNote = typeof body.focusNote === "string" ? body.focusNote.trim().slice(0, 600) : "";
+  const questionCount = Math.min(8, Math.max(3, Number(body.questionCount) || 5));
+
+  const systemInstruction = [
+    `You are an accurate ${qualification} ${board} ${subject} examiner creating a quiz STRICTLY from the photo the student uploaded.`,
+    "Read the exact text, formulas, definitions, diagrams, or worked examples visible on the photographed page.",
+    "Do NOT invent unrelated trivia or random filler questions. Every single question MUST test a concept clearly shown on the photographed page.",
+    "Write in simple, friendly English with ZERO raw LaTeX (use plain readable math like x^2, a = (v - u) / t).",
+    "Return ONLY valid JSON with this exact shape:",
+    `{"pageSummary":"1 short sentence describing what this page covers","questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"Clear 1-2 sentence teacher explanation referencing the page","difficulty":"Standard"}]}`,
+  ].join("\n");
+
+  const promptText = [
+    `Create exactly ${questionCount} multiple-choice exam questions strictly based on this uploaded study page.`,
+    focusNote ? `Student focus request: "${focusNote}"` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  try {
+    const out = await runVisionCompletion({
+      mimeType: parsedImg.mimeType,
+      base64Data: parsedImg.base64Data,
+      systemInstruction,
+      promptText,
+      wantJson: true,
+    });
+
+    const parsed = safeParseJson<{
+      pageSummary?: string;
+      questions?: Array<{
+        question?: string;
+        options?: string[];
+        correctIndex?: number;
+        explanation?: string;
+        difficulty?: string;
+      }>;
+    }>(out.reply);
+
+    const validQuestions = (parsed?.questions ?? [])
+      .filter(
+        (q) =>
+          typeof q.question === "string" &&
+          Array.isArray(q.options) &&
+          q.options.length >= 2 &&
+          Number.isInteger(q.correctIndex) &&
+          (q.correctIndex as number) >= 0 &&
+          (q.correctIndex as number) < q.options.length,
+      )
+      .map((q, idx) => ({
+        id: `photo-q-${Date.now()}-${idx}`,
+        question: q.question!.trim(),
+        options: q.options!.slice(0, 4).map((o) => String(o).trim()),
+        correctAnswer: String(q.options![q.correctIndex as number]).trim(),
+        explanation:
+          typeof q.explanation === "string" && q.explanation.trim()
+            ? q.explanation.trim()
+            : "Review the highlighted section of your photographed page.",
+        difficulty: q.difficulty || "Standard",
+      }));
+
+    if (validQuestions.length === 0) {
+      res.status(502).json({
+        error: "Could not read enough clear study notes from this photo to build a quiz. Please take a brighter, straight-on photo of your page.",
+      });
+      return;
+    }
+
+    res.json({
+      pageSummary: parsed?.pageSummary || `Generated from your ${subject} study page`,
+      questions: validQuestions,
+      provider: out.provider,
+      model: out.model,
+    });
+  } catch (err) {
+    logger.error({ err }, "gemini/photo-quiz failed");
+    res.status(502).json({
+      error: "We couldn't turn this photo into a quiz right now. Please try a clearer image of the page.",
+    });
+  }
+});
+
+router.post("/gemini/flashcards-generate", async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({
+      error: AI_NOT_CONFIGURED_MESSAGE,
+      code: "AI_NOT_CONFIGURED",
+    });
+    return;
+  }
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 300) : "";
+  const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 80) : "General";
+  const board = typeof body.board === "string" ? body.board.trim().slice(0, 60) : "";
+  const qualification = typeof body.qualification === "string" ? body.qualification.trim().slice(0, 40) : "";
+  const count = Math.min(10, Math.max(3, Number(body.count) || 6));
+
+  if (!topic) {
+    res.status(400).json({ error: "Please enter a topic or paste short notes to generate flashcards." });
+    return;
+  }
+
+  const systemInstruction = [
+    `You are an expert ${qualification} ${board} ${subject} teacher creating active-recall flashcards.`,
+    "Each card must have a clear focused question on the front, a crisp accurate answer on the back, and a short memory hint.",
+    "Write in friendly plain English with ZERO raw LaTeX.",
+    `Return ONLY valid JSON: {"cards":[{"front":"...","back":"...","hint":"..."}]}`,
+  ].join("\n");
+
+  const promptText = `Create ${count} high-quality exam revision flashcards for: "${topic}".`;
+
+  try {
+    const raw = await generateAiText(systemInstruction, promptText, { json: true, temperature: 0.4 });
+    const parsed = safeParseJson<{ cards?: Array<{ front?: string; back?: string; hint?: string }> }>(raw);
+    const cards = (parsed?.cards ?? [])
+      .filter((c) => typeof c.front === "string" && typeof c.back === "string" && c.front.trim() && c.back.trim())
+      .map((c, i) => ({
+        id: `ai-card-${Date.now()}-${i}`,
+        front: c.front!.trim(),
+        back: c.back!.trim(),
+        hint: typeof c.hint === "string" ? c.hint.trim() : "",
+      }));
+
+    if (cards.length === 0) {
+      res.status(502).json({ error: "Could not generate flashcards for that topic. Please try again." });
+      return;
+    }
+
+    res.json({ cards });
+  } catch (err) {
+    logger.error({ err }, "gemini/flashcards-generate failed");
+    res.status(502).json({ error: "Could not generate flashcards right now. Please try again." });
+  }
+});
+
+router.post("/gemini/visualize", async (req, res): Promise<void> => {
+  const { message } = (req.body ?? {}) as { message?: unknown };
+  if (!message || typeof message !== "string" || !message.trim()) {
+    res.status(400).json({ error: "Please select an explanation to visualize first." });
+    return;
+  }
+  try {
+    const prompt =
+      `Educational illustration visually explaining: "${message.slice(0, 280)}". ` +
+      `Clean textbook diagram style, clear colors, technically accurate, no text, labels, or watermarks.`;
+    const encoded = encodeURIComponent(prompt);
+    const imageApiUrl = `https://image.pollinations.ai/prompt/${encoded}?width=768&height=768&nologo=true`;
+    const r = await fetch(imageApiUrl, { signal: AbortSignal.timeout(45_000) });
+    if (!r.ok) {
+      res.status(502).json({ error: "Could not create illustration right now. Please try again." });
+      return;
+    }
+    const ct = r.headers.get("content-type") ?? "image/jpeg";
+    const imageUrl = `data:${ct};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}`;
+    res.json({ imageUrl });
+  } catch (err) {
+    logger.error({ err }, "gemini/visualize failed");
+    res.status(502).json({
+      error: "Illustration took too long. Please try again in a moment.",
     });
   }
 });

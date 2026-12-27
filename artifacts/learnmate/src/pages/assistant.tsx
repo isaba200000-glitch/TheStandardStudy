@@ -185,10 +185,11 @@ export default function AssistantPage() {
   const visualize = async (msgIndex: number, content: string) => {
     setImageStates((s) => ({ ...s, [msgIndex]: { loading: true } }));
     try {
-      const token = await getAuthToken();
+      const token = isClerkActive ? await getAuthToken() : null;
+      const endpoint = token ? "/assistant/visualize" : "/gemini/visualize";
       const controller = new AbortController();
-      const timeoutId = window.setTimeout(() => controller.abort(), 95_000);
-      const res = await fetch(apiUrl("/assistant/visualize"), {
+      const timeoutId = window.setTimeout(() => controller.abort(), 70_000);
+      const res = await fetch(apiUrl(endpoint), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -201,15 +202,15 @@ export default function AssistantPage() {
       window.clearTimeout(timeoutId);
       const body = (await res.json().catch(() => ({}))) as { imageUrl?: string; error?: string };
       if (!res.ok || !body.imageUrl) {
-        throw new Error(body.error ?? "Could not generate image. Please try again.");
+        throw new Error(body.error ?? "Could not generate illustration right now. Please try again.");
       }
       setImageStates((s) => ({ ...s, [msgIndex]: { loading: false, imageUrl: body.imageUrl } }));
     } catch (err) {
       setImageStates((s) => ({ ...s, [msgIndex]: { loading: false } }));
       toast({
-        title: "Image generation failed",
+        title: "Illustration paused",
         description: err instanceof Error && err.name === "AbortError"
-          ? "It took too long. Please try again."
+          ? "It took too long. Please try again in a moment."
           : err instanceof Error ? err.message : "Please try again.",
         variant: "destructive",
       });
@@ -558,7 +559,7 @@ export default function AssistantPage() {
   ), [overview.isLoading, conversations, activeId, streaming, openConversation, deleteConversation, queryClient]);
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-11rem)] md:h-[calc(100dvh-8rem)] w-full max-w-6xl gap-4">
+    <div className="mx-auto flex h-[calc(100dvh-9.5rem)] md:h-[calc(100dvh-6.25rem)] w-full max-w-7xl gap-4">
       {/* ── Conversations sidebar (desktop only) ── */}
       <aside className="hidden w-56 shrink-0 flex-col gap-2 md:flex">
         <div className="flex items-center gap-2 mb-1 px-1">
@@ -925,7 +926,7 @@ function ChatBubble({
       )}
       <div
         className={cn(
-          "max-w-[80%] rounded-2xl px-4 py-3 text-sm",
+          "max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed",
           isUser
             ? "bg-primary text-primary-foreground rounded-br-sm shadow-sm"
             : "glass-card border-border rounded-bl-sm",

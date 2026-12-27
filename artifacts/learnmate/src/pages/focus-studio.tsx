@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Timer } from "lucide-react";
+import { Play, Pause, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -22,9 +22,9 @@ interface ModeConfig {
 }
 
 const MODES: Record<Mode, ModeConfig> = {
-  focus: { label: "Focus", minutes: 25, color: "text-violet-500", hex: "#7c3aed", description: "Deep work session" },
-  short: { label: "Short Break", minutes: 5, color: "text-emerald-500", hex: "#059669", description: "Quick recharge" },
-  long:  { label: "Long Break",  minutes: 15, color: "text-sky-500",    hex: "#0284c7", description: "Rest & refresh" },
+  focus: { label: "Focus", minutes: 25, color: "text-[#13294b] dark:text-[#f0cf86]", hex: "#13294b", description: "Deep study session" },
+  short: { label: "Short Break", minutes: 5, color: "text-emerald-700 dark:text-emerald-400", hex: "#1f6e5d", description: "Quick recharge" },
+  long:  { label: "Long Break",  minutes: 15, color: "text-amber-700 dark:text-amber-400", hex: "#b8862d", description: "Calm rest & stretch" },
 };
 
 const RING_R = 108;
@@ -405,49 +405,68 @@ export default function FocusStudioPage() {
   const activeSoundsCount = Object.values(sounds).filter(s => s.on).length;
 
   return (
-    <MotionFade className="max-w-5xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500 text-white shadow-[0_0_16px_rgba(139,92,246,0.4)]">
-          <Timer className="h-5 w-5" />
+    <MotionFade className="max-w-5xl mx-auto space-y-6 pb-8">
+      {/* Photographic Focus Studio Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl shadow-md text-white min-h-[210px] sm:min-h-[235px] flex items-end bg-[#10233d]">
+        <img
+          src="/banners/focus-studio-hero.jpg"
+          alt="Calm sunlit library study desk with warm brass lamp and open notebook"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10233d]/92 via-[#13294b]/75 to-[#10233d]/40" />
+        <div className="relative z-10 w-full p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#f0cf86]">
+              <span>Quiet Study Room</span>
+              <span aria-hidden="true">·</span>
+              <span>Pomodoro &amp; Distraction Shield</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight [text-wrap:balance]">
+              Focus Studio
+            </h1>
+            <p className="text-sm text-slate-100/90 leading-relaxed">
+              Settle in with gentle ambient sounds, a calm study timer, and real distraction tracking so every minute counts.
+            </p>
+          </div>
+          <div className="flex items-center gap-4 text-xs text-slate-100/90 tabular-nums shrink-0">
+            <div>
+              <div className="text-lg font-bold text-white font-display">{sessionsDone}</div>
+              <div>Sessions today</div>
+            </div>
+            <div className="h-7 w-px bg-white/25" aria-hidden="true" />
+            <div>
+              <div className="text-lg font-bold text-[#f0cf86] font-display">{sessionsDone * durations.focus}m</div>
+              <div>Focused</div>
+            </div>
+          </div>
         </div>
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Focus Studio</h1>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium">Pomodoro timer &amp; ambient soundscapes</p>
-        </div>
-      </div>
+      </section>
 
       <FocusModeCard />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
 
         {/* ── Timer Panel ── */}
-        <div className="glass-card rounded-3xl p-7 flex flex-col items-center gap-6">
+        <div className="rounded-3xl border border-border bg-card p-6 sm:p-7 shadow-sm flex flex-col items-center gap-6">
 
           {/* Mode Tabs */}
-          <div className="flex w-full gap-1 rounded-full bg-secondary/50 p-1 relative">
+          <div className="flex w-full gap-1 rounded-xl bg-secondary/70 p-1">
             {(Object.entries(MODES) as [Mode, ModeConfig][]).map(([m, c]) => (
               <button
                 key={m}
+                type="button"
                 onClick={() => switchMode(m)}
                 className={cn(
-                  "flex-1 rounded-full py-2 text-sm font-medium relative z-10 transition-colors",
+                  "flex-1 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap",
                   mode === m
-                    ? "text-foreground"
+                    ? "bg-card text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {c.label}
               </button>
             ))}
-            {mode && (
-              <motion.div
-                layoutId="focus-mode-pill"
-                className="absolute inset-y-1 rounded-full bg-background shadow-sm"
-                style={{ left: 4, right: 4 }}
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
-              />
-            )}
           </div>
 
           {/* SVG Ring */}
@@ -597,7 +616,9 @@ export default function FocusStudioPage() {
                 </p>
               </div>
               {activeSoundsCount > 0 && (
-                <div className="flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)] animate-pulse" />
+                <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                  Playing
+                </span>
               )}
             </div>
 

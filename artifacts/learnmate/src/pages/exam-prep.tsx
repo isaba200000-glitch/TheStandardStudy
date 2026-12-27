@@ -57,11 +57,11 @@ export default function ExamPrepPage() {
   const handleStartPrep = (exam: { id: string; name: string }) => {
     const id = exam.id.toLowerCase();
     if (id === "ielts") {
-      setLocation("/ielts-hub");
+      setLocation("/ielts");
       return;
     }
     if (id === "sat") {
-      setLocation("/sat-hub");
+      setLocation("/sat");
       return;
     }
     setLocation(`/quizzes?subject=${encodeURIComponent(exam.name)}`);

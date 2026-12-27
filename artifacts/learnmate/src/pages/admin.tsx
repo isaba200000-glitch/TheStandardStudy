@@ -201,7 +201,7 @@ export default function AdminPage() {
       }
       updateLearnovaStore((prev) => ({
         ...prev,
-        profile: { ...prev.profile, email: OWNER_EMAIL, name: "Mohammed Isaba Islam", plan: "Premium" },
+        profile: { ...prev.profile, email: OWNER_EMAIL, name: "TheStandardStudy Owner", plan: "Premium" },
         isAdminUnlocked: true,
       }));
       appendAuditLog("Unlocked Super Admin Control Panel", OWNER_EMAIL);

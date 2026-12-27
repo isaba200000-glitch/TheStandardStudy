@@ -32,7 +32,15 @@ import {
   ShieldCheck,
   CreditCard,
   Receipt,
+  MessageCircle,
+  Star,
 } from "lucide-react";
+import {
+  ANNUAL_PLANS,
+  COURSE_WHATSAPP_DISPLAY,
+  buildCourseWhatsAppLink,
+  formatBdt,
+} from "@/lib/pricing";
 
 const FEATURES = [
   {
@@ -209,10 +217,10 @@ const startYearlyPayment = async () => {
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             {isActive ? "You're on Premium" : "Study smarter with AI"}
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/80">
+          <p className="mt-4 max-w-xl text-lg text-white/85">
             {isActive
               ? "Enjoy unlimited access to every AI study tool. Thank you for supporting TheStandardStudy."
-              : "Unlock AI-powered study tools — $5.99/month (Standard) or $25/year (Plus). Pay once, no auto-renew."}
+              : "Choose Full-Year Standard (৳700/month = ৳8,400/year) or Full-Year Premium (৳1,200/month = ৳14,400/year). Instant enrollment on WhatsApp."}
           </p>
           {isActive && isOwner && (
             <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-md">
@@ -229,6 +237,146 @@ const startYearlyPayment = async () => {
           )}
         </div>
       </div>
+
+      {/* Luxury Annual Packages Showcase */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
+              Full-Year Plans
+            </div>
+            <h2 className="text-2xl font-extrabold font-display tracking-tight text-foreground">
+              Choose Your Study Package
+            </h2>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Transparent monthly rate multiplied across 12 months — message WhatsApp{" "}
+              <strong className="font-mono text-foreground">{COURSE_WHATSAPP_DISPLAY}</strong> to buy the full course.
+            </p>
+          </div>
+          <a
+            href={buildCourseWhatsAppLink(
+              "Hello TheStandardStudy, I want to buy a full-year course package. Please guide me through enrollment.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp: {COURSE_WHATSAPP_DISPLAY}
+          </a>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          {ANNUAL_PLANS.map((pkg) => {
+            const isGold = Boolean(pkg.recommended);
+            const isFree = pkg.id === "free";
+            return (
+              <div
+                key={pkg.id}
+                className={cn(
+                  "relative flex flex-col rounded-3xl p-6 transition shadow-sm",
+                  isGold
+                    ? "border-2 border-[#c2923e] bg-gradient-to-b from-[#132540] via-[#1a345a] to-[#132540] text-white shadow-xl"
+                    : pkg.id === "standard_yearly"
+                    ? "border-2 border-primary/35 bg-card text-foreground shadow-md"
+                    : "border border-border bg-card text-foreground",
+                )}
+              >
+                {pkg.badge && (
+                  <span
+                    className={cn(
+                      "absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider shadow",
+                      isGold
+                        ? "bg-[#c2923e] text-[#132540]"
+                        : "bg-primary text-primary-foreground",
+                    )}
+                  >
+                    {isGold && <Star className="h-3 w-3 fill-current" />}
+                    {pkg.badge}
+                  </span>
+                )}
+
+                <div className="space-y-1.5 pt-2">
+                  <h3 className="text-lg font-extrabold font-display">{pkg.name}</h3>
+                  <p className={cn("text-xs", isGold ? "text-slate-200/90" : "text-muted-foreground")}>
+                    {pkg.tagline}
+                  </p>
+                </div>
+
+                <div className={cn("my-5 rounded-2xl p-4", isGold ? "bg-white/10 border border-white/15" : "bg-muted/60 border border-border")}>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-extrabold tracking-tight tabular-nums">
+                      {formatBdt(pkg.monthlyBdt)}
+                    </span>
+                    <span className={cn("text-xs font-medium", isGold ? "text-slate-200" : "text-muted-foreground")}>
+                      / month
+                    </span>
+                  </div>
+                  <div className={cn("mt-1.5 text-xs font-semibold", isGold ? "text-[#f3d89c]" : "text-primary")}>
+                    {isFree
+                      ? "৳0 × 12 = ৳0 / year"
+                      : `${formatBdt(pkg.monthlyBdt)} × 12 months = ${formatBdt(pkg.yearlyTotalBdt)} / year`}
+                  </div>
+                </div>
+
+                <ul className="space-y-2.5 text-xs flex-1">
+                  {pkg.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2 leading-snug">
+                      <Check
+                        className={cn(
+                          "h-4 w-4 shrink-0 mt-0.5",
+                          isGold ? "text-[#f0c76e]" : "text-emerald-600",
+                        )}
+                      />
+                      <span className={isGold ? "text-slate-100" : "text-foreground/90"}>{feat}</span>
+                    </li>
+                  ))}
+                  {pkg.limitations?.map((lim) => (
+                    <li
+                      key={lim}
+                      className={cn(
+                        "flex items-start gap-2 leading-snug text-[11.5px]",
+                        isGold ? "text-slate-300" : "text-muted-foreground",
+                      )}
+                    >
+                      <XCircle className="h-3.5 w-3.5 shrink-0 mt-0.5 opacity-60" />
+                      <span>{lim}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 pt-4 border-t border-current/10 space-y-2">
+                  {isFree ? (
+                    <Button asChild variant="outline" className="w-full h-11 rounded-xl font-bold">
+                      <Link href="/register">{pkg.ctaLabel}</Link>
+                    </Button>
+                  ) : (
+                    <a
+                      href={buildCourseWhatsAppLink(pkg.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold transition shadow-sm",
+                        isGold
+                          ? "bg-[#c2923e] text-[#132540] hover:bg-[#d3a452]"
+                          : "bg-primary text-primary-foreground hover:bg-primary/90",
+                      )}
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      {pkg.ctaLabel} ({formatBdt(pkg.yearlyTotalBdt)}/yr)
+                    </a>
+                  )}
+                  {!isFree && (
+                    <p className={cn("text-center text-[10.5px]", isGold ? "text-slate-300" : "text-muted-foreground")}>
+                      Direct enrollment · WhatsApp {COURSE_WHATSAPP_DISPLAY}
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Features */}
       <div className="grid gap-4 sm:grid-cols-2">

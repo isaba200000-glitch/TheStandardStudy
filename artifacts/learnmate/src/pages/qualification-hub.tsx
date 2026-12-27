@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   Bot,
+  CalendarClock,
   CheckCircle2,
   ExternalLink,
   FileText,
@@ -22,6 +23,13 @@ import {
   SSC_PROJECTS,
   SSC_ROADMAP_PHASES,
 } from "@/lib/ssc-hsc-content";
+import {
+  ALEVEL_ROADMAP_PHASES,
+  IGCSE_ROADMAP_PHASES,
+  PRACTICAL_STUDY_STEPS,
+  STREAM_OVERVIEW,
+  STRUCTURED_SUBJECT_GROUPS,
+} from "@/lib/exam-subjects-data";
 import { cn } from "@/lib/utils";
 
 interface QualificationHubProps {
@@ -35,6 +43,7 @@ const HUB_META: Record<
     heading: string;
     description: string;
     gradient: string;
+    heroImage: string;
     papersHref: string;
     integrityNote: string;
   }
@@ -44,7 +53,8 @@ const HUB_META: Record<
     heading: "Board-Specific IGCSE & GCSE Syllabuses",
     description:
       "Every examination board and specification code is kept strictly separate. Explore Cambridge International (0625, 0580), Pearson Edexcel (4PH1, 1MA1), AQA (8463), and OCR (J277) topics, equations, official portals, and linked practice PDFs.",
-    gradient: "from-[#0d2238] via-[#0f4c5c] to-[#059669]",
+    gradient: "from-[#0b1f36]/95 via-[#0f3f4f]/85 to-[#065f46]/70",
+    heroImage: "/banners/igcse-hero.jpg",
     papersHref: "/past-papers?qualification=IGCSE",
     integrityNote:
       "Specifications are never mixed across Cambridge International, Pearson Edexcel, AQA, and OCR. Official past papers link directly to each board's verified portal; TheStandardStudy practice PDFs are clearly labelled as non-official.",
@@ -54,7 +64,8 @@ const HUB_META: Record<
     heading: "Board-Specific A-Level & IAL Syllabuses",
     description:
       "Master Cambridge International (9702, 9709), Pearson Edexcel IAL (WPH11, WMA11), AQA (7408), and OCR (H420) units with derivations, formulas, examiner pitfalls, and instant AI Tutor handoff.",
-    gradient: "from-[#141438] via-[#2c2272] to-[#4f46e5]",
+    gradient: "from-[#0f1f3d]/95 via-[#1a3357]/85 to-[#78531b]/55",
+    heroImage: "/banners/alevel-hero.jpg",
     papersHref: "/past-papers?qualification=A-Level",
     integrityNote:
       "AS, A2, and International A-Level unit codes remain strictly separated per board. Always verify exam-series updates through each board's official portal link.",
@@ -64,7 +75,8 @@ const HUB_META: Record<
     heading: "Structured SSC Syllabuses & CQ Mastery",
     description:
       "Dedicated English Version preparation for Bangladesh NCTB SSC students across Physics (136), Mathematics (109), and Chemistry (137) — with Creative Question (a/b/c/d) tips, SI formulas, and matched practice papers.",
-    gradient: "from-[#132a13] via-[#1b5e3c] to-[#0d9488]",
+    gradient: "from-[#0d261d]/95 via-[#164b35]/85 to-[#0f3f4f]/60",
+    heroImage: "/banners/ssc-hero.jpg",
     papersHref: "/past-papers?qualification=SSC",
     integrityNote:
       "Aligned specifically to the NCTB Bangladesh English Version syllabus (CQ + MCQ + Practical format). Official textbooks and circulars link directly to nctb.gov.bd and educationboard.gov.bd.",
@@ -74,7 +86,8 @@ const HUB_META: Record<
     heading: "Structured HSC Syllabuses & Derivations",
     description:
       "Advanced English Version preparation for Bangladesh NCTB HSC students across Physics 1st Paper (174), Higher Mathematics 1st Paper (265), and Chemistry 1st Paper (176) — built for board CQ, MCQ, and admission readiness.",
-    gradient: "from-[#1e1b4b] via-[#312e81] to-[#0284c7]",
+    gradient: "from-[#0d2238]/95 via-[#173b5e]/85 to-[#0c5c75]/65",
+    heroImage: "/banners/hsc-hero.jpg",
     papersHref: "/past-papers?qualification=HSC",
     integrityNote:
       "Aligned specifically to the NCTB Bangladesh English Version HSC syllabus. Kept completely separate from Cambridge and Edexcel specifications to avoid formula or notation confusion.",
@@ -134,25 +147,32 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Banner */}
-      <section
-        className={cn(
-          "rounded-2xl p-6 text-white shadow-sm",
-          meta.gradient,
-        )}
-      >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-white/80">
-              {meta.eyebrow}
+      {/* Hero Banner with Editorial Photo */}
+      <section className="relative overflow-hidden rounded-3xl shadow-lg text-white min-h-[260px]">
+        <img
+          src={meta.heroImage}
+          alt={meta.heading}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          className={cn(
+            "absolute inset-0 bg-gradient-to-br",
+            meta.gradient,
+          )}
+        />
+        <div className="relative z-10 p-6 sm:p-8 flex flex-col gap-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#f3d89c]">
+                {meta.eyebrow}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight drop-shadow-sm">
+                {meta.heading}
+              </h1>
+              <p className="text-sm text-white/90 leading-relaxed">
+                {meta.description}
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-              {meta.heading}
-            </h1>
-            <p className="text-sm text-white/85 leading-relaxed">
-              {meta.description}
-            </p>
-          </div>
 
           <div className="flex flex-wrap gap-2 shrink-0">
             <Button
@@ -220,6 +240,7 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* Integrity Banner */}
@@ -230,19 +251,212 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
         </span>
       </div>
 
-      {/* Prominent 8-Week Roadmap & Study-Based Learning Projects for SSC & HSC */}
+      {/* Structured Subject Directory so students never feel confused */}
+      <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
+              Complete Subject Map
+            </div>
+            <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
+              {level === "A-Level" ? "AS & A Level Subjects" : `${level} Subjects`} — Organized by Stream
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl">
+              {level === "IGCSE"
+                ? "Most schools group IGCSE options into core and elective areas. Check the official Cambridge IGCSE or Edexcel portal for exact syllabus codes."
+                : level === "A-Level"
+                ? "At A Level, subjects narrow down to deeper theory, lab work, or essay writing."
+                : STREAM_OVERVIEW[level]?.description}
+            </p>
+          </div>
+          <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5">
+            <Link href="/planner">
+              <CalendarClock className="h-3.5 w-3.5 text-primary" /> Build Weekly Routine
+            </Link>
+          </Button>
+        </div>
+
+        {STREAM_OVERVIEW[level] && (
+          <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="font-bold text-sm text-foreground">
+              {STREAM_OVERVIEW[level]!.title}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {STREAM_OVERVIEW[level]!.subjects.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-lg bg-card border border-border px-2.5 py-1 text-[11px] font-semibold text-foreground"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {STRUCTURED_SUBJECT_GROUPS[level].map((group) => (
+            <div
+              key={group.category}
+              className={cn("rounded-2xl border p-4 space-y-2.5", group.accentClass)}
+            >
+              <div>
+                <h3 className="text-base font-bold font-display text-foreground">
+                  {group.category}
+                </h3>
+                {group.description && (
+                  <p className="text-xs text-muted-foreground mt-0.5">{group.description}</p>
+                )}
+              </div>
+              <ul className="space-y-1.5 text-xs sm:text-[13px] text-foreground/90">
+                {group.subjects.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Practical Study Plan */}
+      <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
+              Proven Method
+            </div>
+            <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
+              Practical Study Plan for {level}
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+              Follow this 4-stage flow from day one to exam morning.
+            </p>
+          </div>
+          <Button asChild size="sm" className="rounded-xl bg-primary text-primary-foreground gap-1.5">
+            <Link href="/planner">
+              <CalendarClock className="h-3.5 w-3.5" /> Create My Routine
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {PRACTICAL_STUDY_STEPS.map((st) => (
+            <div
+              key={st.step}
+              className="rounded-2xl border border-border bg-background/70 p-4 space-y-2.5 flex flex-col"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-bold text-primary">
+                  {st.step}
+                </span>
+                <span className="text-[11px] text-muted-foreground">{st.window}</span>
+              </div>
+              <h3 className="text-sm font-bold font-display text-foreground">{st.title}</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">{st.summary}</p>
+              <ul className="space-y-1 pt-1 mt-auto border-t border-border/60 text-[11.5px] text-foreground/85">
+                {st.checklist.map((item) => (
+                  <li key={item} className="flex items-start gap-1.5">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Full 8-Week Roadmap for EVERY qualification hub */}
+      <RoadmapChecklist
+        storageKey={`tss_${level.toLowerCase().replace(/[^a-z]/g, "")}_roadmap_v1`}
+        title={
+          level === "SSC"
+            ? "Your 8-Week SSC (English Version) Study Roadmap"
+            : level === "HSC"
+            ? "Your 8-Week HSC (English Version) Study Roadmap"
+            : level === "A-Level"
+            ? "Your 8-Week AS & A-Level Study Roadmap"
+            : "Your 8-Week IGCSE & GCSE Study Roadmap"
+        }
+        subtitle="Follow one simple stage at a time, tick off each task as you finish it, and earn XP as you build real exam readiness."
+        phases={
+          level === "SSC"
+            ? SSC_ROADMAP_PHASES
+            : level === "HSC"
+            ? HSC_ROADMAP_PHASES
+            : level === "A-Level"
+            ? ALEVEL_ROADMAP_PHASES
+            : IGCSE_ROADMAP_PHASES
+        }
+      />
+
+      {/* Dedicated Official Past Paper PDFs & Mark Schemes Directory */}
+      <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-semibold text-primary">
+              Official Board Portals · Free &amp; Genuine PDFs
+            </div>
+            <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
+              Official {level} Past Papers &amp; Mark Schemes
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 max-w-2xl">
+              Open genuine exam question papers, mark schemes, and syllabus specifications straight from each official board — never rewritten or invented files.
+            </p>
+          </div>
+          <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5 whitespace-nowrap">
+            <Link href={meta.papersHref}>
+              <FileText className="h-3.5 w-3.5 text-primary" /> Browse In-App Paper Index
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {filteredSubjects.map((sub) => (
+            <div
+              key={`paper-${sub.id}`}
+              className="flex flex-col justify-between rounded-2xl border border-border bg-background/60 p-4 space-y-3"
+            >
+              <div>
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="font-mono font-bold text-primary">{sub.specCode}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{sub.board}</span>
+                </div>
+                <h3 className="mt-1 text-base font-bold font-display text-foreground">
+                  {sub.name}
+                </h3>
+                <p className="mt-0.5 text-xs text-muted-foreground">{sub.tierLabel}</p>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+                <a
+                  href={sub.officialPapersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
+                >
+                  Past Papers <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={sub.officialSpecUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-muted whitespace-nowrap"
+                >
+                  Syllabus
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Study-Based Learning Projects for SSC & HSC */}
       {(level === "SSC" || level === "HSC") && (
         <div className="space-y-6">
-          <RoadmapChecklist
-            storageKey={level === "SSC" ? "tss_ssc_roadmap_v1" : "tss_hsc_roadmap_v1"}
-            title={
-              level === "SSC"
-                ? "Your 8-Week SSC (English Version) Study Roadmap"
-                : "Your 8-Week HSC (English Version) Study Roadmap"
-            }
-            subtitle="Follow one simple stage at a time, tick off each task as you finish it, and earn XP as you build real exam readiness."
-            phases={level === "SSC" ? SSC_ROADMAP_PHASES : HSC_ROADMAP_PHASES}
-          />
 
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-2">

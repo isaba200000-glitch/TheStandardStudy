@@ -43,6 +43,7 @@ import {
   type TeacherCourseListing,
 } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
+import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
 
 type CourseTab = "ALL" | "IELTS" | "SAT" | "TECH";
 
@@ -98,7 +99,7 @@ function TeacherListingCard({ listing }: { listing: TeacherCourseListing }) {
     <article className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5f47f5] to-[#7c3aed] text-sm font-bold text-white shadow-sm">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#13294b] to-[#1f4478] text-sm font-bold text-[#f0cf86] shadow-sm">
             {initials}
           </div>
           <div className="min-w-0">
@@ -315,6 +316,51 @@ export default function CoursesPage() {
         </p>
       </div>
 
+      {/* Dedicated Course Sectors: IELTS vs SAT vs Tech */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <Link
+          href="/ielts"
+          className="group relative overflow-hidden rounded-3xl bg-[#10233d] p-6 text-white shadow-sm min-h-[168px] flex flex-col justify-end"
+        >
+          <img
+            src="/banners/ielts-hero.jpg"
+            alt="IELTS Courses and Mock Tests"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#10233d]/92 via-[#13294b]/78 to-[#10233d]/45" />
+          <div className="relative z-10 space-y-1">
+            <div className="text-xs font-medium text-[#f0cf86]">Separate Course Hub · Live Teachers &amp; AI</div>
+            <h2 className="text-xl font-extrabold font-display">IELTS Courses &amp; Full Mocks</h2>
+            <p className="text-xs text-slate-100/85">Speaking, Writing, Reading, Listening, 8-week roadmap &amp; real teachers (from ৳2,000/mo).</p>
+            <span className="inline-flex items-center gap-1 pt-1 text-xs font-bold text-[#f0cf86]">
+              Open IELTS Courses <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          href="/sat"
+          className="group relative overflow-hidden rounded-3xl bg-[#10233d] p-6 text-white shadow-sm min-h-[168px] flex flex-col justify-end"
+        >
+          <img
+            src="/banners/sat-hero.jpg"
+            alt="Digital SAT Courses and Practice"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#10233d]/92 via-[#13294b]/78 to-[#10233d]/45" />
+          <div className="relative z-10 space-y-1">
+            <div className="text-xs font-medium text-[#f0cf86]">Separate Course Hub · Live Teachers &amp; AI</div>
+            <h2 className="text-xl font-extrabold font-display">Digital SAT Courses &amp; Studio</h2>
+            <p className="text-xs text-slate-100/85">All 8 R&amp;W + Math domains, diagnostic, Desmos drills &amp; real teachers (from ৳2,000/mo).</p>
+            <span className="inline-flex items-center gap-1 pt-1 text-xs font-bold text-[#f0cf86]">
+              Open SAT Courses <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </Link>
+      </div>
+
       {/* Segmented tabs */}
       <div className="flex flex-wrap items-center gap-2">
         {(
@@ -343,10 +389,16 @@ export default function CoursesPage() {
 
       {/* Teacher Listings Grid */}
       {activeTab !== "TECH" && (
-        <section className="space-y-4">
+        <section className="space-y-6">
+          <LiveTeacherCoursesSection
+            filter={activeTab === "IELTS" ? "IELTS" : activeTab === "SAT" ? "SAT" : "ALL"}
+            heading="Study With a Real Live Teacher — IELTS & Digital SAT"
+            subtitle="Structured live teacher programs in Bangladesh: Guided Batch (৳2,000–৳2,300/mo), Complete SAT (৳6,000), Complete IELTS (৳6,000), and Intensive IELTS + 1-to-1 Speaking (৳7,000). Book on WhatsApp 01711388418."
+          />
+
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-foreground font-display">
-              {activeTab === "ALL" ? "Published SAT & IELTS Listings" : `${activeTab} Preparation`}
+              {activeTab === "ALL" ? "Additional Published SAT & IELTS Listings" : `${activeTab} Additional Listings`}
             </h2>
             <span className="text-xs text-muted-foreground tabular-nums">
               {publishedListings.length} active {publishedListings.length === 1 ? "listing" : "listings"}
@@ -384,7 +436,7 @@ export default function CoursesPage() {
               <div>
                 <div className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400/20 px-2.5 py-1 text-xs font-semibold text-cyan-200 backdrop-blur-sm">
                   <Bot className="h-3.5 w-3.5" />
-                  Co-Founded & Led by {OWNER_NAME}
+                  Official Robotics &amp; Coding Academy
                 </div>
                 <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-white font-display">
                   Robo Kids Academy — Beginner to Pro
@@ -395,7 +447,7 @@ export default function CoursesPage() {
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
                 <a
-                  href={`${OWNER_WA_LINK}?text=${encodeURIComponent("Hello Mohammed Isaba, I would like to enrol in Robo Kids Academy (Robotics / Electronics / Python / C++).")}`}
+                  href={`${OWNER_WA_LINK}?text=${encodeURIComponent("Hello TheStandardStudy, I would like to enrol in Robo Kids Academy (Robotics / Electronics / Python / C++).")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 whitespace-nowrap"
@@ -453,7 +505,7 @@ export default function CoursesPage() {
               </Link>
               <Link href="/about">
                 <Button variant="outline" className="rounded-xl">
-                  About {OWNER_NAME}
+                  About TheStandardStudy
                 </Button>
               </Link>
             </div>

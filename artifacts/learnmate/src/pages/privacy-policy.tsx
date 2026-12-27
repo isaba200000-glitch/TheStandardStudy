@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-xl font-semibold mb-3">1. Introduction</h2>
             <p>
               Welcome to <strong>TheStandardStudy</strong> ("we", "our", or "us"), an AI-powered educational
-              platform built and operated by Mohammed Isaba Islam. This Privacy Policy explains how we
+              platform built and operated by the TheStandardStudy Team. This Privacy Policy explains how we
               collect, use, disclose, and protect your information when you use the TheStandardStudy mobile
               application and website (collectively, the "Service").
             </p>
@@ -190,8 +190,8 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-xl font-semibold mb-3">11. Contact Us</h2>
             <p>If you have any questions or requests about this Privacy Policy, please contact:</p>
             <div className="mt-3 p-4 rounded-lg border border-border bg-muted/30 space-y-1">
-              <p><strong>Mohammed Isaba Islam</strong></p>
-              <p>Founder — TheStandardStudy</p>
+              <p><strong>TheStandardStudy Team</strong></p>
+              <p>Support &amp; Privacy Desk</p>
               <p>Email: <a href={`mailto:${contactEmail}`} className="text-primary underline">{contactEmail}</a></p>
               <p>WhatsApp: <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-primary underline">+880 1711 388 418</a></p>
             </div>
@@ -203,7 +203,7 @@ export default function PrivacyPolicyPage() {
       {/* Footer */}
       <footer className="border-t border-border py-6 mt-12">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} TheStandardStudy · Mohammed Isaba Islam · All rights reserved.
+          © {new Date().getFullYear()} TheStandardStudy · All rights reserved.
         </div>
       </footer>
     </div>

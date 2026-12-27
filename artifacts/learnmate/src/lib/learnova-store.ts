@@ -11,9 +11,9 @@ import { useEffect, useState } from "react";
  * ────────────────────────────────────────────────────────────────────────── */
 
 export const OWNER_EMAIL = "isaba200000@gmail.com";
-export const OWNER_NAME = "Mohammed Isaba Islam";
+export const OWNER_NAME = "TheStandardStudy Team";
 export const OWNER_WHATSAPP = "+8801711388418";
-export const OWNER_WHATSAPP_DISPLAY = "01711-388418";
+export const OWNER_WHATSAPP_DISPLAY = "01711388418";
 export const OWNER_WA_LINK = "https://wa.me/8801711388418";
 export const OWNER_CALL_LINK = "tel:+8801711388418";
 export const OWNER_INSTAGRAM =
