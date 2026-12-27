@@ -1,0 +1,127 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 5732 >>
+stream
+0.067 0.082 0.176 rg
+0 823.89 595.28 18 re f
+0.373 0.278 0.961 rg
+0 819.89 595.28 4 re f
+0.933 0.949 0.988 rg
+46 697.89 503.28 106 re f
+0.373 0.278 0.961 RG 1.2 w
+46 697.89 503.28 106 re S
+0.373 0.278 0.961 rg
+BT /F2 8.5 Tf 60 785.89 Td (PEARSON EDEXCEL FORMAT - MARK SCHEME) Tj ET
+0.067 0.082 0.176 rg
+BT /F2 17 Tf 60 761.89 Td (Edexcel IGCSE Physics \(4PH1\) -- Paper 1P Mark Scheme) Tj ET
+0.22 0.26 0.36 rg
+BT /F1 10 Tf 60 742.89 Td (Worked Marking Points [M1] Method | [A1] Accuracy | [B1] Independent) Tj ET
+0.35 0.4 0.52 rg
+BT /F1 8.5 Tf 60 724.89 Td (Matches: edexcel-igcse-4ph1-1p-qp.pdf | Spec: 4PH1 | g = 10 N/kg) Tj ET
+BT /F2 8 Tf 60 708.89 Td (Notice: Original Learnova Exam-Format Practice Paper \(syllabus-aligned, non-official copy\).) Tj ET
+0.98 0.97 0.93 rg
+46 643.89 503.28 36 re f
+0.85 0.65 0.15 RG 0.8 w
+46 643.89 503.28 36 re S
+0.28 0.22 0.08 rg
+BT /F1 8.8 Tf 56 665.89 Td (INSTRUCTIONS: Use this marking key alongside Paper 1P in Split View to audit every equation,) Tj ET
+BT /F1 8.8 Tf 56 653.89 Td (conversion, and exact syllabus keyword.) Tj ET
+0.945 0.955 0.985 rg
+46 605.89 503.28 20 re f
+0.373 0.278 0.961 rg
+46 605.89 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 612.39 Td (Q1 Marking Points: Forces & Stopping Distance) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 612.39 Td ([18 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F3 8.8 Tf 56 593.89 Td (\(a\) Vector has magnitude + direction \(e.g., velocity/force\) [B1]; scalar has magnitude) Tj ET
+BT /F3 8.8 Tf 56 581.09 Td (only \(e.g., speed/mass\) [B1].) Tj ET
+BT /F3 8.8 Tf 56 568.2900000000001 Td (\(b\) d_think = v x t = 25 x 0.65 = 16.25 m \(16.3 m\) [M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 555.4900000000001 Td (\(c\)\(i\) a = F / m = 7000 / 1400 = 5.0 m/s^2 deceleration \(a = -5.0 m/s^2\) [M1][A1][A1].) Tj ET
+BT /F3 8.8 Tf 56 542.6900000000002 Td (\(c\)\(ii\) 0 = 25^2 + 2\(-5.0\)s -> 10s = 625 -> s = 62.5 m [M1][M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 529.8900000000002 Td (\(c\)\(iii\) Total stopping = 16.25 + 62.5 = 78.75 m \(78.8 m\) [A1].) Tj ET
+BT /F3 8.8 Tf 56 517.0900000000003 Td (\(d\) Same change in momentum delta p [B1]; crumple zone increases impact time delta t) Tj ET
+BT /F3 8.8 Tf 56 504.29000000000025 Td ([B1]; from F = delta p / delta t [M1]; average force on occupants decreases [A1].) Tj ET
+BT /F3 8.8 Tf 56 491.49000000000024 Td (\(e\) Wet/icy road reduces friction [B1]; worn tyres/brakes reduce braking force [B1];) Tj ET
+BT /F3 8.8 Tf 56 478.6900000000002 Td (heavier car mass reduces deceleration [B1].) Tj ET
+0.945 0.955 0.985 rg
+46 435.8900000000002 503.28 20 re f
+0.373 0.278 0.961 rg
+46 435.8900000000002 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 442.3900000000002 Td (Q2 Marking Points: Electricity & Charge) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 442.3900000000002 Td ([16 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F3 8.8 Tf 56 423.8900000000002 Td (\(a\) 1/R_p = 1/15 + 1/30 = 2/30 + 1/30 = 3/30 = 1/10 -> R_p = 10 ohm [M1][M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 411.0900000000002 Td (\(b\) R_total = 10 + 10 = 20 ohm [M1]; I = V / R = 12 / 20 = 0.60 A [M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 398.2900000000002 Td (\(c\) V_parallel = I x R_p = 0.60 x 10 = 6.0 V [M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 385.4900000000002 Td (\(d\) t = 4.0 x 60 = 240 s [B1]; Q = I x t = 0.60 x 240 = 144 C [M1][A1].) Tj ET
+BT /F1 9.5 Tf 56 372.69000000000017 Td (\(e\) Parallel: full 230 V across each lamp + independent switching + one blown bulb) Tj ET
+BT /F1 9.5 Tf 56 359.89000000000016 Td (doesn't break circuit [B2]; fuse melts if current exceeds rating [B2]; earth wire) Tj ET
+BT /F3 8.8 Tf 56 347.09000000000015 Td (provides low-resistance path if metal casing becomes live [B1].) Tj ET
+0.945 0.955 0.985 rg
+46 304.29000000000013 503.28 20 re f
+0.373 0.278 0.961 rg
+46 304.29000000000013 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 310.79000000000013 Td (Q3 & Q4 Marking Points: Waves, Nuclear & Space) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 310.79000000000013 Td ([26 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F3 8.8 Tf 56 292.29000000000013 Td (Q3\(a\) v = f x lambda = 2.5 x 0.40 = 1.0 m/s [M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 279.4900000000001 Td (Q3\(b\) sin\(c\) = 1 / 1.52 = 0.6579 -> c = 41.1 deg [M1][M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 266.6900000000001 Td (Q3\(c\) 48 deg > 41.1 deg [B1] and travelling denser -> air [B1] -> Total Internal) Tj ET
+BT /F3 8.8 Tf 56 253.8900000000001 Td (Reflection [B1].) Tj ET
+BT /F1 9.5 Tf 56 241.0900000000001 Td (Q3\(d\)\(i\) 14/6 C -> 14/7 N + 0/-1 e [B3].) Tj ET
+BT /F3 8.8 Tf 56 228.29000000000008 Td (Q3\(d\)\(ii\) 100% -> 50% -> 25% -> 12.5% = 3 half-lives [M1]; Age = 3 x 5730 = 17,190 years) Tj ET
+BT /F3 8.8 Tf 56 215.49000000000007 Td ([M1][A1].) Tj ET
+BT /F1 9.5 Tf 56 202.69000000000005 Td (Q3\(d\)\(iii\) Background counts add to measured count rate; subtracting gives true source) Tj ET
+BT /F1 9.5 Tf 56 189.89000000000004 Td (activity [B2].) Tj ET
+BT /F3 8.8 Tf 56 177.09000000000003 Td (Q4\(a\) v = 2 pi r / T [B1].) Tj ET
+BT /F3 8.8 Tf 56 164.29000000000002 Td (Q4\(b\) r = \(35800 + 6400\) km = 4.22 x 10^7 m [M1]; T = 24 x 3600 = 86,400 s [M1]; v = 2) Tj ET
+BT /F3 8.8 Tf 56 151.49 Td (pi \(4.22e7\) / 86400 = 3070 m/s \(3.07 km/s\) [M1][A1].) Tj ET
+BT /F3 8.8 Tf 56 138.69 Td (Q4\(c\) Light wavelengths stretched toward red end [B1]; galaxies moving away [B1];) Tj ET
+BT /F3 8.8 Tf 56 125.89 Td (farther galaxies have greater redshift \(faster recession\) [B1]; space itself is) Tj ET
+BT /F1 9.5 Tf 56 113.09 Td (expanding from a hot dense beginning [B2].) Tj ET
+0.78 0.82 0.9 RG 0.6 w
+46 38 m 549.28 38 l S
+0.42 0.47 0.58 rg
+BT /F1 7.8 Tf 46 26 Td (Learnova AI -- Learn Smarter, Achieve Further | EDEXCEL-4PH1-1P-MS) Tj ET
+BT /F2 7.8 Tf 493.28 26 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000328 00000 n 
+0000006112 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+6264
+%%EOF

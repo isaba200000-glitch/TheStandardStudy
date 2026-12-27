@@ -1,0 +1,337 @@
+import { useEffect, useRef, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { ClerkProvider, SignIn, SignUp, Show, useClerk, useAuth, useUser } from "@clerk/react";
+import { publishableKeyFromHost } from "@clerk/react/internal";
+import { shadcn } from "@clerk/themes";
+import { Switch, Route, Router as WouterRouter, Redirect } from "wouter";
+import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
+import { setAuthTokenGetter, setBaseUrl } from "@workspace/api-client-react";
+
+import { ThemeProvider } from "./components/theme-provider";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { LocalAuthProvider, ClerkAuthBridge } from "./lib/auth-context";
+import { resolveApiBaseUrl } from "./lib/api-url";
+import { FocusModeProvider } from "./components/focus/focus-mode";
+import AppLayout from "./components/layout/app-layout";
+
+// Eager landing & fallback
+import LandingPage from "./pages/landing";
+import NotFound from "./pages/not-found";
+
+// Lazy-loaded routes
+const DashboardPage = lazy(() => import("./pages/dashboard"));
+const PastPapersPage = lazy(() => import("./pages/past-papers"));
+const QualificationHubPage = lazy(() => import("./pages/qualification-hub"));
+const IeltsHubPage = lazy(() => import("./pages/ielts-hub"));
+const SatHubPage = lazy(() => import("./pages/sat-hub"));
+const StudyMaterialsPage = lazy(() => import("./pages/study-materials"));
+const QuestionSolverPage = lazy(() => import("./pages/question-solver"));
+const IeltsSpeakingPage = lazy(() => import("./pages/ielts-speaking"));
+const FocusStudioPage = lazy(() => import("./pages/focus-studio"));
+const NotesPage = lazy(() => import("./pages/notes"));
+const QuizzesPage = lazy(() => import("./pages/quizzes"));
+const ClassroomsPage = lazy(() => import("./pages/classrooms"));
+const PlannerPage = lazy(() => import("./pages/planner"));
+const DocumentsPage = lazy(() => import("./pages/documents"));
+const ProgressPage = lazy(() => import("./pages/progress"));
+const ExamPrepPage = lazy(() => import("./pages/exam-prep"));
+const LanguagePage = lazy(() => import("./pages/language"));
+const ExamPlannerPage = lazy(() => import("./pages/exam-planner"));
+const AssistantPage = lazy(() => import("./pages/assistant"));
+const ProfilePage = lazy(() => import("./pages/profile"));
+const PremiumPage = lazy(() => import("./pages/premium"));
+const AdminPage = lazy(() => import("./pages/admin"));
+const CoursesPage = lazy(() => import("./pages/courses"));
+const AboutPage = lazy(() => import("./pages/about"));
+const PrivacyPolicyPage = lazy(() => import("./pages/privacy-policy"));
+const SupportPage = lazy(() => import("./pages/support"));
+const ExamCalendarPage = lazy(() => import("./pages/exam-calendar"));
+const PresentationsPage = lazy(() => import("./pages/presentations"));
+
+function PageLoader() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+    </div>
+  );
+}
+
+let clerkPubKey = "";
+try {
+  clerkPubKey =
+    publishableKeyFromHost(
+      window.location.hostname,
+      import.meta.env.VITE_CLERK_PUBLISHABLE_KEY || "",
+    ) || "";
+} catch {
+  clerkPubKey = "";
+}
+const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const apiBaseUrl = resolveApiBaseUrl();
+
+// Generated client already includes `/api` prefix in every endpoint.
+setBaseUrl(apiBaseUrl);
+
+const isClerkConfigured =
+  !!clerkPubKey &&
+  clerkPubKey.startsWith("pk_") &&
+  !clerkPubKey.includes("xxxxxxxx");
+
+const isMedianApp =
+  typeof (window as any).median !== "undefined" ||
+  /median|gonative/i.test(navigator.userAgent);
+
+const clerkAppearance = {
+  theme: shadcn,
+  cssLayerName: "clerk",
+  options: {
+    logoPlacement: "inside" as const,
+    logoLinkUrl: basePath || "/",
+    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+  },
+  variables: {
+    colorPrimary: "#5f47f5",
+    colorForeground: "hsl(210, 40%, 96%)",
+    colorMutedForeground: "hsl(215, 20%, 65%)",
+    colorDanger: "hsl(0, 72%, 55%)",
+    colorSuccess: "hsl(160, 84%, 50%)",
+    colorBackground: "#11142d",
+    colorInput: "#1b2042",
+    colorInputForeground: "hsl(210, 40%, 96%)",
+    colorNeutral: "#2a3058",
+    fontFamily: "'DM Sans', 'Plus Jakarta Sans', system-ui, sans-serif",
+    borderRadius: "0.875rem",
+  },
+  elements: {
+    rootBox: "w-full flex justify-center",
+    cardBox: "bg-[#11142d] rounded-2xl w-[440px] max-w-full overflow-hidden shadow-2xl border border-white/10",
+    card: "!shadow-none !border-0 !bg-transparent !rounded-none",
+    footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
+    socialButtonsBlockButton: isMedianApp ? "!hidden" : "rounded-lg border border-white/10 bg-slate-800 text-slate-100 hover:bg-slate-700",
+    socialButtonsBlockButtonArrow: isMedianApp ? "!hidden" : "",
+    dividerRow: isMedianApp ? "!hidden" : "",
+    formButtonPrimary: "rounded-lg bg-[#6d4aff] text-white hover:bg-[#5f47f5]",
+  },
+};
+
+function SignInPage() {
+  if (!isClerkConfigured) return <Redirect to="/dashboard" />;
+  return (
+    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#152822] px-4">
+      <div className="w-full max-w-md">
+        <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
+      </div>
+    </div>
+  );
+}
+
+function SignUpPage() {
+  if (!isClerkConfigured) return <Redirect to="/dashboard" />;
+  return (
+    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#152822] px-4">
+      <div className="w-full max-w-md">
+        <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
+      </div>
+    </div>
+  );
+}
+
+function HomeRoute() {
+  if (!isClerkConfigured) {
+    return <LandingPage />;
+  }
+  return (
+    <>
+      <Show when="signed-in">
+        <Redirect to="/dashboard" />
+      </Show>
+      <Show when="signed-out">
+        <LandingPage />
+      </Show>
+    </>
+  );
+}
+
+function ProtectedRoute({ component: Component }: { component: ComponentType<any> }) {
+  if (!isClerkConfigured) {
+    return (
+      <AppLayout>
+        <Component />
+      </AppLayout>
+    );
+  }
+  return (
+    <>
+      <Show when="signed-in">
+        <AppLayout>
+          <Component />
+        </AppLayout>
+      </Show>
+      <Show when="signed-out">
+        <Redirect to="/" />
+      </Show>
+    </>
+  );
+}
+
+function ClerkAuthConfigurator() {
+  const { getToken } = useAuth();
+  useEffect(() => {
+    setAuthTokenGetter(async () => {
+      try {
+        return await getToken();
+      } catch {
+        return null;
+      }
+    });
+    return () => setAuthTokenGetter(null);
+  }, [getToken]);
+  return null;
+}
+
+function ClerkBridgeWrapper({ children }: { children: ReactNode }) {
+  const { user, isSignedIn } = useUser();
+  const { signOut } = useClerk();
+  const firstName = user?.firstName || user?.fullName?.split(" ")[0] || "Student";
+  return (
+    <ClerkAuthBridge
+      isSignedIn={Boolean(isSignedIn)}
+      user={{
+        id: user?.id || "guest",
+        fullName: user?.fullName || firstName,
+        firstName,
+        email: user?.primaryEmailAddress?.emailAddress || "",
+        imageUrl: user?.imageUrl || null,
+      }}
+      onSignOut={(redirectUrl) => {
+        void signOut({ redirectUrl: redirectUrl || "/" });
+      }}
+    >
+      {children}
+    </ClerkAuthBridge>
+  );
+}
+
+function ClerkQueryClientCacheInvalidator() {
+  const { addListener } = useClerk();
+  const queryClient = useQueryClient();
+  const prevUserIdRef = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    const unsubscribe = addListener(({ user }) => {
+      const userId = user?.id ?? null;
+      if (prevUserIdRef.current !== undefined && prevUserIdRef.current !== userId) {
+        queryClient.clear();
+      }
+      prevUserIdRef.current = userId;
+    });
+    return unsubscribe;
+  }, [addListener, queryClient]);
+
+  return null;
+}
+
+function AppRoutes() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <Switch>
+        <Route path="/" component={HomeRoute} />
+        <Route path="/sign-in/*?" component={SignInPage} />
+        <Route path="/sign-up/*?" component={SignUpPage} />
+        <Route path="/admin" component={AdminPage} />
+
+        <Route path="/dashboard" component={() => <ProtectedRoute component={DashboardPage} />} />
+        <Route path="/igcse" component={() => <ProtectedRoute component={() => <QualificationHubPage level="IGCSE" />} />} />
+        <Route path="/gcse" component={() => <Redirect to="/igcse" />} />
+        <Route path="/alevel" component={() => <ProtectedRoute component={() => <QualificationHubPage level="A-Level" />} />} />
+        <Route path="/ssc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="SSC" />} />} />
+        <Route path="/hsc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="HSC" />} />} />
+        <Route path="/ielts" component={() => <ProtectedRoute component={IeltsHubPage} />} />
+        <Route path="/sat" component={() => <ProtectedRoute component={SatHubPage} />} />
+        <Route path="/past-papers" component={() => <ProtectedRoute component={PastPapersPage} />} />
+        <Route path="/study-materials" component={() => <ProtectedRoute component={StudyMaterialsPage} />} />
+        <Route path="/question-solver" component={() => <ProtectedRoute component={QuestionSolverPage} />} />
+        <Route path="/ielts-speaking" component={() => <ProtectedRoute component={IeltsSpeakingPage} />} />
+        <Route path="/tutor" component={() => <ProtectedRoute component={FocusStudioPage} />} />
+        <Route path="/notes" component={() => <ProtectedRoute component={NotesPage} />} />
+        <Route path="/flashcards" component={() => <Redirect to="/study-materials?tab=flashcards" />} />
+        <Route path="/quizzes" component={() => <ProtectedRoute component={QuizzesPage} />} />
+        <Route path="/classrooms" component={() => <ProtectedRoute component={ClassroomsPage} />} />
+        <Route path="/planner" component={() => <ProtectedRoute component={PlannerPage} />} />
+        <Route path="/documents" component={() => <ProtectedRoute component={DocumentsPage} />} />
+        <Route path="/progress" component={() => <ProtectedRoute component={ProgressPage} />} />
+        <Route path="/exam-prep" component={() => <ProtectedRoute component={ExamPrepPage} />} />
+        <Route path="/language" component={() => <ProtectedRoute component={LanguagePage} />} />
+        <Route path="/languages" component={() => <ProtectedRoute component={LanguagePage} />} />
+        <Route path="/presentations" component={() => <ProtectedRoute component={PresentationsPage} />} />
+        <Route path="/exam-planner" component={() => <ProtectedRoute component={ExamPlannerPage} />} />
+        <Route path="/assistant" component={() => <ProtectedRoute component={AssistantPage} />} />
+        <Route path="/premium" component={() => <ProtectedRoute component={PremiumPage} />} />
+        <Route path="/profile" component={() => <ProtectedRoute component={ProfilePage} />} />
+        <Route path="/courses" component={() => <ProtectedRoute component={CoursesPage} />} />
+        <Route path="/exam-calendar" component={() => <ProtectedRoute component={ExamCalendarPage} />} />
+        <Route path="/about" component={() => <ProtectedRoute component={AboutPage} />} />
+        <Route path="/privacy-policy" component={() => <Suspense fallback={null}><PrivacyPolicyPage /></Suspense>} />
+        <Route path="/support" component={() => <Suspense fallback={null}><SupportPage /></Suspense>} />
+
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
+  );
+}
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnWindowFocus: false,
+      staleTime: 30_000,
+      gcTime: 5 * 60_000,
+    },
+  },
+});
+
+function App() {
+  return (
+    <ThemeProvider>
+      <WouterRouter base={basePath}>
+        {isClerkConfigured ? (
+          <ClerkProvider
+            publishableKey={clerkPubKey}
+            proxyUrl={clerkProxyUrl}
+            appearance={clerkAppearance}
+            signInUrl={`${basePath}/sign-in`}
+            signUpUrl={`${basePath}/sign-up`}
+          >
+            <QueryClientProvider client={queryClient}>
+              <ClerkAuthConfigurator />
+              <ClerkQueryClientCacheInvalidator />
+              <ClerkBridgeWrapper>
+                <TooltipProvider>
+                  <FocusModeProvider>
+                    <AppRoutes />
+                  </FocusModeProvider>
+                  <Toaster />
+                </TooltipProvider>
+              </ClerkBridgeWrapper>
+            </QueryClientProvider>
+          </ClerkProvider>
+        ) : (
+          <QueryClientProvider client={queryClient}>
+            <LocalAuthProvider>
+              <TooltipProvider>
+                <FocusModeProvider>
+                  <AppRoutes />
+                </FocusModeProvider>
+                <Toaster />
+              </TooltipProvider>
+            </LocalAuthProvider>
+          </QueryClientProvider>
+        )}
+      </WouterRouter>
+    </ThemeProvider>
+  );
+}
+
+export default App;

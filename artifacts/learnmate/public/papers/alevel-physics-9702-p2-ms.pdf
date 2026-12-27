@@ -1,0 +1,111 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 4535 >>
+stream
+0.067 0.082 0.176 rg
+0 823.89 595.28 18 re f
+0.373 0.278 0.961 rg
+0 819.89 595.28 4 re f
+0.933 0.949 0.988 rg
+46 697.89 503.28 106 re f
+0.373 0.278 0.961 RG 1.2 w
+46 697.89 503.28 106 re S
+0.373 0.278 0.961 rg
+BT /F2 8.5 Tf 60 785.89 Td (CAMBRIDGE AS & A-LEVEL FORMAT - MARK SCHEME) Tj ET
+0.067 0.082 0.176 rg
+BT /F2 17 Tf 60 761.89 Td (AS & A-Level Physics \(9702\) -- Paper 2 Mark Scheme) Tj ET
+0.22 0.26 0.36 rg
+BT /F1 10 Tf 60 742.89 Td (Complete Derivations & Marking Scheme) Tj ET
+0.35 0.4 0.52 rg
+BT /F1 8.5 Tf 60 724.89 Td (Matches: alevel-physics-9702-p2-qp.pdf | Total Marks: 60) Tj ET
+BT /F2 8 Tf 60 708.89 Td (Notice: Original Learnova Exam-Format Practice Paper \(syllabus-aligned, non-official copy\).) Tj ET
+0.98 0.97 0.93 rg
+46 651.89 503.28 28 re f
+0.85 0.65 0.15 RG 0.8 w
+46 651.89 503.28 28 re S
+0.28 0.22 0.08 rg
+BT /F1 8.8 Tf 56 665.89 Td (INSTRUCTIONS: Use g = 9.81 m/s^2. Accept reasonable rounding consistency.) Tj ET
+0.945 0.955 0.985 rg
+46 613.89 503.28 20 re f
+0.373 0.278 0.961 rg
+46 613.89 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 620.39 Td (Q1 & Q2 Marking Points) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 620.39 Td ([30 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 601.89 Td (Q1\(a\) u_x = 24 cos\(38\) = 18.9 m/s; u_y = 24 sin\(38\) = 14.8 m/s [M1, A2]) Tj ET
+BT /F1 9.5 Tf 56 589.09 Td (Q1\(b\) H = u_y^2 / \(2g\) = 14.78^2 / \(2 x 9.81\) [M2] = 11.1 m [A2]) Tj ET
+BT /F1 9.5 Tf 56 576.2900000000001 Td (Q1\(c\) t = 2 u_y / g = 3.01 s [M1, A1]; Range = u_x t = 18.91 x 3.01 = 57.0 m [M1, A1]) Tj ET
+BT /F1 9.5 Tf 56 563.4900000000001 Td (Q1\(d\) v^2 = u^2 - 2gh = 24^2 - 2\(9.81\)\(5.0\) = 576 - 98.1 = 477.9 -> v = 21.9 m/s [M2,) Tj ET
+BT /F1 9.5 Tf 56 550.6900000000002 Td (A2]) Tj ET
+BT /F1 9.5 Tf 56 537.8900000000002 Td (Q2\(a\) stress = F/A; strain = x/L; E = stress / strain [B3]) Tj ET
+BT /F1 9.5 Tf 56 525.0900000000003 Td (Q2\(b\) r = 0.32e-3 m; A = pi r^2 = pi\(3.2e-4\)^2 = 3.22 x 10^-7 m^2 [M1, A2]) Tj ET
+BT /F1 9.5 Tf 56 512.2900000000003 Td (Q2\(c\) x = FL / \(AE\) = \(45 x 2.40\) / \(3.217e-7 x 2.00e11\) [M2] = 1.68 x 10^-3 m \(1.68 mm\)) Tj ET
+BT /F1 9.5 Tf 56 499.4900000000003 Td ([A2]) Tj ET
+BT /F1 9.5 Tf 56 486.6900000000003 Td (Q2\(d\) E_p = 1/2 F x = 0.5 x 45 x 1.679e-3 = 0.0378 J \(37.8 mJ\) [M1, A2]) Tj ET
+BT /F1 9.5 Tf 56 473.89000000000027 Td (Q2\(e\) Elastic returns to original length when load removed; plastic leaves permanent) Tj ET
+BT /F1 9.5 Tf 56 461.09000000000026 Td (extension [B2]) Tj ET
+0.945 0.955 0.985 rg
+46 418.29000000000025 503.28 20 re f
+0.373 0.278 0.961 rg
+46 418.29000000000025 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 424.79000000000025 Td (Q3 & Q4 Marking Points) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 424.79000000000025 Td ([30 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 406.29000000000025 Td (Q3\(a\) Coherent = constant phase difference \(same frequency\) [B2]; constructive path diff) Tj ET
+BT /F1 9.5 Tf 56 393.49000000000024 Td (= n lambda \(phase diff = 2n pi\) [B2]) Tj ET
+BT /F1 9.5 Tf 56 380.6900000000002 Td (Q3\(b\) x = lambda D / a = \(632e-9 x 1.80\) / \(0.42e-3\) [M2] = 2.71 x 10^-3 m \(2.71 mm\)) Tj ET
+BT /F1 9.5 Tf 56 367.8900000000002 Td ([A2]) Tj ET
+BT /F1 9.5 Tf 56 355.0900000000002 Td (Q3\(c\)\(i\) Halving a doubles fringe separation x [B2]; \(ii\) Blue has shorter wavelength so) Tj ET
+BT /F1 9.5 Tf 56 342.2900000000002 Td (x decreases [B2]) Tj ET
+BT /F1 9.5 Tf 56 329.4900000000002 Td (Q3\(d\) d = 1e-3 / 500 = 2.0e-6 m; sin\(theta\) = 2\(632e-9\) / 2.0e-6 = 0.632 -> theta = 39.2) Tj ET
+BT /F1 9.5 Tf 56 316.69000000000017 Td (deg [M1, A2]) Tj ET
+BT /F1 9.5 Tf 56 303.89000000000016 Td (Q4\(a\) e.m.f.: non-electrical to electrical energy per unit charge; p.d.: electrical to) Tj ET
+BT /F1 9.5 Tf 56 291.09000000000015 Td (non-electrical per unit charge [B3]) Tj ET
+BT /F1 9.5 Tf 56 278.29000000000013 Td (Q4\(b\) I = E / \(R + r\) = 9.00 / 6.00 = 1.50 A [M1, A1]; V_term = 9.00 - 1.50\(1.50\) = 6.75) Tj ET
+BT /F1 9.5 Tf 56 265.4900000000001 Td (V [M1, A1]; P_int = I^2 r = 2.25 x 1.50 = 3.38 W [M1, A1]) Tj ET
+BT /F1 9.5 Tf 56 252.6900000000001 Td (Q4\(c\) P_load = E^2 R / \(R + r\)^2; differentiate dP/dR = 0 -> \(R + r\)^2 - 2R\(R + r\) = 0) Tj ET
+BT /F1 9.5 Tf 56 239.8900000000001 Td (-> R = r [M3, A1]; P_max = E^2 / \(4r\) = 81 / 6 = 13.5 W [M1, A1]) Tj ET
+0.78 0.82 0.9 RG 0.6 w
+46 38 m 549.28 38 l S
+0.42 0.47 0.58 rg
+BT /F1 7.8 Tf 46 26 Td (Learnova AI -- Learn Smarter, Achieve Further | ALEVEL-9702-P2-MS) Tj ET
+BT /F2 7.8 Tf 493.28 26 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000328 00000 n 
+0000004915 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5067
+%%EOF

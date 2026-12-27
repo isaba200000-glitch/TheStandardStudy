@@ -1,0 +1,1694 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 1882 >>
+stream
+0.06 0.08 0.18 rg 0 0 595.28 841.89 re f
+0.18 0.45 0.92 rg 0 0 18 841.89 re f
+0.18 0.45 0.92 rg 52 725 250 26 re f
+BT /F2 9 Tf 1 1 1 rg 64 734 Td (LEARNOVA AI  |  BEGINNER HANDBOOK) Tj ET
+BT /F2 11 Tf 0.65 0.78 0.98 rg 52 668 Td (SELF-PACED ROBOTICS COURSE  \(34 PAGES\)) Tj ET
+BT /F2 28 Tf 1 1 1 rg 52 620 Td (Beginner Robotics) Tj ET
+BT /F2 28 Tf 1 1 1 rg 52 584 Td (Engineering Handbook) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 530 Td (A gentle, zero-experience guide to how robots sense, think,) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 511 Td (and move -- with simple builds, safety habits, and beginner) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 492 Td (Arduino code.) Tj ET
+0.11 0.14 0.28 rg 52 240 492 165 re f
+0.18 0.45 0.92 RG 0.8 w 52 240 492 165 re S
+BT /F2 10 Tf 0.65 0.88 0.98 rg 72 378 Td (WHAT YOU WILL LEARN INSIDE) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 352 Td (- Understand Sense -> Think -> Act -- the core loop of every robot) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 331 Td (- Meet motors, batteries, wheels, chassis, sensors, and microcontrollers) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 310 Td (- Read simple wiring maps and beginner Arduino sketches without stress) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 289 Td (- Build your first obstacle-avoider and line-follower blueprint) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 268 Td (- Upgrade smoothly into Pro Robotics at Robo Kids Academy) Tj ET
+0.09 0.22 0.24 rg 52 86 492 118 re f
+0.2 0.78 0.65 RG 0.8 w 52 86 492 118 re S
+BT /F2 10 Tf 0.45 0.95 0.8 rg 72 176 Td (READY FOR ADVANCED LEARNING?) Tj ET
+BT /F2 13 Tf 1 1 1 rg 72 152 Td (Continue from Beginner to Pro at Robo Kids Academy) Tj ET
+BT /F1 9.5 Tf 0.82 0.93 0.92 rg 72 129 Td (Co-Founded & Led by Mohammed Isaba Islam  |  Live Mentorship & Labs) Tj ET
+BT /F2 9.5 Tf 0.6 0.98 0.85 rg 72 108 Td (WhatsApp / Call: +880 1711-388418   |   IG: @robo_kids_academy) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 5546 >>
+stream
+0.08 0.11 0.24 rg 0 770 595.28 72 re f
+BT /F2 14 Tf 1 1 1 rg 48 800 Td (TABLE OF CONTENTS & HOW TO USE THIS HANDBOOK) Tj ET
+BT /F1 9.5 Tf 0.75 0.82 0.96 rg 48 783 Td (Beginner Robotics Engineering Handbook  |  Zero Prior Experience Needed) Tj ET
+0.94 0.96 1 rg 48 687 499 54 re f
+0.18 0.45 0.92 RG 0.8 w 48 687 499 54 re S
+BT /F2 9.5 Tf 0.18 0.45 0.92 rg 62 719 Td (HOW TO STUDY:) Tj ET
+BT /F1 9.5 Tf 0.15 0.18 0.25 rg 62 701 Td (Read 2-3 pages per day. Complete every mini-activity and check your answers honestly.) Tj ET
+BT /F2 10 Tf 0.35 0.4 0.52 rg 48 657 Td (COURSE ROADMAP) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 639 Td (1. What Makes a Machine a Robot?) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 639 Td (p.3) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 620 Td (2. Everyday Robots Around Us) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 620 Td (p.4) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 601 Td (3. Safe Builder Habits & Workspace) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 601 Td (p.5) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 582 Td (4. Your First Beginner Parts Kit) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 582 Td (p.6) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 563 Td (5. Chassis Shapes & Balance) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 563 Td (p.7) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 544 Td (6. DC Motors & Geared Motors) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 544 Td (p.8) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 525 Td (7. Differential Drive Steering) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 525 Td (p.9) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 506 Td (8. Servo Motors for Arms & Heads) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 506 Td (p.10) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 487 Td (9. Batteries & Power Basics) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 487 Td (p.11) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 468 Td (10. Why We Need a Motor Driver) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 468 Td (p.12) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 449 Td (11. Meet the Arduino Microcontr...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 449 Td (p.13) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 430 Td (12. How Every Arduino Program W...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 430 Td (p.14) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 411 Td (13. Variables: Robot Memory Boxes) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 411 Td (p.15) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 392 Td (14. If / Else: Making Decisions) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 392 Td (p.16) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 373 Td (15. PWM: Smooth Motor Speed) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 254 373 Td (p.17) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 639 Td (16. Functions: Reusing Clean Code) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 639 Td (p.18) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 620 Td (17. Debugging With Serial Monitor) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 620 Td (p.19) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 601 Td (18. Ultrasonic Distance Sensor ...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 601 Td (p.20) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 582 Td (19. Infrared \(IR\) Line Sensors) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 582 Td (p.21) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 563 Td (20. Light Sensors \(LDR\)) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 563 Td (p.22) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 544 Td (21. Push Buttons & Bump Switches) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 544 Td (p.23) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 525 Td (22. Buzzers & Status LEDs) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 525 Td (p.24) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 506 Td (23. Sensor Noise & Averaging) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 506 Td (p.25) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 487 Td (24. Project 1 Plan: Obstacle-Av...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 487 Td (p.26) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 468 Td (25. Project 2 Plan: Line-Follow...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 468 Td (p.27) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 449 Td (26. Project 3 Plan: Smart Sorti...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 449 Td (p.28) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 430 Td (27. Troubleshooting Like a Calm...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 430 Td (p.29) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 411 Td (28. Simple Robotics Glossary \(A-Z\)) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 411 Td (p.30) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 392 Td (29. Beginner Robotics Quiz \(Par...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 392 Td (p.31) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 373 Td (30. Beginner Robotics Quiz \(Par...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 373 Td (p.32) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 354 Td (31. Your 30-Day Beginner Build ...) Tj ET
+BT /F2 8.7 Tf 0.18 0.45 0.92 rg 511 354 Td (p.33) Tj ET
+0.93 0.98 0.96 rg 48 72 499 64 re f
+0.12 0.65 0.5 RG 0.8 w 48 72 499 64 re S
+BT /F2 9.5 Tf 0.06 0.45 0.35 rg 62 114 Td (YOUR NEXT STEP AFTER COMPLETING THIS PDF) Tj ET
+BT /F1 9.2 Tf 0.12 0.25 0.22 rg 62 95 Td (Move from beginner basics to real hardware, competitions, and advanced AI at Robo Kids Academy.) Tj ET
+BT /F2 9 Tf 0.08 0.4 0.32 rg 62 81 Td (Enquire via WhatsApp: 01711-388418   |   Instagram: @robo_kids_academy) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 2 / 34) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2795 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 1: MEET ROBOTICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (What Makes a Machine a Robot?) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A robot senses its surroundings, makes a decision with a brain, and moves or acts.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- A toaster follows a timer only -- it cannot sense if bread burns.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- A robot uses the 3-step loop: SENSE -> THINK -> ACT.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Examples: robot vacuum, Mars rover, factory arm, line-follower car.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of yourself crossing a road: eyes SENSE cars, brain THINKS when safe, legs) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (ACT by walking.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (3-PART ROBOT CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (SENSE  -> Sensors \(ultrasonic eyes, light sensors\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (THINK  -> Controller \(Arduino, ESP32, Raspberry Pi\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (ACT    -> Actuators \(DC motors, servos, buzzers, LEDs\)) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (List 3 machines in your home and circle which ones have all three parts: Sense,) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Think, and Act.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Is a simple desk fan a robot?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Does it sense room temperature by itself?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No -- a plain fan has no sensor or decision-making brain.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 3 / 34) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2895 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 1: MEET ROBOTICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Everyday Robots Around Us) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Robots are already helping hospitals, farms, warehouses, and homes every day.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Service robots clean floors, deliver parcels, and mow lawns.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Industrial arms weld cars with millimeter repeatability.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Educational robots let students learn science with their hands.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A robot is like a super-patient helper that never gets bored doing the exact same) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (step 10,000 times.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (ROBOT FAMILIES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (1. Wheeled bots   \(rovers, line followers\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (2. Arm bots       \(pick-and-place grippers\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (3. Flying drones  \(quadcopters for cameras\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (4. Legged bots    \(walking research robots\)) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Pick one job you dislike \(tidying desk, watering plants\) and sketch one sensor +) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (one motor that could automate it.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Which robot family is easiest for beginners?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Look for fewer moving joints.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Wheeled robots -- they are stable, affordable, and easy to program.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 4 / 34) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2943 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 1: MEET ROBOTICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Safe Builder Habits & Workspace) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Good safety habits protect both your fingers and your electronics.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Always unplug the battery before changing wires on a robot.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Keep metal tools and loose screws away from open battery terminals.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Wear safety glasses when cutting plastic, zip ties, or soldering.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Working with live battery wires is like repairing a bicycle chain while someone) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (keeps pedaling.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (5-POINT PRE-POWER CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td ([ ] Battery unplugged during wiring?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td ([ ] Red \(+\) and Black \(-\) wires verified?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td ([ ] No bare wire tips touching?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td ([ ] Wheels lifted off table for first test?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td ([ ] Fire-safe flat wooden/mat surface?) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Tidy one small corner of your desk into a 'robot corner' with a cup for tiny) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (screws and a notebook.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Why lift wheels off the table on first test?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: What if motor code runs backwards?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (So your robot doesn't unexpectedly shoot off the desk and break.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 5 / 34) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 3012 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 1: MEET ROBOTICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Your First Beginner Parts Kit) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (You only need 6 affordable parts to build your first real robot.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Chassis \(base plate\), 2 geared DC motors, and 2 rubber wheels.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- 1 free-spinning caster wheel so the bot stays balanced.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Arduino Uno board, motor driver \(L298N\), battery pack, jumper wires.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of the parts kit like LEGO: each block has one clear job and snaps cleanly) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (together.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (STARTER SHOPPING CHECKLIST) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (1. 2WD Robot Chassis + 2 BO Geared Motors) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (2. Arduino Uno + USB Cable) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (3. L298N or TB6612 Motor Driver) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (4. HC-SR04 Ultrasonic Sensor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (5. 4xAA or 2x18650 Battery Holder + Switch) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (6. Male-to-Female & Male-to-Male Jumper Wires) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Look up each item above online and note its approximate price in your notebook \(do) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (not buy yet\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (Why does a 2-wheel robot need a caster wheel?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Think of a tricycle.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (A caster wheel adds a 3rd contact point so the chassis doesn't tip over.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 6 / 34) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 2885 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 2: BODIES, WHEELS & MOVEMENT) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Chassis Shapes & Balance) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Where you place heavy parts like batteries decides whether your robot drives) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (straight or wobbles.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Keep the heavy battery pack low and centered near the drive wheels.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Wide wheelbases turn smoothly without tipping on corners.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Cardboard, acrylic, and wood all make great beginner robot bases.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Imagine carrying a heavy backpack high on one shoulder versus low and centered --) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (balance feels totally different.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (CENTER OF GRAVITY RULE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Low + Centered battery  -> Stable turns) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (High + Front battery    -> Tips forward when stopping) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Rear-heavy battery      -> Wheels slip when accelerating) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Place a ruler on one finger to find its balance point. Tape a coin near one end) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (and watch the balance point shift!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Where should the heaviest battery pack sit?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: High or low?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Low and near the center between the wheels for stability.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 7 / 34) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 2877 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 2: BODIES, WHEELS & MOVEMENT) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (DC Motors & Geared Motors) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Tiny fast motors spin quickly with weak force; gears trade speed for pulling) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (strength.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Plain toy motors spin at 10,000 RPM but stall easily with fingers.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Geared BO motors slow speed down to ~200 RPM with much higher torque.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Reversing the + and - battery wires reverses spin direction.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Low gear on a bicycle makes pedaling up a steep hill effortless -- that is exactly) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (what a gearbox gives a robot.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (SPEED VS TORQUE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (High Speed + Low Torque   = Fast fan blade) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Low Speed  + High Torque  = Strong climbing robot wheel) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Tip: Always match left & right motor RPM ratings!) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Test a spare battery + plain motor \(briefly\): gently touch the shaft to feel) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (torque vs a geared motor.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (How do you reverse a DC motor's direction?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Swap two wires.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Swap the positive \(+\) and negative \(-\) wires connected to the motor.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 8 / 34) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 2931 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 2: BODIES, WHEELS & MOVEMENT) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Differential Drive Steering) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Two wheels spinning at different speeds can drive forward, reverse, curve, or spin) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (in place!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Both forward = straight ahead.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Left forward, Right backward = spins clockwise on the spot.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Left slow, Right fast = gentle curve to the left.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Imagine pushing a shopping cart -- push only the right side and the cart turns) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (left.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (STEERING TRUTH TABLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Action        | Left Motor | Right Motor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Forward       | FORWARD    | FORWARD) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Reverse       | BACKWARD   | BACKWARD) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Spin Right    | FORWARD    | BACKWARD) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (Turn Left     | STOP       | FORWARD) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Put two coins on a desk representing wheels and act out all 5 rows of the steering) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (truth table.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (How do you spin a 2WD robot in place?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Opposite directions.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Run the left wheel forward and right wheel backward at equal speed.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 9 / 34) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 3080 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 2: BODIES, WHEELS & MOVEMENT) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Servo Motors for Arms & Heads) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Unlike DC motors that spin forever, a servo moves to an exact angle like 0 deg to 180 deg.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Great for robot grippers, radar-style sensor necks, and sorting gates.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Uses 3 wires: Power \(red\), Ground \(brown/black\), Signal \(orange/yellow\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Standard SG90 micro servo runs safely on 5 V for light loads.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A servo is like a clock hand that listens to your command: 'Point straight to 90) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (degrees and hold there!') Tj ET
+0.08 0.1 0.18 rg 48 408 499 124.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (ARDUINO SERVO SNIPPET) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (#include <Servo.h>) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Servo neck;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (void setup\(\) { neck.attach\(9\); }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (void loop\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (  neck.write\(90\); delay\(1000\); // look center) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (  neck.write\(30\); delay\(1000\); // look right) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 422.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 340 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 340 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 382 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (Draw a half-circle protractor labeled 0 deg, 90 deg, 180 deg and mark where a robot head) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 352.5 Td (should look left vs right.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 318 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 303 Td (Which motor holds an exact 90-degree angle?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 287 Td (Hint: DC or Servo?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (A servo motor -- it has an internal angle sensor and gearbox.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 10 / 34) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 2802 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 2: BODIES, WHEELS & MOVEMENT) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Batteries & Power Basics) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Motors love current, while tiny robot brains hate messy voltage drops.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- AA alkaline packs \(4xAA = 6 V\) are safe and easy for first builds.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Rechargeable NiMH or Li-Ion packs last much longer for testing.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Never mix old and new batteries inside the same holder.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Voltage is like water pressure in a hose; current \(amps\) is how much water flows) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (each second.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (SIMPLE POWER MAP) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Battery Pack \(+6V to +9V\) ---> Motor Driver Power IN) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Battery Ground \(-\)        ---> Common GND \(ALL boards!\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (USB or 5V Regulated       ---> Arduino Brain Power) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Check 3 devices at home \(remote, toy, phone charger\) and write down their voltage) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (\(V\) numbers.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Why must all GND \(negative\) wires connect together?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Reference point.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (So the brain and motor driver share the exact same 0 V reference.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 11 / 34) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 2990 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 2: BODIES, WHEELS & MOVEMENT) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Why We Need a Motor Driver) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (An Arduino pin gives only tiny current -- plugging a motor straight in can damage the) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (board!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- A motor driver \(like L298N or TB6612FNG\) acts as a power switch.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Arduino sends tiny 'command signals'; the driver sends strong battery power.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- It also lets code flip motor direction cleanly without rewiring.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (You lightly tap the accelerator pedal \(Arduino signal\); the car engine \(motor) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (driver + battery\) pushes the wheels.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (L298N PIN ROLES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (IN1, IN2  -> Direction for Left Motor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (IN3, IN4  -> Direction for Right Motor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (ENA, ENB  -> Speed control \(PWM 0 to 255\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (OUT1-OUT4 -> Connected to the two DC motors) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Draw 4 boxes: Arduino, Motor Driver, Battery, and Left/Right Motors. Draw arrows) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (showing power vs signals.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Should you plug a DC motor directly into an Arduino pin?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Remember current limits.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No! Always connect DC motors through a motor driver board.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 12 / 34) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Length 2904 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Meet the Arduino Microcontroller) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A microcontroller is a tiny computer that runs one program over and over reliably.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Digital pins read ON/OFF \(buttons, sensors\) or turn LEDs ON/OFF.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Analog pins \(A0-A5\) measure smooth values like light levels.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- GND pins are 0 V return paths; 5V pins supply small sensors.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (If a laptop is a Swiss Army knife, an Arduino is a laser-focused chef who cooks) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (one recipe perfectly forever.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (MAIN ARDUINO ZONES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (USB Port       -> Upload code from computer) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Digital 0-13   -> Buttons, LEDs, ultrasonic, drivers) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Analog A0-A5   -> Light, soil, temperature sensors) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Power 5V / GND -> Clean low-power supply) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Print or sketch an Arduino Uno outline and label USB, GND, 5V, Digital 13, and) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Analog A0.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Which pin type reads smooth light brightness?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Digital or Analog?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Analog pins \(A0-A5\) measure changing voltages smoothly.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 13 / 34) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 28 0 R >>
+endobj
+30 0 obj
+<< /Length 3180 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (How Every Arduino Program Works) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Every Arduino sketch has just two main boxes: setup\(\) and loop\(\).) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- setup\(\) runs ONCE right after power turns on \(set pin modes\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- loop\(\) repeats forever hundreds or thousands of times per second.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Comments starting with // are human notes ignored by the chip.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (setup\(\) is tying your shoelaces once before a race; loop\(\) is taking step after) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (step until you finish.) Tj ET
+0.08 0.1 0.18 rg 48 381 499 151.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (MINIMAL SKETCH TEMPLATE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (void setup\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (  pinMode\(13, OUTPUT\); // run once) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (}) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (void loop\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (  digitalWrite\(13, HIGH\); // turn LED ON) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (  delay\(500\);             // wait 0.5 sec) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 422.5 Td (  digitalWrite\(13, LOW\);  // turn LED OFF) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 409.5 Td (  delay\(500\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 396.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 313 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 313 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 355 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 339 Td (Trace the sketch above on paper: if delay\(500\) changes to delay\(100\), does the LED) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 325.5 Td (blink faster or slower?) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 291 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 276 Td (How many times does setup\(\) run on power-up?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 260 Td (Hint: Once or forever?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Exactly once each time the board powers on or resets.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 14 / 34) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 30 0 R >>
+endobj
+32 0 obj
+<< /Length 2825 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Variables: Robot Memory Boxes) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Variables let a robot remember numbers like distance, speed, or score.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- int holds whole numbers \(e.g. int speed = 150;\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- bool holds true/false \(e.g. bool obstacleAhead = true;\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Give variables clear names so your code reads like English.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of a variable like a labeled jar: the label stays 'distance', and the number) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (inside updates constantly.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (VARIABLE EXAMPLES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int motorSpeed = 180;     // 0 to 255) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (int distanceCm = 24;      // sensor reading) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (bool seeWall = false;     // true or false) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (motorSpeed = motorSpeed - 30; // slow down!) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Write 3 variable names you would create for a plant-watering robot \(example:) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (soilMoisture\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Which type stores true or false?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: int or bool?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (bool \(boolean\) stores only true or false values.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 15 / 34) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 32 0 R >>
+endobj
+34 0 obj
+<< /Length 2849 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (If / Else: Making Decisions) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (if/else statements turn raw sensor numbers into smart robot choices.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Use < \(less than\), > \(greater than\), == \(equals\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Put the most urgent safety rule FIRST \(like stopping before a wall\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Indent lines inside { } so mistakes jump right out.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (If it is raining, grab an umbrella; else wear sunglasses -- you use if/else logic) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (every morning!) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (OBSTACLE DECISION) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (if \(distanceCm < 15\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (  stopMotors\(\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (  turnRight\(\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (} else {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (  driveForward\(\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Write an if/else rule in plain English for a night-light robot using a light) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (sensor.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (What symbol checks if two numbers are equal in C++?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: One = or two ==?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Two equals signs \(==\). One = assigns a value.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 16 / 34) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 34 0 R >>
+endobj
+36 0 obj
+<< /Length 2652 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (PWM: Smooth Motor Speed) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (PWM switches a pin ON and OFF super fast to control average speed or LED brightness.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- analogWrite\(pin, 0\) = completely stopped \(0%\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- analogWrite\(pin, 128\) = about half speed \(50%\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- analogWrite\(pin, 255\) = full speed \(100%\).) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Flipping a light switch very fast lets your room look half-bright -- that is Pulse) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (Width Modulation \(PWM\).) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (SPEED CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (analogWrite\(ENA, 255\); // fast straightaway) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (analogWrite\(ENA, 160\); // gentle corner speed) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (analogWrite\(ENA, 0\);   // stopped completely) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (What percent speed is analogWrite\(pin, 64\)? Calculate 64 / 255 x 100%.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (What value gives full motor speed with analogWrite?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: 0 to 255.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (255 gives 100% duty cycle \(full speed\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 17 / 34) Tj ET
+endstream
+endobj
+37 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 36 0 R >>
+endobj
+38 0 obj
+<< /Length 2985 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Functions: Reusing Clean Code) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Functions bundle messy repeated steps into neat one-word commands.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Instead of typing 4 lines every turn, write one driveForward\(\) function.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Makes big robot programs short, readable, and easy to fix.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- You can test one function at a time before combining them.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Calling a function is like pressing the 'Popcorn' button on a microwave instead of) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (programming power and time manually.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (CLEAN ROBOT COMMANDS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (void stopRobot\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (  digitalWrite\(IN1, LOW\); digitalWrite\(IN2, LOW\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (  digitalWrite\(IN3, LOW\); digitalWrite\(IN4, LOW\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (}) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (// Later inside loop\(\):) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (stopRobot\(\);) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Design 4 function names you'd want in a pet-feeder robot \(e.g. openGate\(\),) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (playChime\(\)\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (Why do programmers group code into functions?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Think readability.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (To reuse actions cleanly, avoid typos, and debug faster.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 18 / 34) Tj ET
+endstream
+endobj
+39 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 38 0 R >>
+endobj
+40 0 obj
+<< /Length 2828 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 3: ROBOT BRAINS & BEGINNER CODE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Debugging With Serial Monitor) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (The Serial Monitor lets your robot print messages straight to your laptop screen.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Call Serial.begin\(9600\); inside setup\(\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Print sensor values using Serial.println\(distanceCm\);) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- 90% of 'broken' robots just have a flipped wire or unexpected sensor number.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Serial Monitor is a walkie-talkie letting you ask the robot: 'What number are your) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (eyes seeing right now?') Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (SERIAL DEBUG EXAMPLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Serial.begin\(9600\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (// inside loop\(\):) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Serial.print\("Distance: "\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Serial.print\(distanceCm\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (Serial.println\(" cm"\);) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (If your bot turns right even with no wall, what single value would you print) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (first?) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Which line opens the Serial connection?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Inside setup\(\).) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Serial.begin\(9600\); inside setup\(\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 19 / 34) Tj ET
+endstream
+endobj
+41 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 40 0 R >>
+endobj
+42 0 obj
+<< /Length 2787 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 4: SENSORS: ROBOT SENSES) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Ultrasonic Distance Sensor \(HC-SR04\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Like bats and dolphins, ultrasonic sensors bounce silent sound waves to measure) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (distance.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- TRIG pin sends a short sound ping; ECHO pin listens for the echo.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Time between ping and echo gives distance in centimeters.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Works great from ~2 cm to 300 cm on hard flat walls.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Shouting across a canyon and counting seconds until the echo returns tells you how) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (far away the cliff is.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (DISTANCE FORMULA) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (distanceCm = \(echoDuration * 0.0343\) / 2;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (// Why divide by 2?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (// Sound goes TO the wall AND BACK!) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (If sound takes 0.002 seconds round-trip \(speed = 34,300 cm/s\), calculate how far) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (the wall is.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Why do we divide the echo travel time by 2?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Round trip!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Because the sound travels to the obstacle and back again.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 20 / 34) Tj ET
+endstream
+endobj
+43 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 42 0 R >>
+endobj
+44 0 obj
+<< /Length 3003 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 4: SENSORS: ROBOT SENSES) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Infrared \(IR\) Line Sensors) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (IR sensors shine invisible light down and measure how much bounces back from the) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (floor.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- White surfaces reflect lots of IR light back to the receiver.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Black tape absorbs IR light, sending a different reading.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Two IR sensors placed slightly apart let a robot track a track effortlessly.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like walking along a white hallway with a flashlight: dark puddles look noticeably) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (dimmer than bright tiles.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (2-SENSOR LINE LOGIC) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Left   | Right  | Robot Action) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (WHITE  | WHITE  | Drive Forward) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (BLACK  | WHITE  | Turn Left slightly) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (WHITE  | BLACK  | Turn Right slightly) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (BLACK  | BLACK  | Stop \(T-junction/finish\)) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Draw a black curved track on paper and trace what the robot should do if only the) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (right sensor sees black.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Which absorbs more IR light: black tape or white paper?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Black.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Black tape absorbs more IR light; white paper reflects more.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 21 / 34) Tj ET
+endstream
+endobj
+45 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 44 0 R >>
+endobj
+46 0 obj
+<< /Length 2853 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 4: SENSORS: ROBOT SENSES) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Light Sensors \(LDR\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A Light Dependent Resistor changes resistance depending on how bright the room is.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Dark room = high resistance; bright sunlight = low resistance.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Used in automatic street lamps and sunlight-seeking robots.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always pair with a fixed resistor \(10 k ohm\) to read cleanly on A0.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of an LDR as sunglasses that open wide in darkness and squint shut in bright) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (sun.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (AUTO NIGHT LAMP LOGIC) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int lightLevel = analogRead\(A0\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (if \(lightLevel < 300\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (  digitalWrite\(LED_PIN, HIGH\); // room is dark) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (} else {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (  digitalWrite\(LED_PIN, LOW\);  // room is bright) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Name two useful gadgets you could build with one LDR and one small LED.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (Which Arduino pin reads an LDR voltage divider?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Analog pin.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (An analog input pin such as A0.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 22 / 34) Tj ET
+endstream
+endobj
+47 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 46 0 R >>
+endobj
+48 0 obj
+<< /Length 2771 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 4: SENSORS: ROBOT SENSES) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Push Buttons & Bump Switches) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Physical bump switches let a robot know instantly if it gently tapped an object.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Great backup sensor if an ultrasonic wave misses a thin table leg.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Use INPUT_PULLUP so you don't even need an extra resistor.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- LOW means pressed; HIGH means released with INPUT_PULLUP.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like a cat's whiskers alerting it the exact instant it brushes beside a chair leg.) Tj ET
+0.08 0.1 0.18 rg 48 437 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CLEAN BUTTON SETUP) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (pinMode\(2, INPUT_PULLUP\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (if \(digitalRead\(2\) == LOW\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (  stopMotors\(\); // bumper hit!) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (  driveBackward\(400\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 369 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 369 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 411 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 395 Td (Sketch where two tiny bump switches should sit on the front corners of a cleaning) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 381.5 Td (robot.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 347 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 332 Td (With INPUT_PULLUP, does pressing a button read HIGH or LOW?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 316 Td (Hint: Inverted!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (LOW -- pressing connects the pin directly to GND.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 23 / 34) Tj ET
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 48 0 R >>
+endobj
+50 0 obj
+<< /Length 2722 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 4: SENSORS: ROBOT SENSES) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Buzzers & Status LEDs) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Lights and beeps turn your robot into a friendly communicator you can read) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (instantly.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Green LED = Ready / Driving; Red LED = Obstacle stopped!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Piezo buzzer plays short beep codes to confirm startup or low battery.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always use a 220 ohm resistor in series with every LED.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Traffic lights keep drivers safe without words -- tiny LEDs tell you exactly what) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (mode your robot is in.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (SIMPLE BEEP PATTERN) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (tone\(8, 880, 150\);  // crisp 880 Hz beep) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (delay\(200\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (tone\(8, 1200, 150\); // happy rising chirp) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Create a 3-LED status code legend for your dream robot \(Power, Searching, Alert\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (What component always protects an LED from burning out?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Limits current.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (A series resistor \(commonly 220 ohm or 330 ohm\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 24 / 34) Tj ET
+endstream
+endobj
+51 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 50 0 R >>
+endobj
+52 0 obj
+<< /Length 2777 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 4: SENSORS: ROBOT SENSES) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Sensor Noise & Averaging) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Real sensors wobble slightly -- taking 3 quick readings smooths out bumpy mistakes.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- If ultrasonic reads 45, 44, 210, 45 -- the 210 is a stray glitch.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Average 3-5 readings before making a steering decision.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Keep sensor wires short and tidy away from noisy motor leads.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Checking the weather twice before leaving home saves you from one weird gust of) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (wind.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (3-SAMPLE AVERAGE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int r1 = readDistance\(\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (int r2 = readDistance\(\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (int r3 = readDistance\(\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (int avg = \(r1 + r2 + r3\) / 3;) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Compute the average of readings 22 cm, 24 cm, and 20 cm. Why is it steadier than) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (one sample?) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Why should we average 3 sensor readings?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Noise filtering.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (To smooth out random spikes or noisy single measurements.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 25 / 34) Tj ET
+endstream
+endobj
+53 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 52 0 R >>
+endobj
+54 0 obj
+<< /Length 2943 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Project 1 Plan: Obstacle-Avoiding Car) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Put your motors, L298N driver, and ultrasonic sensor together into one classic) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (build!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Mount HC-SR04 facing straight forward at bumper height.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Set safe stopping threshold at 20 cm so momentum doesn't hit walls.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- On obstacle: stop -> beep -> back up 0.4 s -> turn right -> continue.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (It works just like a tiny robot explorer mapping your bedroom floor without) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (bumping furniture.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (BUILD CHECKLIST) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td ([ ] Chassis + motors + caster assembled) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td ([ ] L298N wired to OUT1-OUT4 & battery) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td ([ ] HC-SR04 wired to 5V, GND, TRIG, ECHO) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td ([ ] Upload distance test first before driving!) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Write a short flowchart with 4 boxes showing what your car does from start to) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (obstacle recovery.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (What should you test FIRST before letting the car drive?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Sensor alone.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Test ultrasonic readings on Serial Monitor with wheels lifted.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 26 / 34) Tj ET
+endstream
+endobj
+55 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 54 0 R >>
+endobj
+56 0 obj
+<< /Length 2769 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Project 2 Plan: Line-Following Robot) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Use two IR sensors straddling black electrical tape on a bright poster board.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Tape width: 1.5 to 2 cm smooth matte black electrical tape.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Keep corners gentle at first \(large curve radius\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Start slow \(PWM ~130\) so sensors have plenty of time to react.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like gently correcting a bicycle handlebar the moment your front tire drifts near) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (the painted edge.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (TUNE SLOWLY TIP) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (1. Slow straight speed: PWM 130) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (2. Adjust IR sensor potentiometer until LED flips cleanly) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (3. Raise speed gradually once it finishes 3 full laps) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Draw a simple oval track with one gentle S-curve where you'd test your line) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (follower.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Why use PWM ~130 instead of 255 on first test?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Control.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Slower speed lets sensors react in time without overshooting curves.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 27 / 34) Tj ET
+endstream
+endobj
+57 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 56 0 R >>
+endobj
+58 0 obj
+<< /Length 2801 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Project 3 Plan: Smart Sorting Gate) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Combine an IR sensor and a servo arm to sort dark vs light blocks on a chute.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- No wheels needed -- great desktop robotics build!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- IR detects block arrival; servo tilts left or right to guide it.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Add a simple counter variable to tally items sorted in Serial Monitor.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (This is the tiny beginner cousin of real parcel-sorting conveyor systems in modern) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (warehouses.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (MINI LOGIC) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (if \(sensorSeesBlock\(\)\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (  if \(isLightColor\(\)\) gate.write\(45\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (  else                gate.write\(135\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (  delay\(800\); gate.write\(90\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Sketch a cardboard ramp tilted gently toward a servo arm flipper.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Which actuator fits a tilting sorting gate best?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Exact angles.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (A servo motor \(moves smoothly to 45 deg, 90 deg, and 135 deg\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 28 / 34) Tj ET
+endstream
+endobj
+59 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 58 0 R >>
+endobj
+60 0 obj
+<< /Length 2970 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Troubleshooting Like a Calm Engineer) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (When a robot acts weird, check ONE thing at a time instead of guessing wildly.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Rule 1: Check battery voltage first \(weak batteries cause random resets\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Rule 2: Check common GND wire connecting driver and Arduino.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Rule 3: Swap test left/right motor wires if one wheel runs backwards.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A doctor checks pulse and temperature before guessing -- engineers follow a calm) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (checklist too.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (FAST FIX TABLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Symptom            | Most Likely Cause) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Nothing turns on   | Dead battery / loose switch) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (One wheel backward | Swap that motor's 2 wires) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Random resets      | Weak battery or missing cap) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (0 cm on HC-SR04    | TRIG/ECHO wires swapped) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Add one tricky bug you've encountered before \(or imagine\) and write its 1-line) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (fix.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (What is the #1 check when an Arduino keeps resetting?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Power.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Check battery charge / voltage drop when motors turn on.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 29 / 34) Tj ET
+endstream
+endobj
+61 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 60 0 R >>
+endobj
+62 0 obj
+<< /Length 2924 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Simple Robotics Glossary \(A-Z\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Plain-English definitions of the 10 words every young builder should know.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Actuator: part that creates motion \(motor, servo\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Firmware: the program uploaded onto the microcontroller.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- PWM: rapid switching signal used to vary speed or brightness.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Bookmark this page whenever a robotics blog uses fancy terms -- you already know) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (the core ideas!) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (KEY TERMS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Chassis   -> Physical frame holding parts) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (GND       -> 0 V common return wire) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (IRQ/Pin   -> Electrical connection leg on a board) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Sensor    -> Measures light, sound, touch, distance) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (Torque    -> Turning/twisting pushing strength) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Quiz yourself by covering the right column above and explaining each word in your) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (own voice.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (What is 'torque' in plain English?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Twisting strength.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Turning force -- helps wheels climb ramps without stalling.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 30 / 34) Tj ET
+endstream
+endobj
+63 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 62 0 R >>
+endobj
+64 0 obj
+<< /Length 2699 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Beginner Robotics Quiz \(Part 1\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Test what you've learned so far -- no stress, check hints right below!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 1. What is the 3-step loop of every robot?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- 2. Which motor holds an exact 0 deg-180 deg angle?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- 3. Why do we connect DC motors through an L298N driver?) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Testing yourself lightly builds way stronger memory than just re-reading pages!) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (MULTIPLE CHOICE CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (4. PWM value for ~50% speed:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (   A\) 0   B\) 64   C\) 128   D\) 255) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (5. HC-SR04 measures distance using:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (   A\) Magnets  B\) Sound waves  C\) Cameras  D\) Smoke) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Circle or write down your 5 answers before reading the answer key at the bottom.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Ready to verify all 5?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Count how many you nailed!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (1: Sense-Think-Act | 2: Servo | 3: Safe power | 4: C \(128\) | 5: B \(Sound waves\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 31 / 34) Tj ET
+endstream
+endobj
+65 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 64 0 R >>
+endobj
+66 0 obj
+<< /Length 2761 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Beginner Robotics Quiz \(Part 2\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Five more quick checks before you celebrate finishing your beginner handbook.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 6. True or False: Black tape reflects MORE IR light than white paper.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- 7. Where should the heaviest battery sit on a wheeled bot?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- 8. Which function runs only ONCE at power-up?) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Even engineers double-check fundamentals before building complex autonomous bots!) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CODE CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (9. Which line prints to laptop screen?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (   A\) Serial.println\(x\);   B\) pinMode\(x\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (10. Common GND connects:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (   A\) Only motors   B\) ALL power & logic boards) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Score yourself out of 10 across Parts 1 & 2! Anything under 8? Re-read that short) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 395 Td (lesson.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Check Part 2 answers!) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: See bottom box.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (6: False | 7: Low & centered | 8: setup\(\) | 9: A | 10: B \(all boards\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 32 / 34) Tj ET
+endstream
+endobj
+67 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 66 0 R >>
+endobj
+68 0 obj
+<< /Length 2738 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.18 0.45 0.92 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 48 815 Td (MODULE 5: BEGINNER BUILDS & NEXT STEPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Your 30-Day Beginner Build Roadmap) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.18 0.45 0.92 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A realistic, fun schedule spending just 30-40 minutes a day.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Week 1: Learn parts, safety rules, and blink your first LED.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Week 2: Wire motors + L298N driver and test steering table.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Week 3: Add HC-SR04 + IR sensors and verify Serial Monitor numbers.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Small steady steps beat one giant stressful weekend every single time.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (WEEK 4 MILESTONE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (Day 22-25: Assemble Obstacle-Avoiding Car) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Day 26-28: Test Line Follower on tape oval) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (Day 29-30: Film a 30-sec demo for friends/family!) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (Next step: Join Robo Kids Academy for Pro builds!) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Write today's date + your personal 30-day goal right inside your notebook.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (What matters more: building fast or testing step by step?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Steady wins!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.18 0.45 0.92 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Testing one small part at a time makes building faster and calmer.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 33 / 34) Tj ET
+endstream
+endobj
+69 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 68 0 R >>
+endobj
+70 0 obj
+<< /Length 2268 >>
+stream
+0.06 0.08 0.18 rg 0 0 595.28 841.89 re f
+0.15 0.82 0.65 rg 0 0 595.28 12 re f
+0.18 0.45 0.92 rg 52 732 235 24 re f
+BT /F2 9 Tf 1 1 1 rg 64 740 Td (CONGRATULATIONS  |  GRADUATION) Tj ET
+BT /F2 24 Tf 1 1 1 rg 52 682 Td (You Finished the Beginner Handbook!) Tj ET
+BT /F1 12.5 Tf 0.65 0.95 0.85 rg 52 650 Td (Next Level: Intermediate & Pro Mastery at Robo Kids Academy) Tj ET
+0.1 0.14 0.26 rg 52 440 492 180 re f
+0.2 0.78 0.65 RG 0.8 w 52 440 492 180 re S
+BT /F2 10 Tf 0.45 0.95 0.8 rg 72 594 Td (WHAT YOU UNLOCK IN ADVANCED ROBO KIDS ACADEMY TRACKS) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 566 Td (- Robotics: Autonomous PID bots, IMU fusion, ROS & competitions) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 540 Td (- Electronics: MOSFET drivers, KiCad 2-layer PCB design & ESP32 IoT) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 514 Td (- Machine Learning: Real datasets, scikit-learn, CNN image classifiers) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 488 Td (- AI & Innovation: Edge vision, prototypes & BYSIS medalist pitching) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 460 Td (- Direct mentorship led by Co-Founder & CEO Mohammed Isaba Islam) Tj ET
+0.11 0.13 0.25 rg 52 230 492 175 re f
+0.18 0.45 0.92 RG 0.8 w 52 230 492 175 re S
+BT /F2 11 Tf 0.75 0.85 1 rg 72 376 Td (HOW TO JOIN ADVANCED LEARNING) Tj ET
+BT /F2 10.5 Tf 1 1 1 rg 72 344 Td (1. Message us on WhatsApp:  +880 1711-388418 \(01711-388418\)) Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 318 Td (2. Mention: "I completed Beginner Robotics Beginner PDF") Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 292 Td (3. Instagram:  @robo_kids_academy) Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 266 Td (4. Learn more inside Learnova AI -> Technology Courses) Tj ET
+BT /F2 10 Tf 0.65 0.78 0.98 rg 52 152 Td (CERTIFICATE OF COMPLETION \(SELF-PACED CHECKLIST\)) Tj ET
+BT /F1 10.5 Tf 0.85 0.88 0.95 rg 52 124 Td (Student Name: ____________________________________   Date: ______________) Tj ET
+BT /F1 9 Tf 0.65 0.72 0.86 rg 52 92 Td (Completed all 34 pages of Beginner Robotics  |  Learnova AI x Robo Kids Academy) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Robotics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 34 / 34) Tj ET
+endstream
+endobj
+71 0 obj
+<< /Type /Page /Parent 72 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 70 0 R >>
+endobj
+72 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R ] /Count 34 >>
+endobj
+73 0 obj
+<< /Title (Beginner Robotics Engineering Handbook) /Author (Learnova AI & Robo Kids Academy) /Subject (Beginner Self-Paced Technology Course) >>
+endobj
+74 0 obj
+<< /Type /Catalog /Pages 72 0 R >>
+endobj
+xref
+0 75
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000002156 00000 n 
+0000002309 00000 n 
+0000007907 00000 n 
+0000008060 00000 n 
+0000010907 00000 n 
+0000011060 00000 n 
+0000014008 00000 n 
+0000014163 00000 n 
+0000017159 00000 n 
+0000017314 00000 n 
+0000020379 00000 n 
+0000020534 00000 n 
+0000023472 00000 n 
+0000023627 00000 n 
+0000026557 00000 n 
+0000026712 00000 n 
+0000029696 00000 n 
+0000029851 00000 n 
+0000032984 00000 n 
+0000033139 00000 n 
+0000035994 00000 n 
+0000036149 00000 n 
+0000039192 00000 n 
+0000039347 00000 n 
+0000042304 00000 n 
+0000042459 00000 n 
+0000045692 00000 n 
+0000045847 00000 n 
+0000048725 00000 n 
+0000048880 00000 n 
+0000051782 00000 n 
+0000051937 00000 n 
+0000054642 00000 n 
+0000054797 00000 n 
+0000057835 00000 n 
+0000057990 00000 n 
+0000060871 00000 n 
+0000061026 00000 n 
+0000063866 00000 n 
+0000064021 00000 n 
+0000067077 00000 n 
+0000067232 00000 n 
+0000070138 00000 n 
+0000070293 00000 n 
+0000073117 00000 n 
+0000073272 00000 n 
+0000076047 00000 n 
+0000076202 00000 n 
+0000079032 00000 n 
+0000079187 00000 n 
+0000082183 00000 n 
+0000082338 00000 n 
+0000085160 00000 n 
+0000085315 00000 n 
+0000088169 00000 n 
+0000088324 00000 n 
+0000091347 00000 n 
+0000091502 00000 n 
+0000094479 00000 n 
+0000094634 00000 n 
+0000097386 00000 n 
+0000097541 00000 n 
+0000100355 00000 n 
+0000100510 00000 n 
+0000103301 00000 n 
+0000103456 00000 n 
+0000105777 00000 n 
+0000105932 00000 n 
+0000106222 00000 n 
+0000106383 00000 n 
+trailer
+<< /Size 75 /Root 74 0 R /Info 73 0 R >>
+startxref
+106434
+%%EOF

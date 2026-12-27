@@ -1,0 +1,1777 @@
+# LEARNOVA AI — COMPLETE MASTER PRODUCT, DESIGN AND DEVELOPMENT PROMPT
+## Full Website, Student Application, AI Learning Platform, Examination Preparation, Classroom, IELTS, SAT, Premium and Administration
+
+You are acting as a senior product architect, full-stack engineer, AI engineer, database architect, UI/UX designer, security engineer and QA engineer.
+
+Your task is to audit, improve and develop my existing project into a professional, international AI-powered education platform called **Learnova AI**.
+
+This is an existing project. Do not blindly rebuild it.
+
+First inspect the complete repository, understand its current architecture and identify which features already work. Preserve working functionality, existing user accounts, authentication, database records, subscriptions, payment integrations, admin access and deployment configuration.
+
+The final result must be a genuinely functional website and student application, not a visual prototype.
+
+---
+
+# PART 1 — PRODUCT VISION
+
+Learnova AI is an international education and examination preparation platform combining:
+
+- AI-powered learning.
+- Syllabus-based revision.
+- Official examination resource discovery.
+- AI-powered examination preparation.
+- Teacher-led IELTS and SAT courses.
+- AI speaking and language practice.
+- Study materials and learning tools.
+- Collaborative digital classrooms.
+- Focus Studio.
+- Study Planner.
+- Performance analytics.
+- XP, achievements and leaderboards.
+- Technology beginner courses.
+- Free and Premium learning experiences.
+
+The platform should provide an integrated student learning experience:
+
+LEARN → UNDERSTAND → REVISE → PRACTISE → TEST → ANALYSE → IMPROVE.
+
+The product must feel modern, intelligent, engaging, reliable and internationally competitive.
+
+## Core product principles
+
+1. Accuracy before quantity.
+2. Genuine resources, teachers and information only.
+3. No fabricated examination papers, mark schemes, teachers, qualifications, prices, statistics or research.
+4. AI-generated content must be clearly distinguished from official material.
+5. Every major feature must have a functional implementation.
+6. Student data must be securely stored and protected.
+7. Free students must receive meaningful educational value.
+8. Premium must provide additional useful capabilities.
+9. Mobile, tablet and desktop experiences must work properly.
+10. The application must be maintainable and scalable.
+
+---
+
+# PART 2 — EXISTING PROJECT AUDIT
+
+Before changing anything, inspect:
+
+- GitHub repository and folder structure.
+- Package manager and monorepo configuration.
+- Frontend architecture.
+- Backend architecture.
+- Database schema and migrations.
+- Authentication and user roles.
+- Existing student dashboard.
+- Existing admin panel.
+- Existing AI integrations.
+- Existing API endpoints.
+- Existing file upload and document processing.
+- Existing payment integration.
+- Existing Whop configuration.
+- Existing premium entitlements.
+- Existing teacher or course systems.
+- Existing deployment configuration.
+- Existing environment variables and security practices.
+
+Identify:
+- Completed functionality.
+- Partially completed functionality.
+- Broken functionality.
+- Duplicate functionality.
+- Missing functionality.
+- Security vulnerabilities.
+- Technical debt.
+- Opportunities to reuse existing components.
+
+Create an implementation plan before making structural changes.
+
+Do not delete existing data or working functionality.
+
+Create appropriate backups and migrations. Maintain a rollback strategy.
+
+Never expose environment variables, API keys, payment credentials, authentication secrets or database credentials in frontend code or public repositories.
+
+---
+
+# PART 3 — BRANDING AND PRODUCT STRUCTURE
+
+The official product name is:
+
+**Learnova AI**
+
+Use Learnova AI consistently across:
+- Website.
+- Student application.
+- Navigation.
+- Dashboard.
+- Login and registration.
+- Emails and notifications.
+- Premium pages.
+- Branding and metadata.
+
+Remove the generic Exam Hub concept entirely.
+
+The four primary examination programmes must be:
+
+1. IGCSE.
+2. A-Level.
+3. SSC.
+4. HSC.
+
+IELTS and SAT must be separate teacher-led course programmes with integrated AI learning tools.
+
+Technology Courses must be a separate learning category.
+
+---
+
+# PART 4 — WEBSITE AND STUDENT APPLICATION
+
+Build a consistent experience across the website and application.
+
+## Public website
+
+Create professional public-facing pages:
+
+- Home.
+- About Learnova AI.
+- IGCSE.
+- A-Level.
+- SSC.
+- HSC.
+- IELTS Courses.
+- SAT Courses.
+- Technology Courses.
+- Study Material overview.
+- Premium.
+- Contact and support.
+- Login.
+- Registration.
+- Privacy Policy.
+- Terms and Conditions.
+
+The public website must clearly communicate:
+- What Learnova AI offers.
+- Which examinations it supports.
+- How its AI tools work.
+- Free versus Premium access.
+- Available teacher-led courses.
+- Available study resources.
+
+## Authenticated student experience
+
+Every student account must use the same student application architecture.
+
+The website and application must share:
+- Navigation.
+- Account information.
+- Enrolled programmes.
+- Study materials.
+- Progress.
+- Notes.
+- Flashcards.
+- Assessments.
+- Classroom membership.
+- XP.
+- Study Planner.
+- Premium entitlements.
+
+Make the application responsive and prepare the architecture for future native mobile applications.
+
+Do not create a separate teacher dashboard.
+
+---
+
+# PART 5 — MAIN NAVIGATION
+
+Use the following authenticated student navigation:
+
+1. Home.
+2. IGCSE.
+3. A-Level.
+4. SSC.
+5. HSC.
+6. Study Material.
+7. Classroom.
+8. Focus Studio.
+9. Study Planner.
+10. Performance.
+11. IELTS Courses.
+12. SAT Courses.
+13. Technology Courses.
+14. Premium.
+
+On mobile, use a clean responsive navigation system.
+
+Avoid overcrowded navigation and duplicate features.
+
+---
+
+# PART 6 — IGCSE LEARNING SYSTEM
+
+Build a comprehensive IGCSE learning environment.
+
+Support Cambridge International and Pearson Edexcel where relevant.
+
+Students must be able to select:
+- Examination board.
+- Qualification.
+- Subject.
+- Specification or syllabus code.
+- Academic syllabus version.
+- Chapter.
+- Topic.
+
+Provide:
+
+- AI topic explanations.
+- Detailed revision notes.
+- Concise revision summaries.
+- Definitions.
+- Formulas.
+- Worked examples.
+- Scientific diagrams.
+- Topic-based practice questions.
+- Examination-style questions.
+- Flashcards.
+- Topic quizzes.
+- Full-syllabus assessments.
+- Past-paper assistance.
+- Model answers.
+- Mark scheme explanations.
+- Personalised revision recommendations.
+
+The AI must understand the selected examination specification and avoid mixing different examination boards or syllabus versions.
+
+---
+
+# PART 7 — A-LEVEL LEARNING SYSTEM
+
+Create an advanced A-Level learning environment.
+
+Support relevant Cambridge International and Pearson Edexcel qualifications.
+
+Features:
+- Advanced subject explanations.
+- Detailed syllabus-based revision.
+- Mathematical and scientific worked solutions.
+- Advanced diagrams and illustrations.
+- Structured examination practice.
+- Topic assessments.
+- Full-syllabus assessments.
+- Past-paper assistance.
+- Model answers.
+- Mark scheme explanations.
+- Flashcards.
+- Mock examinations.
+- AI tutoring.
+- Weak-topic analysis.
+
+The system must distinguish between IGCSE-level and A-Level explanations.
+
+Do not oversimplify advanced material.
+
+---
+
+# PART 8 — OFFICIAL PAST PAPERS AND MARK SCHEMES
+
+Build a genuine examination resource system for IGCSE and A-Level.
+
+Support:
+- Cambridge International.
+- Pearson Edexcel.
+
+Store searchable metadata:
+- Examination board.
+- Qualification.
+- Subject.
+- Specification code.
+- Paper code.
+- Examination session.
+- Year.
+- Document type.
+- Source URL.
+- Publication information.
+
+Provide:
+- Search and filters.
+- Paper preview.
+- PDF viewer.
+- Mark scheme access.
+- Past-paper collections.
+- Related examination resources.
+
+IMPORTANT COPYRIGHT REQUIREMENTS:
+
+Do not scrape or host copyrighted past papers or mark schemes without permission or an appropriate licence.
+
+Where hosting permission is unavailable, link students to the official source.
+
+Never fabricate official examination papers, paper codes, mark schemes or examination reports.
+
+Always distinguish official documents from independently generated practice materials.
+
+---
+
+# PART 9 — SSC LEARNING SYSTEM
+
+Build a Bangladesh curriculum-based SSC learning system.
+
+Use reliable and current official educational sources, prioritising:
+
+- National Curriculum and Textbook Board (NCTB).
+- Relevant Bangladesh education authorities.
+- Official textbooks and curriculum documents.
+- Reliable academic and educational sources where necessary.
+
+Support:
+- Academic year.
+- Curriculum version.
+- Subject.
+- Chapter.
+- Topic.
+- Learning objectives.
+
+Features:
+- Syllabus-based AI tutor.
+- Chapter explanations.
+- Revision notes.
+- Important definitions.
+- Examples.
+- Practice questions.
+- MCQs.
+- Written questions.
+- Model answers.
+- Chapter quizzes.
+- Full-syllabus tests.
+- Mock examinations.
+- Flashcards.
+- Diagrams.
+- Study recommendations.
+
+Do not rely on outdated curriculum information.
+
+---
+
+# PART 10 — HSC LEARNING SYSTEM
+
+Build an advanced Bangladesh HSC learning environment.
+
+Use NCTB and other reliable official educational sources.
+
+Support:
+- Academic year.
+- Curriculum version.
+- Subject.
+- Chapter.
+- Topic.
+- Learning objectives.
+
+Features:
+- Detailed explanations.
+- Subject-specific revision.
+- Advanced problem-solving.
+- Worked examples.
+- Formulas and diagrams.
+- MCQ practice.
+- Creative and written questions where relevant.
+- Model answers.
+- Chapter assessments.
+- Full-syllabus examinations.
+- Flashcards.
+- Mock exams.
+- AI study assistance.
+
+The AI must recognise the difference between SSC and HSC depth and difficulty.
+
+---
+
+# PART 11 — CENTRAL STUDY MATERIAL
+
+Create a major student section named:
+
+**Study Material**
+
+It must contain:
+
+## Revision Notes
+- Syllabus-based notes.
+- Topic explanations.
+- Definitions.
+- Formulas.
+- Examples.
+- Revision summaries.
+- Search and bookmarks.
+
+## Diagrams and Illustrations
+- Educational diagrams.
+- Scientific illustrations.
+- Labelled images.
+- Graphs.
+- Maps.
+- Visual explanations.
+- Subject-specific diagrams.
+
+## Flashcards
+- AI-generated flashcards.
+- Manual creation.
+- Deck organisation.
+- Active recall.
+- Spaced repetition.
+- Difficult-card tracking.
+- Review reminders.
+
+## Past Papers
+- Genuine official resources.
+- Searchable examination metadata.
+- PDF viewing or official links.
+
+## Mark Schemes
+- Genuine official mark schemes.
+- Question-to-mark-scheme navigation where available.
+- Explanation of marking criteria.
+
+## Mock Exams
+- Timed assessments.
+- Configurable question counts.
+- Examination-style experience.
+- Results and explanations.
+
+## Exam Questions and Model Answers
+- Topic-based questions.
+- Structured questions.
+- Worked calculations.
+- Model answers.
+- Mark allocation where supported.
+- AI explanations.
+
+Also integrate:
+- Focus Studio.
+- Smart Notes.
+- Page Analyzer.
+- Photo Quiz.
+- Quiz Studio.
+- Language Learning.
+- Study Techniques Library.
+
+All Study Material features must connect to student accounts and relevant examination programmes.
+
+---
+
+# PART 12 — QUIZ STUDIO
+
+Build a substantial assessment engine, not a small quiz generator.
+
+Allow students to configure:
+- Qualification.
+- Examination board or curriculum.
+- Subject.
+- Syllabus version.
+- Chapter.
+- Topic.
+- Difficulty.
+- Number of questions.
+- Time limit.
+- Assessment type.
+
+Assessment types:
+- Topic test.
+- Chapter test.
+- Multi-topic test.
+- Full-syllabus test.
+- Examination-style test.
+- Revision test.
+- Weak-topic test.
+
+Support:
+- MCQ.
+- Multiple response.
+- True or false.
+- Short answer.
+- Structured response.
+- Calculation.
+- Fill in the blanks.
+- Matching.
+- Diagram labelling.
+- Image-based questions.
+- Subject-specific questions.
+
+Results:
+- Marks.
+- Percentage.
+- Correct and incorrect answers.
+- Explanations.
+- Topic-level performance.
+- Mistake analysis.
+- Recommended revision.
+- Historical results.
+
+Clearly label official, licensed, teacher-reviewed and AI-generated questions.
+
+AI grading must never be represented as official examiner grading.
+
+---
+
+# PART 13 — PAGE ANALYZER AND PHOTO QUIZ
+
+## Page Analyzer
+
+Allow students to upload:
+- PDF documents.
+- Textbook pages.
+- Notes.
+- Worksheets.
+- Diagrams.
+- Images.
+
+Provide:
+- OCR.
+- Text extraction.
+- Topic identification.
+- Key-point extraction.
+- Summary generation.
+- Definitions and formula extraction.
+- Diagram explanation.
+- Revision note generation.
+- Flashcard generation.
+- Practice question generation.
+- Difficult-content explanations.
+
+Preserve page references where possible.
+
+Never invent information missing from the uploaded source.
+
+## Photo Quiz
+
+Allow students to upload educational images and generate:
+- Diagram identification questions.
+- Label-based questions.
+- Visual MCQs.
+- Concept questions.
+- Short-answer questions.
+- Comparison questions.
+
+Do not claim to identify details that are not visible.
+
+---
+
+# PART 14 — SMART NOTES
+
+Create a proper student note-taking workspace.
+
+Features:
+- Rich text editor.
+- Headings.
+- Lists.
+- Tables.
+- Mathematical formulas.
+- Images.
+- Tags.
+- Search.
+- Favourites.
+- Auto-save.
+- Organisation by subject and topic.
+
+AI tools:
+- Summarise.
+- Explain.
+- Simplify.
+- Extract definitions.
+- Extract formulas.
+- Generate revision notes.
+- Generate flashcards.
+- Generate practice questions.
+
+Never overwrite original student notes without confirmation.
+
+---
+
+# PART 15 — IELTS COURSES AND AI LEARNING SYSTEM
+
+IELTS must be one of the most advanced and polished parts of Learnova AI.
+
+Use the successful learning experience and structured practice approach associated with EngloVoice as inspiration, but create an original Learnova AI product with better integration, more comprehensive AI assistance and stronger student analytics.
+
+IELTS must combine:
+
+1. Genuine teacher-led courses.
+2. AI-powered IELTS practice.
+3. AI speaking practice.
+4. AI writing evaluation.
+5. Listening practice.
+6. Reading practice.
+7. Vocabulary and grammar development.
+8. Mock examinations.
+9. Personalised preparation.
+
+Do not create a fake teacher directory.
+
+## A. IELTS Student Dashboard
+
+Display:
+- Enrolled course.
+- Teacher information.
+- Course progress.
+- Upcoming sessions.
+- Speaking practice.
+- Writing practice.
+- Listening practice.
+- Reading practice.
+- Mock tests.
+- Personal performance.
+- Target IELTS band.
+- Study recommendations.
+
+## B. IELTS AI Speaking Studio
+
+This is a priority feature.
+
+Create a sophisticated AI speaking practice experience using voice input and audio output where supported.
+
+Include:
+
+### Part 1 — Introduction and Interview
+- AI examiner asks realistic IELTS-style questions.
+- Student responds by speaking.
+- AI listens and processes the answer.
+- Follow-up questions.
+- Topic rotation.
+- Feedback after the session.
+
+### Part 2 — Individual Long Turn
+- Provide a cue-card-style task.
+- Give preparation time.
+- Allow spoken response.
+- Measure response duration.
+- Analyse answer relevance, structure and development.
+- Provide detailed feedback.
+
+### Part 3 — Discussion
+- AI asks more advanced questions related to the topic.
+- Encourage explanations, examples and comparisons.
+- Provide follow-up questions.
+- Evaluate depth and coherence.
+
+### AI Speaking Feedback
+
+Analyse:
+- Fluency and coherence.
+- Lexical resource.
+- Grammatical range and accuracy.
+- Pronunciation and intelligibility.
+
+Provide:
+- Detailed feedback.
+- Strengths.
+- Improvement areas.
+- Vocabulary suggestions.
+- Grammar corrections.
+- Pronunciation guidance.
+- Better ways to express ideas.
+- Suggested practice exercises.
+
+If the system provides a band estimate, clearly label it as an AI estimate, not an official IELTS score.
+
+Do not claim precise pronunciation analysis if the available speech technology cannot reliably measure it.
+
+## C. IELTS AI Writing Studio
+
+Support:
+- Writing Task 1.
+- Writing Task 2.
+
+Features:
+- Essay submission.
+- Writing prompts.
+- Structured writing guidance.
+- Grammar analysis.
+- Vocabulary analysis.
+- Coherence and cohesion feedback.
+- Task response feedback.
+- Task achievement feedback.
+- Paragraph structure analysis.
+- Suggestions for improvement.
+- Model answer comparisons.
+- Revision and rewriting suggestions.
+
+Provide estimated band feedback with clear limitations.
+
+Do not guarantee official IELTS scores.
+
+## D. IELTS Listening Studio
+
+Features:
+- Listening practice.
+- Audio-based exercises.
+- Multiple-choice questions.
+- Form completion.
+- Sentence completion.
+- Matching exercises.
+- Practice tests.
+- Answer explanations.
+- Listening mistake analysis.
+
+Use properly licensed or original audio resources.
+
+## E. IELTS Reading Studio
+
+Features:
+- Reading passages.
+- Question sets.
+- Timed practice.
+- Multiple choice.
+- True/False/Not Given.
+- Yes/No/Not Given.
+- Matching headings.
+- Matching information.
+- Sentence completion.
+- Vocabulary support.
+- Answer explanations.
+- Performance tracking.
+
+Use authentic materials only when properly licensed.
+
+## F. IELTS Vocabulary and Grammar
+
+Include:
+- Topic-based vocabulary.
+- Academic vocabulary.
+- Definitions.
+- Example sentences.
+- Collocations.
+- Grammar lessons.
+- Grammar exercises.
+- Vocabulary flashcards.
+- Spaced repetition.
+- Personal vocabulary collection.
+
+## G. IELTS AI Study Assistant
+
+Build a contextual IELTS assistant that can:
+- Explain IELTS task requirements.
+- Help students understand mistakes.
+- Suggest speaking practice.
+- Review writing.
+- Explain vocabulary.
+- Generate original practice exercises.
+- Create personalised study plans.
+- Identify weaknesses.
+- Recommend the next practice activity.
+
+## H. IELTS Mock Tests
+
+Build complete practice experiences for all four skills.
+
+Provide:
+- Timed practice.
+- Section-based tests.
+- Full mock tests.
+- Results.
+- Feedback.
+- Historical progress.
+- Suggested next steps.
+
+Do not present practice tests as official IELTS examinations.
+
+## I. IELTS Teacher-Led Courses
+
+Display genuine teacher profiles entered and approved by the Super Admin.
+
+Include:
+- Teacher name.
+- Actual qualifications.
+- Verified experience.
+- Course description.
+- Course level.
+- Course schedule.
+- Course fee.
+- WhatsApp contact.
+- Call option where configured.
+- Enrollment information.
+
+Never invent teachers, qualifications, experience, prices or contact details.
+
+If no teacher is configured, show a professional empty state.
+
+---
+
+# PART 16 — SAT COURSES AND AI PREPARATION
+
+SAT must have its own comprehensive student learning environment.
+
+Build it around the current Digital SAT examination structure and verify current official College Board information before implementing examination details.
+
+Support:
+- Reading and Writing.
+- Math.
+
+## A. SAT Dashboard
+
+Display:
+- Target score.
+- Latest practice score.
+- Study progress.
+- Upcoming course sessions.
+- Practice recommendations.
+- Weak topics.
+- Completed assessments.
+- Mock examination history.
+
+## B. SAT AI Tutor
+
+Provide:
+- Question explanations.
+- Step-by-step mathematics solutions.
+- Reading comprehension explanations.
+- Grammar and writing guidance.
+- Vocabulary assistance.
+- Reasoning strategies.
+- Error analysis.
+- Personalised practice.
+
+## C. SAT Math AI Studio
+
+Include:
+- Algebra.
+- Advanced mathematics.
+- Problem-solving.
+- Geometry and trigonometry.
+- Data analysis.
+- Equation explanations.
+- Step-by-step solutions.
+- Original practice questions.
+- Calculator-aware explanations where relevant.
+
+Do not simply reveal an answer. Explain the method.
+
+## D. SAT Reading and Writing AI Studio
+
+Include:
+- Reading comprehension.
+- Information and ideas.
+- Craft and structure.
+- Expression of ideas.
+- Standard English conventions.
+- Vocabulary in context.
+- Grammar practice.
+- Sentence improvement.
+- Evidence-based reasoning.
+- Timed question practice.
+
+## E. SAT Diagnostic Assessment
+
+Build an initial diagnostic experience.
+
+Identify:
+- Current demonstrated performance.
+- Strong areas.
+- Weak areas.
+- Topic-level gaps.
+- Suggested practice priorities.
+
+Do not claim an unofficial diagnostic is an official College Board score.
+
+## F. SAT Adaptive Practice
+
+Use performance data to recommend suitable practice questions.
+
+The system should:
+- Identify recurring errors.
+- Adjust question difficulty.
+- Recommend weak-topic practice.
+- Track improvement.
+- Explain every answer.
+- Avoid repeatedly showing identical questions.
+
+Use a validated question bank and clearly identify AI-generated practice.
+
+## G. SAT Mock Exams
+
+Include:
+- Timed Digital SAT-style practice.
+- Reading and Writing practice.
+- Math practice.
+- Combined practice experiences.
+- Question navigation.
+- Review functionality.
+- Results and analysis.
+
+Use original or appropriately licensed questions. Never reproduce restricted official material without permission.
+
+## H. SAT AI Study Planner
+
+Generate a study plan based on:
+- Target score.
+- Current diagnostic performance.
+- Available study time.
+- Exam date.
+- Topic-level weaknesses.
+- Course progress.
+
+## I. SAT Teacher-Led Courses
+
+Use genuine teacher profiles entered by the Super Admin.
+
+Display verified course information, schedule, fees and contact details.
+
+Do not create fake teachers or invented course availability.
+
+---
+
+# PART 17 — IELTS AND SAT FREE VS PREMIUM
+
+Create separate and clear Free/Premium feature comparisons for IELTS and SAT.
+
+## FREE ACCESS
+
+IELTS Free:
+- Basic IELTS learning resources.
+- Limited AI speaking practice.
+- Limited AI writing feedback.
+- Basic vocabulary and grammar.
+- Limited reading and listening exercises.
+- Basic progress tracking.
+- Selected practice tests.
+- Access to available free course information.
+
+SAT Free:
+- Basic SAT learning resources.
+- Limited AI tutor access.
+- Selected mathematics practice.
+- Selected Reading and Writing practice.
+- Basic diagnostic experience.
+- Limited adaptive practice.
+- Selected mock questions.
+- Basic progress tracking.
+
+## PREMIUM ACCESS
+
+IELTS Premium:
+- Higher AI speaking practice limits.
+- Extended AI speaking conversations.
+- Detailed speaking feedback.
+- More extensive pronunciation guidance where supported.
+- Advanced AI writing feedback.
+- Extended writing practice.
+- More listening and reading practice.
+- Full practice tests.
+- Detailed performance analytics.
+- Personalised IELTS study plan.
+- Advanced vocabulary and grammar practice.
+- Historical speaking and writing feedback.
+- More personalised AI assistance.
+
+SAT Premium:
+- Higher AI tutor usage limits.
+- Extended adaptive practice.
+- Advanced SAT Math explanations.
+- Advanced Reading and Writing analysis.
+- More diagnostic assessments.
+- Larger practice question sets.
+- Full-length mock examination access where available.
+- Detailed topic-level performance analysis.
+- Personalised score-target study plan.
+- Error pattern tracking.
+- Extended AI explanations and feedback.
+- Historical progress insights.
+
+Teacher-led course fees and Premium subscriptions must be separate unless explicitly configured otherwise.
+
+Do not promise a particular IELTS band or SAT score.
+
+All premium features must have actual working entitlement checks.
+
+---
+
+# PART 18 — TEACHER AND COURSE MANAGEMENT
+
+There must be no teacher dashboard in the student application.
+
+The Super Admin manages teacher details.
+
+Create administrative functionality to:
+- Add teacher.
+- Edit teacher.
+- Publish teacher.
+- Unpublish teacher.
+- Remove teacher.
+- Add genuine qualifications.
+- Add experience.
+- Add course descriptions.
+- Configure course fees.
+- Configure schedules.
+- Add WhatsApp numbers.
+- Add call options.
+- Manage course availability.
+
+Only approved and published information may appear to students.
+
+Do not invent teacher names, biographies, qualifications, course schedules, prices or contact information.
+
+---
+
+# PART 19 — TECHNOLOGY COURSES
+
+Create a Technology Courses section for beginner-level education.
+
+Potential course categories:
+- Robotics.
+- Electronics.
+- Python.
+- C++.
+- Artificial Intelligence.
+- Machine Learning.
+- AI Agents.
+- Computer Science fundamentals.
+
+Each course should include:
+- Structured modules.
+- Lessons.
+- Explanations.
+- Examples.
+- Exercises.
+- Quizzes.
+- Projects.
+- Learning resources.
+- Student progress.
+- PDFs where available.
+
+Use reliable educational content and verify technical accuracy.
+
+Advanced technology courses should be provided through Robo Kids Academy as a separate institution.
+
+Provide a configurable link to Robo Kids Academy.
+
+Do not invent advanced course listings, prices, instructors or enrolment availability.
+
+---
+
+# PART 20 — LEARNOVA CLASSROOM
+
+Create a major feature named:
+
+**Learnova Classroom**
+
+It must allow students to learn together.
+
+## Classroom
+
+Features:
+- Student batches.
+- Classroom membership.
+- Subject-based classrooms.
+- Qualification-based classrooms.
+- Classroom announcements.
+- Shared study resources.
+- Classroom activity feed.
+- Group study goals.
+- Classroom challenges.
+
+Students must only access authorised classrooms.
+
+## Study Together
+
+Features:
+- Create private study rooms.
+- Invite classmates.
+- Join authorised rooms.
+- Select a study subject.
+- Set a study goal.
+- Shared focus timer.
+- Individual participant progress.
+- Group session history.
+- Moderated text communication.
+- Room privacy controls.
+
+## Safety
+
+Because students may be minors:
+- Restrict unsolicited contact.
+- Provide reporting and blocking.
+- Moderate inappropriate content.
+- Protect personal information.
+- Allow privacy controls.
+- Avoid exposing email addresses or phone numbers.
+- Restrict access to authorised classrooms.
+
+---
+
+# PART 21 — FOCUS STUDIO
+
+Create a standalone Focus Studio and integrate it into Classroom.
+
+Features:
+- Pomodoro timer.
+- Custom focus sessions.
+- Start, pause, resume and finish.
+- Break sessions.
+- Daily focus goals.
+- Weekly focus history.
+- Focus session history.
+- Distraction-free interface.
+- Group focus sessions.
+- Shared room countdown.
+- Individual session tracking.
+- Focus challenges.
+
+The system must not count an abandoned or manipulated timer as a completed study session.
+
+Track genuine completed sessions and provide accurate statistics.
+
+---
+
+# PART 22 — XP, LEVELS, ACHIEVEMENTS AND LEADERBOARDS
+
+Create a complete gamification system.
+
+## XP
+
+Students can earn XP for verified activities:
+- Eligible focus sessions.
+- Completing study goals.
+- Completing quizzes.
+- Completing mock exams.
+- Reviewing flashcards.
+- Completing classroom challenges.
+- Participating in collaborative study activities.
+
+Make XP values configurable by the Super Admin.
+
+Include:
+- Current XP.
+- Lifetime XP.
+- Weekly XP.
+- Monthly XP.
+- Level.
+- Progress to next level.
+- XP history.
+
+## Achievements
+
+Examples:
+- First Focus Session.
+- Consistent Learner.
+- Quiz Master.
+- Revision Champion.
+- Team Player.
+- Classroom Contributor.
+
+## Leaderboards
+
+Include:
+- Batch leaderboard.
+- Weekly leaderboard.
+- Monthly leaderboard.
+- Lifetime leaderboard.
+
+Display:
+- Rank.
+- Student display name.
+- Avatar.
+- XP.
+- Level.
+- Achievements.
+
+Students must be able to control whether they appear on leaderboards.
+
+Weekly and monthly rankings must reset without deleting lifetime XP.
+
+Prevent:
+- Duplicate XP.
+- Fake sessions.
+- Automated reward farming.
+- Client-side XP manipulation.
+- Repeated trivial activity rewards.
+
+Do not reward simply spending excessive hours online.
+
+---
+
+# PART 23 — STUDY PLANNER
+
+Create a central AI-powered Study Planner.
+
+Features:
+- Daily planner.
+- Weekly planner.
+- Monthly planner.
+- Subject planning.
+- Topic planning.
+- Tasks.
+- Deadlines.
+- Examination countdown.
+- Syllabus progress.
+- Focus sessions.
+- Flashcard reminders.
+- Past-paper sessions.
+- Mock examination scheduling.
+
+AI should recommend a personalised study schedule using:
+- Examination dates.
+- Target grades or scores.
+- Available time.
+- Syllabus completion.
+- Performance.
+- Strengths and weaknesses.
+- Upcoming course sessions.
+
+Students must be able to edit, reschedule and delete tasks.
+
+Integrate the planner with Focus Studio, Classroom and Performance.
+
+---
+
+# PART 24 — PERFORMANCE AND TARGET TESTS
+
+Create a detailed Performance section.
+
+## Target Tests
+
+Students can:
+- Set target grades.
+- Set target examination scores.
+- Set subject targets.
+- Set topic targets.
+- Set examination dates.
+- Compare targets with actual performance.
+
+## Strengths and Weaknesses
+
+Track:
+- Subject performance.
+- Topic performance.
+- Assessment history.
+- Question accuracy.
+- Repeated mistakes.
+- Progress over time.
+- Areas requiring more practice.
+
+Generate recommendations based on sufficient real assessment data.
+
+Do not make unrealistic predictions or claim guaranteed grades.
+
+Show:
+- Performance charts.
+- Subject comparisons.
+- Topic-level analysis.
+- Target progress.
+- Revision priorities.
+- Recommended practice.
+
+---
+
+# PART 25 — LANGUAGE LEARNING STUDIO
+
+Create a flexible language-learning section.
+
+Features:
+- Vocabulary.
+- Definitions.
+- Example sentences.
+- Grammar lessons.
+- Reading.
+- Writing.
+- Listening.
+- Speaking where supported.
+- Pronunciation practice.
+- Flashcards.
+- Translation assistance.
+- Daily vocabulary.
+- Progress tracking.
+
+Allow the system to support additional languages in the future.
+
+Connect relevant language tools with IELTS learning.
+
+---
+
+# PART 26 — STUDY TECHNIQUES LIBRARY
+
+Create an educational library explaining effective study methods.
+
+Include:
+- Active Recall.
+- Spaced Repetition.
+- Retrieval Practice.
+- Pomodoro.
+- Interleaving.
+- Feynman Technique.
+- Practice Testing.
+- Distributed Practice.
+- Mind Mapping.
+- Effective Note-Taking.
+
+For every method include:
+- Explanation.
+- How it works.
+- When to use it.
+- Example.
+- Practical steps.
+- Common mistakes.
+- Related Learnova AI features.
+
+Use credible educational research. Do not invent references or promise unsupported improvements.
+
+---
+
+# PART 27 — PREMIUM AND SUBSCRIPTION SYSTEM
+
+Build a professional Free and Premium system.
+
+Preserve the existing Whop integration and entitlement infrastructure after auditing it.
+
+## Free
+
+Provide useful access to:
+- Core learning resources.
+- Selected AI tutoring.
+- Basic revision notes.
+- Basic flashcards.
+- Basic quizzes.
+- Basic Study Planner.
+- Basic Performance.
+- Basic Focus Studio.
+- Available Classroom functionality.
+- Selected IELTS and SAT AI practice.
+
+## Premium
+
+Provide:
+- Higher AI usage limits.
+- Advanced AI tutor.
+- Advanced revision notes.
+- AI diagrams and illustrations.
+- Advanced flashcards.
+- Advanced Page Analyzer.
+- Expanded assessments.
+- Mock exams.
+- Detailed answer feedback.
+- Advanced IELTS Speaking Studio.
+- Advanced IELTS Writing Studio.
+- Extended IELTS listening and reading practice.
+- Advanced SAT Math and Reading/Writing assistance.
+- Adaptive practice.
+- Detailed performance analytics.
+- Personalised Study Planner.
+- Advanced Smart Notes.
+- Photo Quiz.
+- Extended Language Learning.
+- Advanced learning insights.
+
+Make limits and feature entitlements configurable.
+
+Do not hardcode a subscription status in the frontend.
+
+Validate Premium access on the backend.
+
+Preserve:
+- Existing payment plans.
+- Existing webhook handling.
+- Existing student entitlements.
+- Existing Super Admin premium-granting ability.
+
+The owner must retain the intended permanent premium access.
+
+Do not expose payment credentials or API keys.
+
+---
+
+# PART 28 — SUPER ADMIN PANEL
+
+Maintain a simple, functional Super Admin panel.
+
+The Super Admin must be able to:
+- View students.
+- Manage student access.
+- Grant and revoke Premium.
+- View subscription status.
+- Manage teacher profiles.
+- Manage IELTS courses.
+- Manage SAT courses.
+- Manage course details.
+- Manage classrooms.
+- Manage batches.
+- Moderate reports.
+- Manage XP configuration.
+- Manage challenges.
+- Manage educational resources.
+- Manage approved content.
+- Review platform activity.
+- Manage relevant settings.
+
+Use appropriate audit logs.
+
+Do not create unnecessary administrative complexity.
+
+The student application must never expose Super Admin functionality.
+
+Do not create fake analytics or invented student activity.
+
+---
+
+# PART 29 — DATABASE AND BACKEND ARCHITECTURE
+
+Design a reliable, maintainable database architecture.
+
+Reuse existing database technology where appropriate.
+
+Support data models for:
+- Users.
+- Student profiles.
+- Qualifications.
+- Subjects.
+- Syllabus versions.
+- Topics.
+- Revision materials.
+- Official resource metadata.
+- Questions.
+- Assessments.
+- Mock exams.
+- Results.
+- Flashcards.
+- Notes.
+- Documents.
+- Study sessions.
+- Study plans.
+- Target tests.
+- Performance analytics.
+- Classrooms.
+- Batches.
+- Classroom memberships.
+- Study rooms.
+- Messages.
+- XP transactions.
+- Levels.
+- Achievements.
+- Leaderboards.
+- IELTS practice sessions.
+- IELTS speaking feedback.
+- IELTS writing submissions.
+- SAT practice.
+- Teacher profiles.
+- Courses.
+- Enrolments.
+- Subscriptions.
+- Premium entitlements.
+- Administrative audit logs.
+
+Use proper relationships, indexes, validation, access controls and migrations.
+
+Keep private student information isolated.
+
+---
+
+# PART 30 — AI ENGINEERING
+
+Build a central, reusable AI service layer.
+
+It must support contextual prompts based on:
+- Qualification.
+- Examination board.
+- Syllabus version.
+- Subject.
+- Topic.
+- Learning level.
+- Uploaded documents.
+- Student performance.
+- Selected learning activity.
+
+Separate AI services where useful:
+- General AI Tutor.
+- IGCSE Tutor.
+- A-Level Tutor.
+- SSC Tutor.
+- HSC Tutor.
+- IELTS Speaking AI.
+- IELTS Writing AI.
+- IELTS Learning Assistant.
+- SAT AI Tutor.
+- SAT Math Assistant.
+- SAT Reading and Writing Assistant.
+- Document Analyzer.
+- Quiz Generator.
+- Revision Generator.
+- Study Planner Assistant.
+
+Use structured outputs and validate them.
+
+Implement:
+- Appropriate model selection.
+- Usage tracking.
+- Rate limits.
+- Error handling.
+- Retry policies.
+- Response validation.
+- Secure API calls.
+- Cost controls.
+
+Never expose secret keys in frontend code.
+
+Do not claim a tool is functional if it is only a placeholder.
+
+---
+
+# PART 31 — DESIGN DIRECTION
+
+Create a professional international education platform.
+
+Design qualities:
+- Clean.
+- Modern.
+- Minimal.
+- Premium.
+- Educational.
+- Highly organised.
+- Visually engaging.
+- Easy to navigate.
+
+Use:
+- Consistent typography.
+- Clear visual hierarchy.
+- Professional cards.
+- Useful dashboards.
+- Responsive layouts.
+- Accessible controls.
+- Consistent icons.
+- Meaningful progress visualisations.
+- Thoughtful empty states.
+- Loading states.
+- Error states.
+
+Use Gamma as inspiration for polished educational presentation, Save My Exams as inspiration for structured revision and exam preparation, and EngloVoice as inspiration for an engaging IELTS learning experience.
+
+These are product references only. Do not copy their branding, proprietary content, source code or exact interface.
+
+Learnova AI must have its own distinctive identity.
+
+Avoid excessive gradients, unnecessary animations, overcrowded dashboards and decorative features that reduce usability.
+
+---
+
+# PART 32 — SECURITY, PRIVACY AND RELIABILITY
+
+Implement:
+- Secure authentication.
+- Role-based permissions.
+- Server-side premium validation.
+- Protected API endpoints.
+- Input validation.
+- Secure file uploads.
+- Student data isolation.
+- Rate limiting.
+- Database access controls.
+- Safe document processing.
+- Secure payment webhooks.
+- Audit logging.
+- Appropriate privacy settings.
+- Error handling.
+
+Because students may be minors, provide age-appropriate communication, privacy and moderation protections.
+
+Do not expose student contact information to other students.
+
+Do not use student learning data for public ranking without appropriate privacy controls.
+
+---
+
+# PART 33 — DEVELOPMENT ROADMAP
+
+Do not attempt an uncontrolled rewrite of every system simultaneously.
+
+Implement in phases.
+
+## Phase 1 — Audit and Foundation
+- Repository audit.
+- Architecture assessment.
+- Backup.
+- Database review.
+- Authentication review.
+- Security review.
+- Existing functionality preservation.
+
+## Phase 2 — Core Learning Programmes
+- IGCSE.
+- A-Level.
+- SSC.
+- HSC.
+- Syllabus and subject architecture.
+- Revision content infrastructure.
+- Past-paper resource system.
+
+## Phase 3 — Study Material
+- Revision notes.
+- Diagrams.
+- Flashcards.
+- Quiz Studio.
+- Page Analyzer.
+- Smart Notes.
+- Photo Quiz.
+- Mock Exams.
+
+## Phase 4 — IELTS and SAT
+- IELTS dashboard.
+- IELTS Speaking Studio.
+- IELTS Writing Studio.
+- IELTS Listening and Reading.
+- IELTS AI assistant.
+- SAT Math AI.
+- SAT Reading and Writing AI.
+- SAT diagnostic and adaptive practice.
+- Teacher-led course management.
+
+## Phase 5 — Student Productivity
+- Study Planner.
+- Target Tests.
+- Performance.
+- Strengths and weaknesses.
+- Focus Studio.
+
+## Phase 6 — Classroom and Gamification
+- Classroom.
+- Batches.
+- Study Together.
+- Shared Focus Studio.
+- XP.
+- Achievements.
+- Leaderboards.
+- Challenges.
+
+## Phase 7 — Premium and Administration
+- Free/Premium entitlements.
+- Payment integration.
+- Super Admin.
+- Teacher management.
+- Content management.
+- Audit logs.
+
+## Phase 8 — Final QA and Deployment
+- Full regression testing.
+- Security testing.
+- Responsive testing.
+- Performance testing.
+- Payment testing.
+- AI integration testing.
+- Deployment verification.
+
+---
+
+# PART 34 — FINAL QUALITY ASSURANCE
+
+Before declaring the project complete, test all major user journeys.
+
+## General
+- Registration.
+- Login.
+- Logout.
+- Password recovery where supported.
+- Student dashboard.
+- Profile.
+- Navigation.
+- Mobile responsiveness.
+
+## Examination Programmes
+- IGCSE subject selection.
+- A-Level subject selection.
+- SSC curriculum.
+- HSC curriculum.
+- Topic explanations.
+- Revision resources.
+- Past-paper access.
+- Mark scheme access.
+
+## Study Material
+- Notes.
+- Diagrams.
+- Flashcards.
+- Quiz generation.
+- Mock exams.
+- Page Analyzer.
+- Photo Quiz.
+- Smart Notes.
+
+## IELTS
+- AI speaking interaction.
+- Voice capture.
+- Feedback generation.
+- Writing analysis.
+- Listening exercises.
+- Reading exercises.
+- Vocabulary.
+- Mock tests.
+- Teacher information.
+- Course contact details.
+
+## SAT
+- Diagnostic assessment.
+- Math assistance.
+- Reading and Writing assistance.
+- Adaptive practice.
+- Mock tests.
+- Performance analytics.
+- Teacher information.
+
+## Classroom
+- Classroom membership.
+- Study room creation.
+- Invitations.
+- Group focus sessions.
+- Chat moderation.
+- Privacy permissions.
+
+## Gamification
+- XP awards.
+- XP history.
+- Level progression.
+- Achievements.
+- Leaderboard calculations.
+- Anti-cheating checks.
+
+## Study Planner
+- Schedule generation.
+- Task creation.
+- Task completion.
+- Rescheduling.
+- Reminder functionality.
+
+## Premium
+- Free entitlement validation.
+- Premium entitlement validation.
+- Payment webhooks.
+- Subscription status.
+- Admin premium grants.
+- Expiration and cancellation handling.
+
+## Security
+- Student account isolation.
+- Admin permissions.
+- API security.
+- Secret management.
+- File access.
+- Payment security.
+
+Do not mark a feature complete merely because its interface exists.
+
+Every button, form, navigation item and major interaction must have a real implementation or a clearly labelled unavailable state.
+
+---
+
+# FINAL INSTRUCTIONS
+
+1. Work with the existing repository rather than creating an unrelated replacement.
+2. Audit before editing.
+3. Preserve existing working functionality.
+4. Use real database-backed functionality.
+5. Never fabricate data or educational resources.
+6. Never expose secret credentials.
+7. Use reliable, current and version-aware educational sources.
+8. Clearly label AI-generated practice and feedback.
+9. Keep student and administrator permissions separate.
+10. Make the platform responsive across devices.
+11. Integrate all learning features instead of creating disconnected pages.
+12. Prioritise accuracy, security, maintainability and user experience.
+13. Do not leave fake buttons, placeholder dashboards or simulated production data.
+14. Test every implemented feature.
+15. Report what was completed, what remains incomplete, what requires external credentials or licensing, and any deployment steps.
+
+The ultimate objective is to transform the existing project into **Learnova AI: a complete international AI-powered learning, examination preparation, collaborative classroom and student development platform.**

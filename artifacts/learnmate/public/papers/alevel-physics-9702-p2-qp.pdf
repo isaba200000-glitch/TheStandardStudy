@@ -1,0 +1,135 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 5968 >>
+stream
+0.067 0.082 0.176 rg
+0 823.89 595.28 18 re f
+0.373 0.278 0.961 rg
+0 819.89 595.28 4 re f
+0.933 0.949 0.988 rg
+46 697.89 503.28 106 re f
+0.373 0.278 0.961 RG 1.2 w
+46 697.89 503.28 106 re S
+0.373 0.278 0.961 rg
+BT /F2 8.5 Tf 60 785.89 Td (CAMBRIDGE AS & A-LEVEL FORMAT - PAPER 2) Tj ET
+0.067 0.082 0.176 rg
+BT /F2 17 Tf 60 761.89 Td (AS & A-Level Physics \(9702\) -- Structured Theory) Tj ET
+0.22 0.26 0.36 rg
+BT /F1 10 Tf 60 742.89 Td (Full Exam-Format Practice Paper | Time Allowed: 1 hour 15 minutes) Tj ET
+0.35 0.4 0.52 rg
+BT /F1 8.5 Tf 60 724.89 Td (Syllabus: 9702 | Paper 2 | Total Marks: 60 | g = 9.81 m/s^2) Tj ET
+BT /F2 8 Tf 60 708.89 Td (Notice: Original Learnova Exam-Format Practice Paper \(syllabus-aligned, non-official copy\).) Tj ET
+0.98 0.97 0.93 rg
+46 643.89 503.28 36 re f
+0.85 0.65 0.15 RG 0.8 w
+46 643.89 503.28 36 re S
+0.28 0.22 0.08 rg
+BT /F1 8.8 Tf 56 665.89 Td (INSTRUCTIONS: Show clear algebraic manipulation and units throughout. Maintain 3 significant) Tj ET
+BT /F1 8.8 Tf 56 653.89 Td (figures for final answers.) Tj ET
+0.945 0.955 0.985 rg
+46 605.89 503.28 20 re f
+0.373 0.278 0.961 rg
+46 605.89 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 612.39 Td (Question 1: Projectile Motion & Work-Energy) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 612.39 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 593.89 Td (A stone is projected from horizontal ground at speed u = 24.0 m/s at angle 38.0 deg) Tj ET
+BT /F1 9.5 Tf 56 581.09 Td (above the horizontal. Air resistance is negligible.) Tj ET
+BT /F1 9.5 Tf 56 568.2900000000001 Td (\(a\) Calculate the initial horizontal \(u_x\) and vertical \(u_y\) velocity components. [3]) Tj ET
+BT /F1 9.5 Tf 56 555.4900000000001 Td (\(b\) Calculate the maximum height reached above the ground. [4]) Tj ET
+BT /F1 9.5 Tf 56 542.6900000000002 Td (\(c\) Calculate the total time of flight and horizontal range. [4]) Tj ET
+BT /F1 9.5 Tf 56 529.8900000000002 Td (\(d\) Using conservation of energy, determine the speed of the stone when it is 5.0 m) Tj ET
+BT /F1 9.5 Tf 56 517.0900000000003 Td (above the ground. [4]) Tj ET
+0.945 0.955 0.985 rg
+46 474.29000000000025 503.28 20 re f
+0.373 0.278 0.961 rg
+46 474.29000000000025 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 480.79000000000025 Td (Question 2: Young Modulus & Elastic Potential Energy) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 480.79000000000025 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 462.29000000000025 Td (A steel wire of length 2.40 m and diameter 0.64 mm supports a hanging load of 45.0 N.) Tj ET
+BT /F1 9.5 Tf 56 449.49000000000024 Td (Young modulus of steel E = 2.00 x 10^11 Pa.) Tj ET
+BT /F1 9.5 Tf 56 436.6900000000002 Td (\(a\) Define stress, strain, and the Young modulus. [3]) Tj ET
+BT /F1 9.5 Tf 56 423.8900000000002 Td (\(b\) Calculate the cross-sectional area of the wire in m^2. [3]) Tj ET
+BT /F1 9.5 Tf 56 411.0900000000002 Td (\(c\) Calculate the extension produced \(assuming Hooke's law is obeyed\). [4]) Tj ET
+BT /F1 9.5 Tf 56 398.2900000000002 Td (\(d\) Calculate the elastic potential energy stored in the wire. [3]) Tj ET
+BT /F1 9.5 Tf 56 385.4900000000002 Td (\(e\) Distinguish between elastic deformation and plastic deformation. [2]) Tj ET
+0.945 0.955 0.985 rg
+46 342.69000000000017 503.28 20 re f
+0.373 0.278 0.961 rg
+46 342.69000000000017 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 349.19000000000017 Td (Question 3: Superposition & Double-Slit Interference) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 349.19000000000017 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 330.69000000000017 Td (Coherent red laser light of wavelength 632 nm illuminates a double slit separated by a =) Tj ET
+BT /F1 9.5 Tf 56 317.89000000000016 Td (0.42 mm. An interference pattern forms on a screen D = 1.80 m away.) Tj ET
+BT /F1 9.5 Tf 56 305.09000000000015 Td (\(a\) Explain what is meant by coherent waves and state the condition for a bright fringe) Tj ET
+BT /F1 9.5 Tf 56 292.29000000000013 Td (\(constructive interference\). [4]) Tj ET
+BT /F1 9.5 Tf 56 279.4900000000001 Td (\(b\) Calculate the fringe separation x on the screen. [4]) Tj ET
+BT /F1 9.5 Tf 56 266.6900000000001 Td (\(c\) State and explain what happens to the fringe pattern if \(i\) slit separation is) Tj ET
+BT /F1 9.5 Tf 56 253.8900000000001 Td (halved, \(ii\) red light is replaced with blue light \(460 nm\). [4]) Tj ET
+BT /F1 9.5 Tf 56 241.0900000000001 Td (\(d\) Calculate the angle to the 2nd-order principal maximum if a diffraction grating of) Tj ET
+BT /F1 9.5 Tf 56 228.29000000000008 Td (500 lines/mm replaces the double slit. [3]) Tj ET
+0.945 0.955 0.985 rg
+46 185.49000000000007 503.28 20 re f
+0.373 0.278 0.961 rg
+46 185.49000000000007 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 191.99000000000007 Td (Question 4: Kirchhoff's Laws & Internal Resistance) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 191.99000000000007 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 173.49000000000007 Td (A battery of e.m.f. E = 9.00 V and internal resistance r = 1.50 ohm is connected to an) Tj ET
+BT /F1 9.5 Tf 56 160.69000000000005 Td (external load resistor R.) Tj ET
+BT /F1 9.5 Tf 56 147.89000000000004 Td (\(a\) Define e.m.f. and potential difference in terms of energy transfer per unit charge.) Tj ET
+BT /F1 9.5 Tf 56 135.09000000000003 Td ([3]) Tj ET
+BT /F1 9.5 Tf 56 122.29000000000003 Td (\(b\) When R = 4.50 ohm, calculate the circuit current, terminal p.d., and power) Tj ET
+BT /F1 9.5 Tf 56 109.49000000000004 Td (dissipated inside the battery. [6]) Tj ET
+BT /F1 9.5 Tf 56 96.69000000000004 Td (\(c\) Show that maximum power is delivered to the external load when R = r = 1.50 ohm, and) Tj ET
+BT /F1 9.5 Tf 56 83.89000000000004 Td (calculate that maximum power. [6]) Tj ET
+0.78 0.82 0.9 RG 0.6 w
+46 38 m 549.28 38 l S
+0.42 0.47 0.58 rg
+BT /F1 7.8 Tf 46 26 Td (Learnova AI -- Learn Smarter, Achieve Further | ALEVEL-9702-P2-QP) Tj ET
+BT /F2 7.8 Tf 493.28 26 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000328 00000 n 
+0000006348 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+6500
+%%EOF

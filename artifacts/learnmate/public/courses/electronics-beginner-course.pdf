@@ -1,0 +1,1535 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 1862 >>
+stream
+0.06 0.08 0.18 rg 0 0 595.28 841.89 re f
+0.06 0.58 0.52 rg 0 0 18 841.89 re f
+0.06 0.58 0.52 rg 52 725 250 26 re f
+BT /F2 9 Tf 1 1 1 rg 64 734 Td (LEARNOVA AI  |  BEGINNER HANDBOOK) Tj ET
+BT /F2 11 Tf 0.65 0.78 0.98 rg 52 668 Td (SELF-PACED ELECTRONICS COURSE  \(32 PAGES\)) Tj ET
+BT /F2 28 Tf 1 1 1 rg 52 620 Td (Beginner Electronics &) Tj ET
+BT /F2 28 Tf 1 1 1 rg 52 584 Td (Circuits Handbook) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 530 Td (Understand voltage, current, resistors, LEDs, breadboards, and) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 511 Td (safe switches from absolute zero -- no scary university math) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 492 Td (required.) Tj ET
+0.11 0.14 0.28 rg 52 240 492 165 re f
+0.06 0.58 0.52 RG 0.8 w 52 240 492 165 re S
+BT /F2 10 Tf 0.65 0.88 0.98 rg 72 378 Td (WHAT YOU WILL LEARN INSIDE) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 352 Td (- See electricity clearly with simple water-pipe analogies) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 331 Td (- Build solder-free circuits quickly on a standard breadboard) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 310 Td (- Master Ohm's Law, LED resistors, switches, diodes & capacitors) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 289 Td (- Use a beginner digital multimeter to test voltage & continuity) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 268 Td (- Advance to PCB Design & ESP32 IoT at Robo Kids Academy) Tj ET
+0.09 0.22 0.24 rg 52 86 492 118 re f
+0.2 0.78 0.65 RG 0.8 w 52 86 492 118 re S
+BT /F2 10 Tf 0.45 0.95 0.8 rg 72 176 Td (READY FOR ADVANCED LEARNING?) Tj ET
+BT /F2 13 Tf 1 1 1 rg 72 152 Td (Continue from Beginner to Pro at Robo Kids Academy) Tj ET
+BT /F1 9.5 Tf 0.82 0.93 0.92 rg 72 129 Td (Co-Founded & Led by Mohammed Isaba Islam  |  Live Mentorship & Labs) Tj ET
+BT /F2 9.5 Tf 0.6 0.98 0.85 rg 72 108 Td (WhatsApp / Call: +880 1711-388418   |   IG: @robo_kids_academy) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 5303 >>
+stream
+0.08 0.11 0.24 rg 0 770 595.28 72 re f
+BT /F2 14 Tf 1 1 1 rg 48 800 Td (TABLE OF CONTENTS & HOW TO USE THIS HANDBOOK) Tj ET
+BT /F1 9.5 Tf 0.75 0.82 0.96 rg 48 783 Td (Beginner Electronics & Circuits Handbook  |  Zero Prior Experience Needed) Tj ET
+0.94 0.96 1 rg 48 687 499 54 re f
+0.06 0.58 0.52 RG 0.8 w 48 687 499 54 re S
+BT /F2 9.5 Tf 0.06 0.58 0.52 rg 62 719 Td (HOW TO STUDY:) Tj ET
+BT /F1 9.5 Tf 0.15 0.18 0.25 rg 62 701 Td (Read 2-3 pages per day. Complete every mini-activity and check your answers honestly.) Tj ET
+BT /F2 10 Tf 0.35 0.4 0.52 rg 48 657 Td (COURSE ROADMAP) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 639 Td (1. What Is an Electric Circuit?) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 639 Td (p.3) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 620 Td (2. Voltage \(V\): Electrical Push) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 620 Td (p.4) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 601 Td (3. Current \(I\): The Flow Rate) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 601 Td (p.5) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 582 Td (4. Resistance \(R\): The Narrow Pipe) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 582 Td (p.6) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 563 Td (5. Ohm's Law Without Fear) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 563 Td (p.7) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 544 Td (6. Short Circuits & Safety Rules) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 544 Td (p.8) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 525 Td (7. How a Breadboard Works Inside) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 525 Td (p.9) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 506 Td (8. LEDs: Light Emitting Diodes) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 506 Td (p.10) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 487 Td (9. Switches & Push Buttons) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 487 Td (p.11) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 468 Td (10. Potentiometers: Dimmer Knobs) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 468 Td (p.12) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 449 Td (11. Diodes: One-Way Safety Valves) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 449 Td (p.13) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 430 Td (12. Capacitors: Mini Energy Tanks) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 430 Td (p.14) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 411 Td (13. Transistors: Tiny Electroni...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 411 Td (p.15) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 392 Td (14. Relays: Switching Big Loads...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 254 392 Td (p.16) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 639 Td (15. Series vs Parallel Connections) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 639 Td (p.17) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 620 Td (16. Reading Basic Schematic Sym...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 620 Td (p.18) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 601 Td (17. Meet the Digital Multimeter) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 601 Td (p.19) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 582 Td (18. Checking Battery Health) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 582 Td (p.20) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 563 Td (19. Color-Coding Your Jumper Wires) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 563 Td (p.21) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 544 Td (20. Voltage Dividers Explained ...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 544 Td (p.22) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 525 Td (21. Understanding Power \(Watts\)) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 525 Td (p.23) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 506 Td (22. Build 1: Classic LED Flashl...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 506 Td (p.24) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 487 Td (23. Build 2: Two-LED Traffic In...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 487 Td (p.25) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 468 Td (24. Build 3: Darkness-Activated...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 468 Td (p.26) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 449 Td (25. Intro to Soldering Safely \(...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 449 Td (p.27) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 430 Td (26. Beginner Electronics Quiz \(...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 430 Td (p.28) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 411 Td (27. Beginner Electronics Quiz \(...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 411 Td (p.29) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 392 Td (28. Electronics Troubleshooting...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 392 Td (p.30) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 373 Td (29. Your Pathway to PCB Design ...) Tj ET
+BT /F2 8.7 Tf 0.06 0.58 0.52 rg 511 373 Td (p.31) Tj ET
+0.93 0.98 0.96 rg 48 72 499 64 re f
+0.12 0.65 0.5 RG 0.8 w 48 72 499 64 re S
+BT /F2 9.5 Tf 0.06 0.45 0.35 rg 62 114 Td (YOUR NEXT STEP AFTER COMPLETING THIS PDF) Tj ET
+BT /F1 9.2 Tf 0.12 0.25 0.22 rg 62 95 Td (Move from beginner basics to real hardware, competitions, and advanced AI at Robo Kids Academy.) Tj ET
+BT /F2 9 Tf 0.08 0.4 0.32 rg 62 81 Td (Enquire via WhatsApp: 01711-388418   |   Instagram: @robo_kids_academy) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 2 / 32) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2745 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 1: ELECTRICITY MADE SIMPLE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (What Is an Electric Circuit?) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Electricity only flows when it has one complete closed loop back to where it) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (started.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Open loop \(broken wire or OFF switch\) = zero flow.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Closed loop \(complete path\) = current lights LEDs or spins motors.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Every battery has two ends: Positive \(+\) and Negative \(-\).) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of a circular running track -- if a bridge is missing, runners stop until the) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (path closes again.) Tj ET
+0.08 0.1 0.18 rg 48 475.5 499 57 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (BASIC LOOP) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td ([ + Battery ] ---> Switch ---> LED ---> Resistor ---> [ - Battery ]) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Break ANY single arrow -> LED turns OFF immediately!) Tj ET
+0.93 0.98 0.95 rg 48 407.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 407.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 449.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 433.5 Td (Trace the loop in a flashlight: battery -> switch -> bulb -> metal spring -> back) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (to battery.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 385.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 370.5 Td (Does current flow in an open circuit?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 354.5 Td (Hint: No closed path.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No -- current requires a complete closed loop.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 3 / 32) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2739 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 1: ELECTRICITY MADE SIMPLE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Voltage \(V\): Electrical Push) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Voltage measures how hard a battery pushes electric charges around a loop.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Measured in Volts \(V\): AA cell = 1.5 V, USB = 5 V, 9V block = 9 V.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Higher voltage pushes stronger \(too high can burn delicate LEDs!\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Safety note: beginner batteries \(3V-9V\) are safe to touch carefully.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Voltage is like water pressure inside a garden hose -- high pressure blasts water) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (farther.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (COMMON SAFE VOLTAGES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Single AA cell      : 1.5 V) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (USB phone port      : 5.0 V) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (9V rectangular cell : 9.0 V) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Mains wall outlet   : 220V \(NEVER touch or experiment!\)) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Check 3 everyday battery-powered items and list each battery's voltage rating.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (What unit is electrical voltage measured in?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Named after Volta.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Volts \(V\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 4 / 32) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2714 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 1: ELECTRICITY MADE SIMPLE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Current \(I\): The Flow Rate) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Current tells you how many electric charges pass a spot every second.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Measured in Amperes \(A\) or milliamps \(mA\). 1 A = 1,000 mA.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- A tiny LED sips only ~15 mA; a robot motor drinks 300-1000 mA.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- A device only pulls the current it needs \(unless shorted!\).) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (If voltage is water pressure, current is how many liters of water rush through the) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (pipe each second.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (TYPICAL CURRENTS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Small LED            : 10 - 20 mA) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Arduino Uno idle     : ~45 mA) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Hobby DC motor       : 200 - 800 mA) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (Phone fast charger   : 2,000 - 3,000 mA \(2-3 A\)) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Convert 0.25 A to milliamps \(mA\). Hint: multiply by 1,000!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (How many milliamps \(mA\) equal 1 Ampere \(A\)?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: milli = thousandth.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (1,000 mA = 1 A.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 5 / 32) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 2813 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 1: ELECTRICITY MADE SIMPLE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Resistance \(R\): The Narrow Pipe) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Resistors slow down current gently so delicate parts stay cool and safe.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Measured in Ohms \(ohm\). 1 k ohm = 1,000 ohm.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Every resistor has painted color bands indicating its value.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Resistors work in EITHER direction -- no + or - leg!) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Pinching a garden hose slightly slows the jet down -- that is exactly what a) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (resistor does.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (BEGINNER RESISTOR SET) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (220 ohm   -> Protects LEDs on 5 V) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (330 ohm   -> Protects LEDs on 5 V-9 V) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (1 k ohm   -> General signal / transistor base) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (10 k ohm  -> Pull-up / pull-down button pins) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Take any resistor from a kit and notice how it has NO polarity stripe -- it works) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (either way round.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Does a plain resistor care which way you plug it in?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: No +/- polarity.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No -- resistors are non-polarized.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 6 / 32) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 2657 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 1: ELECTRICITY MADE SIMPLE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Ohm's Law Without Fear) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (One tiny 3-letter formula links Voltage, Current, and Resistance forever: V = I x R.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Cover the letter you want in the triangle: V = I*R, I = V/R, R = V/I.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Always use Volts, Amps \(NOT mA!\), and Ohms.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Example: 6 V across 300 ohm -> I = 6 / 300 = 0.02 A \(20 mA\).) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Higher push \(V\) boosts flow \(I\); tighter squeeze \(R\) lowers flow \(I\).) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (OHM'S LAW TRIANGLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (        V) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (      -----) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (      I x R) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (V = 5V, R = 1000 ohm  => I = 0.005 A = 5 mA) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Calculate the current when a 9 V battery drives a 450 ohm resistor. Check your) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 395 Td (answer below!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (9 V across a 450 ohm resistor gives what current?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: I = V / R.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (9 / 450 = 0.02 A \(20 mA\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 7 / 32) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 2902 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 1: ELECTRICITY MADE SIMPLE) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Short Circuits & Safety Rules) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A short circuit gives electricity an easy zero-resistance shortcut -- causing heat!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Connecting + straight to - with a bare wire makes wires HOT fast.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Always include a load \(LED+resistor, motor, buzzer\) in every loop.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Stay strictly under 12 V DC battery packs while learning.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (It is like opening a dam wall with nothing in the way -- dangerous surge, zero) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (useful work.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (GOLDEN SAFETY RULES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (1. NEVER poke anything into mains wall sockets.) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (2. Disconnect battery before rewiring.) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (3. If a part smells hot, unplug IMMEDIATELY.) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (4. Store Li-Po/9V cells safely so tips cannot touch metal.) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Inspect one power cable in your room \(unplugged\) to confirm the rubber insulation) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (has zero cracks.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Why do we never connect battery + directly to -?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Short circuit!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Zero resistance creates huge current, extreme heat, and damage.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 8 / 32) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 2798 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (How a Breadboard Works Inside) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Breadboards let you snap and rearrange circuits in seconds with zero soldering!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Top & bottom long rails \(+ red / - blue\) run HORIZONTALLY.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Middle 5-hole rows \(a-e and f-j\) connect VERTICALLY inside.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- The center gap keeps left and right IC chip legs separated.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Hidden metal clips underneath act like tiny underground jumper wires linking) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (groups of 5 holes.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (CONNECTION MAP) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (\(+\) o o o o o o o o o   [connected left-to-right]) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (\(-\) o o o o o o o o o   [connected left-to-right]) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (1   a-b-c-d-e  | gap |  f-g-h-i-j  [each group of 5 linked]) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Draw a tiny 5-row breadboard on paper and highlight which holes are wired together) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (internally.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Do holes a1 and f1 connect across the center gap?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: The canyon splits them.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No -- the center gap separates columns a-e from f-j.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 9 / 32) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 2767 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (LEDs: Light Emitting Diodes) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (LEDs glow brightly with tiny current -- and act like one-way streets for electricity.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- LONG leg = Anode \(+ positive\); SHORT leg / flat edge = Cathode \(-\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- If plugged backwards, it simply won't light \(usually safe!\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- ALWAYS put a 220-330 ohm resistor in series or the LED burns out.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of an LED like a turnstile gate: current pushes smoothly through one) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (direction only.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (LED RESISTOR RULE \(5 V\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (R = \(V_supply - V_led\) / I_led) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Red LED \(~2 V, 15 mA\): \(5 - 2\) / 0.015 = 200 ohm) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Pick next standard value -> 220 ohm!) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Check an LED closely: list the two clues that identify the negative \(-\) side) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (\(short leg & flat rim\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Which LED leg connects toward the positive \(+\) side?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Long = positive.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (The longer leg \(anode\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 10 / 32) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 2631 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Switches & Push Buttons) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Switches simply open or close the metal bridge inside your circuit.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Momentary push button: ON only while your finger holds it down.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Toggle / slide switch: stays locked ON or OFF until flipped.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Connect across opposite corners on a 4-leg breadboard button to be safe.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A drawbridge either drops down \(closed = ON\) or lifts up \(open = OFF\).) Tj ET
+0.08 0.1 0.18 rg 48 477.5 499 57 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (SIMPLE SWITCH CIRCUIT) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (+5V ---> Push Button ---> 220 ohm ---> LED ---> GND) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Hold button = LED ON  |  Release = LED OFF) Tj ET
+0.93 0.98 0.95 rg 48 409.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 409.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 451.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 435.5 Td (Find 3 different switch types in your home \(rocker, slide, push button\) and sketch) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (their symbols.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 387.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 372.5 Td (Why wire a 4-pin breadboard button diagonally?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 356.5 Td (Hint: Avoid shorting.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Diagonal corners guarantee switching regardless of orientation.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 11 / 32) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 2712 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Potentiometers: Dimmer Knobs) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A potentiometer is a twistable resistor that adjusts brightness, volume, or sensor) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (thresholds.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 3 pins: outer pins connect to 5 V and GND; middle pin outputs variable voltage.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Turning the knob smoothly slides between 0 V and 5 V.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Found inside volume dials, joysticks, and sensor sensitivity screws.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like sliding your finger up and down a guitar string to change pitch smoothly.) Tj ET
+0.08 0.1 0.18 rg 48 464 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (POTENTIOMETER PINS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (Pin 1 \(left\)   -> GND \(0 V\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Pin 2 \(middle\) -> Wiper Output \(0-5 V\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (Pin 3 \(right\)  -> +5 V) Tj ET
+0.93 0.98 0.95 rg 48 396 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 396 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 438 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (Draw a volume knob circuit powering an LED dimmer using a potentiometer + safety) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (resistor.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 374 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 359 Td (Which pin outputs the changing voltage on a pot?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 343 Td (Hint: Center leg.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (The middle pin \(wiper\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 12 / 32) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Length 2726 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Diodes: One-Way Safety Valves) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Diodes protect expensive boards if someone accidentally connects a battery) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (backwards!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Silver stripe marks the cathode \(negative exit side\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Allows current to flow forward; blocks reverse current.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Small voltage drop \(~0.7 V for silicon 1N4007 diodes\).) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A diode works like a check valve in a water pump -- water flows forward, never) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (backward.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (COMMON BEGINNER DIODE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (1N4007 : General reverse-polarity protection) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (1N4148 : Fast small-signal switching) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Band side = exit arrow tip on schematic symbol) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Sketch the triangle-and-bar diode symbol and mark which end has the silver stripe.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (What does the silver band on a diode show?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Negative exit.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (The cathode \(direction current exits toward GND\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 13 / 32) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 28 0 R >>
+endobj
+30 0 obj
+<< /Length 2825 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Capacitors: Mini Energy Tanks) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Capacitors store tiny bursts of electrical charge and smooth out bumpy voltages.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Measured in microfarads \(uF\). Bigger number = bigger mini-tank.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Electrolytic \(can-shaped\) capacitors HAVE + and - polarity \(watch stripe!\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Ceramic \(tiny yellow discs\) have NO polarity -- insert either way.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Imagine a small rooftop water tank that keeps taps steady whenever city pressure) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (dips briefly.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (TWO MAIN TYPES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Ceramic disc \(0.1 uF\)     : No polarity, filters noise) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Electrolytic \(100-1000 uF\): Marked '-' stripe, smooths power) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Fun demo: LED fades slowly when battery is unplugged!) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Look at any old circuit board photo online and spot 2 round electrolytic) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (capacitors.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Which capacitor type has a negative \(-\) stripe?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Can-shaped.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Electrolytic capacitors are polarized -- watch the stripe!) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 14 / 32) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 30 0 R >>
+endobj
+32 0 obj
+<< /Length 2847 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Transistors: Tiny Electronic Switches) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Transistors let a whisper-small signal switch on a much larger motor, buzzer, or) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (lamp.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Three legs on a BJT transistor: Base \(B\), Collector \(C\), Emitter \(E\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Tiny current into Base unlocks strong current from Collector to Emitter.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always put a 1 k ohm resistor on the Base leg.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of tapping a light water valve handle \(Base\) that opens a huge fire hydrant) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (\(Collector -> Emitter\).) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (NPN SWITCH RULE \(2N2222\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (Base \(small signal\)  <- 1 k ohm <- Microcontroller pin) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (Collector            <- Load \(LED strip / buzzer / motor\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (Emitter              -> GND \(0 V\)) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (List one gadget where a weak light sensor switches on a brighter lamp using a) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (transistor.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (What are the 3 legs of a BJT transistor called?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: B, C, E.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Base, Collector, and Emitter.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 15 / 32) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 32 0 R >>
+endobj
+34 0 obj
+<< /Length 2627 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Relays: Switching Big Loads Safely) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A relay uses a tiny electromagnet to physically click a heavy switch ON and OFF.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Used in home automation \(smart lights, pumps, fans\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Completely isolates low-voltage control side from high-power side.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Beginners should practice clicking relays with low-voltage DC lamps only!) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (It's like flipping a wall switch using a tiny motorized finger -- click!) Tj ET
+0.08 0.1 0.18 rg 48 477.5 499 57 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (RELAY MODULE PINS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (Control side : VCC, GND, IN \(5 V signal\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Switch side  : COM \(common\), NO \(normally open\), NC) Tj ET
+0.93 0.98 0.95 rg 48 409.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 409.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 451.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 435.5 Td (Listen closely to any microwave or fridge -- that soft 'click' is often a relay) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (switching on!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 387.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 372.5 Td (Why do smart-home modules use relays?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 356.5 Td (Hint: Isolation.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (They let tiny 5 V logic safely click higher-power circuits.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 16 / 32) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 34 0 R >>
+endobj
+36 0 obj
+<< /Length 2594 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 2: BREADBOARDS & CORE COMPONENTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Series vs Parallel Connections) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (How you wire two parts together completely changes how voltage and current split.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Series \(one chain\): same current through all; voltage divides.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Parallel \(side-by-side\): same voltage across all; current splits.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Houses wire lamps in PARALLEL so one burnt bulb doesn't turn off the house!) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Series is one narrow lane; parallel is multiple highway lanes open side by side.) Tj ET
+0.08 0.1 0.18 rg 48 477.5 499 57 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (2 RESISTORS \(100 OHM & 100 OHM\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (Series   : R_total = 100 + 100 = 200 ohm) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Parallel : R_total = 100 / 2   =  50 ohm) Tj ET
+0.93 0.98 0.95 rg 48 409.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 409.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 451.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 435.5 Td (Calculate total resistance of two 220 ohm resistors wired in series vs parallel.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 387.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 372.5 Td (Are home room lights wired in series or parallel?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 356.5 Td (Hint: Independent!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Parallel -- each light gets full voltage and works alone.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 17 / 32) Tj ET
+endstream
+endobj
+37 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 36 0 R >>
+endobj
+38 0 obj
+<< /Length 2696 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 3: MEASURING, TESTING & SCHEMATICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Reading Basic Schematic Symbols) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A schematic is a neat map of connections -- way clearer than a messy photo of wires.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Zigzag = Resistor; Long/short bars = Battery; Triangle+arrows = LED.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Straight lines show wires; dots show wires actually joined together.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Follow the map from + at the top down to GND at the bottom.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Just like a subway map shows stations cleanly without drawing every curve of the) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (road.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (SYMBOL QUICK GUIDE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (--[ /\\/\\/ ]--  Resistor       --| |--  Capacitor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (--|>|--       Diode          --|>|-> LED) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (--o/ o--      Switch         ===    GND \(0 V\)) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Draw a neat schematic for: 9V battery -> switch -> 330 ohm resistor -> LED -> GND.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (What do little diagonal arrows leaving a diode mean?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Light!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (It emits light -- it is an LED.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 18 / 32) Tj ET
+endstream
+endobj
+39 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 38 0 R >>
+endobj
+40 0 obj
+<< /Length 2789 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 3: MEASURING, TESTING & SCHEMATICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Meet the Digital Multimeter) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A multimeter is your electronic magnifying glass -- it lets you SEE invisible) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (voltage.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- V with straight bar \(V---\) measures DC battery voltage.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Continuity \(beep icon\) tests if two spots are electrically connected.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Never measure resistance or continuity while power is plugged in!) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like a stethoscope for electronics -- quick checks reveal dead batteries or broken) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (wires in 2 seconds.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (3 BEGINNER DIAL SETTINGS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (1. V DC \(20V\)   -> Check batteries \(good AA ~ 1.5 V\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (2. Ohms \(2k/20k\)-> Verify resistor values) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (3. Continuity   -> Beeps if wire is unbroken!) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (If an LED won't turn on, write the first 2 multimeter checks you would run.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (Which dial setting checks if a jumper wire is broken?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Makes a beep.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Continuity \(buzzer/diode\) mode with power OFF.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 19 / 32) Tj ET
+endstream
+endobj
+41 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 40 0 R >>
+endobj
+42 0 obj
+<< /Length 2721 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 3: MEASURING, TESTING & SCHEMATICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Checking Battery Health) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A '9V' battery isn't always 9 V -- measuring under load tells the true story.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Fresh alkaline 9V reads ~9.3 V; tired cell drops near 7 V or less.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Fresh AA reads ~1.58 V; empty AA drops near 1.1 V.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always label dead batteries so they don't sneak back into your kit.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like checking tire air pressure before a long road trip instead of guessing by) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (kicking the wheel.) Tj ET
+0.08 0.1 0.18 rg 48 462 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (HEALTH CHART) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (AA cell   : 1.5+ V \(Good\) | < 1.2 V \(Weak\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (9V block  : 8.8+ V \(Good\) | < 7.5 V \(Replace\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (USB 5V    : 4.8-5.2 V \(Healthy\)) Tj ET
+0.93 0.98 0.95 rg 48 394 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 394 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 436 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 420 Td (Sketch a tiny battery test log table with Date, Battery Label, and Measured) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Voltage.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 372 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 357 Td (What voltage does a fresh AA alkaline battery read?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 341 Td (Hint: Slightly over 1.5.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Roughly 1.5 V to 1.6 V.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 20 / 32) Tj ET
+endstream
+endobj
+43 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 42 0 R >>
+endobj
+44 0 obj
+<< /Length 2555 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 3: MEASURING, TESTING & SCHEMATICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Color-Coding Your Jumper Wires) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Tidy color rules cut wiring mistakes in half and make circuits look pro.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- RED = Positive supply \(+5 V, +9 V\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- BLACK \(or Blue\) = Ground \(0 V / GND\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- YELLOW / GREEN / WHITE = Signals, sensors, buttons.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Using random colors is like mixing salt and sugar into identical unlabeled jars.) Tj ET
+0.08 0.1 0.18 rg 48 464 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CLEAN WIRING HABITS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (Keep wires flat against the breadboard) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Never cross signal wires directly over spinning fans) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (Double-check Red & Black BEFORE connecting power) Tj ET
+0.93 0.98 0.95 rg 48 396 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 396 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 438 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (Pick your own wire color scheme for a 2-button game buzzer project.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 374 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 359 Td (Which wire color conventionally means Ground \(0 V\)?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 343 Td (Hint: Dark.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Black \(or blue on some breadboards\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 21 / 32) Tj ET
+endstream
+endobj
+45 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 44 0 R >>
+endobj
+46 0 obj
+<< /Length 2534 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 3: MEASURING, TESTING & SCHEMATICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Voltage Dividers Explained Simply) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Two resistors in series divide a high voltage down to a smaller safe fraction.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Two EQUAL resistors split 10 V cleanly into 5 V right in the middle!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Sensors like LDRs use a voltage divider to talk to analog pins.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Great for reading voltages gently -- NOT for powering heavy motors!) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Two identical steps down a staircase bring you exactly halfway to the floor.) Tj ET
+0.08 0.1 0.18 rg 48 477.5 499 57 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (HALF-VOLTAGE EXAMPLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (+6 V --[ 10 k ohm ]--+--[ 10 k ohm ]-- GND) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (Middle node voltage = 3.0 V!) Tj ET
+0.93 0.98 0.95 rg 48 409.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 409.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 451.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 435.5 Td (If +9 V connects to two equal 10 k ohm resistors in series, what is the middle) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (voltage?) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 387.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 372.5 Td (Half of 9 V?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 356.5 Td (Hint: 9 / 2 = 4.5 V.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (undefined) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 22 / 32) Tj ET
+endstream
+endobj
+47 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 46 0 R >>
+endobj
+48 0 obj
+<< /Length 2498 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 3: MEASURING, TESTING & SCHEMATICS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Understanding Power \(Watts\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Parts have heat limits measured in Watts: P = V x I.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Standard tiny resistor holds 0.25 W \(quarter watt\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- If a resistor tries to burn 1 W, it gets VERY hot and smokes.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always check current stays low so small resistors stay cool.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of Watts as heat energy released each second by a working part.) Tj ET
+0.08 0.1 0.18 rg 48 464 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (QUICK CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (P = V x I) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (5 V x 0.015 A = 0.075 W  \(safe for 0.25 W resistor!\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (Keep power well below rated limit for long life.) Tj ET
+0.93 0.98 0.95 rg 48 396 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 396 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 438 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (Compute Watts used by a 5 V LED running at 0.02 A \(20 mA\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 374 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 359 Td (What formula calculates electrical power in Watts?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 343 Td (Hint: V and I.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (P = V x I.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 23 / 32) Tj ET
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 48 0 R >>
+endobj
+50 0 obj
+<< /Length 2607 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Build 1: Classic LED Flashlight) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Your very first breadboard victory: battery, resistor, button, and bright LED.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Plug LED long leg toward resistor -> button -> +5 V.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Short leg connects cleanly to blue GND rail.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Press button: lights instantly! Release: shuts off!) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Simple, reliable, and teaches polarity + series protection in 5 minutes.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (PARTS LIST) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (- 1x Breadboard & 5V battery pack) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (- 1x Red/Green LED) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (- 1x 220 ohm resistor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (- 1x Push button + 3 jumper wires) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Draw where each leg sits on breadboard rows 5, 8, and 12.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (What happens if the LED is accidentally flipped backwards?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: One-way diode.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (It stays dark until you flip the legs the right way.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 24 / 32) Tj ET
+endstream
+endobj
+51 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 50 0 R >>
+endobj
+52 0 obj
+<< /Length 2560 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Build 2: Two-LED Traffic Indicator) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Wire two LEDs in parallel branches -- each with its OWN protective resistor!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Never share one single resistor between different-colored LEDs.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Red and Green LEDs need slightly different forward voltages.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Independent branches guarantee bright even lighting.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Each runner gets their own lane so one faster runner doesn't steal the whole) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (track.) Tj ET
+0.08 0.1 0.18 rg 48 475.5 499 57 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (PARALLEL RULE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (+5V -> [220 ohm] -> Red LED   -> GND) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (+5V -> [220 ohm] -> Green LED -> GND) Tj ET
+0.93 0.98 0.95 rg 48 407.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 407.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 449.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 433.5 Td (Try adding a 3rd yellow branch on paper with its own resistor.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 385.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 370.5 Td (Should different-colored LEDs share one resistor?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 354.5 Td (Hint: Different voltages.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No -- give each LED its own series resistor.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 25 / 32) Tj ET
+endstream
+endobj
+53 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 52 0 R >>
+endobj
+54 0 obj
+<< /Length 2649 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Build 3: Darkness-Activated Lamp) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Use an LDR + transistor so an LED wakes up automatically when you cover the sensor!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Bright light keeps the transistor switched OFF.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Cover LDR with your hand -> base voltage rises -> LED glows!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Real streetlamps use this exact principle every evening.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like automatic car headlights switching on the instant you drive into a tunnel.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CORE PARTS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (- 1x LDR light sensor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (- 1x 10 k ohm resistor) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (- 1x NPN transistor \(2N2222 / BC547\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (- 1x LED + 220 ohm resistor) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (List 2 places at home where an automatic dark-sensing night-light would help.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (What happens when you shade the LDR sensor?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Resistance rises.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (The divider wakes the transistor and turns the LED ON.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 26 / 32) Tj ET
+endstream
+endobj
+55 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 54 0 R >>
+endobj
+56 0 obj
+<< /Length 2924 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Intro to Soldering Safely \(Preview\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (When a breadboard build is finalized, soldering melts metal alloy to lock wires) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (forever.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Use a temperature-controlled iron + wet brass sponge + fume ventilation.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Heat the pad and leg together, touch solder briefly for a shiny cone.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always treat soldering irons as hot -- return immediately to the stand.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like gluing a LEGO masterpiece together once you know every brick is in the) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (perfect place.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (GOOD JOINT CHECK) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td ([OK] Shiny volcano cone shape) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td ([OK] Covers wire & copper pad evenly) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td ([X] Big round blob \(too much solder\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td ([X] Dull cracked ball \(cold joint\)) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Wait for adult/mentor supervision \(like Robo Kids Academy labs\) before your first) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (real solder session!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (What shape should a clean solder joint look like?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Volcano.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (A small, shiny concave cone covering pad and leg.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 27 / 32) Tj ET
+endstream
+endobj
+57 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 56 0 R >>
+endobj
+58 0 obj
+<< /Length 2600 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Beginner Electronics Quiz \(Part 1\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Quick confidence check on electricity basics and breadboard skills.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 1. What unit measures resistance?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- 2. Which letter represents Voltage in Ohm's Law?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- 3. True or False: Breadboard middle rows connect vertically \(5 holes\).) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Solid basics let you debug complex Arduino and PCB projects calmly later.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CHECK 4 & 5) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (4. Safe standard resistor for a 5 V red LED:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (   A\) 1 ohm  B\) 220 ohm  C\) 100k ohm) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (5. Long leg on an LED is:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (   A\) Positive \(+\)  B\) Negative \(-\)) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Write all 5 answers before peeking below!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Check answers!) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Look right below.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (1: Ohm | 2: V | 3: True | 4: B \(220 ohm\) | 5: A \(+\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 28 / 32) Tj ET
+endstream
+endobj
+59 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 58 0 R >>
+endobj
+60 0 obj
+<< /Length 2492 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Beginner Electronics Quiz \(Part 2\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Five final questions across components, safety, and multimeters.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 6. What tool measures battery voltage and continuity?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- 7. Two 100 ohm resistors in series equal what?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- 8. Name the 3 legs of a BJT transistor.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Every engineer checks measurements rather than assuming!) Tj ET
+0.08 0.1 0.18 rg 48 464 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CHECK 9 & 10) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (9. Which component acts as a one-way valve for current?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (10. Power in Watts equals:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (    A\) V / R   B\) V x I   C\) I / V) Tj ET
+0.93 0.98 0.95 rg 48 396 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 396 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 438 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (Total your score out of 10 across Parts 1 & 2!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 374 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 359 Td (Check Part 2 answers!) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 343 Td (Hint: Verify below.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (6: Multimeter | 7: 200 ohm | 8: B, C, E | 9: Diode | 10: B \(V x I\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 29 / 32) Tj ET
+endstream
+endobj
+61 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 60 0 R >>
+endobj
+62 0 obj
+<< /Length 2754 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Electronics Troubleshooting Guide) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Solve 90% of silent breadboard circuits in under 2 minutes.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Check 1: Is the battery charged and switch ON?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Check 2: Are components pushed into the exact same 5-hole row?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Check 3: Is the LED, diode, or electrolytic capacitor flipped backwards?) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Calm step-by-step checks turn frustration into super-satisfying 'Aha!' moments.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (QUICK SYMPTOM CHART) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (LED totally dark   -> Flipped LED / wrong row / dead cell) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (LED extremely dim  -> Resistor too large \(e.g. 10k ohm\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (Wire feels warm    -> SHORT CIRCUIT! Unplug immediately!) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (Button always ON   -> Plugged into same linked legs) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Circle the #1 mistake beginners make on breadboards \(misaligned rows!\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (What do you do FIRST if a component feels hot?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Unplug!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Disconnect power immediately, then inspect for shorts.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 30 / 32) Tj ET
+endstream
+endobj
+63 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 62 0 R >>
+endobj
+64 0 obj
+<< /Length 2880 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.06 0.58 0.52 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 48 815 Td (MODULE 4: HANDS-ON BEGINNER CIRCUITS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Your Pathway to PCB Design & IoT) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.06 0.58 0.52 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (You now speak the core language of electronics -- ready to build real products!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Step 1 \(Done!\): Beginner circuits, Ohm's Law, LEDs & breadboards.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Step 2: Arduino & ESP32 Wi-Fi sensors sending data to dashboards.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Step 3: KiCad custom 2-layer PCB fabrication inside Robo Kids Academy!) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Every smartphone and spacecraft started with the exact same Ohm's Law you learned) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (here.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (NEXT MILESTONES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (- Build all 3 mini-circuits on a real breadboard) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (- Practice reading 10 simple schematics) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (- Join Robo Kids Academy for PCB & ESP32 mentoring) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (- WhatsApp: 01711-388418 | IG: @robo_kids_academy) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Write one real gadget you want to design on your first custom circuit board) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (someday.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Ready for your Graduation Page?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Turn the page!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.06 0.58 0.52 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Congrats! Turn to the final page for your Robo Kids Academy roadmap.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 31 / 32) Tj ET
+endstream
+endobj
+65 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 64 0 R >>
+endobj
+66 0 obj
+<< /Length 2277 >>
+stream
+0.06 0.08 0.18 rg 0 0 595.28 841.89 re f
+0.15 0.82 0.65 rg 0 0 595.28 12 re f
+0.06 0.58 0.52 rg 52 732 235 24 re f
+BT /F2 9 Tf 1 1 1 rg 64 740 Td (CONGRATULATIONS  |  GRADUATION) Tj ET
+BT /F2 24 Tf 1 1 1 rg 52 682 Td (You Finished the Beginner Handbook!) Tj ET
+BT /F1 12.5 Tf 0.65 0.95 0.85 rg 52 650 Td (Next Level: Intermediate & Pro Mastery at Robo Kids Academy) Tj ET
+0.1 0.14 0.26 rg 52 440 492 180 re f
+0.2 0.78 0.65 RG 0.8 w 52 440 492 180 re S
+BT /F2 10 Tf 0.45 0.95 0.8 rg 72 594 Td (WHAT YOU UNLOCK IN ADVANCED ROBO KIDS ACADEMY TRACKS) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 566 Td (- Robotics: Autonomous PID bots, IMU fusion, ROS & competitions) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 540 Td (- Electronics: MOSFET drivers, KiCad 2-layer PCB design & ESP32 IoT) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 514 Td (- Machine Learning: Real datasets, scikit-learn, CNN image classifiers) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 488 Td (- AI & Innovation: Edge vision, prototypes & BYSIS medalist pitching) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 460 Td (- Direct mentorship led by Co-Founder & CEO Mohammed Isaba Islam) Tj ET
+0.11 0.13 0.25 rg 52 230 492 175 re f
+0.06 0.58 0.52 RG 0.8 w 52 230 492 175 re S
+BT /F2 11 Tf 0.75 0.85 1 rg 72 376 Td (HOW TO JOIN ADVANCED LEARNING) Tj ET
+BT /F2 10.5 Tf 1 1 1 rg 72 344 Td (1. Message us on WhatsApp:  +880 1711-388418 \(01711-388418\)) Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 318 Td (2. Mention: "I completed Beginner Electronics Beginner PDF") Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 292 Td (3. Instagram:  @robo_kids_academy) Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 266 Td (4. Learn more inside Learnova AI -> Technology Courses) Tj ET
+BT /F2 10 Tf 0.65 0.78 0.98 rg 52 152 Td (CERTIFICATE OF COMPLETION \(SELF-PACED CHECKLIST\)) Tj ET
+BT /F1 10.5 Tf 0.85 0.88 0.95 rg 52 124 Td (Student Name: ____________________________________   Date: ______________) Tj ET
+BT /F1 9 Tf 0.65 0.72 0.86 rg 52 92 Td (Completed all 32 pages of Beginner Electronics  |  Learnova AI x Robo Kids Academy) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.40 0.45 0.55 rg 48 30 Td (Beginner Electronics  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.30 0.45 rg 492 30 Td (Page 32 / 32) Tj ET
+endstream
+endobj
+67 0 obj
+<< /Type /Page /Parent 68 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 66 0 R >>
+endobj
+68 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R ] /Count 32 >>
+endobj
+69 0 obj
+<< /Title (Beginner Electronics & Circuits Handbook) /Author (Learnova AI & Robo Kids Academy) /Subject (Beginner Self-Paced Technology Course) >>
+endobj
+70 0 obj
+<< /Type /Catalog /Pages 68 0 R >>
+endobj
+xref
+0 71
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000002136 00000 n 
+0000002289 00000 n 
+0000007644 00000 n 
+0000007797 00000 n 
+0000010594 00000 n 
+0000010747 00000 n 
+0000013539 00000 n 
+0000013694 00000 n 
+0000016461 00000 n 
+0000016616 00000 n 
+0000019482 00000 n 
+0000019637 00000 n 
+0000022347 00000 n 
+0000022502 00000 n 
+0000025457 00000 n 
+0000025612 00000 n 
+0000028463 00000 n 
+0000028618 00000 n 
+0000031438 00000 n 
+0000031593 00000 n 
+0000034277 00000 n 
+0000034432 00000 n 
+0000037197 00000 n 
+0000037352 00000 n 
+0000040131 00000 n 
+0000040286 00000 n 
+0000043164 00000 n 
+0000043319 00000 n 
+0000046219 00000 n 
+0000046374 00000 n 
+0000049054 00000 n 
+0000049209 00000 n 
+0000051856 00000 n 
+0000052011 00000 n 
+0000054760 00000 n 
+0000054915 00000 n 
+0000057757 00000 n 
+0000057912 00000 n 
+0000060686 00000 n 
+0000060841 00000 n 
+0000063449 00000 n 
+0000063604 00000 n 
+0000066191 00000 n 
+0000066346 00000 n 
+0000068897 00000 n 
+0000069052 00000 n 
+0000071712 00000 n 
+0000071867 00000 n 
+0000074480 00000 n 
+0000074635 00000 n 
+0000077337 00000 n 
+0000077492 00000 n 
+0000080469 00000 n 
+0000080624 00000 n 
+0000083277 00000 n 
+0000083432 00000 n 
+0000085977 00000 n 
+0000086132 00000 n 
+0000088939 00000 n 
+0000089094 00000 n 
+0000092027 00000 n 
+0000092182 00000 n 
+0000094512 00000 n 
+0000094667 00000 n 
+0000094943 00000 n 
+0000095106 00000 n 
+trailer
+<< /Size 71 /Root 70 0 R /Info 69 0 R >>
+startxref
+95157
+%%EOF

@@ -1,0 +1,35 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "build": "npm run build --workspace=@workspace/learnmate && npm run build --workspace=@workspace/api-server",
+    "start": "node --enable-source-maps ./artifacts/api-server/dist/index.mjs",
+    "dev": "sh -c 'if [ ! -f ./artifacts/api-server/dist/index.mjs ] || [ ! -d ./artifacts/learnmate/dist/public ]; then npm run build; fi && PORT=3000 exec node --enable-source-maps ./artifacts/api-server/dist/index.mjs'",
+    "lint": "npm run typecheck",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "npm run typecheck:libs && npm run typecheck --workspace=@workspace/learnmate && npm run typecheck --workspace=@workspace/api-server",
+    "db:sync": "npm run sync --workspace=@workspace/db",
+    "db:push": "npm run push --workspace=@workspace/db"
+  },
+  "workspaces": [
+    "artifacts/learnmate",
+    "artifacts/api-server",
+    "lib/*"
+  ],
+  "private": true,
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@types/ws": "^8.18.2",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.4",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "esbuild": "0.27.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0"
+  }
+}

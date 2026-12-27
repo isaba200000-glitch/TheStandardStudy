@@ -1,0 +1,123 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 4732 >>
+stream
+0.067 0.082 0.176 rg
+0 823.89 595.28 18 re f
+0.373 0.278 0.961 rg
+0 819.89 595.28 4 re f
+0.933 0.949 0.988 rg
+46 697.89 503.28 106 re f
+0.373 0.278 0.961 RG 1.2 w
+46 697.89 503.28 106 re S
+0.373 0.278 0.961 rg
+BT /F2 8.5 Tf 60 785.89 Td (CAMBRIDGE AS & A-LEVEL FORMAT - PURE MATH 1) Tj ET
+0.067 0.082 0.176 rg
+BT /F2 17 Tf 60 761.89 Td (AS & A-Level Mathematics \(9709\) -- Pure Math 1) Tj ET
+0.22 0.26 0.36 rg
+BT /F1 10 Tf 60 742.89 Td (Full Exam-Format Practice Paper | Time Allowed: 1 hour 50 minutes) Tj ET
+0.35 0.4 0.52 rg
+BT /F1 8.5 Tf 60 724.89 Td (Syllabus: 9709 | Paper 1 | Total Marks: 60 | Exact Answers Required) Tj ET
+BT /F2 8 Tf 60 708.89 Td (Notice: Original Learnova Exam-Format Practice Paper \(syllabus-aligned, non-official copy\).) Tj ET
+0.98 0.97 0.93 rg
+46 643.89 503.28 36 re f
+0.85 0.65 0.15 RG 0.8 w
+46 643.89 503.28 36 re S
+0.28 0.22 0.08 rg
+BT /F1 8.8 Tf 56 665.89 Td (INSTRUCTIONS: Show full calculus, algebraic, and trigonometric working. Leave answers in) Tj ET
+BT /F1 8.8 Tf 56 653.89 Td (exact form \(surds, fractions, pi\) unless specified.) Tj ET
+0.945 0.955 0.985 rg
+46 605.89 503.28 20 re f
+0.373 0.278 0.961 rg
+46 605.89 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 612.39 Td (Question 1: Quadratics, Discriminant & Functions) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 612.39 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 593.89 Td (\(a\) Express f\(x\) = 2x^2 - 12x + 11 in the form a\(x + b\)^2 + c and state the minimum) Tj ET
+BT /F1 9.5 Tf 56 581.09 Td (value of f\(x\). [4]) Tj ET
+BT /F1 9.5 Tf 56 568.2900000000001 Td (\(b\) Find the set of values of k for which the line y = kx - 5 intersects the curve y =) Tj ET
+BT /F1 9.5 Tf 56 555.4900000000001 Td (x^2 - 4x + 4 at two distinct points. [5]) Tj ET
+BT /F1 9.5 Tf 56 542.6900000000002 Td (\(c\) Given g\(x\) = 3x - 2 and h\(x\) = x^2 + 1, find gh\(x\) and solve g^-1\(x\) = h\(1\). [6]) Tj ET
+0.945 0.955 0.985 rg
+46 499.8900000000002 503.28 20 re f
+0.373 0.278 0.961 rg
+46 499.8900000000002 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 506.3900000000002 Td (Question 2: Circular Measure & Trigonometry) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 506.3900000000002 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 487.8900000000002 Td (A sector OAB of a circle has radius r = 8 cm and angle theta = 1.2 radians.) Tj ET
+BT /F1 9.5 Tf 56 475.0900000000002 Td (\(a\) Calculate the exact perimeter and area of sector OAB. [4]) Tj ET
+BT /F1 9.5 Tf 56 462.2900000000002 Td (\(b\) Calculate the area of the minor segment bounded by chord AB and arc AB. [4]) Tj ET
+BT /F1 9.5 Tf 56 449.4900000000002 Td (\(c\) Prove the identity: \(1 - cos^2\(x\)\) / \(sin\(x\)cos\(x\)\) = tan\(x\). [3]) Tj ET
+BT /F1 9.5 Tf 56 436.69000000000017 Td (\(d\) Solve 2sin^2\(theta\) + cos\(theta\) = 2 for 0 <= theta <= 2 pi. [4]) Tj ET
+0.945 0.955 0.985 rg
+46 393.89000000000016 503.28 20 re f
+0.373 0.278 0.961 rg
+46 393.89000000000016 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 400.39000000000016 Td (Question 3: Differentiation & Rates of Change) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 400.39000000000016 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 381.89000000000016 Td (\(a\) Differentiate y = \(3x - 1\)^4 with respect to x using the chain rule. [3]) Tj ET
+BT /F1 9.5 Tf 56 369.09000000000015 Td (\(b\) Find the equation of the normal to y = 2x^\(1/2\) + 4/x at the point where x = 4. [6]) Tj ET
+BT /F1 9.5 Tf 56 356.29000000000013 Td (\(c\) The radius of a spherical balloon increases at 0.2 cm/s. Find the rate of increase) Tj ET
+BT /F1 9.5 Tf 56 343.4900000000001 Td (of its volume when r = 5 cm \(exact multiple of pi\). [6]) Tj ET
+0.945 0.955 0.985 rg
+46 300.6900000000001 503.28 20 re f
+0.373 0.278 0.961 rg
+46 300.6900000000001 3.5 20 re f
+0.067 0.082 0.176 rg
+BT /F2 10.5 Tf 56 307.1900000000001 Td (Question 4: Integration, Area & Volume of Revolution) Tj ET
+0.373 0.278 0.961 rg
+BT /F2 9 Tf 487.28 307.1900000000001 Td ([15 marks]) Tj ET
+0.14 0.17 0.24 rg
+BT /F1 9.5 Tf 56 288.6900000000001 Td (A region R is bounded by the curve y = sqrt\(4x + 1\), the x-axis, and the lines x = 0 and) Tj ET
+BT /F1 9.5 Tf 56 275.8900000000001 Td (x = 2.) Tj ET
+BT /F1 9.5 Tf 56 263.0900000000001 Td (\(a\) Evaluate the exact area of region R using definite integration. [7]) Tj ET
+BT /F1 9.5 Tf 56 250.29000000000008 Td (\(b\) Find the exact volume of the solid formed when region R is rotated 360 deg \(2 pi) Tj ET
+BT /F1 9.5 Tf 56 237.49000000000007 Td (rad\) about the x-axis. [8]) Tj ET
+0.78 0.82 0.9 RG 0.6 w
+46 38 m 549.28 38 l S
+0.42 0.47 0.58 rg
+BT /F1 7.8 Tf 46 26 Td (Learnova AI -- Learn Smarter, Achieve Further | ALEVEL-9709-P1-QP) Tj ET
+BT /F2 7.8 Tf 493.28 26 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000328 00000 n 
+0000005112 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5264
+%%EOF

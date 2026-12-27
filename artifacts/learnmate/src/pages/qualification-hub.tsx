@@ -1,0 +1,496 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "wouter";
+import {
+  ArrowRight,
+  BookOpen,
+  Bot,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Target,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CURRICULUM_CATALOG, type HubLevel } from "@/lib/curriculum-catalog";
+import { useLearnovaStore } from "@/lib/learnova-store";
+import { RoadmapChecklist } from "@/components/shared/roadmap-checklist";
+import {
+  HSC_PROJECTS,
+  HSC_ROADMAP_PHASES,
+  SSC_PROJECTS,
+  SSC_ROADMAP_PHASES,
+} from "@/lib/ssc-hsc-content";
+import { cn } from "@/lib/utils";
+
+interface QualificationHubProps {
+  level: HubLevel;
+}
+
+const HUB_META: Record<
+  HubLevel,
+  {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    gradient: string;
+    papersHref: string;
+    integrityNote: string;
+  }
+> = {
+  IGCSE: {
+    eyebrow: "IGCSE & GCSE Learning Centre",
+    heading: "Board-Specific IGCSE & GCSE Syllabuses",
+    description:
+      "Every examination board and specification code is kept strictly separate. Explore Cambridge International (0625, 0580), Pearson Edexcel (4PH1, 1MA1), AQA (8463), and OCR (J277) topics, equations, official portals, and linked practice PDFs.",
+    gradient: "from-[#0d2238] via-[#0f4c5c] to-[#059669]",
+    papersHref: "/past-papers?qualification=IGCSE",
+    integrityNote:
+      "Specifications are never mixed across Cambridge International, Pearson Edexcel, AQA, and OCR. Official past papers link directly to each board's verified portal; Learnova practice PDFs are clearly labelled as non-official.",
+  },
+  "A-Level": {
+    eyebrow: "A-Level & International A-Level Learning Centre",
+    heading: "Board-Specific A-Level & IAL Syllabuses",
+    description:
+      "Master Cambridge International (9702, 9709), Pearson Edexcel IAL (WPH11, WMA11), AQA (7408), and OCR (H420) units with derivations, formulas, examiner pitfalls, and instant AI Tutor handoff.",
+    gradient: "from-[#141438] via-[#2c2272] to-[#4f46e5]",
+    papersHref: "/past-papers?qualification=A-Level",
+    integrityNote:
+      "AS, A2, and International A-Level unit codes remain strictly separated per board. Always verify exam-series updates through each board's official portal link.",
+  },
+  SSC: {
+    eyebrow: "NCTB SSC (English Version) Learning Centre",
+    heading: "Structured SSC Syllabuses & CQ Mastery",
+    description:
+      "Dedicated English Version preparation for Bangladesh NCTB SSC students across Physics (136), Mathematics (109), and Chemistry (137) — with Creative Question (a/b/c/d) tips, SI formulas, and matched practice papers.",
+    gradient: "from-[#132a13] via-[#1b5e3c] to-[#0d9488]",
+    papersHref: "/past-papers?qualification=SSC",
+    integrityNote:
+      "Aligned specifically to the NCTB Bangladesh English Version syllabus (CQ + MCQ + Practical format). Official textbooks and circulars link directly to nctb.gov.bd and educationboard.gov.bd.",
+  },
+  HSC: {
+    eyebrow: "NCTB HSC (English Version) Learning Centre",
+    heading: "Structured HSC Syllabuses & Derivations",
+    description:
+      "Advanced English Version preparation for Bangladesh NCTB HSC students across Physics 1st Paper (174), Higher Mathematics 1st Paper (265), and Chemistry 1st Paper (176) — built for board CQ, MCQ, and admission readiness.",
+    gradient: "from-[#1e1b4b] via-[#312e81] to-[#0284c7]",
+    papersHref: "/past-papers?qualification=HSC",
+    integrityNote:
+      "Aligned specifically to the NCTB Bangladesh English Version HSC syllabus. Kept completely separate from Cambridge and Edexcel specifications to avoid formula or notation confusion.",
+  },
+};
+
+const ALL_HUBS: { level: HubLevel; label: string; href: string }[] = [
+  { level: "IGCSE", label: "IGCSE", href: "/igcse" },
+  { level: "A-Level", label: "A-Level", href: "/alevel" },
+  { level: "SSC", label: "SSC", href: "/ssc" },
+  { level: "HSC", label: "HSC", href: "/hsc" },
+];
+
+export default function QualificationHubPage({ level }: QualificationHubProps) {
+  const subjects = CURRICULUM_CATALOG[level];
+  const meta = HUB_META[level];
+  const { papers } = useLearnovaStore();
+
+  const boards = useMemo(
+    () => Array.from(new Set(subjects.map((s) => s.board))),
+    [subjects],
+  );
+
+  const [selectedBoard, setSelectedBoard] = useState<string>("All");
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
+    () => subjects[0]?.id ?? "",
+  );
+
+  // Reset board and active subject cleanly when switching between /igcse, /alevel, /ssc, /hsc
+  useEffect(() => {
+    setSelectedBoard("All");
+    setSelectedSubjectId(CURRICULUM_CATALOG[level][0]?.id ?? "");
+  }, [level]);
+
+  const filteredSubjects = useMemo(() => {
+    if (selectedBoard === "All") return subjects;
+    return subjects.filter((s) => s.board === selectedBoard);
+  }, [subjects, selectedBoard]);
+
+  const activeSubject = useMemo(() => {
+    const match = filteredSubjects.find((s) => s.id === selectedSubjectId);
+    return match ?? filteredSubjects[0] ?? null;
+  }, [filteredSubjects, selectedSubjectId]);
+
+  const linkedPapers = useMemo(() => {
+    if (!activeSubject) return [];
+    const code = activeSubject.specCode.toLowerCase();
+    return papers.filter(
+      (p) =>
+        p.licenseStatus !== "Takedown" &&
+        (p.syllabusCode.toLowerCase().includes(code) ||
+          ((p.qualification === level ||
+            (level === "IGCSE" && p.qualification === "GCSE")) &&
+            p.subject.toLowerCase().includes(activeSubject.name.toLowerCase().split(" ")[0]))),
+    );
+  }, [papers, activeSubject, level]);
+
+  return (
+    <div className="space-y-6 pb-8">
+      {/* Banner */}
+      <section
+        className={cn(
+          "rounded-2xl p-6 text-white shadow-sm",
+          meta.gradient,
+        )}
+      >
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-white/80">
+              {meta.eyebrow}
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
+              {meta.heading}
+            </h1>
+            <p className="text-sm text-white/85 leading-relaxed">
+              {meta.description}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button
+              asChild
+              className="rounded-xl bg-white text-slate-900 hover:bg-white/90 font-bold"
+            >
+              <Link href={meta.papersHref}>
+                <FileText className="mr-1.5 h-4 w-4" />
+                Open {level} PDFs
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20"
+            >
+              <Link href="/study-materials">
+                Study Material
+              </Link>
+            </Button>
+          </div>
+        </div>
+
+        {/* Programme Switcher + Board Filter */}
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2">
+            {["All", ...boards].map((board) => (
+              <button
+                key={board}
+                type="button"
+                onClick={() => {
+                  setSelectedBoard(board);
+                  const first =
+                    board === "All"
+                      ? subjects[0]
+                      : subjects.find((s) => s.board === board);
+                  if (first) setSelectedSubjectId(first.id);
+                }}
+                className={cn(
+                  "rounded-xl px-4 py-2 text-xs font-semibold transition whitespace-nowrap",
+                  selectedBoard === board
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "bg-white/10 text-white/90 hover:bg-white/20",
+                )}
+              >
+                {board === "All" ? `All ${level} Boards` : board}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-black/20 p-1">
+            {ALL_HUBS.map((hub) => (
+              <Link
+                key={hub.level}
+                href={hub.href}
+                className={cn(
+                  "rounded-lg px-2.5 py-1 text-[11px] font-bold transition",
+                  hub.level === level
+                    ? "bg-white text-slate-900"
+                    : "text-white/80 hover:bg-white/15 hover:text-white",
+                )}
+              >
+                {hub.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Integrity Banner */}
+      <div className="flex items-start gap-2.5 rounded-xl border border-primary/20 bg-accent/50 px-4 py-3 text-xs text-foreground/85">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-primary mt-0.5" />
+        <span>
+          <strong>Board Separation Guaranteed:</strong> {meta.integrityNote}
+        </span>
+      </div>
+
+      {/* Prominent 8-Week Roadmap & Study-Based Learning Projects for SSC & HSC */}
+      {(level === "SSC" || level === "HSC") && (
+        <div className="space-y-6">
+          <RoadmapChecklist
+            storageKey={level === "SSC" ? "tss_ssc_roadmap_v1" : "tss_hsc_roadmap_v1"}
+            title={
+              level === "SSC"
+                ? "Your 8-Week SSC (English Version) Study Roadmap"
+                : "Your 8-Week HSC (English Version) Study Roadmap"
+            }
+            subtitle="Follow one simple stage at a time, tick off each task as you finish it, and earn XP as you build real exam readiness."
+            phases={level === "SSC" ? SSC_ROADMAP_PHASES : HSC_ROADMAP_PHASES}
+          />
+
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-bold font-display text-foreground">
+                  {level} Study-Based Learning Projects
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                  Hands-on mini-projects designed to help you truly understand textbook concepts — not just memorize answers.
+                </p>
+              </div>
+              <Link
+                href="/assistant?photo=1"
+                className="text-xs font-semibold text-primary hover:underline"
+              >
+                Snap a photo of your project notebook →
+              </Link>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {(level === "SSC" ? SSC_PROJECTS : HSC_PROJECTS).map((proj) => (
+                <article
+                  key={proj.id}
+                  className="flex flex-col justify-between rounded-xl border border-border bg-background/60 p-4 space-y-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-mono font-bold text-primary">{proj.subject}</span>
+                      <span className="text-muted-foreground">{proj.duration}</span>
+                    </div>
+                    <h3 className="text-base font-bold font-display text-foreground">
+                      {proj.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{proj.goal}</p>
+                    <ol className="list-decimal pl-4 space-y-1 text-xs text-foreground/90 leading-relaxed">
+                      {proj.steps.map((step, i) => (
+                        <li key={i}>{step}</li>
+                      ))}
+                    </ol>
+                    <p className="text-xs font-medium text-emerald-800 dark:text-emerald-300 bg-accent/60 rounded-lg px-3 py-2">
+                      What you learn: {proj.outcome}
+                    </p>
+                  </div>
+                  <div className="pt-1">
+                    <Button asChild size="sm" className="w-full rounded-lg bg-primary text-primary-foreground gap-1.5">
+                      <Link href={`/assistant?prompt=${encodeURIComponent(proj.aiPrompt)}`}>
+                        <Bot className="h-3.5 w-3.5" /> Ask AI Teacher to Guide Me
+                      </Link>
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* Main Split View: Subjects List + Topic Explorer */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <aside className="space-y-2.5 lg:col-span-4">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1">
+            Configured Specifications ({filteredSubjects.length})
+          </h2>
+          {filteredSubjects.map((sub) => {
+            const active = activeSubject?.id === sub.id;
+            return (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => setSelectedSubjectId(sub.id)}
+                className={cn(
+                  "w-full rounded-2xl border p-4 text-left transition",
+                  active
+                    ? "border-primary bg-primary/[0.06] shadow-sm"
+                    : "border-border/80 bg-card hover:border-primary/40",
+                )}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold text-primary">
+                    {sub.specCode}
+                  </span>
+                  <span className="rounded-md bg-muted px-2 py-0.5 text-[10.5px] font-semibold text-muted-foreground">
+                    {sub.qualification}
+                  </span>
+                </div>
+                <div className="mt-1 text-base font-bold font-display text-foreground">
+                  {sub.name}
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  {sub.board} · {sub.tierLabel}
+                </div>
+              </button>
+            );
+          })}
+        </aside>
+
+        <div className="space-y-5 lg:col-span-8">
+          {activeSubject && (
+            <>
+              <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-semibold text-primary">
+                      {activeSubject.board} · {activeSubject.qualification} · Code{" "}
+                      <span className="font-mono">{activeSubject.specCode}</span>
+                    </div>
+                    <h2 className="mt-0.5 text-xl sm:text-2xl font-extrabold font-display text-foreground">
+                      {activeSubject.name} ({activeSubject.tierLabel})
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={activeSubject.officialSpecUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted"
+                    >
+                      Official Board <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={activeSubject.officialPapersUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-white hover:bg-primary/90"
+                    >
+                      Official Portal <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Quick Study Actions */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-border/60">
+                  <Link
+                    href={`/past-papers?q=${encodeURIComponent(activeSubject.linkedPaperQuery)}`}
+                    className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" />
+                    <span>{linkedPapers.length} Practice PDFs</span>
+                  </Link>
+                  <Link
+                    href="/study-materials"
+                    className="flex items-center gap-2 rounded-xl bg-teal-500/10 px-3 py-2.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/15"
+                  >
+                    <BookOpen className="h-4 w-4 shrink-0" />
+                    <span>Revision Notes</span>
+                  </Link>
+                  <Link
+                    href="/study-materials?tab=flashcards"
+                    className="flex items-center gap-2 rounded-xl bg-blue-500/10 px-3 py-2.5 text-xs font-semibold text-blue-700 dark:text-blue-400 hover:bg-blue-500/15"
+                  >
+                    <Layers className="h-4 w-4 shrink-0" />
+                    <span>Flashcards</span>
+                  </Link>
+                  <Link
+                    href="/quizzes"
+                    className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2.5 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-500/15"
+                  >
+                    <Target className="h-4 w-4 shrink-0" />
+                    <span>Topic Quizzes</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold font-display text-foreground px-1">
+                  Syllabus Topics ({activeSubject.topics.length})
+                </h3>
+                {activeSubject.topics.map((topic) => (
+                  <article
+                    key={topic.id}
+                    className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-3"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="font-mono text-xs font-bold text-primary">
+                          Topic {topic.code}
+                        </div>
+                        <h4 className="text-lg font-bold font-display text-foreground">
+                          {topic.title}
+                        </h4>
+                      </div>
+                      <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5 text-xs">
+                        <Link
+                          href={`/assistant?prompt=${encodeURIComponent(
+                            `Explain ${activeSubject.board} ${activeSubject.qualification} ${activeSubject.name} (${activeSubject.specCode}) topic "${topic.title}" step by step with an exam-focused worked example.`,
+                          )}`}
+                        >
+                          <Bot className="h-3.5 w-3.5 text-primary" />
+                          Ask AI Tutor
+                        </Link>
+                      </Button>
+                    </div>
+
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {topic.summary}
+                    </p>
+
+                    {topic.keyFormulas && topic.keyFormulas.length > 0 && (
+                      <div className="rounded-xl bg-muted/60 p-3 space-y-1.5">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Key Equations &amp; Formulae
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {topic.keyFormulas.map((f) => (
+                            <code
+                              key={f}
+                              className="rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground"
+                            >
+                              {f}
+                            </code>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <ul className="grid gap-1.5 sm:grid-cols-2 text-xs text-foreground/85">
+                      {topic.subtopics.map((st) => (
+                        <li key={st} className="flex items-start gap-1.5">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                          <span>{st}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <div className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-300 max-w-xl">
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          <strong>Exam Tip:</strong> {topic.examTip}
+                        </span>
+                      </div>
+                      <Link
+                        href={`/question-solver?q=${encodeURIComponent(
+                          `${activeSubject.specCode} ${activeSubject.name}: ${topic.title}`,
+                        )}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0"
+                      >
+                        Solve Questions <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

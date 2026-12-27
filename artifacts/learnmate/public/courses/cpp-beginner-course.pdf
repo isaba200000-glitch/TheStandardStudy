@@ -1,0 +1,1631 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 1841 >>
+stream
+0.06 0.08 0.18 rg 0 0 595.28 841.89 re f
+0.36 0.28 0.8 rg 0 0 18 841.89 re f
+0.36 0.28 0.8 rg 52 725 250 26 re f
+BT /F2 9 Tf 1 1 1 rg 64 734 Td (LEARNOVA AI  |  BEGINNER HANDBOOK) Tj ET
+BT /F2 11 Tf 0.65 0.78 0.98 rg 52 668 Td (SELF-PACED C++ COURSE  \(33 PAGES\)) Tj ET
+BT /F2 28 Tf 1 1 1 rg 52 620 Td (Beginner C++ Programming) Tj ET
+BT /F2 28 Tf 1 1 1 rg 52 584 Td (Handbook) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 530 Td (A clear, friendly zero-experience introduction to C++ --) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 511 Td (perfect for school CS, Arduino robotics, and building fast) Tj ET
+BT /F1 12 Tf 0.8 0.85 0.95 rg 52 492 Td (coding logic.) Tj ET
+0.11 0.14 0.28 rg 52 240 492 165 re f
+0.36 0.28 0.8 RG 0.8 w 52 240 492 165 re S
+BT /F2 10 Tf 0.65 0.88 0.98 rg 72 378 Td (WHAT YOU WILL LEARN INSIDE) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 352 Td (- Understand how C++ compiles and runs cleanly from scratch) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 331 Td (- Master cout/cin, data types, conditions, loops, and functions) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 310 Td (- Work confidently with arrays, strings, vectors, and structs) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 289 Td (- Grasp references & pointers with simple box-address analogies) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 268 Td (- Build up to robotics & competitions at Robo Kids Academy) Tj ET
+0.09 0.22 0.24 rg 52 86 492 118 re f
+0.2 0.78 0.65 RG 0.8 w 52 86 492 118 re S
+BT /F2 10 Tf 0.45 0.95 0.8 rg 72 176 Td (READY FOR ADVANCED LEARNING?) Tj ET
+BT /F2 13 Tf 1 1 1 rg 72 152 Td (Continue from Beginner to Pro at Robo Kids Academy) Tj ET
+BT /F1 9.5 Tf 0.82 0.93 0.92 rg 72 129 Td (Co-Founded & Led by Mohammed Isaba Islam  |  Live Mentorship & Labs) Tj ET
+BT /F2 9.5 Tf 0.6 0.98 0.85 rg 72 108 Td (WhatsApp / Call: +880 1711-388418   |   IG: @robo_kids_academy) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 5358 >>
+stream
+0.08 0.11 0.24 rg 0 770 595.28 72 re f
+BT /F2 14 Tf 1 1 1 rg 48 800 Td (TABLE OF CONTENTS & HOW TO STUDY) Tj ET
+BT /F1 9.5 Tf 0.75 0.82 0.96 rg 48 783 Td (Beginner C++ Programming Handbook  |  Zero Prior Coding Experience Needed) Tj ET
+0.94 0.96 1 rg 48 687 499 54 re f
+0.36 0.28 0.8 RG 0.8 w 48 687 499 54 re S
+BT /F2 9.5 Tf 0.36 0.28 0.8 rg 62 719 Td (HOW TO STUDY:) Tj ET
+BT /F1 9.5 Tf 0.15 0.18 0.25 rg 62 701 Td (Type every example yourself \(do not just read\). Change one line and watch what happens!) Tj ET
+BT /F2 10 Tf 0.35 0.4 0.52 rg 48 657 Td (COURSE ROADMAP) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 639 Td (1. Why Learn C++?) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 639 Td (p.3) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 620 Td (2. Anatomy of Your First C++ Pr...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 620 Td (p.4) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 601 Td (3. Comments & Clean Formatting) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 601 Td (p.5) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 582 Td (4. Variables & Strict Data Types) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 582 Td (p.6) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 563 Td (5. Input \(cin\) & Output \(cout\)) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 563 Td (p.7) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 544 Td (6. Arithmetic & Integer Divisio...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 544 Td (p.8) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 525 Td (7. Constants \(const\) & Type Cas...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 525 Td (p.9) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 506 Td (8. Relational & Logical Operators) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 506 Td (p.10) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 487 Td (9. if / else if / else) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 487 Td (p.11) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 468 Td (10. The switch Statement) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 468 Td (p.12) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 449 Td (11. for Loops: Count With Preci...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 449 Td (p.13) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 430 Td (12. while & do-while Loops) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 430 Td (p.14) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 411 Td (13. break, continue & Nested Loops) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 411 Td (p.15) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 392 Td (14. Arrays: Fixed-Size Lists) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 392 Td (p.16) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 48 373 Td (15. std::string Made Friendly) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 254 373 Td (p.17) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 639 Td (16. Vectors: Smart Dynamic Arrays) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 639 Td (p.18) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 620 Td (17. Sorting & Searching With <a...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 620 Td (p.19) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 601 Td (18. 2D Arrays: Grids & Tables) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 601 Td (p.20) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 582 Td (19. Functions: Clean Reusable B...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 582 Td (p.21) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 563 Td (20. Function Overloading & Defa...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 563 Td (p.22) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 544 Td (21. Pass by Value vs Reference \(&\)) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 544 Td (p.23) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 525 Td (22. Pointers Explained Without ...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 525 Td (p.24) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 506 Td (23. Structs: Grouping Related Data) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 506 Td (p.25) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 487 Td (24. Intro to Classes & Objects) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 487 Td (p.26) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 468 Td (25. File Reading & Writing \(<fs...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 468 Td (p.27) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 449 Td (26. Reading Compiler Errors Calmly) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 449 Td (p.28) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 430 Td (27. Starter Project 1: Smart Ca...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 430 Td (p.29) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 411 Td (28. Starter Project 2: Exam Gra...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 411 Td (p.30) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 392 Td (29. Starter Project 3: Arduino ...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 392 Td (p.31) Tj ET
+BT /F1 8.7 Tf 0.14 0.17 0.24 rg 305 373 Td (30. Beginner C++ Quiz & 30-Day ...) Tj ET
+BT /F2 8.7 Tf 0.36 0.28 0.8 rg 511 373 Td (p.32) Tj ET
+0.93 0.98 0.96 rg 48 72 499 64 re f
+0.12 0.65 0.5 RG 0.8 w 48 72 499 64 re S
+BT /F2 9.5 Tf 0.06 0.45 0.35 rg 62 114 Td (YOUR NEXT STEP AFTER COMPLETING THIS PDF) Tj ET
+BT /F1 9.2 Tf 0.12 0.25 0.22 rg 62 95 Td (Level up into real robots, competitions, and advanced programming at Robo Kids Academy.) Tj ET
+BT /F2 9 Tf 0.08 0.4 0.32 rg 62 81 Td (Enquire via WhatsApp: 01711-388418   |   Instagram: @robo_kids_academy) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 2 / 33) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2807 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Why Learn C++?) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (C++ is fast, powerful, and powers games, robotics \(Arduino\), browsers, and coding) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 702 Td (olympiads.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- C++ is compiled into machine code, so programs run super fast.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Arduino microcontroller sketches are written directly in C++.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Teaches strict types and deep thinking that make other languages easy.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (If Python is an automatic car, C++ is a sporty manual car that gives you total) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (control under the hood.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (WHERE C++ LIVES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (- Robotics & Arduino microcontrollers) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (- Game engines \(Unreal Engine\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (- Competitive programming \(IOI/Codeforces\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (- Operating systems & embedded chips) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Name one robot or game you enjoy that runs on fast C++ code.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Is C++ interpreted or compiled?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Runs after building.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Compiled -- translated into fast machine instructions before running.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 3 / 33) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2833 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Anatomy of Your First C++ Program) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Every beginner C++ file follows the same 6-line skeleton.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- #include <iostream> brings in screen output \(cout\) and input \(cin\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- using namespace std; lets you write cout instead of std::cout.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- int main\(\) { ... } is where every program begins; semicolons end statements!) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of #include as packing your toolkit and main\(\) as opening the front door to) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (start working.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (HELLO C++) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (#include <iostream>) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (using namespace std;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (int main\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (    cout << "Hello, C++!" << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (    return 0;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Type and run the program above. Change the message to greet yourself and print) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (your goal.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (Where does execution ALWAYS begin in C++?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Function name.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Inside int main\(\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 4 / 33) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2527 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Comments & Clean Formatting) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Tidy indentation and comments keep C++ code calm and readable.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Single-line comments start with //) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Multi-line comments sit between /* and */) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always indent lines inside curly braces { } by 2 or 4 spaces.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Neat braces { } are like neatly stacked shelves -- bugs have nowhere to hide.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (COMMENT STYLES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (// Single-line human note) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (/* Multi-line block) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (   for longer notes */) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (cout << "Clean code!";) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Copy your Hello program and add a comment describing each of the 6 lines.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Which symbol creates a single-line comment in C++?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Two slashes.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (// \(double forward slash\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 5 / 33) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 2779 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Variables & Strict Data Types) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (In C++ you tell the computer what kind of box you are making first.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- int: whole numbers \(e.g. int age = 16;\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- double: decimals \(e.g. double temp = 36.6;\). char: single letter 'A'.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- bool: true or false. string: text in double quotes "Hi".) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Buying a labeled shoebox vs a liquid bottle -- choosing the right box saves memory) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (and stops errors.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (DECLARE & PRINT) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int age = 16;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (double gpa = 4.95;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (char grade = 'A';) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (bool ready = true;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (string name = "Tariq";) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Declare 4 variables describing your favourite laptop or phone: brand, ramGb,) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (screenInch, works.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Which quotes wrap a single char vs a string?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Single vs double.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Single quotes 'A' for char; double quotes "Hi" for string.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 6 / 33) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 2684 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Input \(cin\) & Output \(cout\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Arrows point the direction data flows: cout << OUT, cin >> IN.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- cout << sends values out to the screen; endl moves to a new line.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- cin >> reads keyboard input into a variable.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Chain multiple items easily: cout << "Age: " << age << endl;) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Imagine the << arrows pushing words toward the monitor, and >> pushing typed keys) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (into your variable.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (ASK & REPLY) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int age;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (cout << "Enter your age: ";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (cin >> age;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (cout << "In 5 years: " << age + 5 << endl;) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Write a short program asking for a length and width, then printing the rectangle) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (area.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Which direction do the arrows point for cin?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Toward variable.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (>> \(cin >> x;\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 7 / 33) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 2645 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Arithmetic & Integer Division Trap) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Watch out! Dividing two ints in C++ drops the decimal part.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 5 / 2 gives 2 \(NOT 2.5!\) because both numbers are int.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Use 5.0 / 2 or double x = 5; to keep decimals.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- % gives the remainder \(10 % 3 == 1\).) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Sharing 5 chocolates as whole bars only between 2 kids gives 2 whole bars each) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (\(decimal ignored\).) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (INT VS DOUBLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (cout << 5 / 2 << endl;    // 2) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (cout << 5.0 / 2 << endl;  // 2.5) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (cout << 10 % 3 << endl;   // 1) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (int x = 3; x++;           // now 4) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Compute the average of 3 exam scores: 70, 81, 90. First with int, then with / 3.0!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (What does cout << 7 / 2; print?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Integer division.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (3 \(the .5 decimal is truncated\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 8 / 33) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 2589 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 1: FIRST STEPS IN C++) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Constants \(const\) & Type Casting) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Use const for values that should never change accidentally.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- const double PI = 3.14159; prevents overwriting PI later.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- static_cast<double>\(a\) / b cleanly converts an int to double.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Great for physics formulas, tax rates, and robot wheel sizes.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (const is writing a number in permanent marker on the lab wall so nobody erases it.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CIRCLE AREA) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (const double PI = 3.14159;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (double r = 5.0;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (double area = PI * r * r;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (cout << "Area: " << area << endl;) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Declare const int SPEED_OF_SOUND = 343; and calculate distance for t = 0.02 s.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Why mark PI as const?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: Safety.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (So the compiler prevents accidentally modifying it later.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 9 / 33) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 2455 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 2: DECISIONS & LOOPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Relational & Logical Operators) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (C++ uses clean symbols for comparing values and combining rules.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- == equal, != not equal, <, <=, >, >=.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- && means AND \(both true\). || means OR \(at least one true\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- ! flips true to false and false to true.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Never confuse = \(put inside box\) with == \(ask if two boxes match\)!) Tj ET
+0.08 0.1 0.18 rg 48 464 499 70.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CHECK RANGE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int score = 84;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (bool passed = \(score >= 40 && score <= 100\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (cout << passed << endl; // 1 \(true\)) Tj ET
+0.93 0.98 0.95 rg 48 396 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 396 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 438 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 422 Td (Write a boolean expression checking if age is either under 12 OR over 65.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 374 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 359 Td (What does && mean in C++?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 343 Td (Hint: Logical word.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (AND -- both conditions must be true.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 10 / 33) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 2789 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 2: DECISIONS & LOOPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (if / else if / else) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Guide your program cleanly down the right branch.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Conditions ALWAYS go inside parentheses \( ... \).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Single statements work without braces, but ALWAYS use { } to stay safe.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Only the first true branch executes.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Just like a traffic signal: if green go, else if yellow slow down, else stop.) Tj ET
+0.08 0.1 0.18 rg 48 396.5 499 138 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (GRADE CALCULATOR) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int m = 76;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (if \(m >= 80\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (    cout << "A+" << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (} else if \(m >= 60\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (    cout << "B" << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (} else {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 424.5 Td (    cout << "Revise more" << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 411.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 328.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 328.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 370.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 354.5 Td (Ask the user for a number and print whether it is positive, negative, or zero.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 306.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 291.5 Td (Do C++ if conditions require parentheses \( \)?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 275.5 Td (Hint: Yes or no?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Yes -- e.g. if \(x > 0\) { ... }.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 11 / 33) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 2808 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 2: DECISIONS & LOOPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (The switch Statement) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (When checking ONE variable against exact fixed choices, switch looks super clean.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Works great for menus \(1, 2, 3\) or letter grades \('A', 'B', 'C'\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- ALWAYS end each case with break; so it doesn't fall through!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Use default: to handle unexpected entries politely.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A floor button panel in an elevator: jump straight to Floor 1, 2, 3, or default) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (lobby.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (MENU SWITCH) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int ch = 2;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (switch \(ch\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (  case 1: cout << "Start"; break;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (  case 2: cout << "Settings"; break;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (  default: cout << "Invalid";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Write a switch printing weekday names for numbers 1 to 3 \(plus default\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (What happens if you omit break; inside a case?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Fall-through.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Execution keeps running straight into the next case below it.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 12 / 33) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Length 2530 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 2: DECISIONS & LOOPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (for Loops: Count With Precision) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A for loop puts start, condition, and step neatly on one line.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- for \(int i = 0; i < 5; i++\) runs for i = 0, 1, 2, 3, 4.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- i++ is shorthand for i = i + 1.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Counts up, down \(i--\), or in jumps \(i += 2\).) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Laps on a running track: start lap 1, stop after lap 5, add 1 lap each time.) Tj ET
+0.08 0.1 0.18 rg 48 437 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (SUM 1 TO 10) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int sum = 0;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (for \(int i = 1; i <= 10; i++\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (    sum += i;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (}) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (cout << "Sum: " << sum << endl; // 55) Tj ET
+0.93 0.98 0.95 rg 48 369 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 369 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 411 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 395 Td (Print all even numbers from 2 to 20 using i += 2.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 347 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 332 Td (How many times does for \(int i = 0; i < 4; i++\) run?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 316 Td (Hint: 0, 1, 2, 3.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (4 times.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 13 / 33) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 28 0 R >>
+endobj
+30 0 obj
+<< /Length 2533 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 2: DECISIONS & LOOPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (while & do-while Loops) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Repeat while a condition stays true -- or guarantee at least 1 run with do-while.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- while checks the condition BEFORE the first turn.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- do { ... } while \(cond\); runs ONCE first, then checks.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Ideal for input validation loops.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (do-while is like tasting soup once first, THEN deciding whether to keep stirring.) Tj ET
+0.08 0.1 0.18 rg 48 437 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (DO-WHILE MENU) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int x;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (do {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (    cout << "Enter positive: ";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (    cin >> x;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (} while \(x <= 0\);) Tj ET
+0.93 0.98 0.95 rg 48 369 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 369 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 411 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 395 Td (Write a while loop counting down from 5 to 1 then printing 'Go!'.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 347 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 332 Td (Which loop ALWAYS runs at least once?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 316 Td (Hint: Check at end.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (do-while loop.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 14 / 33) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 30 0 R >>
+endobj
+32 0 obj
+<< /Length 2841 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 2: DECISIONS & LOOPS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (break, continue & Nested Loops) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Put a loop inside a loop to draw grids, patterns, or multiplication tables.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Outer loop controls rows; inner loop controls columns.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- break stops only the innermost loop it sits inside.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- continue skips straight to the next step.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like a clock: the minute hand completes 60 turns for every 1 step of the hour) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (hand.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (3X4 STAR GRID) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (for \(int r = 0; r < 3; r++\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (    for \(int c = 0; c < 4; c++\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (        cout << "* ";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (    }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (    cout << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Modify the grid so row 1 prints 1 star, row 2 prints 2 stars, up to row 5) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (\(triangle!\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (In a nested loop, which loop finishes all turns faster?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Inner or outer?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (The inner loop completes all its turns on every single outer step.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 15 / 33) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 32 0 R >>
+endobj
+34 0 obj
+<< /Length 2715 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 3: ARRAYS, STRINGS & VECTORS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Arrays: Fixed-Size Lists) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (An array stores multiple values of the SAME type side by side in memory.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- int marks[4] = {80, 75, 92, 88}; has indexes 0, 1, 2, 3.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- NEVER access marks[4] -- going out of bounds causes subtle bugs!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Fast and used heavily on Arduino robotics boards.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of a row of 4 numbered lockers glued together in one corridor.) Tj ET
+0.08 0.1 0.18 rg 48 423.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (ARRAY LOOP) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int marks[4] = {80, 75, 92, 88};) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (int total = 0;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (for \(int i = 0; i < 4; i++\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (    total += marks[i];) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (}) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (cout << total / 4.0 << endl; // 83.75) Tj ET
+0.93 0.98 0.95 rg 48 355.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 355.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 397.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 381.5 Td (Store 5 daily temperatures in an array and find the highest one with a for loop.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 333.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 318.5 Td (For int a[5], what is the last valid index?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 302.5 Td (Hint: Zero-based!) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (4 \(indexes are 0, 1, 2, 3, 4\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 16 / 33) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 34 0 R >>
+endobj
+36 0 obj
+<< /Length 2706 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 3: ARRAYS, STRINGS & VECTORS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (std::string Made Friendly) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (C++ strings resize automatically and support + joining and .length\(\).) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Add #include <string> at the top.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- cin >> reads just ONE word; getline\(cin, s\) reads a whole line with spaces!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- s[0] gives first letter; s.substr\(0, 3\) slices cleanly.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Use getline when someone types 'Mohammed Isaba' so the space doesn't chop off the) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (last name.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (FULL LINE INPUT) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (#include <string>) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (string fullName;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (cout << "Full name: ";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (getline\(cin, fullName\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (cout << "Letters: " << fullName.length\(\);) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Read a short sentence using getline and count how many spaces it contains.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Which function reads a whole line including spaces?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Starts with g.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (getline\(cin, str\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 17 / 33) Tj ET
+endstream
+endobj
+37 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 36 0 R >>
+endobj
+38 0 obj
+<< /Length 2813 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 3: ARRAYS, STRINGS & VECTORS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Vectors: Smart Dynamic Arrays) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (std::vector grows and shrinks automatically -- preferred in modern C++!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- #include <vector> and declare vector<int> nums;) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- nums.push_back\(42\); adds cleanly to the end.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- nums.size\(\) always tells you the exact current count.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A vector is an expandable folder -- add as many papers as you need without guessing) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (the size beforehand.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (VECTOR BASICS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (#include <vector>) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (vector<int> nums = {3, 7, 1};) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (nums.push_back\(9\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (for \(int x : nums\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (    cout << x << " ";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Read 4 favourite numbers from the user into a vector using push_back and print) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (them.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (Which method adds a new element to the back of a vector?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Two words.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (.push_back\(value\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 18 / 33) Tj ET
+endstream
+endobj
+39 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 38 0 R >>
+endobj
+40 0 obj
+<< /Length 2667 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 3: ARRAYS, STRINGS & VECTORS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Sorting & Searching With <algorithm>) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (One line of standard library C++ sorts an entire vector instantaneously!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Include #include <algorithm>.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- sort\(v.begin\(\), v.end\(\)\); sorts ascending in place.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- reverse\(v.begin\(\), v.end\(\)\); flips order effortlessly.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Instead of shuffling cards by hand, call Python-like power with built-in C++) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (speed!) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (FAST SORT) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (#include <algorithm>) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (vector<int> s = {90, 45, 78, 62};) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (sort\(s.begin\(\), s.end\(\)\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (// Now: 45, 62, 78, 90) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (reverse\(s.begin\(\), s.end\(\)\);) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Sort 5 random exam scores from highest to lowest and print the top 3.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (Which header provides sort\(\)?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Angle brackets.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (<algorithm>.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 19 / 33) Tj ET
+endstream
+endobj
+41 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 40 0 R >>
+endobj
+42 0 obj
+<< /Length 2647 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 3: ARRAYS, STRINGS & VECTORS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (2D Arrays: Grids & Tables) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A 2D array is simply a table of rows and columns like a spreadsheet.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- int grid[2][3] has 2 rows and 3 columns.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Access row r, col c using grid[r][c].) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Ideal for chessboards, LED matrices, and math matrices.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like cinema seats labeled Row 1 Seat 3.) Tj ET
+0.08 0.1 0.18 rg 48 423.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (2X2 MATRIX) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int g[2][2] = {{1, 2}, {3, 4}};) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (for \(int r = 0; r < 2; r++\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (  for \(int c = 0; c < 2; c++\)) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (    cout << g[r][c] << " ";) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (  cout << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 355.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 355.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 397.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 381.5 Td (Create a 3x3 tic-tac-toe char board filled with '-' and print it cleanly.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 333.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 318.5 Td (In int m[3][4], how many total integers are stored?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 302.5 Td (Hint: Multiply.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (12 integers \(3 rows x 4 columns\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 20 / 33) Tj ET
+endstream
+endobj
+43 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 42 0 R >>
+endobj
+44 0 obj
+<< /Length 2694 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Functions: Clean Reusable Blocks) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Break big programs into small named jobs with clear input & output types.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- State the return type first: int add\(int a, int b\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Use void when a function prints or moves motors without returning data.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Define helper functions ABOVE main\(\) \(or declare a prototype\).) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A team works faster when one person cooks, another plates, and another serves.) Tj ET
+0.08 0.1 0.18 rg 48 423.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CLEAN FUNCTION) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (int square\(int n\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (    return n * n;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (}) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (int main\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (    cout << square\(6\) << endl; // 36) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 355.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 355.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 397.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 381.5 Td (Write a bool isEven\(int n\) function returning \(n % 2 == 0\) and test with 7 and 8.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 333.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 318.5 Td (What return type means 'returns nothing'?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 302.5 Td (Hint: Four letters.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (void.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 21 / 33) Tj ET
+endstream
+endobj
+45 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 44 0 R >>
+endobj
+46 0 obj
+<< /Length 2799 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Function Overloading & Default Args) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Two functions can share a name if their parameter lists differ.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- int add\(int, int\) and double add\(double, double\) both work seamlessly.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Default values go on the right: void greet\(string n = 'friend'\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Keeps code readable instead of inventing messy names like addInt/addDouble.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (One 'Open' button that opens a PDF if given a file, or opens a blank doc if given) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (nothing.) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (OVERLOAD EXAMPLE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int add\(int a, int b\) { return a + b; }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (double add\(double a, double b\) { return a + b; }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (cout << add\(2, 3\) << endl;      // 5) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (cout << add\(1.5, 2.5\) << endl;  // 4) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Write a greet\(\) function with default name 'Learner' and call it both ways.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (How does C++ pick between overloaded functions?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: Parameter types.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (By matching the number and types of arguments passed.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 22 / 33) Tj ET
+endstream
+endobj
+47 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 46 0 R >>
+endobj
+48 0 obj
+<< /Length 2719 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Pass by Value vs Reference \(&\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (By default C++ copies variables; adding & shares the ORIGINAL variable.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- void bump\(int x\) edits a copy -- caller's variable stays unchanged!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- void bump\(int& x\) edits the caller's actual variable directly.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Use const string& s for big strings to avoid slow copying.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Pass by value hands a photocopy; pass by reference hands the original notebook.) Tj ET
+0.08 0.1 0.18 rg 48 423.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (SWAP TWO NUMBERS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (void swapNums\(int& a, int& b\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (    int tmp = a;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (    a = b;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (    b = tmp;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (}) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (// swapNums\(x, y\) truly swaps x & y!) Tj ET
+0.93 0.98 0.95 rg 48 355.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 355.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 397.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 381.5 Td (Test bump\(x\) with and without & to watch the difference on screen.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 333.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 318.5 Td (Which symbol passes a parameter by reference?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 302.5 Td (Hint: Ampersand.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (& \(for example: int& x\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 23 / 33) Tj ET
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 48 0 R >>
+endobj
+50 0 obj
+<< /Length 2827 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Pointers Explained Without Fear) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A pointer simply stores the memory address \(locker number\) of another variable.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- &x gets the memory address where x lives.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- int* p = &x; stores that address inside pointer p.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- *p peeks inside that address to read or update the value.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (If x is a house holding 42, &x is its street address, and p is a slip of paper) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (writing down that address.) Tj ET
+0.08 0.1 0.18 rg 48 435 499 97.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (POINTER BASICS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (int score = 42;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (int* p = &score;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (cout << p << endl;   // address like 0x7ff...) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (cout << *p << endl;  // 42) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (*p = 99;             // score is now 99!) Tj ET
+0.93 0.98 0.95 rg 48 367 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 367 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 409 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 393 Td (Create a double temp = 25.5, point to it with double* pt, and change it to 30.0) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (via *pt.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 345 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 330 Td (What does *p do when p is an int* pointer?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 314 Td (Hint: Dereference.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Reads or modifies the int stored at the address inside p.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 24 / 33) Tj ET
+endstream
+endobj
+51 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 50 0 R >>
+endobj
+52 0 obj
+<< /Length 2837 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Structs: Grouping Related Data) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A struct lets you bundle mixed fields \(like a Student card\) into one custom type.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Use dot notation to read fields: s.name, s.marks.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Store many structs inside a vector<Student> cleanly!) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Don't forget the semicolon ; after the closing brace } of a struct!) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Like a passport page holding Name, Age, and Country neatly together inside one) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (card.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (STUDENT STRUCT) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (struct Student {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (    string name;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (    int grade;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (};) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (Student s = {"Lina", 11};) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (cout << s.name << " - G" << s.grade;) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Design a RobotPart struct with name \(string\), voltage \(double\), and quantity) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 366 Td (\(int\).) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (What punctuation MUST follow the closing } of a struct?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Easy to forget.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (A semicolon \( ; \).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 25 / 33) Tj ET
+endstream
+endobj
+53 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 52 0 R >>
+endobj
+54 0 obj
+<< /Length 2800 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Intro to Classes & Objects) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (A class is just a struct that can also hold its own functions neatly.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- private keeps data protected inside; public exposes safe methods.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- A constructor runs automatically when an object is created.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Huge foundation for big games, simulations, and robotics libraries.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Think of a car dashboard: private engine wiring hidden, public steering & brake) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (pedals ready for you.) Tj ET
+0.08 0.1 0.18 rg 48 421.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (MINI CLASS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (class Counter {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (  int count = 0;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (public:) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (  void add\(\) { count++; }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 448.5 Td (  int get\(\) { return count; }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 435.5 Td (};) Tj ET
+0.93 0.98 0.95 rg 48 353.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 353.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 395.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 379.5 Td (Add a reset\(\) method to Counter that sets count back to 0.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 331.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 316.5 Td (Can outside code directly touch a private member?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 300.5 Td (Hint: Protected.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (No -- only methods inside the class \(or friends\) can access it.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 26 / 33) Tj ET
+endstream
+endobj
+55 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 54 0 R >>
+endobj
+56 0 obj
+<< /Length 2606 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 4: FUNCTIONS, MEMORY & STRUCTS) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (File Reading & Writing \(<fstream>\)) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Save high scores and logs permanently with ofstream and ifstream.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- ofstream out\('scores.txt'\); writes to a file.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- ifstream in\('scores.txt'\); reads back from a file.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Always check if \(in\) before reading so missing files fail safely.) Tj ET
+1 0.97 0.9 rg 48 542.5 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 542.5 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Same idea as cout/cin -- just pointing arrows toward a file on disk instead of the) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 554 Td (screen!) Tj ET
+0.08 0.1 0.18 rg 48 448.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 516.5 Td (WRITE A FILE) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 500.5 Td (#include <fstream>) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 487.5 Td (ofstream out\("log.txt"\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 474.5 Td (out << "Score: 95" << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 461.5 Td (out.close\(\);) Tj ET
+0.93 0.98 0.95 rg 48 380.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 380.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 422.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 406.5 Td (Write 3 numbers to nums.txt and read them back with ifstream into a sum.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 358.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 343.5 Td (Which class writes data out to a file?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 327.5 Td (Hint: o for output.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (ofstream.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 27 / 33) Tj ET
+endstream
+endobj
+57 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 56 0 R >>
+endobj
+58 0 obj
+<< /Length 2879 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 5: PROJECTS, DEBUGGING & QUIZ) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Reading Compiler Errors Calmly) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Compiler errors protect you BEFORE your program ever runs!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Always fix the VERY FIRST error at the top -- later errors often vanish) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 637.5 Td (automatically.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 619 Td (- Look at line numbers and check the line right above for missing ;) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 600.5 Td (- Missing } or misspelled cout/endl are the top 2 beginner mistakes.) Tj ET
+1 0.97 0.9 rg 48 528 499 56 re f
+0.85 0.62 0.18 RG 0.8 w 48 528 499 56 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 568 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 553 Td (Think of the compiler as a helpful proofreader catching typos before printing your) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 539.5 Td (book.) Tj ET
+0.08 0.1 0.18 rg 48 434 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 502 Td (COMMON FIXES) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 486 Td (expected ';'        -> add semicolon on line above) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 473 Td (was not declared    -> typo or missing #include) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 460 Td (no match for '<<'   -> check cout/cin direction) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 447 Td (unterminated string -> missing closing quote ") Tj ET
+0.93 0.98 0.95 rg 48 366 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 366 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 408 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 392 Td (Remove one semicolon in a test file, compile, read the exact line number, and fix) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 378.5 Td (it.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 344 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 329 Td (When you see 8 compiler errors, which one should you fix first?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 313 Td (Hint: Top or bottom?) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (The very first error at the top!) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 28 / 33) Tj ET
+endstream
+endobj
+59 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 58 0 R >>
+endobj
+60 0 obj
+<< /Length 2763 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 5: PROJECTS, DEBUGGING & QUIZ) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Starter Project 1: Smart Calculator) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Combine cin, double, switch, and a zero-division guard into one crisp tool.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Ask user for num1, operator \(+ - * /\), and num2.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Use switch \(op\) to run the exact matching formula.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Check if \(num2 == 0\) before dividing to stay completely safe.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (A clean pocket calculator proves you command input, types, and branching.) Tj ET
+0.08 0.1 0.18 rg 48 423.5 499 111 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (CORE LOGIC) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (switch \(op\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (  case '+': cout << a + b; break;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (  case '-': cout << a - b; break;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (  case '*': cout << a * b; break;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (  case '/': cout << \(b ? a/b : 0\); break;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 355.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 355.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 397.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 381.5 Td (Wrap it in a while loop so the student can keep calculating until typing 'q'.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 333.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 318.5 Td (Why check b != 0 before a / b?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 302.5 Td (Hint: Avoid crash/inf.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (Dividing by zero is undefined and breaks calculations.) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 29 / 33) Tj ET
+endstream
+endobj
+61 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 60 0 R >>
+endobj
+62 0 obj
+<< /Length 2674 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 5: PROJECTS, DEBUGGING & QUIZ) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Starter Project 2: Exam Grade Analyzer) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Read N marks into a vector, sort them, and print min, max, and average.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Handles ANY number of subjects cleanly thanks to std::vector.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- Remember to divide by static_cast<double>\(n\) for decimal average.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- Print a friendly encouragement note for scores >= 80.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Useful right away for tracking your own IGCSE, A-Level, SSC, or HSC mocks!) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (KEY SNIPPET) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (sort\(marks.begin\(\), marks.end\(\)\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (cout << "Low: " << marks.front\(\) << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (cout << "High: " << marks.back\(\) << endl;) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (double avg = sum / static_cast<double>\(n\);) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Add a loop counting how many subjects scored 80 or above.) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Which vector helper gives the smallest item after sorting?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: First element.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (marks.front\(\) \(or marks[0]\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 30 / 33) Tj ET
+endstream
+endobj
+63 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 62 0 R >>
+endobj
+64 0 obj
+<< /Length 2871 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 5: PROJECTS, DEBUGGING & QUIZ) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Starter Project 3: Arduino C++ Preview) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Everything you just learned transfers 1-to-1 straight into real Robotics!) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- Arduino swaps main\(\) for setup\(\) \(runs once\) and loop\(\) \(repeats forever\).) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- digitalWrite\(13, HIGH\) turns a robot LED or pin ON.) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- if/else + variables control ultrasonic obstacle sensors cleanly.) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Learning C++ unlocks both fast desktop coding AND real moving robots!) Tj ET
+0.08 0.1 0.18 rg 48 410 499 124.5 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (BLINK SKETCH) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (void setup\(\) { pinMode\(13, OUTPUT\); }) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (void loop\(\) {) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (  digitalWrite\(13, HIGH\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (  delay\(500\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 450.5 Td (  digitalWrite\(13, LOW\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 437.5 Td (  delay\(500\);) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 424.5 Td (}) Tj ET
+0.93 0.98 0.95 rg 48 342 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 342 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 384 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 368 Td (Notice every semicolon, curly brace, and int/bool rule works identically to) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 354.5 Td (desktop C++!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 320 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 305 Td (Which two functions replace main\(\) in Arduino C++?) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 289 Td (Hint: One-time & repeat.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (setup\(\) and loop\(\).) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 31 / 33) Tj ET
+endstream
+endobj
+65 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 64 0 R >>
+endobj
+66 0 obj
+<< /Length 2689 >>
+stream
+0.96 0.97 0.99 rg 0 772 595.28 70 re f
+0.36 0.28 0.8 rg 0 772 595.28 3 re f
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 48 815 Td (MODULE 5: PROJECTS, DEBUGGING & QUIZ) Tj ET
+BT /F2 15 Tf 0.08 0.11 0.22 rg 48 792 Td (Beginner C++ Quiz & 30-Day Plan) Tj ET
+0.94 0.96 1 rg 48 698 499 54 re f
+0.78 0.83 0.95 RG 0.8 w 48 698 499 54 re S
+BT /F2 8.5 Tf 0.36 0.28 0.8 rg 62 731 Td (BIG IDEA \(PLAIN ENGLISH\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.24 rg 62 715 Td (Test all 10 fundamentals -- then keep momentum with 25 mins/day.) Tj ET
+BT /F2 9.5 Tf 0.22 0.26 0.38 rg 48 670 Td (KEY CONCEPTS EXPLAINED SIMPLY) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 652 Td (- 1. What is 9 / 2 in C++ int math? 2. Arrows for cin?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 633.5 Td (- 3. Semicolon after struct }? 4. Header for vector?) Tj ET
+BT /F1 9.8 Tf 0.14 0.17 0.24 rg 54 615 Td (- 5. Symbol to pass by reference? 6. Symbol to get address of x?) Tj ET
+1 0.97 0.9 rg 48 544.5 499 54 re f
+0.85 0.62 0.18 RG 0.8 w 48 544.5 499 54 re S
+BT /F2 8.5 Tf 0.68 0.44 0.05 rg 62 582.5 Td (EVERYDAY ANALOGY) Tj ET
+BT /F1 9.5 Tf 0.25 0.18 0.06 rg 62 567.5 Td (Small daily practice turns C++ into second nature for exams & olympiads.) Tj ET
+0.08 0.1 0.18 rg 48 450.5 499 84 re f
+BT /F2 8.5 Tf 0.55 0.85 1 rg 62 518.5 Td (Q7-10 & NEXT 30 DAYS) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 502.5 Td (7. Function returning nothing uses type ___.) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 489.5 Td (8. Header for sort\(\)?  9. Last index of a[6]?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 476.5 Td (10. Fix FIRST compiler error \(top\) or last?) Tj ET
+BT /F3 8.8 Tf 0.88 0.93 1 rg 62 463.5 Td (Next level: Robo Kids Academy \(01711-388418\)) Tj ET
+0.93 0.98 0.95 rg 48 382.5 499 58 re f
+0.15 0.65 0.45 RG 0.8 w 48 382.5 499 58 re S
+BT /F2 8.5 Tf 0.06 0.46 0.3 rg 62 424.5 Td (TRY IT YOURSELF \(5-MINUTE BEGINNER PRACTICE\)) Tj ET
+BT /F1 9.4 Tf 0.1 0.25 0.18 rg 62 408.5 Td (Score yourself /10 and schedule your first C++ competitive problem this weekend!) Tj ET
+BT /F2 9 Tf 0.22 0.26 0.38 rg 48 360.5 Td (QUICK CHECK QUESTION) Tj ET
+BT /F2 9.5 Tf 0.1 0.12 0.2 rg 48 345.5 Td (Check all 10 answers below!) Tj ET
+BT /F1 8.7 Tf 0.38 0.42 0.52 rg 48 329.5 Td (Hint: See model box.) Tj ET
+0.96 0.97 0.99 rg 48 62 499 44 re f
+0.82 0.85 0.9 RG 0.8 w 48 62 499 44 re S
+BT /F2 8 Tf 0.36 0.28 0.8 rg 62 91 Td (MODEL ANSWER) Tj ET
+BT /F1 8.8 Tf 0.15 0.18 0.25 rg 62 75 Td (1:4 2:>> 3:Yes 4:<vector> 5:& 6:&x 7:void 8:<algorithm> 9:5 10:Top) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 32 / 33) Tj ET
+endstream
+endobj
+67 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 66 0 R >>
+endobj
+68 0 obj
+<< /Length 2238 >>
+stream
+0.06 0.08 0.18 rg 0 0 595.28 841.89 re f
+0.15 0.82 0.65 rg 0 0 595.28 12 re f
+0.36 0.28 0.8 rg 52 732 235 24 re f
+BT /F2 9 Tf 1 1 1 rg 64 740 Td (CONGRATULATIONS  |  GRADUATION) Tj ET
+BT /F2 24 Tf 1 1 1 rg 52 682 Td (You Finished the Beginner Handbook!) Tj ET
+BT /F1 12.5 Tf 0.65 0.95 0.85 rg 52 650 Td (Next Level: Intermediate & Pro Mastery at Robo Kids Academy) Tj ET
+0.1 0.14 0.26 rg 52 440 492 180 re f
+0.2 0.78 0.65 RG 0.8 w 52 440 492 180 re S
+BT /F2 10 Tf 0.45 0.95 0.8 rg 72 594 Td (WHAT YOU UNLOCK IN ADVANCED ROBO KIDS ACADEMY TRACKS) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 566 Td (- Robotics: Autonomous PID bots, IMU fusion, ROS & competitions) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 540 Td (- Electronics: MOSFET drivers, KiCad 2-layer PCB design & ESP32 IoT) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 514 Td (- Python: Automation scripts, APIs, games & data mini-projects) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 488 Td (- C++: Competitive problem solving, algorithms & Arduino robotics) Tj ET
+BT /F1 10.5 Tf 0.92 0.95 1 rg 72 460 Td (- Direct mentorship led by Co-Founder & CEO Mohammed Isaba Islam) Tj ET
+0.11 0.13 0.25 rg 52 230 492 175 re f
+0.36 0.28 0.8 RG 0.8 w 52 230 492 175 re S
+BT /F2 11 Tf 0.75 0.85 1 rg 72 376 Td (HOW TO JOIN ADVANCED LEARNING) Tj ET
+BT /F2 10.5 Tf 1 1 1 rg 72 344 Td (1. Message us on WhatsApp:  +880 1711-388418 \(01711-388418\)) Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 318 Td (2. Mention: "I completed Beginner C++ Beginner PDF") Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 292 Td (3. Instagram:  @robo_kids_academy) Tj ET
+BT /F1 10.5 Tf 0.85 0.9 0.98 rg 72 266 Td (4. Learn more inside Learnova AI -> Technology Courses) Tj ET
+BT /F2 10 Tf 0.65 0.78 0.98 rg 52 152 Td (CERTIFICATE OF COMPLETION \(SELF-PACED CHECKLIST\)) Tj ET
+BT /F1 10.5 Tf 0.85 0.88 0.95 rg 52 124 Td (Student Name: ____________________________________   Date: ______________) Tj ET
+BT /F1 9 Tf 0.65 0.72 0.86 rg 52 92 Td (Completed all 33 pages of Beginner C++  |  Learnova AI x Robo Kids Academy) Tj ET
+0.82 0.85 0.90 RG 0.6 w 48 44 m 547 44 l S
+BT /F1 8 Tf 0.4 0.45 0.55 rg 48 30 Td (Beginner C++  |  Beginner Handbook  |  Advanced Track: Robo Kids Academy) Tj ET
+BT /F2 8 Tf 0.25 0.3 0.45 rg 492 30 Td (Page 33 / 33) Tj ET
+endstream
+endobj
+69 0 obj
+<< /Type /Page /Parent 70 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 68 0 R >>
+endobj
+70 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R ] /Count 33 >>
+endobj
+71 0 obj
+<< /Title (Beginner C++ Programming Handbook) /Author (Learnova AI & Robo Kids Academy) /Subject (Beginner Programming Course) >>
+endobj
+72 0 obj
+<< /Type /Catalog /Pages 70 0 R >>
+endobj
+xref
+0 73
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000002115 00000 n 
+0000002268 00000 n 
+0000007678 00000 n 
+0000007831 00000 n 
+0000010690 00000 n 
+0000010843 00000 n 
+0000013729 00000 n 
+0000013884 00000 n 
+0000016464 00000 n 
+0000016619 00000 n 
+0000019451 00000 n 
+0000019606 00000 n 
+0000022343 00000 n 
+0000022498 00000 n 
+0000025196 00000 n 
+0000025351 00000 n 
+0000027993 00000 n 
+0000028148 00000 n 
+0000030656 00000 n 
+0000030811 00000 n 
+0000033653 00000 n 
+0000033808 00000 n 
+0000036669 00000 n 
+0000036824 00000 n 
+0000039407 00000 n 
+0000039562 00000 n 
+0000042148 00000 n 
+0000042303 00000 n 
+0000045197 00000 n 
+0000045352 00000 n 
+0000048120 00000 n 
+0000048275 00000 n 
+0000051034 00000 n 
+0000051189 00000 n 
+0000054055 00000 n 
+0000054210 00000 n 
+0000056930 00000 n 
+0000057085 00000 n 
+0000059785 00000 n 
+0000059940 00000 n 
+0000062687 00000 n 
+0000062842 00000 n 
+0000065694 00000 n 
+0000065849 00000 n 
+0000068621 00000 n 
+0000068776 00000 n 
+0000071656 00000 n 
+0000071811 00000 n 
+0000074701 00000 n 
+0000074856 00000 n 
+0000077709 00000 n 
+0000077864 00000 n 
+0000080523 00000 n 
+0000080678 00000 n 
+0000083610 00000 n 
+0000083765 00000 n 
+0000086581 00000 n 
+0000086736 00000 n 
+0000089463 00000 n 
+0000089618 00000 n 
+0000092542 00000 n 
+0000092697 00000 n 
+0000095439 00000 n 
+0000095594 00000 n 
+0000097885 00000 n 
+0000098040 00000 n 
+0000098323 00000 n 
+0000098469 00000 n 
+trailer
+<< /Size 73 /Root 72 0 R /Info 71 0 R >>
+startxref
+98520
+%%EOF
