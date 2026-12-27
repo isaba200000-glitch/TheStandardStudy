@@ -408,7 +408,7 @@ router.post("/language/exercises", requireAuth, async (req, res): Promise<void> 
         {
           role: "system",
           content:
-            `You are Learnova AI's friendly ${lang} practice coach for students. You write clear, encouraging exercises at exactly the requested level. You respond ONLY with valid JSON.`,
+            `You are TheStandardStudy's friendly ${lang} practice coach for students. You write clear, encouraging exercises at exactly the requested level. You respond ONLY with valid JSON.`,
         },
         { role: "user", content: userPrompt },
       ],

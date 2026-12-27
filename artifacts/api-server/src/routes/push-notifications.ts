@@ -31,7 +31,7 @@ function cleanVapidKey(key: string): string {
 
 const VAPID_PUBLIC_KEY  = cleanVapidKey(process.env.VAPID_PUBLIC_KEY  ?? "");
 const VAPID_PRIVATE_KEY = cleanVapidKey(process.env.VAPID_PRIVATE_KEY ?? "");
-const VAPID_SUBJECT     = process.env.VAPID_SUBJECT ?? "mailto:support@learnova.ai";
+const VAPID_SUBJECT     = process.env.VAPID_SUBJECT ?? "mailto:support@thestandardstudy.com";
 
 let vapidReady = false;
 if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import {
+  ArrowDown,
+  ArrowUp,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -11,8 +13,10 @@ import {
   Presentation,
   Printer,
   RefreshCw,
+  Sparkles,
   Trash2,
   Wand2,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -136,6 +140,8 @@ export default function PresentationsPage() {
   const [theme, setTheme] = useState<DeckThemeId>("ivory");
 
   const [generating, setGenerating] = useState(false);
+  const [improvingSlide, setImprovingSlide] = useState(false);
+  const [aiSlidePrompt, setAiSlidePrompt] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [presenting, setPresenting] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
@@ -250,6 +256,71 @@ export default function PresentationsPage() {
     setActiveSlideIndex((i) => Math.max(0, Math.min(i, activeDeck.slides.length - 2)));
   };
 
+  const duplicateSlide = (idx: number) => {
+    if (!activeDeck) return;
+    const orig = activeDeck.slides[idx];
+    if (!orig) return;
+    const copy: SlideItem = {
+      ...orig,
+      id: `slide-${Date.now()}`,
+      bullets: [...orig.bullets],
+      title: `${orig.title} (Copy)`,
+    };
+    const nextSlides = [...activeDeck.slides];
+    nextSlides.splice(idx + 1, 0, copy);
+    updateDeck((d) => ({ ...d, slides: nextSlides }));
+    setActiveSlideIndex(idx + 1);
+    toast({ title: "Slide duplicated" });
+  };
+
+  const moveSlide = (idx: number, dir: -1 | 1) => {
+    if (!activeDeck) return;
+    const target = idx + dir;
+    if (target < 0 || target >= activeDeck.slides.length) return;
+    const nextSlides = [...activeDeck.slides];
+    const [moved] = nextSlides.splice(idx, 1);
+    nextSlides.splice(target, 0, moved);
+    updateDeck((d) => ({ ...d, slides: nextSlides }));
+    setActiveSlideIndex(target);
+  };
+
+  const improveCurrentSlide = async (action: "simplify" | "expand" | "exam_tip" | "example" | "custom") => {
+    if (!activeDeck || !activeDeck.slides[activeSlideIndex] || improvingSlide) return;
+    const slide = activeDeck.slides[activeSlideIndex];
+    setImprovingSlide(true);
+    try {
+      const res = await fetch(apiUrl("/gemini/presentation-improve"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action,
+          deckTitle: activeDeck.title,
+          title: slide.title,
+          bullets: slide.bullets,
+          instruction: action === "custom" ? aiSlidePrompt.trim() : "",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not update slide.");
+      updateSlide(activeSlideIndex, {
+        title: data.title || slide.title,
+        bullets: Array.isArray(data.bullets) && data.bullets.length ? data.bullets : slide.bullets,
+        callout: typeof data.callout === "string" ? data.callout : slide.callout,
+        speakerNotes: typeof data.speakerNotes === "string" && data.speakerNotes ? data.speakerNotes : slide.speakerNotes,
+      });
+      setAiSlidePrompt("");
+      toast({ title: "Slide improved with AI teacher help!" });
+    } catch (err) {
+      toast({
+        title: err instanceof Error ? err.message : "Could not improve slide right now.",
+        variant: "destructive",
+      });
+    } finally {
+      setImprovingSlide(false);
+    }
+  };
+
   const copyMarkdown = async () => {
     if (!activeDeck) return;
     const md = [
@@ -319,7 +390,7 @@ ${activeDeck.slides
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${activeDeck.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "learnova-deck"}.html`;
+    a.download = `${activeDeck.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "thestandardstudy-deck"}.html`;
     a.click();
     URL.revokeObjectURL(url);
     toast({ title: "Presentation exported as standalone HTML" });
@@ -334,7 +405,7 @@ ${activeDeck.slides
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="text-xs font-medium text-muted-foreground">
-            Learnova Studio · Slide Builder · Editable &amp; Exportable
+            TheStandardStudy Studio · Customizable Slide Builder
           </div>
           <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight font-display text-foreground">
             Study Slide Maker
@@ -624,8 +695,20 @@ ${activeDeck.slides
                           next[bi] = e.target.value;
                           updateSlide(activeSlideIndex, { bullets: next });
                         }}
-                        className="w-full bg-transparent text-base leading-relaxed focus:outline-none"
+                        className="w-full min-w-0 bg-transparent text-base leading-relaxed focus:outline-none"
                       />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateSlide(activeSlideIndex, {
+                            bullets: currentSlide.bullets.filter((_, idx) => idx !== bi),
+                          })
+                        }
+                        aria-label="Remove bullet"
+                        className="mt-1 shrink-0 opacity-45 hover:opacity-100 hover:text-destructive transition"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   ))}
                   <button
@@ -650,27 +733,29 @@ ${activeDeck.slides
               )}
             </div>
 
-            {/* Controls & Speaker Notes */}
-            <div className="rounded-2xl border border-border bg-card p-4 space-y-3">
+            {/* Controls, AI Slide Helper & Speaker Notes */}
+            <div className="rounded-2xl border border-border bg-card p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <Button
                     size="sm"
                     variant="outline"
                     disabled={activeSlideIndex === 0}
-                    onClick={() => setActiveSlideIndex((i) => Math.max(0, i - 1))}
-                    className="rounded-lg h-8"
+                    onClick={() => moveSlide(activeSlideIndex, -1)}
+                    className="rounded-lg h-8 px-2"
+                    title="Move slide earlier"
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ArrowUp className="h-3.5 w-3.5" />
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
                     disabled={activeSlideIndex === activeDeck.slides.length - 1}
-                    onClick={() => setActiveSlideIndex((i) => Math.min(activeDeck.slides.length - 1, i + 1))}
-                    className="rounded-lg h-8"
+                    onClick={() => moveSlide(activeSlideIndex, 1)}
+                    className="rounded-lg h-8 px-2"
+                    title="Move slide later"
                   >
-                    <ChevronRight className="h-4 w-4" />
+                    <ArrowDown className="h-3.5 w-3.5" />
                   </Button>
                   <select
                     value={currentSlide.layout}
@@ -684,6 +769,14 @@ ${activeDeck.slides
                     <option value="quote">Concept Highlight</option>
                     <option value="summary">Summary Slide</option>
                   </select>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => duplicateSlide(activeSlideIndex)}
+                    className="h-8 rounded-lg text-xs gap-1"
+                  >
+                    <Copy className="h-3.5 w-3.5" /> Duplicate
+                  </Button>
                 </div>
 
                 <Button
@@ -697,6 +790,65 @@ ${activeDeck.slides
                 </Button>
               </div>
 
+              {/* Per-slide AI Help */}
+              <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-3 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-primary mr-1">
+                    <Sparkles className="h-3.5 w-3.5" /> AI Help on This Slide:
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={improvingSlide}
+                    onClick={() => void improveCurrentSlide("simplify")}
+                    className="h-7 rounded-lg text-xs bg-background"
+                  >
+                    Simplify Words
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={improvingSlide}
+                    onClick={() => void improveCurrentSlide("example")}
+                    className="h-7 rounded-lg text-xs bg-background"
+                  >
+                    Add Example
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={improvingSlide}
+                    onClick={() => void improveCurrentSlide("exam_tip")}
+                    className="h-7 rounded-lg text-xs bg-background"
+                  >
+                    Add Exam Tip
+                  </Button>
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (aiSlidePrompt.trim()) void improveCurrentSlide("custom");
+                  }}
+                  className="flex gap-2"
+                >
+                  <Input
+                    value={aiSlidePrompt}
+                    onChange={(e) => setAiSlidePrompt(e.target.value)}
+                    placeholder="Ask AI to customize this slide (e.g. 'add a formula for speed')"
+                    className="h-9 rounded-lg bg-background text-base sm:text-xs"
+                  />
+                  <Button
+                    type="submit"
+                    size="sm"
+                    disabled={!aiSlidePrompt.trim() || improvingSlide}
+                    className="h-9 rounded-lg px-3.5 shrink-0 gap-1"
+                  >
+                    {improvingSlide ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wand2 className="h-3.5 w-3.5" />}
+                    Apply
+                  </Button>
+                </form>
+              </div>
+
               <div>
                 <label className="text-xs font-semibold text-muted-foreground">Speaker Notes</label>
                 <Textarea
@@ -704,7 +856,7 @@ ${activeDeck.slides
                   rows={2}
                   onChange={(e) => updateSlide(activeSlideIndex, { speakerNotes: e.target.value })}
                   placeholder="Write what you plan to say while showing this slide..."
-                  className="mt-1 rounded-xl text-sm resize-none"
+                  className="mt-1 rounded-xl text-base sm:text-sm resize-none"
                 />
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { getAuth, clerkClient } from "@clerk/express";
 import { type Request } from "express";
+import { adminAuth } from "./firebase-admin";
 
 // The single owner account (admin + lifetime premium). The email can be
 // overridden without a code change via the OWNER_EMAIL env var.
@@ -34,14 +35,26 @@ const CACHE_TTL_MS = 5 * 60 * 1000;
 const cache = new Map<string, { isOwner: boolean; expiresAt: number }>();
 
 /**
- * True when the request carries the owner's authenticated Clerk session.
- * The decision is entirely server-side:
- *  1. fast path — the `email` claim inside the signed Clerk session token;
- *  2. fallback — the user's verified email addresses from the Clerk API.
- * Never throws; on Clerk API failure it degrades to "not owner" (or the
- * last cached value) so regular requests are never broken.
+ * True when the request carries the owner's authenticated Firebase ID token
+ * OR Clerk session. Entirely verified server-side.
  */
 export async function isOwnerRequest(req: Request): Promise<boolean> {
+  // Fast path: Firebase ID token in Authorization header
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith("Bearer ")) {
+    const token = authHeader.slice("Bearer ".length).trim();
+    if (token) {
+      try {
+        const decoded = await adminAuth.verifyIdToken(token);
+        if (decoded.email && decoded.email_verified !== false && isOwnerEmail(decoded.email)) {
+          return true;
+        }
+      } catch {
+        // Not a Firebase ID token (could be admin HMAC token or Clerk token)
+      }
+    }
+  }
+
   let auth: ReturnType<typeof getAuth> | null = null;
   try {
     auth = getAuth(req);
@@ -51,7 +64,6 @@ export async function isOwnerRequest(req: Request): Promise<boolean> {
   const userId = auth?.userId;
   if (!userId) return false;
 
-  // Signed session-token claim (set by Clerk, cannot be forged client-side).
   const claims = auth.sessionClaims as Record<string, unknown> | undefined;
   if (isOwnerEmail(claims?.["email"])) return true;
 
@@ -65,11 +77,10 @@ export async function isOwnerRequest(req: Request): Promise<boolean> {
       (e) => e.verification?.status === "verified" && isOwnerEmail(e.emailAddress),
     );
   } catch {
-    // Clerk API unavailable — keep serving with the stale value if we have one.
     return cached?.isOwner ?? false;
   }
 
-  if (cache.size > 5000) cache.clear(); // primitive bound; entries are tiny
+  if (cache.size > 5000) cache.clear();
   cache.set(userId, { isOwner, expiresAt: Date.now() + CACHE_TTL_MS });
   return isOwner;
 }

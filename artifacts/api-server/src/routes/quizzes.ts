@@ -250,7 +250,7 @@ router.post("/quiz-sessions/from-photo", requireAuth, async (req, res): Promise<
         {
           role: "system",
           content:
-            "You are Learnova AI's quiz maker. A student photographed a page of their study material (textbook, notes, slides). Read the content of the image and create clear multiple-choice quiz questions about the ACTUAL material shown. If the image contains no readable study material, return {\"error\":\"unreadable\"}. You respond ONLY with valid JSON.",
+            "You are TheStandardStudy's quiz maker. A student photographed a page of their study material (textbook, notes, slides). Read the content of the image and create clear multiple-choice quiz questions about the ACTUAL material shown. If the image contains no readable study material, return {\"error\":\"unreadable\"}. You respond ONLY with valid JSON.",
         },
         {
           role: "user",

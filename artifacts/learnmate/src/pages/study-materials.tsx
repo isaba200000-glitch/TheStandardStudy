@@ -436,7 +436,7 @@ export default function StudyMaterialsPage() {
       ) : activeTab === "techniques" ? (
         <div className="space-y-4">
           <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/[0.06] px-4 py-3 text-xs text-foreground/85">
-            <strong>Practical, Evidence-Based Methods:</strong> Every technique below pairs cognitive learning principles directly with a Learnova study tool so you can apply it right away — no fluff or fabricated statistics.
+            <strong>Practical, Evidence-Based Methods:</strong> Every technique below pairs cognitive learning principles directly with a TheStandardStudy study tool so you can apply it right away — no fluff or fabricated statistics.
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {STUDY_TECHNIQUES.map((tech) => (

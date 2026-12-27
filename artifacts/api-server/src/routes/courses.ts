@@ -230,7 +230,7 @@ async function generateLessonContent(topic: CourseTopic, lesson: Lesson): Promis
       {
         role: "system",
         content:
-          "You are Learnova AI's Expert Technology Tutor — a world-class teacher combining the clarity of the best classroom instructors " +
+          "You are TheStandardStudy's Expert Technology Tutor — a world-class teacher combining the clarity of the best classroom instructors " +
           "with the depth of a university professor. Your students are aged 13–20 with little or no prior knowledge of technology subjects.\n\n" +
           "YOUR TEACHING STYLE:\n" +
           "• Begin with a compelling hook that makes the student genuinely curious.\n" +
@@ -1071,7 +1071,7 @@ router.post("/courses/quiz", requireAuth, async (req, res): Promise<void> => {
         {
           role: "system",
           content:
-            "You are Learnova AI's quiz generator. Generate exactly 5 multiple-choice questions " +
+            "You are TheStandardStudy's quiz generator. Generate exactly 5 multiple-choice questions " +
             "based on a tech lesson for students aged 13-20. " +
             "Return ONLY valid JSON — no markdown, no explanation, no code fences. " +
             'Format: {"questions":[{"q":"...","options":["A)...","B)...","C)...","D)..."],"answer":"A"},...]}',

@@ -311,7 +311,7 @@ export default function CoursesPage() {
       <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-900 dark:text-amber-200">
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <p className="leading-relaxed">
-          <strong className="font-semibold">Direct Enquiry:</strong> Confirm schedule, availability, payment method, and teacher batch directly via WhatsApp or phone. All listings are managed solely by the Learnova AI owner.
+          <strong className="font-semibold">Direct Enquiry:</strong> Confirm schedule, availability, payment method, and teacher batch directly via WhatsApp or phone. All listings are managed solely by the TheStandardStudy owner.
         </p>
       </div>
 

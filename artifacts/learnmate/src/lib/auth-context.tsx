@@ -86,7 +86,7 @@ export function useAppAuth(): AppAuthContextValue {
       id: "local-student",
       fullName: "Ahmed Rahman",
       firstName: "Ahmed",
-      email: "student@learnova.ai",
+      email: "student@thestandardstudy.com",
       imageUrl: null,
     },
     signOut: () => {

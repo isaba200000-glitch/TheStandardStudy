@@ -47,7 +47,7 @@ const HUB_META: Record<
     gradient: "from-[#0d2238] via-[#0f4c5c] to-[#059669]",
     papersHref: "/past-papers?qualification=IGCSE",
     integrityNote:
-      "Specifications are never mixed across Cambridge International, Pearson Edexcel, AQA, and OCR. Official past papers link directly to each board's verified portal; Learnova practice PDFs are clearly labelled as non-official.",
+      "Specifications are never mixed across Cambridge International, Pearson Edexcel, AQA, and OCR. Official past papers link directly to each board's verified portal; TheStandardStudy practice PDFs are clearly labelled as non-official.",
   },
   "A-Level": {
     eyebrow: "A-Level & International A-Level Learning Centre",

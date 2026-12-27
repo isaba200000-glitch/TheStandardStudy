@@ -61,7 +61,7 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-bold font-display">Install Learnova AI</h3>
+                <h3 className="text-lg font-bold font-display">Install TheStandardStudy</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Get the same synced student experience as an app on your phone or computer.
                 </p>
@@ -84,7 +84,7 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
                 <ol className="space-y-2 text-sm text-foreground/90 list-decimal pl-5">
                   <li>Tap the <strong>Share</strong> button (square with arrow up) at the bottom of Safari.</li>
                   <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-                  <li>Tap <strong>Add</strong> in the top corner to install Learnova AI like a native app.</li>
+                  <li>Tap <strong>Add</strong> in the top corner to install TheStandardStudy like a native app.</li>
                 </ol>
               </div>
             ) : (
@@ -95,7 +95,7 @@ export function PWAInstallButton({ variant = "header", className = "" }: PWAInst
                 <ol className="space-y-2 text-sm text-foreground/90 list-decimal pl-5">
                   <li>Tap the browser menu (<strong>⋮</strong> three dots) in Chrome or Edge.</li>
                   <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
-                  <li>Open Learnova AI anytime straight from your home screen.</li>
+                  <li>Open TheStandardStudy anytime straight from your home screen.</li>
                 </ol>
                 <p className="text-[11px] text-muted-foreground border-t border-border pt-2">
                   On iPhone? Open this site in <strong>Safari</strong>, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.

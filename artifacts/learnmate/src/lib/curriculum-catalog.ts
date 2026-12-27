@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────────────────
- * Learnova AI — Board-Isolated Curriculum Catalog
+ * TheStandardStudy — Board-Isolated Curriculum Catalog
  * Strictly separates examination boards and specification codes across:
  *   - IGCSE / GCSE (Cambridge International, Pearson Edexcel, AQA, OCR)
  *   - A-Level / IAL (Cambridge International, Pearson Edexcel, AQA, OCR)

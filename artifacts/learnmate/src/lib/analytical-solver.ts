@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────────────────
- * Learnova AI — Syllabus-Grade Analytical Exam Solver Engine
+ * TheStandardStudy — Syllabus-Grade Analytical Exam Solver Engine
  * Zero generic/baby templates: real deterministic derivations, mark-scheme
  * annotations ([M1]/[A1]/[B1]), unit conversions, and examiner trap audits
  * for IGCSE, A-Level, ICSE, SSC EV & HSC EV.

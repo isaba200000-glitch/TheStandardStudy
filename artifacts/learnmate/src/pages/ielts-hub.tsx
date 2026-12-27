@@ -7,6 +7,7 @@ import {
   Bot,
   CheckCircle2,
   Crown,
+  FileCheck2,
   Headphones,
   Map,
   MessageCircle,
@@ -20,10 +21,11 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { RoadmapChecklist, type RoadmapPhase } from "@/components/shared/roadmap-checklist";
+import { IeltsMockTests } from "@/components/ielts/ielts-mock-tests";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
 
-type IeltsTab = "overview" | "roadmap" | "speaking" | "writing" | "reading" | "courses";
+type IeltsTab = "overview" | "mocks" | "roadmap" | "speaking" | "writing" | "reading" | "courses";
 
 const IELTS_ROADMAP_PHASES: RoadmapPhase[] = [
   {
@@ -256,23 +258,23 @@ export default function IeltsHubPage() {
   return (
     <div className="space-y-6 pb-8">
       {/* Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#0f172a] via-[#1d4ed8] to-[#0284c7] p-6 text-white shadow-sm">
+      <section className="rounded-2xl bg-gradient-to-br from-[#132540] via-[#1c3961] to-[#234978] p-5 sm:p-6 text-white shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-sky-200">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#f3d89c]">
               IELTS Preparation Hub · Academic &amp; General Training
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-              IELTS Courses &amp; Skills Studio
+              IELTS Courses, Full Mocks &amp; Skills Studio
             </h1>
-            <p className="text-sm text-sky-100/90 leading-relaxed">
-              Train Speaking, Writing, Reading, and Listening with honest practice feedback, connect with our live AI voice coach, and explore admin-verified teacher-led IELTS classes.
+            <p className="text-sm text-slate-100/90 leading-relaxed">
+              Take realistic 4-section IELTS mock tests, train Speaking, Writing, Reading, and Listening with honest practice feedback, and follow our science-backed 8-week roadmap.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <Button
               asChild
-              className="rounded-xl bg-white text-slate-900 hover:bg-white/90 font-bold"
+              className="rounded-xl bg-[#c2923e] text-[#0f1d33] hover:bg-[#d3a34d] font-bold"
             >
               <Link href="/ielts-speaking">
                 <Mic className="mr-1.5 h-4 w-4" />
@@ -280,25 +282,27 @@ export default function IeltsHubPage() {
               </Link>
             </Button>
             <Button
-              asChild
               variant="outline"
+              onClick={() => setTab("mocks")}
               className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20"
             >
-              <Link href="/courses?type=IELTS">View Course Directory</Link>
+              <FileCheck2 className="mr-1.5 h-4 w-4" />
+              Take Free Mock Test
             </Button>
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        {/* Mobile-friendly scrollable tabs */}
+        <div className="mt-5 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
           {(
             [
               { id: "overview", label: "Overview", icon: BookOpen },
+              { id: "mocks", label: "Full Mock Tests", icon: FileCheck2 },
               { id: "roadmap", label: "8-Week Roadmap", icon: Map },
               { id: "speaking", label: "Speaking Studio", icon: Mic },
               { id: "writing", label: "Writing Studio", icon: PenTool },
               { id: "reading", label: "Reading & Listening", icon: Headphones },
-              { id: "courses", label: "Teacher Courses & Plans", icon: Users },
+              { id: "courses", label: "Teacher Courses", icon: Users },
             ] as { id: IeltsTab; label: string; icon: typeof BookOpen }[]
           ).map((item) => {
             const Icon = item.icon;
@@ -308,9 +312,9 @@ export default function IeltsHubPage() {
                 type="button"
                 onClick={() => setTab(item.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition whitespace-nowrap",
+                  "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition whitespace-nowrap shrink-0",
                   tab === item.id
-                    ? "bg-white text-slate-900 shadow-sm"
+                    ? "bg-white text-[#142642] shadow-sm"
                     : "bg-white/10 text-white/90 hover:bg-white/20",
                 )}
               >
@@ -326,9 +330,12 @@ export default function IeltsHubPage() {
       <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-xs text-foreground/85">
         <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
         <span>
-          <strong>Unofficial Preparation Notice:</strong> Learnova AI is an independent study platform and is not affiliated with British Council, IDP, or Cambridge Assessment English. All Writing, Speaking, and Reading practice feedback is automated guidance for study improvement — never an official IELTS band score.
+          <strong>Unofficial Preparation Notice:</strong> TheStandardStudy is an independent study platform and is not affiliated with British Council, IDP, or Cambridge Assessment English. All mock tests, Writing, Speaking, and Reading feedback are practice estimates for study improvement — never official IELTS band scores.
         </span>
       </div>
+
+      {/* TAB: FULL MOCK TESTS */}
+      {tab === "mocks" && <IeltsMockTests />}
 
       {/* TAB: 8-WEEK ROADMAP */}
       {tab === "roadmap" && (
@@ -336,7 +343,7 @@ export default function IeltsHubPage() {
           storageKey="learnova_ielts_roadmap_v1"
           title="8-Week IELTS Mastery Roadmap"
           subtitle="Follow one clear step at a time across Speaking, Writing, Reading, and Listening. Progress saves automatically."
-          accentClass="bg-sky-500"
+          accentClass="bg-[#1a3357]"
           phases={IELTS_ROADMAP_PHASES}
         />
       )}

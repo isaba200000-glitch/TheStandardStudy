@@ -38,19 +38,19 @@ import { cn } from "@/lib/utils";
 const FAQS = [
   {
     q: "Are the IGCSE, A-Level, SSC, and HSC past papers genuine?",
-    a: "Yes. Learnova AI links directly to official Cambridge International (cambridgeinternational.org), Pearson Edexcel (qualifications.pearson.com), and NCTB (nctb.gov.bd) portals so students always get genuine question papers, mark schemes, and textbooks — never fake PDFs.",
+    a: "Yes. TheStandardStudy links directly to official Cambridge International (cambridgeinternational.org), Pearson Edexcel (qualifications.pearson.com), and NCTB (nctb.gov.bd) portals so students always get genuine question papers, mark schemes, and textbooks — never fake PDFs.",
   },
   {
     q: "Who has access to the Premium plan and course listings?",
-    a: "Every student starts on the Starter Free plan and can upgrade to Premium when they need unlimited AI tutoring and advanced tools. Course listings and teacher contacts are managed solely by the Learnova AI owner — there are no fake teacher numbers or public admin controls.",
+    a: "Every student starts on the Starter Free plan and gets a 1-day free trial of Topic 1 in our science-backed exam roadmaps, plus Full IELTS Mock Test 1 free. Course listings and teacher contacts are managed solely by the TheStandardStudy owner — zero fake teacher numbers.",
   },
   {
     q: "What is Robo Kids Academy?",
     a: "Co-founded and led by Mohammed Isaba Islam, Robo Kids Academy offers Beginner-to-Pro tracks in Robotics, Electronics, Python, and C++. Message 01711-388418 on WhatsApp to enrol.",
   },
   {
-    q: "How do I install Learnova AI on my phone?",
-    a: "Click the Install App button in the header or browser menu to add Learnova AI to your home screen as an installable Progressive Web App.",
+    q: "How do I install TheStandardStudy on my phone?",
+    a: "Click the Install App button in the header or browser menu to add TheStandardStudy to your iPhone or Android home screen.",
   },
 ];
 
@@ -66,10 +66,12 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <img src="/logo.svg" alt="Learnova AI" className="h-9 w-9 rounded-xl" />
+            <div className="h-10 w-10 rounded-xl bg-white border border-border p-1 overflow-hidden shadow-xs">
+              <img src="/brand-logo.jpeg" alt="TheStandardStudy" className="h-full w-full object-contain" />
+            </div>
             <div className="leading-tight">
               <div className="text-base font-extrabold tracking-tight text-foreground font-display whitespace-nowrap">
-                Learnova AI
+                TheStandardStudy
               </div>
               <div className="hidden text-[10px] font-medium text-muted-foreground sm:block whitespace-nowrap">
                 Learn Smarter, Achieve Further
@@ -99,35 +101,28 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Cosmic Hero */}
+      {/* Warm Academic Hero */}
       <section className="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 lg:pt-10">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#11142d] text-white shadow-xl">
-          <img
-            src="/images/hero-cosmic-study.jpg"
-            alt="Cosmic earth horizon study banner"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#11142d] via-[#11142d]/85 to-[#11142d]/30" />
-
-          <div className="relative z-10 grid grid-cols-1 gap-8 p-8 sm:p-12 lg:grid-cols-12 lg:items-center">
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#132540] via-[#1a345a] to-[#21456e] text-white shadow-xl border border-[#c2923e]/25">
+          <div className="relative z-10 grid grid-cols-1 gap-8 p-6 sm:p-10 lg:p-12 lg:grid-cols-12 lg:items-center">
             <div className="space-y-5 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                By {OWNER_NAME} · Learnova AI & Robo Kids Academy
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#c2923e]/40 bg-[#c2923e]/15 px-3 py-1 text-xs font-semibold text-[#f3d89c]">
+                <Sparkles className="h-3.5 w-3.5 text-[#f0c76e]" />
+                By {OWNER_NAME} · TheStandardStudy &amp; Robo Kids Academy
               </div>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl font-display leading-[1.1]">
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl font-display leading-[1.12]">
                 Learn Smarter,{" "}
-                <span className="bg-gradient-to-r from-indigo-300 via-sky-300 to-cyan-200 bg-clip-text text-transparent">
+                <span className="text-[#f0c76e]">
                   Achieve Further
                 </span>
               </h1>
-              <p className="max-w-xl text-sm text-slate-200 sm:text-base leading-relaxed">
-                Syllabus-aware AI tutoring, 28 in-site GCSE, IGCSE, A-Level, Edexcel IAL, ICSE, SSC &amp; HSC exam PDFs with split mark schemes, active-recall flashcards, live batch chats, and Robotics &amp; ML courses.
+              <p className="max-w-xl text-sm text-slate-100/90 sm:text-base leading-relaxed">
+                Calm, student-friendly exam prep with official Cambridge, Edexcel &amp; NCTB SSC/HSC past paper links, a friendly teacher-style AI tutor, full IELTS mock tests, live speaking coach, and Robotics, Python &amp; C++ tracks.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link href="/dashboard">
-                  <Button size="lg" className="h-12 rounded-xl bg-[#6d4aff] px-6 text-sm font-bold text-white hover:bg-[#5f47f5] shadow-lg">
+                  <Button size="lg" className="h-12 rounded-xl bg-[#c2923e] px-6 text-sm font-bold text-[#0f1d33] hover:bg-[#d3a34d] shadow-md">
                     Open Student Dashboard
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
@@ -142,18 +137,15 @@ export default function LandingPage() {
             </div>
 
             <div className="hidden lg:col-span-5 lg:flex justify-end">
-              <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-md shadow-2xl">
+              <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl text-center space-y-3">
                 <img
-                  src="/images/tutor-robot-buddy.jpg"
-                  alt="Learnova AI Study Tutor"
-                  className="h-56 w-full rounded-xl object-cover"
+                  src="/brand-logo.jpeg"
+                  alt="The Standard Study Official Crest"
+                  className="mx-auto h-52 w-52 object-contain"
                 />
-                <div className="mt-3 flex items-center justify-between px-1">
-                  <div>
-                    <div className="text-sm font-bold text-white">AI Study Tutor</div>
-                    <div className="text-xs text-slate-300">Explain · Solve · Speak · Quiz</div>
-                  </div>
-                  <Badge className="rounded-lg bg-emerald-500/20 text-emerald-200 border-0">Free Tier</Badge>
+                <div className="pt-2 border-t border-slate-100">
+                  <div className="text-sm font-bold text-[#142642]">Your School, Simplified</div>
+                  <div className="text-xs text-slate-500">IGCSE · A-Level · SSC · HSC · IELTS · SAT</div>
                 </div>
               </div>
             </div>
@@ -324,12 +316,12 @@ export default function LandingPage() {
           ))}
 
           {/* Robo Kids highlight card */}
-          <div className="flex flex-col rounded-2xl border border-primary/30 bg-gradient-to-br from-[#171c3f] to-[#312e81] p-5 text-white shadow-sm">
-            <Badge className="w-fit rounded-lg bg-cyan-400/20 text-cyan-200 border-0 text-[10px] font-semibold mb-1.5">
+          <div className="flex flex-col rounded-2xl border border-[#c2923e]/35 bg-gradient-to-br from-[#132540] to-[#1e4370] p-5 text-white shadow-sm">
+            <Badge className="w-fit rounded-lg bg-[#c2923e]/25 text-[#f3d89c] border-0 text-[10px] font-semibold mb-1.5">
               Beginner → Pro
             </Badge>
             <h3 className="text-base font-bold">Robo Kids Academy</h3>
-            <p className="mt-1.5 text-xs text-indigo-100/90 flex-1">
+            <p className="mt-1.5 text-xs text-slate-100/90 flex-1">
               Robotics, Electronics, Python &amp; C++ tracks led by {OWNER_NAME}.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 pt-3 border-t border-white/15">
@@ -357,17 +349,17 @@ export default function LandingPage() {
         <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-sm">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4 flex flex-col items-start">
-              <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#5f47f5] to-[#0ea5e9] text-4xl font-extrabold text-white shadow-xl">
+              <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#142642] to-[#c2923e] text-4xl font-extrabold text-white shadow-xl">
                 MI
               </div>
               <h2 className="mt-4 text-2xl font-extrabold tracking-tight font-display">
                 {OWNER_NAME}
               </h2>
               <p className="mt-1 text-sm font-semibold text-primary">
-                CEO & Founder — Learnova AI
+                CEO &amp; Founder — TheStandardStudy
               </p>
               <p className="text-xs font-medium text-muted-foreground">
-                Co-Founder & CEO — Robo Kids Academy
+                Co-Founder &amp; CEO — Robo Kids Academy
               </p>
             </div>
 
@@ -376,8 +368,8 @@ export default function LandingPage() {
                 At just <strong className="text-foreground">16 years old</strong> and currently living in{" "}
                 <strong className="text-foreground">Portugal</strong>, {OWNER_NAME} is the{" "}
                 <strong className="text-foreground">Vice President of Sylhet Club</strong>,{" "}
-                <strong className="text-foreground">Co-Founder & CEO of Robo Kids Academy</strong>, and{" "}
-                <strong className="text-foreground">CEO & Founder of Learnova AI</strong> — helping students master exams and build real Robotics, Electronics, Python &amp; C++ skills.
+                <strong className="text-foreground">Co-Founder &amp; CEO of Robo Kids Academy</strong>, and{" "}
+                <strong className="text-foreground">CEO &amp; Founder of TheStandardStudy</strong> — helping students master exams and build real Robotics, Electronics, Python &amp; C++ skills.
               </p>
 
               <div className="flex flex-wrap gap-2.5 text-xs font-semibold">
@@ -451,17 +443,17 @@ export default function LandingPage() {
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-primary/40 bg-gradient-to-br from-[#1f1c47] to-[#4338ca] p-6 text-white shadow-lg space-y-4">
+          <div className="rounded-3xl border border-[#c2923e]/40 bg-gradient-to-br from-[#132540] to-[#1e4370] p-6 text-white shadow-lg space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold">Learnova Premium</h3>
-                <p className="text-xs text-indigo-200">For serious exam preparation</p>
+                <h3 className="text-lg font-bold">TheStandardStudy Premium</h3>
+                <p className="text-xs text-[#f3d89c]">For serious exam preparation</p>
               </div>
-              <Crown className="h-6 w-6 text-amber-300" />
+              <Crown className="h-6 w-6 text-[#f0c76e]" />
             </div>
             <div className="text-3xl font-extrabold">Upgrade Plan</div>
-            <ul className="space-y-2 text-sm text-indigo-50">
-              {["Unlimited AI Tutor & Question Solver", "Full AI study plans & exam routines", "Extended IELTS voice coaching time", "Priority support via WhatsApp"].map((f) => (
+            <ul className="space-y-2 text-sm text-slate-100">
+              {["Full science-backed exam roadmaps (all 4 phases)", "All IELTS Full Mock Tests (Mocks #1–#3+)", "Unlimited AI Tutor & live voice coaching", "Priority support via WhatsApp"].map((f) => (
                 <li key={f} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-300 shrink-0" />
                   <span>{f}</span>
@@ -469,7 +461,7 @@ export default function LandingPage() {
               ))}
             </ul>
             <Link href="/premium">
-              <Button className="w-full rounded-xl mt-2 bg-amber-400 text-slate-950 font-bold hover:bg-amber-300">
+              <Button className="w-full rounded-xl mt-2 bg-[#c2923e] text-[#0f1d33] font-bold hover:bg-[#d3a34d]">
                 Upgrade to Premium
               </Button>
             </Link>
@@ -506,8 +498,10 @@ export default function LandingPage() {
       <footer className="border-t border-border bg-card mt-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="Learnova AI" className="h-7 w-7 rounded-lg" />
-            <span className="text-sm font-bold text-foreground">Learnova AI</span>
+            <div className="h-8 w-8 rounded-lg bg-white border border-border p-0.5 overflow-hidden">
+              <img src="/brand-logo.jpeg" alt="TheStandardStudy" className="h-full w-full object-contain" />
+            </div>
+            <span className="text-sm font-bold text-foreground">TheStandardStudy</span>
             <span className="text-xs text-muted-foreground">— Founded by {OWNER_NAME}</span>
           </div>
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-muted-foreground">

@@ -141,7 +141,7 @@ async function generateSchedule(opts: {
       {
         role: "system",
         content:
-          "You are Learnova AI's exam planner, an expert tutor who builds realistic day-by-day revision schedules. You respond ONLY with valid JSON.",
+          "You are TheStandardStudy's exam planner, an expert tutor who builds realistic day-by-day revision schedules. You respond ONLY with valid JSON.",
       },
       {
         role: "user",

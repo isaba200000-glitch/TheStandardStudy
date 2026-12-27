@@ -33,9 +33,9 @@ const EXAM_TARGETS: ExamTarget[] = [
     seriesLabel: "May/Jun 2027 Series (est. 10 May 2027)",
     targetIso: "2027-05-10T08:00:00Z",
     papersHref: "/past-papers?qualification=A-Level",
-    accentFrom: "from-violet-600/95",
-    accentTo: "to-indigo-700/95",
-    badgeColor: "text-violet-100",
+    accentFrom: "from-[#142a4a]/95",
+    accentTo: "to-[#1e4370]/95",
+    badgeColor: "text-[#f3d89c]",
   },
 ];
 

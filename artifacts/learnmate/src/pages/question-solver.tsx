@@ -431,7 +431,7 @@ Question: ${prompt}`,
               <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-muted/40 px-6 py-4">
                 <div className="space-y-0.5">
                   <div className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-muted-foreground">
-                    Learnova AI · Exam Answer Sheet
+                    TheStandardStudy · Exam Answer Sheet
                   </div>
                   <div className="text-sm font-bold text-slate-900 dark:text-foreground">
                     {entry.examLabel} ({entry.boardLabel}) · {entry.subject}
@@ -523,8 +523,8 @@ Question: ${prompt}`,
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
                   <span>
                     {entry.usedLiveAi
-                      ? "Prepared by Learnova live AI tutor in paper-sheet format (study aid, not an official mark scheme)."
-                      : "Calculated using Learnova's exact step-by-step solver engine."}
+                      ? "Prepared by TheStandardStudy live AI teacher in paper-sheet format (study aid, not an official mark scheme)."
+                      : "Calculated using TheStandardStudy's exact step-by-step solver engine."}
                   </span>
                   <a
                     href={entry.officialSource.url}

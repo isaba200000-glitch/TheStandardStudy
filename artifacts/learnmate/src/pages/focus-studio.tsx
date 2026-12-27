@@ -67,7 +67,7 @@ class SoundEngine {
         try {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: "Focus Sounds",
-            artist: "Learnova AI",
+            artist: "TheStandardStudy",
           });
         } catch {}
       }

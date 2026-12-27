@@ -21,6 +21,7 @@ import examCalendarRouter from "./exam-calendar";
 import pushNotificationsRouter from "./push-notifications";
 import whopWebhookRouter from "./whop-webhook";
 import geminiRouter from "./gemini";
+import databaseRouter from "./database";
 import { createRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
@@ -56,5 +57,6 @@ router.use(assistantRouter);
 router.use(coursesRouter);
 router.use(examCalendarRouter);
 router.use(pushNotificationsRouter);
+router.use(databaseRouter);
 
 export default router;

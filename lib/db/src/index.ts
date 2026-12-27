@@ -1,10 +1,17 @@
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
-import pg from "pg";
+import { Pool } from "pg";
 import * as schema from "./schema";
 
-const { Pool } = pg;
+declare global {
+  var _postgresPool: Pool | undefined;
+}
 
-export const isDatabaseConfigured = Boolean(process.env.DATABASE_URL);
+const sqlHost = process.env["SQL_HOST"];
+const sqlUser = process.env["SQL_USER"];
+const sqlPassword = process.env["SQL_PASSWORD"];
+const sqlDbName = process.env["SQL_DB_NAME"];
+
+export const isDatabaseConfigured = Boolean(sqlHost && sqlDbName && sqlUser);
 
 function createMockDb(): NodePgDatabase<typeof schema> {
   const noOp = {
@@ -36,20 +43,33 @@ function createMockDb(): NodePgDatabase<typeof schema> {
   });
 }
 
-let pool: pg.Pool;
+let pool: Pool;
 let db: NodePgDatabase<typeof schema>;
 
 if (isDatabaseConfigured) {
-  pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  if (!global._postgresPool) {
+    global._postgresPool = new Pool({
+      host: sqlHost,
+      user: sqlUser,
+      password: sqlPassword,
+      database: sqlDbName,
+      max: 10,
+      connectionTimeoutMillis: 15000,
+    });
+    global._postgresPool.on("error", (err) => {
+      console.error("Unexpected error on idle SQL pool client:", err);
+    });
+  }
+  pool = global._postgresPool;
   db = drizzle(pool, { schema });
 } else {
-  console.warn("[AI Studio] DATABASE_URL not set — running with in-memory no-op database mock");
+  console.warn("[db] Cloud SQL environment variables (SQL_HOST, SQL_USER, SQL_DB_NAME) not set — using in-memory fallback.");
   pool = {
     query: async () => ({ rows: [] }),
     connect: async () => ({ query: async () => ({ rows: [] }), release: () => {} }),
     end: async () => {},
     on: () => pool,
-  } as unknown as pg.Pool;
+  } as unknown as Pool;
   db = createMockDb();
 }
 

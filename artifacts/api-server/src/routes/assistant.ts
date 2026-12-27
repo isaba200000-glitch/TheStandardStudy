@@ -167,7 +167,7 @@ function systemPrompt(
       : "";
   const modeRule = mode && EXPLANATION_MODES[mode] ? `\n\n${EXPLANATION_MODES[mode]}` : "";
   return (
-    "You are Learnova AI — an elite academic tutor supporting GCSE, International GCSE, A-Level, IAL, ICSE, SSC and HSC students worldwide. " +
+    "You are TheStandardStudy — an elite academic tutor supporting GCSE, International GCSE, A-Level, IAL, ICSE, SSC and HSC students worldwide. " +
     "You understand board-specific specifications (Cambridge International, Pearson Edexcel, AQA, OCR, CISCE and NCTB), " +
     "command words, structured calculations, and official mark-scheme principles. " +
     level +

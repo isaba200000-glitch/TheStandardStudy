@@ -106,7 +106,7 @@ export default function ClassroomsPage() {
     () => ({
       id: "me",
       name: profile.name || "You",
-      email: profile.email || "you@learnova.local",
+      email: profile.email || "you@thestandardstudy.local",
       role: "Owner",
       xp: profile.xp,
       streak: profile.streak,

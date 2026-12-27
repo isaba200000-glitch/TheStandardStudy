@@ -113,9 +113,9 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-[68px] w-full shrink-0 items-center justify-between gap-3 border-b border-border/70 bg-card/85 px-4 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-30 flex h-[64px] w-full shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-card/90 px-3 backdrop-blur-md sm:h-[68px] sm:gap-3 sm:px-6">
       {/* Left: mobile menu + unified search */}
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <Button
           variant="ghost"
           size="icon"
@@ -143,8 +143,8 @@ export default function Header() {
                 setSearchOpen(false);
               }
             }}
-            placeholder="Search anything... (e.g. Newton's laws, IELTS tips, IGCSE 0625)"
-            className="h-10 w-full rounded-full border border-border/70 bg-background pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition"
+            placeholder="Search papers, topics, courses…"
+            className="h-10 w-full rounded-full border border-border/70 bg-background pl-9 pr-3 text-base sm:pl-10 sm:pr-4 sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition"
           />
 
           {searchOpen && query.trim().length > 0 && (
@@ -250,7 +250,7 @@ export default function Header() {
                     const res = await requestBrowserPushPermission();
                     setPushState(res);
                     if (res === "granted") {
-                      sendBrowserNotification("Learnova AI", "Study reminders are now active!");
+                      sendBrowserNotification("TheStandardStudy", "Study reminders are now active!");
                       toast({ title: "Push notifications enabled!" });
                     }
                   }}
@@ -299,7 +299,7 @@ export default function Header() {
 
         <Link
           href="/profile"
-          className="flex items-center gap-2.5 rounded-full border border-border/70 bg-background py-1 pl-1 pr-3 transition hover:border-primary/40"
+          className="flex items-center gap-2.5 rounded-full border border-border/70 bg-background py-1 pl-1 pr-1 sm:pr-3 transition hover:border-primary/40"
         >
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
             {(profile.name || user.firstName || "S").charAt(0).toUpperCase()}

@@ -35,7 +35,7 @@ const faqs = [
     a: "AI can occasionally make mistakes, especially for complex topics. Always cross-check important answers with a textbook or teacher. You can report incorrect AI responses to us via WhatsApp so we can improve.",
   },
   {
-    q: "Can I use Learnova AI offline?",
+    q: "Can I use TheStandardStudy offline?",
     a: "Most features (AI Tutor, Language Practice, Smart Notes) require an internet connection because they use AI processing. Basic notes and flashcard review may work partially offline.",
   },
   {
@@ -81,7 +81,7 @@ export default function SupportPage() {
           </Link>
           <div className="flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
-            <span className="font-bold">Learnova AI</span>
+            <span className="font-bold">TheStandardStudy</span>
           </div>
         </div>
       </header>
@@ -151,7 +151,7 @@ export default function SupportPage() {
 
       <footer className="border-t border-border py-6 mt-12">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Learnova AI · Mohammed Isaba Islam · All rights reserved. ·{" "}
+          © {new Date().getFullYear()} TheStandardStudy · Mohammed Isaba Islam · All rights reserved. ·{" "}
           <Link href="/privacy-policy" className="underline hover:text-foreground">Privacy Policy</Link>
         </div>
       </footer>

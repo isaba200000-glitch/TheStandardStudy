@@ -32,7 +32,7 @@ export function StudentOnboardingModal() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   const [name, setName] = useState(profile.name === "Ahmed Rahman" ? "" : profile.name);
-  const [email, setEmail] = useState(profile.email === "student@learnova.ai" ? "" : profile.email);
+  const [email, setEmail] = useState(profile.email === "student@thestandardstudy.com" ? "" : profile.email);
   const [qualification, setQualification] = useState<Qualification>(profile.qualification);
   const [examBoard, setExamBoard] = useState<ExamBoard>(profile.examBoard);
   const [dailyMinutes, setDailyMinutes] = useState(30);
@@ -67,7 +67,7 @@ export function StudentOnboardingModal() {
     setPushState(result);
     if (result === "granted") {
       sendBrowserNotification(
-        "Learnova AI reminders are on!",
+        "TheStandardStudy reminders are on!",
         "We'll nudge you gently to protect your study streak and upcoming exams.",
       );
       toast({ title: "Push notifications enabled" });
@@ -95,7 +95,7 @@ export function StudentOnboardingModal() {
       // ignore
     }
     setOpen(false);
-    awardXp(25, `Welcome to Learnova AI, ${finalName.split(" ")[0]}!`, true);
+    awardXp(25, `Welcome to TheStandardStudy, ${finalName.split(" ")[0]}!`, true);
     toast({
       title: `Welcome, ${finalName.split(" ")[0]}! (+25 XP)`,
       description: `Your ${qualification} (${examBoard}) workspace is ready.`,

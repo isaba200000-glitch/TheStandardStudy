@@ -270,7 +270,7 @@ router.post("/openai/conversations/:id/messages", requireAuth, async (req, res):
     ? ` Explain at ${explanationLevel.replace("_", " ")} level.`
     : "";
 
-  const systemMessage = `You are Learnova AI, a helpful and encouraging academic tutor.${levelPrompt} Give clear, well-structured explanations with examples when helpful. Be concise but thorough.`;
+  const systemMessage = `You are TheStandardStudy, a helpful and encouraging academic tutor.${levelPrompt} Give clear, well-structured explanations with examples when helpful. Be concise but thorough.`;
 
   const chatMessages = [
     { role: "system" as const, content: systemMessage },

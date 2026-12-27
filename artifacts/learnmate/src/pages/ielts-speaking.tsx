@@ -194,12 +194,16 @@ export default function IeltsSpeakingPage() {
     notes: string[];
   } | null>(null);
 
+  const [micError, setMicError] = useState<string | null>(null);
+  const [voicesReady, setVoicesReady] = useState<SpeechSynthesisVoice[]>([]);
   const recognitionRef = useRef<any>(null);
   const sessionStartRef = useRef<number | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const latestDraftRef = useRef("");
   const liveActiveRef = useRef(false);
+  const liveStatusRef = useRef<"idle" | "speaking" | "listening" | "thinking">("idle");
   liveActiveRef.current = liveActive;
+  liveStatusRef.current = liveStatus;
 
   const partPrompts = PROMPTS.filter((p) => p.part === partFilter);
   const currentPrompt = partPrompts[promptIndex % partPrompts.length];
@@ -210,6 +214,23 @@ export default function IeltsSpeakingPage() {
   const speechRecognitionSupported =
     typeof window !== "undefined" &&
     ("SpeechRecognition" in window || "webkitSpeechRecognition" in window);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const loadVoices = () => {
+      try {
+        const list = window.speechSynthesis.getVoices();
+        if (list.length > 0) setVoicesReady(list);
+      } catch {
+        // ignore
+      }
+    };
+    loadVoices();
+    window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener?.("voiceschanged", loadVoices);
+    };
+  }, []);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -251,9 +272,9 @@ export default function IeltsSpeakingPage() {
 
   const pickNaturalVoice = (): SpeechSynthesisVoice | null => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-    const voices = window.speechSynthesis.getVoices();
+    const voices = voicesReady.length > 0 ? voicesReady : window.speechSynthesis.getVoices();
     return (
-      voices.find((v) => /en-GB/i.test(v.lang) && /natural|samantha|daniel|google/i.test(v.name)) ||
+      voices.find((v) => /en-GB/i.test(v.lang) && /natural|samantha|daniel|google|serena|martha/i.test(v.name)) ||
       voices.find((v) => /en-GB/i.test(v.lang)) ||
       voices.find((v) => /en-US/i.test(v.lang) && /natural|samantha|google/i.test(v.name)) ||
       voices.find((v) => /^en/i.test(v.lang)) ||
@@ -262,21 +283,64 @@ export default function IeltsSpeakingPage() {
   };
 
   const speakText = (text: string, onDone?: () => void) => {
-    if (!voiceEnabled || typeof window === "undefined" || !("speechSynthesis" in window)) {
+    const clean = text.trim();
+    if (!clean) {
       onDone?.();
       return;
     }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const voice = pickNaturalVoice();
-    if (voice) u.voice = voice;
-    u.lang = voice?.lang || "en-GB";
-    u.rate = 0.97;
-    u.pitch = 1.02;
-    u.onend = () => onDone?.();
-    u.onerror = () => onDone?.();
-    setLiveStatus("speaking");
-    window.speechSynthesis.speak(u);
+    if (!voiceEnabled) {
+      onDone?.();
+      return;
+    }
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      toast({
+        title: "Audio playback unavailable in this browser",
+        description: "Please read the examiner prompt above or open in Chrome/Safari.",
+      });
+      onDone?.();
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    try {
+      if (synth.paused) synth.resume();
+      const shouldCancelFirst = synth.speaking || synth.pending;
+      if (shouldCancelFirst) synth.cancel();
+
+      const startSpeaking = () => {
+        const u = new SpeechSynthesisUtterance(clean);
+        const voice = pickNaturalVoice();
+        if (voice) u.voice = voice;
+        u.lang = voice?.lang || "en-GB";
+        u.rate = 0.96;
+        u.pitch = 1.0;
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          setLiveStatus((s) => (s === "speaking" ? "idle" : s));
+          onDone?.();
+        };
+        u.onend = finish;
+        u.onerror = () => finish();
+        setLiveStatus("speaking");
+        synth.speak(u);
+      };
+
+      // Small delay after cancel prevents Chrome/Safari from swallowing the next utterance.
+      if (shouldCancelFirst) {
+        setTimeout(startSpeaking, 60);
+      } else {
+        startSpeaking();
+      }
+    } catch {
+      toast({
+        title: "Could not play voice",
+        description: "Check that your device isn't on silent mode, then tap Hear again.",
+      });
+      setLiveStatus("idle");
+      onDone?.();
+    }
   };
 
   const stopLiveMic = () => {
@@ -288,15 +352,59 @@ export default function IeltsSpeakingPage() {
     recognitionRef.current = null;
   };
 
-  const startLiveMic = () => {
+  const describeMicError = (code?: string): string => {
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      return "Microphone permission was blocked. Tap the lock/mic icon in your browser address bar to allow microphone access, or type your answer below.";
+    }
+    if (code === "audio-capture") {
+      return "No working microphone was found on this device. Connect a headset or type your answer below.";
+    }
+    if (code === "no-speech") {
+      return "We didn't hear any speech. Speak closer to the microphone and tap 'Tap to Speak' again.";
+    }
+    if (code === "network") {
+      return "Speech recognition needs a stable internet connection (or Chrome/Safari browser). You can always type your reply below.";
+    }
+    return "Microphone couldn't start inside this browser window. Try opening the app in Chrome or Safari, or type your answer below.";
+  };
+
+  const ensureMicPermission = async (): Promise<boolean> => {
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      return true; // Let SpeechRecognition attempt and report gracefully
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+      return true;
+    } catch {
+      setMicError(describeMicError("not-allowed"));
+      toast({
+        title: "Microphone access needed",
+        description: "Allow microphone permission in your browser, or type your answer instead.",
+        variant: "destructive",
+      });
+      return false;
+    }
+  };
+
+  const startLiveMic = async () => {
+    setMicError(null);
     if (!speechRecognitionSupported) {
+      setMicError(
+        "Voice-to-text isn't supported in this browser. Open in Chrome (Android/Desktop) or Safari (iPhone), or type your answer below.",
+      );
+      setLiveStatus("idle");
+      return;
+    }
+    const ok = await ensureMicPermission();
+    if (!ok) {
       setLiveStatus("idle");
       return;
     }
     stopLiveMic();
     const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     const rec = new SpeechRec();
-    rec.lang = "en-US";
+    rec.lang = "en-GB";
     rec.continuous = true;
     rec.interimResults = true;
     latestDraftRef.current = "";
@@ -311,11 +419,15 @@ export default function IeltsSpeakingPage() {
       latestDraftRef.current = cleaned;
       setLiveDraft(cleaned);
     };
-    rec.onerror = () => {
+    rec.onerror = (event: any) => {
+      if (event?.error !== "aborted") {
+        const msg = describeMicError(event?.error);
+        setMicError(msg);
+      }
       setLiveStatus("idle");
     };
     rec.onend = () => {
-      if (liveActiveRef.current && liveStatus === "listening") {
+      if (liveActiveRef.current && liveStatusRef.current === "listening") {
         setLiveStatus("idle");
       }
     };
@@ -324,6 +436,7 @@ export default function IeltsSpeakingPage() {
     try {
       rec.start();
     } catch {
+      setMicError(describeMicError());
       setLiveStatus("idle");
     }
   };
@@ -518,7 +631,8 @@ export default function IeltsSpeakingPage() {
   };
 
   // Drill Mode mic handlers
-  const startListening = () => {
+  const startListening = async () => {
+    setMicError(null);
     if (freeVoiceLocked) {
       toast({
         title: "Daily free voice limit reached",
@@ -527,32 +641,52 @@ export default function IeltsSpeakingPage() {
       });
       return;
     }
-    if (!speechRecognitionSupported) return;
-    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    const rec = new SpeechRec();
-    rec.lang = "en-US";
-    rec.continuous = true;
-    rec.interimResults = true;
-    rec.onresult = (event: any) => {
-      let full = "";
-      for (let i = 0; i < event.results.length; i++) {
-        full += event.results[i][0].transcript + " ";
-      }
-      setTranscript(full.trim());
-    };
-    rec.onerror = () => setIsListening(false);
-    rec.onend = () => setIsListening(false);
-    recognitionRef.current = rec;
-    sessionStartRef.current = Date.now();
-    setFeedback(null);
-    setAiEval(null);
-    const maxSec = hasUnlimitedVoice
-      ? currentPrompt.speakSeconds
-      : Math.min(currentPrompt.speakSeconds, IELTS_FREE_MAX_SECONDS_PER_SESSION);
-    setTimerMode("speak");
-    setSecondsLeft(maxSec);
-    setIsListening(true);
-    rec.start();
+    if (!speechRecognitionSupported) {
+      setMicError(
+        "Voice-to-text isn't supported in this browser. Open in Chrome or Safari, or type your answer below.",
+      );
+      return;
+    }
+    const ok = await ensureMicPermission();
+    if (!ok) return;
+
+    try {
+      const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const rec = new SpeechRec();
+      rec.lang = "en-GB";
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (event: any) => {
+        let full = "";
+        for (let i = 0; i < event.results.length; i++) {
+          full += event.results[i][0].transcript + " ";
+        }
+        setTranscript(full.trim());
+      };
+      rec.onerror = (event: any) => {
+        if (event?.error !== "aborted") {
+          setMicError(describeMicError(event?.error));
+        }
+        setIsListening(false);
+        setTimerMode("idle");
+      };
+      rec.onend = () => setIsListening(false);
+      recognitionRef.current = rec;
+      sessionStartRef.current = Date.now();
+      setFeedback(null);
+      setAiEval(null);
+      const maxSec = hasUnlimitedVoice
+        ? currentPrompt.speakSeconds
+        : Math.min(currentPrompt.speakSeconds, IELTS_FREE_MAX_SECONDS_PER_SESSION);
+      setTimerMode("speak");
+      setSecondsLeft(maxSec);
+      setIsListening(true);
+      rec.start();
+    } catch {
+      setMicError(describeMicError());
+      setIsListening(false);
+      setTimerMode("idle");
+    }
   };
 
   const stopListening = () => {
@@ -614,15 +748,15 @@ export default function IeltsSpeakingPage() {
   return (
     <div className="space-y-6 pb-10">
       {/* Header */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-[#152822] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-[#132540] to-[#1f416e] p-5 sm:p-6 text-white sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="text-xs font-medium text-indigo-200">
+          <div className="text-xs font-medium text-[#f3d89c]">
             IELTS Practice · Live Listen &amp; Talk Voice Tutor
           </div>
           <h1 className="mt-1 text-2xl sm:text-3xl font-bold font-display tracking-tight">
             IELTS Speaking Studio
           </h1>
-          <p className="mt-1 text-sm text-indigo-100/85 max-w-2xl">
+          <p className="mt-1 text-sm text-slate-100/90 max-w-2xl">
             Hold a real back-and-forth voice conversation with a warm IELTS tutor who listens, replies aloud, and gives structured band feedback afterwards.
           </p>
         </div>
@@ -728,6 +862,20 @@ export default function IeltsSpeakingPage() {
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2.5 text-xs font-medium text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           Unlimited Live Voice Tutor active ({isOwner ? "Admin / Owner Access" : "Premium Plan"}).
+        </div>
+      )}
+
+      {/* Helpful Mic / Browser Notice */}
+      {micError && (
+        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-900 dark:text-amber-200 flex items-start justify-between gap-3">
+          <span>{micError}</span>
+          <button
+            type="button"
+            onClick={() => setMicError(null)}
+            className="font-semibold underline shrink-0"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 

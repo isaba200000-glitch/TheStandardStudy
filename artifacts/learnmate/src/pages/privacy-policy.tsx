@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
           </Link>
           <div className="flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
-            <span className="font-bold">Learnova AI</span>
+            <span className="font-bold">TheStandardStudy</span>
           </div>
         </div>
       </header>
@@ -34,13 +34,13 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-xl font-semibold mb-3">1. Introduction</h2>
             <p>
-              Welcome to <strong>Learnova AI</strong> ("we", "our", or "us"), an AI-powered educational
+              Welcome to <strong>TheStandardStudy</strong> ("we", "our", or "us"), an AI-powered educational
               platform built and operated by Mohammed Isaba Islam. This Privacy Policy explains how we
-              collect, use, disclose, and protect your information when you use the Learnova AI mobile
+              collect, use, disclose, and protect your information when you use the TheStandardStudy mobile
               application and website (collectively, the "Service").
             </p>
             <p className="mt-3">
-              By using Learnova AI, you agree to the collection and use of information as described in
+              By using TheStandardStudy, you agree to the collection and use of information as described in
               this policy. If you do not agree, please do not use the Service.
             </p>
           </section>
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-xl font-semibold mb-3">4. AI Features & OpenAI</h2>
             <p>
-              Learnova AI uses <strong>OpenAI</strong> to power the AI Assistant, Smart Notes, language
+              TheStandardStudy uses <strong>OpenAI</strong> to power the AI Assistant, Smart Notes, language
               exercises, and other AI features. Content you submit to these features (questions, notes,
               text) is sent to OpenAI for processing. OpenAI's use of this data is governed by their
               privacy policy at{" "}
@@ -146,7 +146,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-xl font-semibold mb-3">7. Children's Privacy</h2>
             <p>
-              Learnova AI is designed to be used by students of all ages, including those under 13.
+              TheStandardStudy is designed to be used by students of all ages, including those under 13.
               We do not knowingly collect personal information from children under 13 without parental
               consent. If you are a parent or guardian and believe your child has provided personal
               information without your consent, please contact us immediately at the address below and
@@ -191,7 +191,7 @@ export default function PrivacyPolicyPage() {
             <p>If you have any questions or requests about this Privacy Policy, please contact:</p>
             <div className="mt-3 p-4 rounded-lg border border-border bg-muted/30 space-y-1">
               <p><strong>Mohammed Isaba Islam</strong></p>
-              <p>Founder — Learnova AI</p>
+              <p>Founder — TheStandardStudy</p>
               <p>Email: <a href={`mailto:${contactEmail}`} className="text-primary underline">{contactEmail}</a></p>
               <p>WhatsApp: <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-primary underline">+880 1711 388 418</a></p>
             </div>
@@ -203,7 +203,7 @@ export default function PrivacyPolicyPage() {
       {/* Footer */}
       <footer className="border-t border-border py-6 mt-12">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Learnova AI · Mohammed Isaba Islam · All rights reserved.
+          © {new Date().getFullYear()} TheStandardStudy · Mohammed Isaba Islam · All rights reserved.
         </div>
       </footer>
     </div>

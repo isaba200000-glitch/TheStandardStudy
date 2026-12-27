@@ -19,7 +19,9 @@ import {
   LogOut,
   ExternalLink,
   Crown,
+  Database,
 } from "lucide-react";
+import { SqlDatabaseBrowser } from "@/components/admin/sql-database-browser";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -46,7 +48,7 @@ import {
 } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
 
-type AdminTab = "overview" | "teachers" | "papers" | "users" | "ai" | "audit";
+type AdminTab = "overview" | "teachers" | "papers" | "users" | "database" | "ai" | "audit";
 
 const EMPTY_TEACHER: Omit<TeacherCourseListing, "id"> = {
   teacherName: "",
@@ -118,7 +120,7 @@ const EMPTY_PAPER: PaperDraft = {
   source: "TheStandardStudy Authorized Archive",
   licenseStatus: "Link Only",
   allowedUse: "In-app preview and authorized student download",
-  attribution: "Learnova AI Curriculum Team",
+  attribution: "TheStandardStudy Curriculum Team",
   isTeacherReviewed: false,
   previewHeading: "",
   previewInstructions: "Answer all questions. Show full working.",
@@ -344,7 +346,7 @@ export default function AdminPage() {
       source: paperDraft.source.trim() || "TheStandardStudy Archive",
       licenseStatus: paperDraft.licenseStatus,
       allowedUse: paperDraft.allowedUse.trim() || "In-app preview",
-      attribution: paperDraft.attribution.trim() || "Learnova AI",
+      attribution: paperDraft.attribution.trim() || "TheStandardStudy",
       isTeacherReviewed: paperDraft.isTeacherReviewed,
       uploadedAt: new Date().toISOString().slice(0, 10),
       previewContent: {
@@ -410,7 +412,7 @@ export default function AdminPage() {
           <Lock className="mx-auto h-10 w-10 text-rose-400" />
           <h1 className="mt-4 text-xl font-extrabold font-display">Owner Access Only</h1>
           <p className="mt-2 text-sm text-slate-300">
-            This control panel is restricted strictly to the Learnova AI owner account.
+            This control panel is restricted strictly to the TheStandardStudy owner account.
           </p>
           <Link href="/dashboard">
             <Button className="mt-6 w-full rounded-xl">Back to Student Dashboard</Button>
@@ -428,7 +430,7 @@ export default function AdminPage() {
             <Lock className="h-7 w-7 text-white" />
           </div>
           <h1 className="mt-5 text-2xl font-extrabold tracking-tight font-display">
-            Learnova Owner Console
+            TheStandardStudy Owner Console
           </h1>
           <p className="mt-2 text-sm text-slate-300 leading-relaxed">
             Restricted strictly to the owner account. Students cannot see or unlock Super Admin controls.
@@ -527,6 +529,7 @@ export default function AdminPage() {
               { id: "teachers", label: `Teacher Listings (${store.teacherListings.length})`, icon: GraduationCap },
               { id: "papers", label: `Past Papers & PDFs (${store.papers.length})`, icon: FileText },
               { id: "users", label: "Users & Premium", icon: Users },
+              { id: "database", label: "SQL Database", icon: Database },
               { id: "ai", label: "AI & System", icon: Sparkles },
               { id: "audit", label: `Audit Logs (${store.auditLogs.length})`, icon: History },
             ] as { id: AdminTab; label: string; icon: any }[]
@@ -604,7 +607,7 @@ export default function AdminPage() {
                   </Link>
                 </div>
                 <p className="text-xs text-muted-foreground pt-1">
-                  Per the Learnova AI specification, teachers do not have a portal or login. Publish their verified details, fees, WhatsApp, and call numbers here.
+                  Per the TheStandardStudy specification, teachers do not have a portal or login. Publish their verified details, fees, WhatsApp, and call numbers here.
                 </p>
               </div>
 
@@ -1149,6 +1152,8 @@ export default function AdminPage() {
             </div>
           </div>
         )}
+        {/* SQL DATABASE */}
+        {activeTab === "database" && <SqlDatabaseBrowser />}
       </div>
     </div>
   );

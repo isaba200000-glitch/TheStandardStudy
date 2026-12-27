@@ -15,7 +15,7 @@ interface PremiumGateProps {
 /** Locked panel shown where a premium-only feature would appear for free users. */
 export function PremiumGate({
   title = "This is a Premium feature",
-  description = "Upgrade to Learnova Premium to unlock AI-powered study tools.",
+  description = "Upgrade to TheStandardStudy Premium to unlock AI-powered study tools.",
   features,
   className,
   children,

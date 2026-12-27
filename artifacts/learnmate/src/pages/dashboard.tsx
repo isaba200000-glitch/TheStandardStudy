@@ -98,22 +98,22 @@ export default function DashboardPage() {
     <div className="space-y-5">
       {/* ── Row 1: Cosmic Hero Banner + Learning Stats ─────────────────────── */}
       <div className="grid gap-5 lg:grid-cols-12 items-stretch">
-        <div className="relative overflow-hidden rounded-2xl bg-[#152822] text-white shadow-sm lg:col-span-9 min-h-[156px]">
-          <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#132540] via-[#1b365d] to-[#234875] text-white shadow-sm lg:col-span-9 min-h-[156px]">
+          <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 sm:p-6 sm:flex-row sm:items-center">
             <div className="space-y-2.5 max-w-xl">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-display">
                 Welcome back, {firstName}
               </h1>
-              <p className="text-sm sm:text-[15px] text-emerald-50/85 leading-relaxed">
-                {profile.qualification} ({profile.examBoard}) · {profile.gradeYear} · Official board links, roadmaps, and a patient AI teacher ready whenever you study.
+              <p className="text-sm sm:text-[15px] text-slate-100/90 leading-relaxed">
+                {profile.qualification} ({profile.examBoard}) · {profile.gradeYear} · Official board links, science-backed roadmaps, full IELTS mocks, and a kind AI teacher.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700/80 px-3 py-1.5 text-white">
-                  <Crown className="h-3.5 w-3.5 text-amber-300" />
+              <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#c2923e] px-3 py-1.5 text-[#0f1d33]">
+                  <Crown className="h-3.5 w-3.5" />
                   {displayPlan}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-emerald-50">
-                  <Zap className="h-3.5 w-3.5 text-amber-300" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/12 px-3 py-1.5 text-slate-50">
+                  <Zap className="h-3.5 w-3.5 text-[#f0c76e]" />
                   {profile.streak}-day streak · {profile.xp.toLocaleString()} XP
                 </span>
               </div>
@@ -177,7 +177,7 @@ export default function DashboardPage() {
               <div className="h-40 w-full overflow-hidden rounded-2xl bg-[#eef2ff] dark:bg-indigo-950/40">
                 <img
                   src="/images/tutor-robot-buddy.jpg"
-                  alt="Learnova AI robot tutor reading a book"
+                  alt="TheStandardStudy robot tutor reading a book"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center mix-blend-multiply dark:mix-blend-normal"
                 />

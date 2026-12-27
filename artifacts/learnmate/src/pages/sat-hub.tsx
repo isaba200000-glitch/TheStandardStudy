@@ -194,10 +194,10 @@ export default function SatHubPage() {
   return (
     <div className="space-y-6 pb-8">
       {/* Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#171738] via-[#3730a3] to-[#6d28d9] p-6 text-white shadow-sm">
+      <section className="rounded-2xl bg-gradient-to-br from-[#132540] via-[#1b365d] to-[#234875] p-5 sm:p-6 text-white shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-indigo-200">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#f3d89c]">
               Digital SAT Preparation Hub · Reading &amp; Writing + Math
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
@@ -261,7 +261,7 @@ export default function SatHubPage() {
       <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-xs text-foreground/85">
         <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
         <span>
-          <strong>Independent Practice Notice:</strong> SAT is a registered trademark of the College Board, which is not affiliated with and does not endorse Learnova AI. Diagnostic results are study-level feedback only — never an official 400–1600 score prediction.
+          <strong>Independent Practice Notice:</strong> SAT is a registered trademark of the College Board, which is not affiliated with and does not endorse TheStandardStudy. Diagnostic results are study-level feedback only — never an official 400–1600 score prediction.
         </span>
       </div>
 

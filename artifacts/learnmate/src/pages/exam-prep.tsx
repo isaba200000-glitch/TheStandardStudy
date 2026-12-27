@@ -89,7 +89,7 @@ export default function ExamPrepPage() {
         </div>
         <div className="relative z-10 max-w-2xl">
           <Badge className="bg-white/15 hover:bg-white/25 text-white border-none mb-4">
-            Supported Exams Only · Learnova AI
+            Supported Exams Only · TheStandardStudy
           </Badge>
           <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight mb-3">
             Ace your next big exam

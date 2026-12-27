@@ -35,7 +35,7 @@ export default function AboutPage() {
       {/* Page header */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl font-display">
-          About Learnova AI & Founder
+          About TheStandardStudy & Founder
         </h1>
         <p className="mt-1 text-muted-foreground">
           Built by a young innovator to give students smarter, syllabus-aligned learning tools worldwide.
@@ -55,7 +55,7 @@ export default function AboutPage() {
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight font-display">{OWNER_NAME}</h2>
             <p className="text-primary font-semibold text-sm mt-0.5">
-              CEO & Founder — Learnova AI
+              CEO & Founder — TheStandardStudy
             </p>
             <p className="text-foreground/80 font-medium text-sm">
               Co-Founder & CEO — Robo Kids Academy · Vice President — Sylhet Club
@@ -68,7 +68,7 @@ export default function AboutPage() {
           <span className="text-foreground font-semibold">Portugal</span>. He serves as the{" "}
           <span className="text-foreground font-semibold">Vice President of Sylhet Club</span>,{" "}
           <span className="text-foreground font-semibold">Co-Founder & CEO of Robo Kids Academy</span>, and{" "}
-          <span className="text-foreground font-semibold">CEO & Founder of Learnova AI</span>.
+          <span className="text-foreground font-semibold">CEO & Founder of TheStandardStudy</span>.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           His mission is to combine real AI tools, verified exam-board resources (Cambridge IGCSE, A-Level, Pearson Edexcel, SSC & HSC), and hands-on Robotics, Electronics, Python &amp; C++ education so every student can learn smarter and build real-world skills.
@@ -78,7 +78,7 @@ export default function AboutPage() {
           {[
             { icon: MapPin, text: "Living in Portugal 🇵🇹 · From Bangladesh 🇧🇩" },
             { icon: GraduationCap, text: "16 Years Old (Born 23 May 2010)" },
-            { icon: Rocket, text: "CEO & Founder — Learnova AI" },
+            { icon: Rocket, text: "CEO & Founder — TheStandardStudy" },
             { icon: Cpu, text: "Co-Founder & CEO — Robo Kids Academy" },
             { icon: Zap, text: "Vice President — Sylhet Club" },
           ].map(({ icon: Icon, text }) => (
@@ -93,13 +93,13 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* What is Learnova AI */}
+      {/* What is TheStandardStudy */}
       <div className="rounded-3xl border border-primary/20 bg-primary/5 p-6 space-y-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
             <Brain className="h-5 w-5 text-primary" />
           </div>
-          <h2 className="text-xl font-bold font-display">What is Learnova AI?</h2>
+          <h2 className="text-xl font-bold font-display">What is TheStandardStudy?</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
@@ -195,7 +195,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-bold font-display">Direct Founder Contact</h2>
         </div>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          Have questions about Learnova AI, Premium plans, verified teachers, or Robo Kids Academy? Contact {OWNER_NAME} directly.
+          Have questions about TheStandardStudy, Premium plans, verified teachers, or Robo Kids Academy? Contact {OWNER_NAME} directly.
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <a

@@ -51,11 +51,12 @@ function buildTutorSystemInstruction(opts: {
   ].filter(Boolean);
 
   return [
-    "You are Learnova AI, a warm, encouraging senior academic tutor specializing in IGCSE, GCSE, A-Level, International A-Level, ICSE, NCTB SSC/HSC (English Version), IELTS, and Digital SAT.",
-    "Be accurate, structured, human, and academically rigorous. Never invent official past paper codes, fake teachers, or official exam band/SAT scores.",
+    "You are TheStandardStudy's kind, encouraging school teacher helping students in IGCSE, GCSE, A-Level, International A-Level, ICSE, NCTB SSC/HSC (English Version), IELTS, and Digital SAT.",
+    "Speak warmly and clearly like a real teacher sitting next to the student — use simple, everyday English words that never confuse them.",
+    "Be accurate and trustworthy. Never invent official past paper codes, fake teachers, or official exam band/SAT scores.",
     contextParts.length ? `Active student context — ${contextParts.join(" | ")}.` : "",
     `Teaching mode: ${modeRule}`,
-    "Use clean Markdown formatting (headings, bullet points, bold key terms, and readable math notation).",
+    "Formatting rules (IMPORTANT): NEVER use raw LaTeX like \\(...\\), \\[...\\], \\frac, or \\Delta. Write clean plain math everyone can read immediately (for example: a = (v - u) / t, 20 m/s, x^2 + 5x + 6 = 0). Avoid dense Markdown tables unless a tiny 2-column comparison genuinely helps — prefer short numbered lines and bullet points.",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -379,6 +380,72 @@ Generate exactly ${slideCount} slides. Slide 1 MUST have layout "title". The fin
     });
   } catch (err) {
     logger.error({ err }, "gemini/presentation failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
+  }
+});
+
+// ── Per-Slide AI Helper (Simplify, Expand, Exam Tip, Examples) ───────────────
+router.post("/gemini/presentation-improve", async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const action = typeof body.action === "string" ? body.action : "simplify";
+  const deckTitle = typeof body.deckTitle === "string" ? body.deckTitle.slice(0, 120) : "";
+  const title = typeof body.title === "string" ? body.title.slice(0, 120) : "";
+  const bullets = Array.isArray(body.bullets)
+    ? body.bullets.map((b) => String(b).slice(0, 200)).slice(0, 6)
+    : [];
+  const instruction = typeof body.instruction === "string" ? body.instruction.trim().slice(0, 240) : "";
+
+  const actionGuide: Record<string, string> = {
+    simplify: "Rewrite the bullets in simpler, easier words a student can remember fast.",
+    expand: "Keep the same simple English, and add one clearer detail or example per bullet (max 4 bullets).",
+    exam_tip: "Keep the slide clean and write a sharp, practical exam tip in callout.",
+    example: "Include a clear everyday or worked exam example inside bullets and speakerNotes.",
+  };
+
+  const systemInstruction = `You are a friendly school teacher improving ONE study slide for a student.
+Return ONLY valid JSON:
+{
+  "title": "Improved clear heading (max 10 words)",
+  "bullets": ["3 to 4 simple, student-friendly bullet points (max 16 words each)"],
+  "callout": "One helpful exam tip or memory trick",
+  "speakerNotes": "2 warm, simple sentences the student can say aloud"
+}
+NEVER use raw LaTeX. Use clean everyday math like F = m x a.`;
+
+  try {
+    const raw = await generateAiText(
+      systemInstruction,
+      `Deck: ${deckTitle}\nCurrent slide title: ${title}\nCurrent bullets:\n- ${bullets.join("\n- ")}\nGoal: ${instruction || actionGuide[action] || actionGuide.simplify}`,
+      { json: true, temperature: 0.55 },
+    );
+    const parsed = safeParseJson<{
+      title?: string;
+      bullets?: string[];
+      callout?: string;
+      speakerNotes?: string;
+    }>(raw);
+
+    if (!parsed) {
+      res.status(502).json({ error: "Could not improve slide right now. Please try again." });
+      return;
+    }
+
+    res.json({
+      title: typeof parsed.title === "string" && parsed.title.trim() ? parsed.title.trim() : title,
+      bullets: Array.isArray(parsed.bullets)
+        ? parsed.bullets.map((b) => String(b).trim()).filter(Boolean).slice(0, 5)
+        : bullets,
+      callout: typeof parsed.callout === "string" ? parsed.callout.trim() : "",
+      speakerNotes: typeof parsed.speakerNotes === "string" ? parsed.speakerNotes.trim() : "",
+    });
+  } catch (err) {
+    logger.error({ err }, "gemini/presentation-improve failed");
     const info = extractAiErrorMessage(err);
     res.status(info.status).json({ error: info.message });
   }
@@ -793,26 +860,48 @@ router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
 
   try {
     let reply = "";
+    let usedProvider = geminiAi ? "gemini" : activeAiProvider;
+    let usedModel = geminiAi ? GEMINI_MODEL : PREMIUM_AI_MODEL;
 
     if (geminiAi) {
-      const interaction = await geminiAi.interactions.create({
-        model: GEMINI_MODEL,
-        input: [
-          {
-            type: "image",
-            mime_type: mimeType,
-            data: base64Data,
-          },
-          {
-            type: "text",
-            text: promptText,
-          },
-        ] as any,
-        system_instruction: systemInstruction,
-        store: false,
-      });
-      reply = (interaction as { output_text?: string }).output_text?.trim() ?? "";
+      try {
+        const interaction = await geminiAi.interactions.create({
+          model: GEMINI_MODEL,
+          input: [
+            {
+              type: "image",
+              mime_type: mimeType,
+              data: base64Data,
+            },
+            {
+              type: "text",
+              text: promptText,
+            },
+          ] as any,
+          system_instruction: systemInstruction,
+          store: false,
+        });
+        reply = (interaction as { output_text?: string }).output_text?.trim() ?? "";
+      } catch (gemErr) {
+        logger.warn({ err: gemErr, model: GEMINI_MODEL }, "explain-photo interactions failed, trying generateContent fallback");
+        const fallbackModel = "gemini-2.5-flash";
+        usedModel = fallbackModel;
+        const result = await geminiAi.models.generateContent({
+          model: fallbackModel,
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { text: `${systemInstruction}\n\n${promptText}` },
+                { inlineData: { mimeType, data: base64Data } },
+              ],
+            },
+          ],
+        });
+        reply = result.text?.trim() ?? "";
+      }
     } else if (activeAiProvider === "openai") {
+      usedProvider = "openai";
       const completion = await openai.chat.completions.create({
         model: PREMIUM_AI_MODEL,
         max_tokens: 1400,
@@ -845,13 +934,14 @@ router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
 
     res.json({
       reply,
-      provider: geminiAi ? "gemini" : activeAiProvider,
-      model: geminiAi ? GEMINI_MODEL : PREMIUM_AI_MODEL,
+      provider: usedProvider,
+      model: usedModel,
     });
   } catch (err) {
     logger.error({ err }, "gemini/explain-photo failed");
-    const info = extractAiErrorMessage(err);
-    res.status(info.status).json({ error: info.message });
+    res.status(502).json({
+      error: "We couldn't read this photo right now. Please try a clearer image, or type the question into the AI Tutor.",
+    });
   }
 });
 

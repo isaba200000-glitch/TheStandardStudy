@@ -88,37 +88,37 @@ const clerkAppearance = {
   options: {
     logoPlacement: "inside" as const,
     logoLinkUrl: basePath || "/",
-    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+    logoImageUrl: `${window.location.origin}${basePath}/brand-logo.jpeg`,
   },
   variables: {
-    colorPrimary: "#5f47f5",
-    colorForeground: "hsl(210, 40%, 96%)",
-    colorMutedForeground: "hsl(215, 20%, 65%)",
+    colorPrimary: "#c2923e",
+    colorForeground: "hsl(40, 28%, 95%)",
+    colorMutedForeground: "hsl(215, 18%, 70%)",
     colorDanger: "hsl(0, 72%, 55%)",
-    colorSuccess: "hsl(160, 84%, 50%)",
-    colorBackground: "#11142d",
-    colorInput: "#1b2042",
-    colorInputForeground: "hsl(210, 40%, 96%)",
-    colorNeutral: "#2a3058",
+    colorSuccess: "hsl(160, 64%, 45%)",
+    colorBackground: "#142642",
+    colorInput: "#1d3559",
+    colorInputForeground: "hsl(40, 28%, 96%)",
+    colorNeutral: "#2d4872",
     fontFamily: "'DM Sans', 'Plus Jakarta Sans', system-ui, sans-serif",
     borderRadius: "0.875rem",
   },
   elements: {
     rootBox: "w-full flex justify-center",
-    cardBox: "bg-[#11142d] rounded-2xl w-[440px] max-w-full overflow-hidden shadow-2xl border border-white/10",
+    cardBox: "bg-[#142642] rounded-2xl w-[440px] max-w-full overflow-hidden shadow-2xl border border-white/10",
     card: "!shadow-none !border-0 !bg-transparent !rounded-none",
     footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
     socialButtonsBlockButton: isMedianApp ? "!hidden" : "rounded-lg border border-white/10 bg-slate-800 text-slate-100 hover:bg-slate-700",
     socialButtonsBlockButtonArrow: isMedianApp ? "!hidden" : "",
     dividerRow: isMedianApp ? "!hidden" : "",
-    formButtonPrimary: "rounded-lg bg-[#6d4aff] text-white hover:bg-[#5f47f5]",
+    formButtonPrimary: "rounded-lg bg-[#c2923e] text-[#0f1d33] font-bold hover:bg-[#d1a14d]",
   },
 };
 
 function SignInPage() {
   if (!isClerkConfigured) return <Redirect to="/dashboard" />;
   return (
-    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#152822] px-4">
+    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#142642] px-4">
       <div className="w-full max-w-md">
         <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
       </div>
@@ -129,7 +129,7 @@ function SignInPage() {
 function SignUpPage() {
   if (!isClerkConfigured) return <Redirect to="/dashboard" />;
   return (
-    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#152822] px-4">
+    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#142642] px-4">
       <div className="w-full max-w-md">
         <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
       </div>

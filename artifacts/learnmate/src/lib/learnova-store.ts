@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 /* ───────────────────────────────────────────────────────────────────────────
- * Learnova AI — Unified Client Store (persisted in localStorage)
+ * TheStandardStudy — Unified Client Store (persisted in localStorage)
  * Real business data only:
  *   - Owner / Super Admin: isaba200000@gmail.com (ONLY account with Admin + lifetime Premium)
  *   - Real Owner Contact: +880 1711-388418 (WhatsApp & Call)
@@ -657,10 +657,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 75,
       officialUrl:
         "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/",
-      source: "Learnova Exam-Format Practice PDF (0625 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (0625 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split QP/MS view, and student download.",
-      attribution: "Original Learnova practice paper (non-official copy, 0625 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 0625 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -695,10 +695,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/igcse-physics-0625-p4-qp.pdf",
       matchingLabel: "Paper 4 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (0625 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (0625 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -741,10 +741,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 150,
       officialUrl:
         "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/",
-      source: "Learnova Exam-Format Practice PDF (0580 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (0580 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and student download.",
-      attribution: "Original Learnova practice paper (non-official copy, 0580 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 0580 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -779,10 +779,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/igcse-math-0580-p4-qp.pdf",
       matchingLabel: "Paper 4 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (0580 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (0580 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -813,10 +813,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 75,
       officialUrl:
         "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/",
-      source: "Learnova Exam-Format Practice PDF (0620 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (0620 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, 0620 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 0620 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -845,10 +845,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/igcse-chem-0620-p4-qp.pdf",
       matchingLabel: "Paper 4 Question Paper",
       durationMinutes: 40,
-      source: "Learnova Exam-Format Mark Scheme (0620 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (0620 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -886,10 +886,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 120,
       officialUrl:
         "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
-      source: "Learnova Exam-Format Practice PDF (Edexcel 4PH1 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (Edexcel 4PH1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split QP/MS view, and student download.",
-      attribution: "Original Learnova practice paper (non-official copy, 4PH1 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 4PH1 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -918,10 +918,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/edexcel-igcse-4ph1-1p-qp.pdf",
       matchingLabel: "Edexcel 4PH1 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (Edexcel 4PH1 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (Edexcel 4PH1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -957,10 +957,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 120,
       officialUrl:
         "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
-      source: "Learnova Exam-Format Practice PDF (Edexcel 4MA1 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (Edexcel 4MA1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split QP/MS view, and student download.",
-      attribution: "Original Learnova practice paper (non-official copy, 4MA1 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 4MA1 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -989,10 +989,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/edexcel-igcse-4ma1-2h-qp.pdf",
       matchingLabel: "Edexcel 4MA1 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (Edexcel 4MA1 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (Edexcel 4MA1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1023,10 +1023,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 120,
       officialUrl:
         "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
-      source: "Learnova Exam-Format Practice PDF (Edexcel 4CH1 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (Edexcel 4CH1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, 4CH1 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 4CH1 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1055,10 +1055,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/edexcel-igcse-4ch1-1c-qp.pdf",
       matchingLabel: "Edexcel 4CH1 Question Paper",
       durationMinutes: 40,
-      source: "Learnova Exam-Format Mark Scheme (Edexcel 4CH1 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (Edexcel 4CH1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1091,10 +1091,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 90,
       officialUrl:
         "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/mathematics-2015.html",
-      source: "Learnova Exam-Format Practice PDF (GCSE 1MA1 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (GCSE 1MA1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, GCSE 1MA1 aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, GCSE 1MA1 aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1123,10 +1123,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/gcse-math-1ma1-2h-qp.pdf",
       matchingLabel: "GCSE 1MA1-2H Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (GCSE 1MA1 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (GCSE 1MA1 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1157,10 +1157,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 105,
       officialUrl:
         "https://www.aqa.org.uk/subjects/science/gcse/physics-8463",
-      source: "Learnova Exam-Format Practice PDF (GCSE 8463 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (GCSE 8463 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, GCSE 8463 aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, GCSE 8463 aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1189,10 +1189,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/gcse-physics-8463-1h-qp.pdf",
       matchingLabel: "GCSE 8463-1H Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (GCSE 8463 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (GCSE 8463 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1225,10 +1225,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 90,
       officialUrl:
         "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.html",
-      source: "Learnova Exam-Format Practice PDF (Edexcel IAL WPH11 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (Edexcel IAL WPH11 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, WPH11 aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, WPH11 aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1257,10 +1257,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/edexcel-ial-wph11-qp.pdf",
       matchingLabel: "Edexcel WPH11 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (Edexcel IAL WPH11 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (Edexcel IAL WPH11 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1291,10 +1291,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 90,
       officialUrl:
         "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.html",
-      source: "Learnova Exam-Format Practice PDF (Edexcel IAL WMA11 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (Edexcel IAL WMA11 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, WMA11 aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, WMA11 aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1323,10 +1323,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/edexcel-ial-wma11-qp.pdf",
       matchingLabel: "Edexcel WMA11 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (Edexcel IAL WMA11 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (Edexcel IAL WMA11 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1359,10 +1359,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 75,
       officialUrl:
         "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/",
-      source: "Learnova Exam-Format Practice PDF (9702 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (9702 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, 9702 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 9702 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1391,10 +1391,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/alevel-physics-9702-p2-qp.pdf",
       matchingLabel: "Paper 2 Question Paper",
       durationMinutes: 40,
-      source: "Learnova Exam-Format Mark Scheme (9702 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (9702 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1425,10 +1425,10 @@ export const DEFAULT_STATE: LearnovaState = {
       durationMinutes: 110,
       officialUrl:
         "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/",
-      source: "Learnova Exam-Format Practice PDF (9709 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (9709 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, 9709 syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, 9709 syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1457,10 +1457,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/alevel-math-9709-p1-qp.pdf",
       matchingLabel: "Pure Math 1 Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (9709 syllabus-aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (9709 syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1492,10 +1492,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingLabel: "ICSE Solutions & Key",
       durationMinutes: 120,
       officialUrl: "https://cisce.org",
-      source: "Learnova Exam-Format Practice PDF (ICSE Class 10 aligned)",
+      source: "TheStandardStudy Exam-Format Practice PDF (ICSE Class 10 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer, split view, and download.",
-      attribution: "Original Learnova practice paper (non-official copy, CISCE syllabus-aligned)",
+      attribution: "Original TheStandardStudy practice paper (non-official copy, CISCE syllabus-aligned)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1524,10 +1524,10 @@ export const DEFAULT_STATE: LearnovaState = {
       matchingPdfUrl: "/papers/icse-physics-10-qp.pdf",
       matchingLabel: "ICSE Question Paper",
       durationMinutes: 45,
-      source: "Learnova Exam-Format Mark Scheme (ICSE Class 10 aligned)",
+      source: "TheStandardStudy Exam-Format Mark Scheme (ICSE Class 10 aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and download.",
-      attribution: "Original Learnova marking key (non-official copy)",
+      attribution: "Original TheStandardStudy marking key (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1557,10 +1557,10 @@ export const DEFAULT_STATE: LearnovaState = {
       pdfUrl: "/papers/ssc-physics-ev-cq.pdf",
       durationMinutes: 90,
       officialUrl: "https://nctb.gov.bd",
-      source: "Learnova SSC English Version Practice PDF (NCTB syllabus-aligned)",
+      source: "TheStandardStudy SSC English Version Practice PDF (NCTB syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and student download.",
-      attribution: "Original Learnova English Version CQ set (non-official copy)",
+      attribution: "Original TheStandardStudy English Version CQ set (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -1588,10 +1588,10 @@ export const DEFAULT_STATE: LearnovaState = {
       pdfUrl: "/papers/hsc-physics-ev-cq.pdf",
       durationMinutes: 75,
       officialUrl: "https://nctb.gov.bd",
-      source: "Learnova HSC English Version Practice PDF (NCTB syllabus-aligned)",
+      source: "TheStandardStudy HSC English Version Practice PDF (NCTB syllabus-aligned)",
       licenseStatus: "Authorized",
       allowedUse: "Direct in-app PDF viewer and student download.",
-      attribution: "Original Learnova HSC EV CQ set (non-official copy)",
+      attribution: "Original TheStandardStudy HSC EV CQ set (non-official copy)",
       isTeacherReviewed: true,
       uploadedAt: "2026-12-26",
       previewContent: {
@@ -2002,9 +2002,9 @@ export const DEFAULT_STATE: LearnovaState = {
   teacherListings: [
     {
       id: "t-ielts-enquiry",
-      teacherName: "Learnova Verified IELTS Desk",
+      teacherName: "TheStandardStudy Verified IELTS Desk",
       qualifications: "Teacher profile & credentials updated by owner before batch start",
-      bio: "Message us directly on WhatsApp to confirm the current IELTS teacher, live schedule, batch size, and enrolment fee. No fake phone numbers — this connects directly to the Learnova AI founder desk.",
+      bio: "Message us directly on WhatsApp to confirm the current IELTS teacher, live schedule, batch size, and enrolment fee. No fake phone numbers — this connects directly to the TheStandardStudy founder desk.",
       courseType: "IELTS",
       title: "IELTS Preparation Batch (Speaking, Writing, Reading & Listening)",
       description: "Live guided preparation with timed speaking interviews, Writing Task 1 & 2 feedback, and reading/listening accuracy drills.",
@@ -2025,7 +2025,7 @@ export const DEFAULT_STATE: LearnovaState = {
     },
     {
       id: "t-sat-enquiry",
-      teacherName: "Learnova Verified SAT Desk",
+      teacherName: "TheStandardStudy Verified SAT Desk",
       qualifications: "Teacher profile & credentials updated by owner before batch start",
       bio: "Reach out directly on WhatsApp to confirm the assigned Digital SAT Math & Verbal teacher, verified schedule, and enrolment fee.",
       courseType: "SAT",
@@ -2081,7 +2081,7 @@ export const DEFAULT_STATE: LearnovaState = {
     questionSolverEnabled: true,
     voiceModeEnabled: true,
     syllabusGroundingStrict: true,
-    activeModel: "Learnova Syllabus Tutor",
+    activeModel: "TheStandardStudy Syllabus Tutor",
     freeDailyAiLimit: 15,
     showAiDisclaimer: true,
     maintenanceNotice: "",
@@ -2208,7 +2208,7 @@ export function useLearnovaStore(): LearnovaState {
 export function buildWhatsAppUrl(phone: string, courseTitle: string, teacherName: string): string {
   const digits = phone.replace(/[^\d]/g, "") || "8801711388418";
   const message = encodeURIComponent(
-    `Hello ${teacherName}, I saw "${courseTitle}" on Learnova AI and would like to confirm schedule, availability, fee, and enrolment details.`,
+    `Hello ${teacherName}, I saw "${courseTitle}" on TheStandardStudy and would like to confirm schedule, availability, fee, and enrolment details.`,
   );
   return `https://wa.me/${digits}?text=${message}`;
 }

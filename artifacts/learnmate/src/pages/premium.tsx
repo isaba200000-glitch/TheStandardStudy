@@ -204,14 +204,14 @@ const startYearlyPayment = async () => {
         </div>
         <div className="relative z-10 max-w-2xl">
           <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5" /> Learnova Premium
+            <Sparkles className="h-3.5 w-3.5" /> TheStandardStudy Premium
           </span>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             {isActive ? "You're on Premium" : "Study smarter with AI"}
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">
             {isActive
-              ? "Enjoy unlimited access to every AI study tool. Thank you for supporting Learnova."
+              ? "Enjoy unlimited access to every AI study tool. Thank you for supporting TheStandardStudy."
               : "Unlock AI-powered study tools — $5.99/month (Standard) or $25/year (Plus). Pay once, no auto-renew."}
           </p>
           {isActive && isOwner && (

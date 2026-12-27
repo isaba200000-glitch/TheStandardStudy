@@ -236,7 +236,7 @@ export default function PastPapersPage() {
               Exam Papers & Split Mark Scheme Viewer
             </h1>
             <p className="text-sm text-indigo-100/90 leading-relaxed">
-              Open real multi-page Question Papers and matching Mark Schemes directly inside Learnova AI with side-by-side split view, timed exam mode, and instant downloads — zero bouncing to external sites.
+              Open real multi-page Question Papers and matching Mark Schemes directly inside TheStandardStudy with side-by-side split view, timed exam mode, and instant downloads — zero bouncing to external sites.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -323,7 +323,7 @@ export default function PastPapersPage() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Copyright honesty: Official Cambridge, Edexcel, AQA, OCR, and NCTB past papers are linked directly to their official portals above so you always get genuine PDFs. Below are {embeddedPdfCount} built-in exam-format practice PDFs you can open side-by-side inside Learnova AI, plus any licensed official PDFs uploaded by the owner.
+          Copyright honesty: Official Cambridge, Edexcel, AQA, OCR, and NCTB past papers are linked directly to their official portals above so you always get genuine PDFs. Below are {embeddedPdfCount} built-in exam-format practice PDFs you can open side-by-side inside TheStandardStudy, plus any licensed official PDFs uploaded by the owner.
         </p>
       </div>
 
