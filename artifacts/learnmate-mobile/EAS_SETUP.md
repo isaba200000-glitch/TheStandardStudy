@@ -50,7 +50,7 @@ eas submit --platform android --profile production
 
 - **Bundle ID (iOS):** `com.learnmate.ai`
 - **Package (Android):** `com.learnmate.ai`
-- **App name:** LearnMate AI
+- **App name:** TheStandardStudy
 - **Category:** Education
 
 Configure your Apple Team ID and App Store Connect App ID in the EAS dashboard

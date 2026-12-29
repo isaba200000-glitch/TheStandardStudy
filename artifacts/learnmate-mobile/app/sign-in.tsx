@@ -188,7 +188,7 @@ export default function SignInScreen() {
             <View style={styles.iconBox}>
               <Text style={styles.iconEmoji}>🧠</Text>
             </View>
-            <Text style={styles.appName}>LearnMate AI</Text>
+            <Text style={styles.appName}>TheStandardStudy</Text>
             <Text style={styles.tagline}>Your AI-powered study companion</Text>
           </View>
 

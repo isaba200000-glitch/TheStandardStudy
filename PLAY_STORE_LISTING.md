@@ -1,4 +1,4 @@
-# LearnMate AI — Play Store & App Store Listing
+# TheStandardStudy — Play Store & App Store Listing
 
 > Fill in the bracketed placeholders with your final deployed URL before submitting.
 > Your deployed URL (Replit): update this when you publish the app.
@@ -9,8 +9,8 @@
 
 | Field | Value |
 |---|---|
-| **App Name** | LearnMate AI |
-| **Developer Name** | Mohammed Isaba Islam |
+| **App Name** | TheStandardStudy |
+| **Developer Name** | Mohammad Isaba |
 | **Category** | Education |
 | **Content Rating** | Everyone (suitable for ages 6+) |
 | **Primary Language** | English |
@@ -46,7 +46,7 @@ Smarter studying starts here. AI tutoring, Smart Notes, language practice, Focus
 ## Full Description (Google Play — max 4000 characters)
 
 ```
-LearnMate AI is your all-in-one AI-powered study companion, designed to help students of every level study smarter, stay focused, and achieve more.
+TheStandardStudy is your all-in-one AI-powered study companion, designed to help students of every level study smarter, stay focused, and achieve more.
 
 📚 AI TUTOR
 Get instant, accurate answers to any question in any subject. Your personal AI tutor is available 24/7 — no waiting, no scheduling.
@@ -58,7 +58,7 @@ Write faster with AI assistance. Transform rough bullet points into clean notes,
 Master English (and other languages) with AI-scored speaking exercises, translation challenges, vocabulary drills, and grammar practice — all adapted to your level.
 
 ⏱ FOCUS STUDIO
-Stay on task with a distraction-tracking focus timer. LearnMate AI detects when you switch apps and holds you accountable so you can build deep focus habits.
+Stay on task with a distraction-tracking focus timer. TheStandardStudy detects when you switch apps and holds you accountable so you can build deep focus habits.
 
 🃏 FLASHCARDS & QUIZZES
 Create flashcard decks and take auto-generated quizzes to reinforce what you've learned. Spaced repetition keeps knowledge fresh.
@@ -77,7 +77,7 @@ Upgrade to Premium to unlock unlimited AI sessions, advanced language tools, Foc
 
 ---
 
-Built by Mohammed Isaba Islam — Young Tech Entrepreneur, BYSIS Gold Medalist (Malaysia), and CEO & Co-Founder of RoboKids Academy.
+Built by Mohammad Isaba — Young Tech Entrepreneur, BIICC International Gold Medalist, BYSIS National Medalist, Founder & CEO of TheStandardStudy, Co-Founder & CEO of Robo Kids Academy, and Vice President of Sylhet Robotics Club.
 
 Privacy Policy: [YOUR_APP_URL]/privacy-policy
 Support: [YOUR_APP_URL]/support
@@ -124,7 +124,7 @@ AI tutor,study,flashcards,focus,language,notes,quiz,exam prep,student,learning
 ## Copyright Text
 
 ```
-© 2026 LearnMate AI. Mohammed Isaba Islam. All rights reserved.
+© 2026 TheStandardStudy. Mohammad Isaba. All rights reserved.
 ```
 
 ---
@@ -132,7 +132,7 @@ AI tutor,study,flashcards,focus,language,notes,quiz,exam prep,student,learning
 ## Notes for Reviewers (Apple App Store — optional field)
 
 ```
-LearnMate AI is an AI-powered educational platform for students. 
+TheStandardStudy is an AI-powered educational platform for students. 
 
 • AI features (Tutor, Smart Notes, Language Practice) use OpenAI's API.
 • Authentication is handled by Clerk (Clerk.com).

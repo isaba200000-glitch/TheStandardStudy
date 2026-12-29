@@ -79,7 +79,7 @@ export default function PremiumScreen() {
           </Text>
           <Text style={styles.heroSubtitle}>
             {isPremium
-              ? 'You have full access to all LearnMate AI features.'
+              ? 'You have full access to all TheStandardStudy features.'
               : 'See what\'s included with Premium and what\'s always free.'}
           </Text>
         </View>

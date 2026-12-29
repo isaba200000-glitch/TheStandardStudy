@@ -1,4 +1,4 @@
-# LearnMate AI
+# TheStandardStudy
 
 AI-powered study companion for students: notes, flashcards, quizzes, study plans, an AI tutor, and a paid Premium tier with advanced AI study tools.
 
