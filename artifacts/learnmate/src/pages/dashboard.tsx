@@ -31,6 +31,8 @@ import {
 import { useAppAuth } from "@/lib/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { ExamCountdownWidget } from "@/components/dashboard/exam-countdown-widget";
+import { StudyStreakWidget } from "@/components/dashboard/study-streak-widget";
+import { computeStreakStatus, formatLocalDateKey, recordDailyStudy } from "@/lib/study-streak";
 
 const STUDY_TOOLS = [
   { label: "Past Papers",     href: "/past-papers",                   icon: FileText,     bg: "bg-emerald-500/12", iconColor: "text-emerald-600 dark:text-emerald-400" },
@@ -64,20 +66,26 @@ export default function DashboardPage() {
     .slice(0, 3);
   const authorizedPaperCount = papers.filter((p) => p.licenseStatus !== "Takedown").length;
 
+  const streakStatus = computeStreakStatus(profile, formatLocalDateKey());
+
   const completeChallenge = () => {
     if (profile.dailyChallengeDone) {
       navigate("/quizzes");
       return;
     }
-    updateLearnovaStore((prev) => ({
-      ...prev,
-      profile: {
-        ...prev.profile,
-        dailyChallengeDone: true,
-        xp: prev.profile.xp + 50,
-        overallProgress: Math.min(100, prev.profile.overallProgress + 1),
-      },
-    }));
+    updateLearnovaStore((prev) => {
+      const streakUpdate = recordDailyStudy(prev.profile, formatLocalDateKey());
+      return {
+        ...prev,
+        profile: {
+          ...prev.profile,
+          ...streakUpdate.next,
+          dailyChallengeDone: true,
+          xp: prev.profile.xp + 50,
+          overallProgress: Math.min(100, prev.profile.overallProgress + 1),
+        },
+      };
+    });
     void import("@/lib/rewards").then(({ launchConfetti, playChime }) => {
       playChime("complete");
       launchConfetti();
@@ -95,13 +103,13 @@ export default function DashboardPage() {
   const ringOffset = ringCircumference * (1 - profile.overallProgress / 100);
 
   return (
-    <div className="space-y-5">
+    <div className="w-full min-w-0 max-w-full space-y-4 sm:space-y-5">
       {/* ── Row 1: Cosmic Hero Banner + Learning Stats ─────────────────────── */}
-      <div className="grid gap-5 lg:grid-cols-12 items-stretch">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#132540] via-[#1b365d] to-[#234875] text-white shadow-sm lg:col-span-9 min-h-[156px]">
-          <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 sm:p-6 sm:flex-row sm:items-center">
-            <div className="space-y-2.5 max-w-xl">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-display">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 items-stretch">
+        <div className="relative min-w-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#132540] via-[#1b365d] to-[#234875] text-white shadow-sm lg:col-span-9 min-h-[140px] sm:min-h-[156px]">
+          <div className="relative z-10 flex h-full flex-col justify-between gap-3 sm:gap-4 p-4 sm:p-6 sm:flex-row sm:items-center">
+            <div className="space-y-2 sm:space-y-2.5 max-w-xl min-w-0">
+              <h1 className="text-xl sm:text-3xl font-bold tracking-tight font-display">
                 Welcome back, {firstName}
               </h1>
               <p className="text-sm sm:text-[15px] text-slate-100/90 leading-relaxed">
@@ -114,7 +122,7 @@ export default function DashboardPage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/12 px-3 py-1.5 text-slate-50">
                   <Zap className="h-3.5 w-3.5 text-[#f0c76e]" />
-                  {profile.streak}-day streak · {profile.xp.toLocaleString()} XP
+                  {streakStatus.currentStreak}-day streak · {profile.xp.toLocaleString()} XP
                 </span>
               </div>
             </div>
@@ -130,7 +138,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Right: Your Learning Stats */}
-        <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-3">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-3">
           <div className="flex items-center gap-2 text-sm font-bold text-foreground font-display">
             <Trophy className="h-4 w-4 text-amber-500" />
             <span>Your Learning Stats</span>
@@ -157,24 +165,32 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* ── Study Streak Tracker (consecutive days of learning) ───────────── */}
+      <StudyStreakWidget />
+
       {/* ── Prominent Exam Countdown Timer (Cambridge IGCSE & Edexcel A-Level) ── */}
       <ExamCountdownWidget />
 
       {/* ── Row 2: AI Study Tutor + Your Courses + Upcoming Classes ────────── */}
-      <div className="grid gap-5 lg:grid-cols-12 items-stretch">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 items-stretch">
         {/* AI Study Tutor Card */}
-        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-[#e7eeff] via-[#f1f4ff] to-[#e4e9ff] dark:from-[#171d3d] dark:via-[#141936] dark:to-[#1d2248] p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-4 flex flex-col justify-between">
-          <div className="flex items-center gap-2 text-[17px] font-bold text-foreground font-display">
-            <Sparkles className="h-5 w-5 text-primary" />
-            <span>AI Study Tutor</span>
+        <div className="relative min-w-0 w-full overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-[#e7eeff] via-[#f1f4ff] to-[#e4e9ff] dark:from-[#171d3d] dark:via-[#141936] dark:to-[#1d2248] p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-2 text-base sm:text-[17px] font-bold text-foreground font-display min-w-0">
+              <Sparkles className="h-5 w-5 text-primary shrink-0" />
+              <span className="truncate">AI Study Tutor</span>
+            </div>
+            <Link
+              href="/assistant"
+              className="inline-flex sm:hidden shrink-0 items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-semibold text-white"
+            >
+              Open <ArrowRight className="h-3 w-3" />
+            </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-12 gap-3 items-end flex-1">
-            <div className="col-span-5 flex flex-col items-center justify-end relative">
-              <div className="mb-2 rounded-2xl bg-card px-3 py-2 text-[11px] font-semibold text-foreground shadow-sm border border-border/60 text-center">
-                Ask me anything. I'm here to help!
-              </div>
-              <div className="h-40 w-full overflow-hidden rounded-2xl bg-[#eef2ff] dark:bg-indigo-950/40">
+          <div className="mt-3 sm:mt-4 flex flex-col sm:grid sm:grid-cols-12 gap-3 items-stretch sm:items-end flex-1 min-w-0">
+            <div className="flex sm:col-span-5 flex-row sm:flex-col items-center gap-3 sm:gap-0 justify-start sm:justify-end relative min-w-0">
+              <div className="h-14 w-14 sm:h-40 sm:w-full shrink-0 overflow-hidden rounded-2xl bg-[#eef2ff] dark:bg-indigo-950/40 sm:order-2">
                 <img
                   src="/images/tutor-robot-buddy.jpg"
                   alt="TheStandardStudy robot tutor reading a book"
@@ -182,20 +198,23 @@ export default function DashboardPage() {
                   className="h-full w-full object-cover object-center mix-blend-multiply dark:mix-blend-normal"
                 />
               </div>
+              <div className="min-w-0 flex-1 sm:flex-none sm:mb-2 rounded-2xl bg-card px-3 py-2 text-xs sm:text-[11px] font-semibold text-foreground shadow-sm border border-border/60 text-left sm:text-center leading-snug break-words sm:order-1">
+                Ask me anything — or tap the camera inside chat to snap notes!
+              </div>
             </div>
 
-            <div className="col-span-7 space-y-2">
+            <div className="sm:col-span-7 grid grid-cols-2 sm:grid-cols-1 gap-2 min-w-0 w-full">
               {AI_QUICK_ACTIONS.map((action) => (
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card/95 px-3 py-2.5 text-xs font-semibold text-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+                  className="flex items-center gap-2 rounded-xl border border-border/70 bg-card/95 px-2.5 sm:px-3 py-2.5 text-[11px] sm:text-xs font-semibold text-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary min-w-0"
                 >
                   <action.icon className={`h-4 w-4 shrink-0 ${action.color}`} />
-                  <span className="truncate">{action.label}</span>
+                  <span className="leading-tight break-words min-w-0">{action.label}</span>
                 </Link>
               ))}
-              <div className="flex justify-end pt-1">
+              <div className="hidden sm:flex justify-end pt-1">
                 <Link
                   href="/assistant"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white shadow-md transition hover:bg-primary/90"
@@ -209,7 +228,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Your Courses (2x3 Grid matching mockup) */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-5 flex flex-col">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-5 flex flex-col">
           <div className="mb-4 flex items-center justify-between gap-2">
             <h2 className="text-[17px] font-bold text-foreground font-display">Your Courses</h2>
             <Link
@@ -220,7 +239,7 @@ export default function DashboardPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 flex-1">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 flex-1">
             {/* SSC English Version — featured */}
             <Link
               href="/ssc"
@@ -255,7 +274,16 @@ export default function DashboardPage() {
               className="group relative overflow-hidden rounded-xl bg-[#2c4a5e] p-3.5 text-white min-h-[82px] flex flex-col justify-between transition hover:-translate-y-0.5"
             >
               <span className="relative text-lg font-bold tracking-tight font-display">IGCSE</span>
-              <span className="relative text-[11px] text-slate-100/90">Official Board Links</span>
+              <span className="relative text-[11px] text-slate-100/90">Cambridge &amp; Edexcel</span>
+            </Link>
+
+            {/* GCSE AI Study Hub */}
+            <Link
+              href="/gcse"
+              className="group relative overflow-hidden rounded-xl bg-[#2c3468] p-3.5 text-white min-h-[82px] flex flex-col justify-between transition hover:-translate-y-0.5"
+            >
+              <span className="relative text-lg font-bold tracking-tight font-display">GCSE</span>
+              <span className="relative text-[11px] text-indigo-100/90">AQA, Edexcel &amp; OCR</span>
             </Link>
 
             {/* A-Level AI Study Hub */}
@@ -264,7 +292,16 @@ export default function DashboardPage() {
               className="group relative overflow-hidden rounded-xl bg-[#3c4a3e] p-3.5 text-white min-h-[82px] flex flex-col justify-between transition hover:-translate-y-0.5"
             >
               <span className="relative text-lg font-bold tracking-tight font-display">A-Level</span>
-              <span className="relative text-[11px] text-emerald-50/90">IAL &amp; Edexcel Guides</span>
+              <span className="relative text-[11px] text-emerald-50/90">CAIE, IAL &amp; AQA</span>
+            </Link>
+
+            {/* Official Past Papers */}
+            <Link
+              href="/past-papers"
+              className="group relative overflow-hidden rounded-xl bg-[#1f2937] p-3.5 text-white min-h-[82px] flex flex-col justify-between transition hover:-translate-y-0.5"
+            >
+              <span className="relative text-lg font-bold tracking-tight font-display">Papers</span>
+              <span className="relative text-[11px] text-slate-200/90">Official Downloads</span>
             </Link>
 
             {/* IELTS Live */}
@@ -298,7 +335,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Upcoming Classes (from published Admin teacher listings) */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-3 flex flex-col">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-3 flex flex-col">
           <div className="mb-4 flex items-center justify-between gap-2">
             <h2 className="text-[17px] font-bold text-foreground font-display">Upcoming Classes</h2>
             <Link
@@ -344,20 +381,20 @@ export default function DashboardPage() {
       </div>
 
       {/* ── Row 3: My Progress + Study Tools + Daily Challenge + Leaderboard ── */}
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-12 items-stretch">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2 xl:grid-cols-12 items-stretch">
         {/* My Progress */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-4 flex flex-col">
-          <div className="mb-4 flex items-center justify-between">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-4 flex flex-col">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <h2 className="text-base font-bold text-foreground font-display">My Progress</h2>
             <Link
               href="/progress"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline whitespace-nowrap"
             >
               View Details <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="flex items-center gap-5 flex-1">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 flex-1">
             <div className="relative h-28 w-28 shrink-0">
               <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
                 <circle
@@ -391,7 +428,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex-1 space-y-2.5 min-w-0">
+            <div className="w-full flex-1 space-y-2.5 min-w-0">
               {profile.subjectMastery.map((item) => (
                 <div key={item.subject} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
@@ -413,21 +450,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Study Tools */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-3 flex flex-col">
-          <div className="mb-4 flex items-center gap-2">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-3 flex flex-col">
+          <div className="mb-3 sm:mb-4 flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-primary" />
             <h2 className="text-base font-bold text-foreground font-display">Study Tools</h2>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 flex-1">
+          <div className="grid grid-cols-3 gap-2 sm:gap-2.5 flex-1">
             {STUDY_TOOLS.map((tool) => (
               <Link
                 key={tool.label}
                 href={tool.href}
-                className={`flex flex-col items-center justify-center gap-1.5 rounded-xl p-2.5 text-center transition hover:-translate-y-0.5 ${tool.bg}`}
+                className={`flex flex-col items-center justify-center gap-1.5 rounded-xl p-2 sm:p-2.5 text-center transition hover:-translate-y-0.5 min-w-0 ${tool.bg}`}
               >
-                <tool.icon className={`h-5 w-5 ${tool.iconColor}`} />
-                <span className="text-[11px] font-semibold text-foreground leading-tight">
+                <tool.icon className={`h-5 w-5 shrink-0 ${tool.iconColor}`} />
+                <span className="text-[10.5px] sm:text-[11px] font-semibold text-foreground leading-tight break-words">
                   {tool.label}
                 </span>
               </Link>
@@ -436,7 +473,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Daily Challenge */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-3 flex flex-col justify-between">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-3 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-base font-bold text-foreground font-display">
@@ -479,7 +516,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Leaderboard (public XP only — never private AI chats!) */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-2 flex flex-col">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-2 flex flex-col">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h2 className="text-base font-bold text-foreground font-display truncate">Leaderboard</h2>
           </div>
@@ -508,12 +545,12 @@ export default function DashboardPage() {
       </div>
 
       {/* ── Row 4: Premium Banner + Robo Kids Academy + Testimonial + Support ── */}
-      <div className="grid gap-5 lg:grid-cols-12 items-stretch">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 items-stretch">
         {/* Explore Premium */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#1a332b] p-5 text-white lg:col-span-5 flex flex-col justify-between">
+        <div className="relative min-w-0 w-full overflow-hidden rounded-2xl bg-[#1a332b] p-4 sm:p-5 text-white lg:col-span-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-lg font-bold font-display">
-              <Crown className="h-5 w-5 text-amber-300" />
+            <div className="flex items-center gap-2 text-base sm:text-lg font-bold font-display">
+              <Crown className="h-5 w-5 text-amber-300 shrink-0" />
               <span>Explore Our Premium Features</span>
             </div>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-emerald-50/90">
@@ -533,7 +570,7 @@ export default function DashboardPage() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button
               asChild
-              className="rounded-xl bg-amber-400 font-bold text-slate-950 hover:bg-amber-300"
+              className="rounded-xl bg-amber-400 font-bold text-slate-950 hover:bg-amber-300 w-full sm:w-auto"
             >
               <Link href="/premium">
                 {profile.plan === "Premium" ? "Manage Premium" : "Enjoy Premium Now"}
@@ -544,14 +581,15 @@ export default function DashboardPage() {
         </div>
 
         {/* Robo Kids Academy */}
-        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-[#e6f3ff] dark:bg-[#162344] p-5 lg:col-span-3 flex flex-col justify-between min-h-[150px]">
+        <div className="relative min-w-0 w-full overflow-hidden rounded-2xl border border-border/80 bg-[#e6f3ff] dark:bg-[#162344] p-4 sm:p-5 lg:col-span-3 flex flex-col justify-between min-h-[150px]">
           <img
             src="/images/robo-kids-banner.jpg"
             alt="Robo Kids Academy rover kit"
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover object-right opacity-85"
           />
-          <div className="relative z-10 max-w-[68%]">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#e6f3ff]/95 via-[#e6f3ff]/75 to-transparent dark:from-[#162344]/95 dark:via-[#162344]/75 dark:to-transparent pointer-events-none" />
+          <div className="relative z-10 max-w-[74%]">
             <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-display">
               Robo Kids Academy
             </h3>
@@ -569,7 +607,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Daily Study Focus (replaces old quote card — no fake testimonials) */}
-        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-2 flex flex-col justify-between text-center">
+        <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-2 flex flex-col justify-between text-center">
           <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
             Daily Exam Tip
           </div>
@@ -585,7 +623,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Need Help? Support */}
-        <div className="rounded-2xl bg-[#152822] p-5 text-white lg:col-span-2 flex flex-col items-center justify-center text-center gap-2.5">
+        <div className="min-w-0 w-full rounded-2xl bg-[#152822] p-4 sm:p-5 text-white lg:col-span-2 flex flex-col items-center justify-center text-center gap-2.5">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-emerald-200">
             <Headphones className="h-5 w-5" />
           </div>

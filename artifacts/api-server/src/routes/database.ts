@@ -93,6 +93,24 @@ router.get("/admin/database/tables/:tableName", requireAdmin, async (req, res): 
 
 // ─── Authenticated Cloud SQL Student Sync Endpoints ──────────────────────────
 
+router.get("/cloud/status", (_req, res): void => {
+  res.json({
+    cloudSqlConfigured: isDatabaseConfigured,
+    databaseName: isDatabaseConfigured ? (process.env["SQL_DB_NAME"] ?? "postgresql") : null,
+  });
+});
+
+router.use("/cloud", (_req, res, next): void => {
+  if (!isDatabaseConfigured) {
+    res.status(503).json({
+      error: "Cloud SQL is not connected on this server yet. Your data stays safely saved in your browser.",
+      cloudSqlConfigured: false,
+    });
+    return;
+  }
+  next();
+});
+
 router.post("/cloud/sync-user", requireAuth, async (req, res): Promise<void> => {
   const userId = (req as AuthRequest).userId;
   try {

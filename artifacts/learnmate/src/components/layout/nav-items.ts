@@ -9,7 +9,6 @@ import {
   Timer,
   CalendarDays,
   TrendingUp,
-  Mic,
   Target,
   Cpu,
   Crown,
@@ -42,13 +41,14 @@ export const NAV_SECTIONS: NavSection[] = [
       { label: "Home", href: "/dashboard", icon: Home, description: "Your daily study hub", iconColor: "bg-indigo-500" },
       { label: "AI Assistant", href: "/assistant", icon: Sparkles, description: "Ask any syllabus question", iconColor: "bg-violet-500" },
       { label: "Presentations", href: "/presentations", icon: Presentation, description: "Gamma-style AI slide maker", iconColor: "bg-amber-500" },
-      { label: "Languages", href: "/languages", icon: Languages, description: "Daily Duolingo-style path", iconColor: "bg-emerald-500" },
+      { label: "Languages", href: "/languages", icon: Languages, description: "CEFR A1–C2 & endless mastery", iconColor: "bg-emerald-500" },
     ],
   },
   {
     label: "Qualifications",
     items: [
-      { label: "IGCSE & GCSE", href: "/igcse", icon: GraduationCap, description: "Cambridge, Edexcel, AQA & OCR", iconColor: "bg-emerald-600" },
+      { label: "IGCSE", href: "/igcse", icon: GraduationCap, description: "Cambridge & Edexcel Int. GCSE", iconColor: "bg-emerald-600" },
+      { label: "GCSE", href: "/gcse", icon: GraduationCap, description: "AQA, Edexcel, OCR & Eduqas", iconColor: "bg-indigo-600" },
       { label: "A-Level", href: "/alevel", icon: Award, description: "A-Level & IAL learning centre", iconColor: "bg-purple-600" },
       { label: "SSC", href: "/ssc", icon: BookOpen, description: "NCTB SSC English Version", iconColor: "bg-teal-600" },
       { label: "HSC", href: "/hsc", icon: FileSpreadsheet, description: "NCTB HSC English Version", iconColor: "bg-sky-600" },
@@ -58,8 +58,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     label: "Courses & Practice",
     items: [
-      { label: "IELTS Courses", href: "/ielts", icon: BookOpen, description: "Mocks, AI skills & live teachers", iconColor: "bg-teal-600" },
-      { label: "IELTS Speaking", href: "/ielts-speaking", icon: Mic, description: "Voice coach & AI feedback", iconColor: "bg-rose-500" },
+      { label: "IELTS Courses", href: "/ielts", icon: BookOpen, description: "Mocks, speaking coach, skills & teachers", iconColor: "bg-teal-600" },
       { label: "SAT Courses", href: "/sat", icon: Target, description: "Digital SAT, AI drills & teachers", iconColor: "bg-indigo-600" },
       { label: "Tech Courses", href: "/courses?type=TECH", icon: Cpu, description: "Robo Kids & PDF handbooks", iconColor: "bg-slate-600" },
       { label: "Study Material", href: "/study-materials", icon: FolderOpen, description: "Guides, notes & flashcards", iconColor: "bg-emerald-600" },

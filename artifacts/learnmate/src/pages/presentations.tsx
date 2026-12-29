@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import {
+  AlignCenter,
+  AlignLeft,
   ArrowDown,
   ArrowUp,
   ChevronLeft,
@@ -27,6 +29,9 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
 type SlideLayout = "title" | "bullets" | "split" | "stat" | "quote" | "summary";
+type SlideFontSize = "sm" | "md" | "lg";
+type SlideAlign = "left" | "center";
+type BulletStyle = "dot" | "number" | "check";
 
 interface SlideItem {
   id: string;
@@ -38,6 +43,9 @@ interface SlideItem {
   statLabel?: string;
   speakerNotes: string;
   callout?: string;
+  fontSize?: SlideFontSize;
+  align?: SlideAlign;
+  bulletStyle?: BulletStyle;
 }
 
 interface DeckData {
@@ -49,12 +57,14 @@ interface DeckData {
   updatedAt: string;
 }
 
-type DeckThemeId = "ivory" | "slate" | "sage" | "midnight";
+type DeckThemeId = "ivory" | "oxford" | "slate" | "sage" | "burgundy" | "midnight";
 
 const DECK_THEMES: Record<
   DeckThemeId,
   {
     name: string;
+    swatch: string;
+    accentBar: string;
     canvas: string;
     surface: string;
     text: string;
@@ -65,43 +75,75 @@ const DECK_THEMES: Record<
   }
 > = {
   ivory: {
-    name: "Warm Notebook",
-    canvas: "bg-[#faf8f4] text-[#1c1a17]",
-    surface: "bg-white",
+    name: "Warm Cream",
+    swatch: "bg-[#faf8f4] ring-[#b8862d]",
+    accentBar: "bg-[#b8862d]",
+    canvas: "bg-gradient-to-br from-[#faf8f4] to-[#f1ece1] text-[#1c1a17]",
+    surface: "bg-white/95 shadow-sm",
     text: "text-[#1c1a17]",
     muted: "text-[#5c564c]",
-    accent: "text-[#1e5e4b]",
-    accentBg: "bg-[#1e5e4b]/10 text-[#1e5e4b]",
-    border: "border-[#e6e0d6]",
+    accent: "text-[#92681f]",
+    accentBg: "bg-[#b8862d]/12 text-[#6b4c14] border border-[#b8862d]/25",
+    border: "border-[#e3dccd]",
+  },
+  oxford: {
+    name: "Oxford Navy",
+    swatch: "bg-[#13294b] ring-[#d4a34b]",
+    accentBar: "bg-[#d4a34b]",
+    canvas: "bg-gradient-to-br from-[#10233d] via-[#13294b] to-[#1d3f6e] text-[#f8f5ec]",
+    surface: "bg-white/[0.08] backdrop-blur-sm",
+    text: "text-[#f8f5ec]",
+    muted: "text-[#c3d0e3]",
+    accent: "text-[#f0cf86]",
+    accentBg: "bg-[#d4a34b]/18 text-[#fae2aa] border border-[#d4a34b]/35",
+    border: "border-white/15",
   },
   slate: {
     name: "Clean Paper",
-    canvas: "bg-[#f8f9f7] text-[#1b2621]",
-    surface: "bg-white",
-    text: "text-[#1b2621]",
-    muted: "text-[#4c5b54]",
+    swatch: "bg-[#f4f7fb] ring-[#1f4e68]",
+    accentBar: "bg-[#1f4e68]",
+    canvas: "bg-gradient-to-br from-[#ffffff] to-[#f0f4f8] text-[#16222c]",
+    surface: "bg-white shadow-sm",
+    text: "text-[#16222c]",
+    muted: "text-[#4a5c6b]",
     accent: "text-[#1f4e68]",
-    accentBg: "bg-[#1f4e68]/10 text-[#1f4e68]",
-    border: "border-[#dce1da]",
+    accentBg: "bg-[#1f4e68]/10 text-[#15394d] border border-[#1f4e68]/20",
+    border: "border-[#d8e1e8]",
   },
   sage: {
-    name: "Chalkboard Green",
-    canvas: "bg-[#152822] text-[#f2f6f4]",
-    surface: "bg-[#1d352d]",
+    name: "Chalkboard",
+    swatch: "bg-[#152822] ring-[#7cd4b2]",
+    accentBar: "bg-[#7cd4b2]",
+    canvas: "bg-gradient-to-br from-[#13251f] to-[#1f3b32] text-[#f2f6f4]",
+    surface: "bg-white/[0.07]",
     text: "text-[#f2f6f4]",
     muted: "text-[#b6cbc1]",
-    accent: "text-[#7cd4b2]",
-    accentBg: "bg-[#7cd4b2]/15 text-[#b5ecd6]",
+    accent: "text-[#8be0be]",
+    accentBg: "bg-[#7cd4b2]/15 text-[#c6f3e0] border border-[#7cd4b2]/25",
     border: "border-[#2a4a3f]",
   },
+  burgundy: {
+    name: "Royal Studio",
+    swatch: "bg-[#3d1725] ring-[#e4b363]",
+    accentBar: "bg-[#e4b363]",
+    canvas: "bg-gradient-to-br from-[#2e101c] via-[#3d1725] to-[#562034] text-[#fcf6f3]",
+    surface: "bg-white/[0.08]",
+    text: "text-[#fcf6f3]",
+    muted: "text-[#dfc6cf]",
+    accent: "text-[#f1c77f]",
+    accentBg: "bg-[#e4b363]/16 text-[#f8dfb0] border border-[#e4b363]/30",
+    border: "border-white/15",
+  },
   midnight: {
-    name: "Evening Study",
-    canvas: "bg-[#171d23] text-[#f4f6f8]",
-    surface: "bg-[#222a32]",
+    name: "Evening Dark",
+    swatch: "bg-[#151b23] ring-[#60a5fa]",
+    accentBar: "bg-[#60a5fa]",
+    canvas: "bg-gradient-to-br from-[#11161d] to-[#1e2733] text-[#f4f6f8]",
+    surface: "bg-white/[0.06]",
     text: "text-[#f4f6f8]",
     muted: "text-[#a9b5c1]",
-    accent: "text-[#d9a441]",
-    accentBg: "bg-[#d9a441]/15 text-[#f0cb7e]",
+    accent: "text-[#7cc4fa]",
+    accentBg: "bg-[#60a5fa]/15 text-[#b9ddff] border border-[#60a5fa]/25",
     border: "border-[#313b46]",
   },
 };
@@ -235,16 +277,33 @@ export default function PresentationsPage() {
     }));
   };
 
-  const addBlankSlide = () => {
+  const addBlankSlide = (layout: SlideLayout = "bullets") => {
     if (!activeDeck) return;
     const newSlide: SlideItem = {
       id: `slide-${Date.now()}`,
-      layout: "bullets",
+      layout,
       kicker: `Section ${activeDeck.slides.length + 1}`,
-      title: "New Slide Heading",
-      bullets: ["Add your first key point here", "Add a supporting example or fact"],
+      title:
+        layout === "stat"
+          ? "Key Metric or Formula"
+          : layout === "quote"
+            ? "Core Principle to Remember"
+            : layout === "split"
+              ? "Compare Both Ideas"
+              : layout === "summary"
+                ? "Quick Exam Takeaways"
+                : "New Slide Heading",
+      bullets:
+        layout === "split"
+          ? ["First point or advantage", "Second point or contrast", "Supporting example A", "Supporting example B"]
+          : ["Add your first key point here", "Add a supporting example or fact"],
+      statValue: layout === "stat" ? "9.8 m/s²" : undefined,
+      statLabel: layout === "stat" ? "Standard acceleration due to gravity" : undefined,
       speakerNotes: "Explain this slide in your own words.",
-      callout: "",
+      callout: "Remember to link this idea to past paper questions.",
+      fontSize: "md",
+      align: layout === "title" || layout === "quote" ? "center" : "left",
+      bulletStyle: layout === "summary" ? "check" : "dot",
     };
     updateDeck((d) => ({ ...d, slides: [...d.slides, newSlide] }));
     setActiveSlideIndex(activeDeck.slides.length);
@@ -347,10 +406,30 @@ export default function PresentationsPage() {
     if (!activeDeck) return;
     const escapeHtml = (str: string) =>
       str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const dark = activeDeck.theme === "midnight";
-    const bg = dark ? "#111528" : activeDeck.theme === "ivory" ? "#faf8f4" : activeDeck.theme === "sage" ? "#f3f6f4" : "#f4f7fb";
-    const fg = dark ? "#f5f7ff" : "#18181b";
-    const accent = dark ? "#818cf8" : activeDeck.theme === "ivory" ? "#9a3412" : activeDeck.theme === "sage" ? "#047857" : "#0369a1";
+    const dark = activeDeck.theme === "midnight" || activeDeck.theme === "oxford" || activeDeck.theme === "sage" || activeDeck.theme === "burgundy";
+    const bg =
+      activeDeck.theme === "oxford"
+        ? "#10233d"
+        : activeDeck.theme === "burgundy"
+          ? "#3d1725"
+          : activeDeck.theme === "sage"
+            ? "#152822"
+            : activeDeck.theme === "midnight"
+              ? "#151b23"
+              : activeDeck.theme === "ivory"
+                ? "#faf8f4"
+                : "#f4f7fb";
+    const fg = dark ? "#f8f5ec" : "#18181b";
+    const accent =
+      activeDeck.theme === "oxford" || activeDeck.theme === "burgundy"
+        ? "#f0cf86"
+        : activeDeck.theme === "sage"
+          ? "#8be0be"
+          : activeDeck.theme === "midnight"
+            ? "#7cc4fa"
+            : activeDeck.theme === "ivory"
+              ? "#92681f"
+              : "#1f4e68";
 
     const html = `<!doctype html>
 <html lang="en">
@@ -492,7 +571,7 @@ ${activeDeck.slides
               <span className="font-mono font-bold text-foreground tabular-nums w-5">{slideCount}</span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(Object.keys(DECK_THEMES) as DeckThemeId[]).map((tid) => (
                 <button
                   key={tid}
@@ -502,12 +581,13 @@ ${activeDeck.slides
                     if (activeDeck) updateDeck((d) => ({ ...d, theme: tid }));
                   }}
                   className={cn(
-                    "px-2.5 py-1 rounded-lg text-xs font-medium border transition whitespace-nowrap",
+                    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition whitespace-nowrap",
                     (activeDeck?.theme ?? theme) === tid
                       ? "border-primary bg-primary/10 text-primary"
                       : "border-border text-muted-foreground hover:text-foreground",
                   )}
                 >
+                  <span className={cn("h-3 w-3 rounded-full ring-1 ring-inset shrink-0", DECK_THEMES[tid].swatch)} />
                   {DECK_THEMES[tid].name}
                 </button>
               ))}
@@ -566,39 +646,69 @@ ${activeDeck.slides
         </div>
       ) : activeDeck && currentSlide ? (
         <div className="grid gap-5 lg:grid-cols-12 items-start">
-          {/* Left Slide Filmstrip */}
-          <div className="lg:col-span-3 space-y-2">
+          {/* Left Slide Filmstrip (Styled Canva/PowerPoint Thumbnails) */}
+          <div className="lg:col-span-3 space-y-2.5">
             <div className="flex items-center justify-between px-1">
               <span className="text-xs font-semibold text-muted-foreground">
                 Slides ({activeDeck.slides.length})
               </span>
-              <button
-                type="button"
-                onClick={addBlankSlide}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-              >
-                <Plus className="h-3.5 w-3.5" /> Add
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => addBlankSlide("bullets")}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Add
+                </button>
+              </div>
             </div>
-            <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+            <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:max-h-[540px] lg:overflow-y-auto lg:pr-1">
               {activeDeck.slides.map((s, idx) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => setActiveSlideIndex(idx)}
                   className={cn(
-                    "w-full rounded-xl border p-3 text-left transition",
+                    "w-44 shrink-0 lg:w-full rounded-xl border p-1.5 text-left transition",
                     idx === activeSlideIndex
-                      ? "border-primary bg-primary/[0.06]"
+                      ? "border-primary bg-primary/[0.08] ring-2 ring-primary/25"
                       : "border-border bg-card hover:border-primary/40",
                   )}
                 >
-                  <div className="text-[11px] font-medium text-muted-foreground">
-                    {String(idx + 1).padStart(2, "0")} · {s.layout}
+                  <div
+                    className={cn(
+                      "relative aspect-[16/9] w-full overflow-hidden rounded-lg border p-2.5 flex flex-col justify-between",
+                      themeStyle.canvas,
+                      themeStyle.border,
+                    )}
+                  >
+                    <div className={cn("absolute left-0 top-0 bottom-0 w-1", themeStyle.accentBar)} />
+                    <div className="pl-1 space-y-0.5">
+                      <div className={cn("text-[8px] font-bold uppercase tracking-wider truncate", themeStyle.accent)}>
+                        {s.kicker || `Slide ${idx + 1}`}
+                      </div>
+                      <div className="text-[10px] font-bold leading-tight line-clamp-2 font-display">
+                        {s.title}
+                      </div>
+                    </div>
+                    <div className="pl-1 flex items-center justify-between text-[8px] opacity-70">
+                      <span className="capitalize">{s.layout}</span>
+                      <span className="tabular-nums font-bold">{idx + 1}</span>
+                    </div>
                   </div>
-                  <div className="mt-1 text-xs font-semibold text-foreground line-clamp-2">
-                    {s.title}
-                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div className="hidden lg:grid grid-cols-3 gap-1 pt-1">
+              {(["split", "stat", "quote"] as SlideLayout[]).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => addBlankSlide(l)}
+                  className="rounded-lg border border-dashed border-border py-1.5 text-[10.5px] font-semibold text-muted-foreground hover:border-primary hover:text-primary capitalize transition"
+                >
+                  + {l}
                 </button>
               ))}
             </div>
@@ -628,26 +738,42 @@ ${activeDeck.slides
             )}
           </div>
 
-          {/* Right Live Editable Slide Canvas */}
-          <div className="lg:col-span-9 space-y-4">
+          {/* Right Live Editable 16:9 PowerPoint / Canva Canvas */}
+          <div className="lg:col-span-9 space-y-4 min-w-0">
             <div
               className={cn(
-                "rounded-2xl border p-8 sm:p-12 min-h-[420px] flex flex-col justify-between transition-colors",
+                "relative overflow-hidden rounded-2xl border shadow-md p-6 sm:p-10 md:p-12 sm:aspect-[16/9] min-h-[360px] flex flex-col justify-between transition-all",
                 themeStyle.canvas,
                 themeStyle.border,
               )}
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
+              {/* Decorative Canva-style Accent Strip */}
+              <div className={cn("absolute left-0 top-0 h-1.5 w-full", themeStyle.accentBar)} />
+              <div className={cn("pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-[0.08]", themeStyle.accentBar)} />
+
+              <div
+                className={cn(
+                  "relative z-10 space-y-4 flex-1 flex flex-col",
+                  (currentSlide.layout === "title" || currentSlide.layout === "quote") && "justify-center",
+                  currentSlide.align === "center" && "text-center items-center",
+                )}
+              >
+                <div className={cn("flex items-center gap-2 w-full", currentSlide.align === "center" ? "justify-center" : "justify-between")}>
                   <input
                     value={currentSlide.kicker}
                     onChange={(e) => updateSlide(activeSlideIndex, { kicker: e.target.value })}
-                    className={cn("bg-transparent text-xs font-semibold tracking-wide focus:outline-none", themeStyle.accent)}
+                    className={cn(
+                      "bg-transparent text-xs font-bold uppercase tracking-widest focus:outline-none",
+                      themeStyle.accent,
+                      currentSlide.align === "center" && "text-center",
+                    )}
                     aria-label="Slide kicker"
                   />
-                  <span className={cn("text-xs tabular-nums", themeStyle.muted)}>
-                    {activeSlideIndex + 1} / {activeDeck.slides.length}
-                  </span>
+                  {currentSlide.align !== "center" && (
+                    <span className={cn("text-xs tabular-nums font-medium", themeStyle.muted)}>
+                      {String(activeSlideIndex + 1).padStart(2, "0")} / {String(activeDeck.slides.length).padStart(2, "0")}
+                    </span>
+                  )}
                 </div>
 
                 <textarea
@@ -655,39 +781,76 @@ ${activeDeck.slides
                   rows={2}
                   onChange={(e) => updateSlide(activeSlideIndex, { title: e.target.value })}
                   className={cn(
-                    "w-full resize-none bg-transparent font-display font-bold leading-tight focus:outline-none",
-                    currentSlide.layout === "title" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-4xl",
+                    "w-full resize-none bg-transparent font-display font-extrabold leading-tight focus:outline-none",
+                    currentSlide.align === "center" && "text-center",
+                    currentSlide.layout === "title"
+                      ? currentSlide.fontSize === "sm"
+                        ? "text-2xl sm:text-4xl"
+                        : currentSlide.fontSize === "lg"
+                          ? "text-3xl sm:text-5xl"
+                          : "text-3xl sm:text-[42px]"
+                      : currentSlide.fontSize === "sm"
+                        ? "text-xl sm:text-2xl"
+                        : currentSlide.fontSize === "lg"
+                          ? "text-2xl sm:text-4xl"
+                          : "text-2xl sm:text-3xl",
+                    currentSlide.layout === "quote" && cn("border-l-4 pl-4 italic", themeStyle.border),
                   )}
                   aria-label="Slide title"
                 />
 
                 {currentSlide.layout === "stat" && (
-                  <div className={cn("rounded-xl border p-5", themeStyle.surface, themeStyle.border)}>
+                  <div className={cn("w-full rounded-xl border p-4 sm:p-5", themeStyle.surface, themeStyle.border)}>
                     <input
                       value={currentSlide.statValue || ""}
                       onChange={(e) => updateSlide(activeSlideIndex, { statValue: e.target.value })}
                       placeholder="Key number (e.g. 9.8 m/s²)"
-                      className={cn("w-full bg-transparent text-4xl font-extrabold tabular-nums focus:outline-none", themeStyle.accent)}
+                      className={cn(
+                        "w-full bg-transparent text-3xl sm:text-5xl font-extrabold tabular-nums focus:outline-none",
+                        themeStyle.accent,
+                        currentSlide.align === "center" && "text-center",
+                      )}
                     />
                     <input
                       value={currentSlide.statLabel || ""}
                       onChange={(e) => updateSlide(activeSlideIndex, { statLabel: e.target.value })}
                       placeholder="Short context label"
-                      className={cn("mt-1 w-full bg-transparent text-sm focus:outline-none", themeStyle.muted)}
+                      className={cn(
+                        "mt-1 w-full bg-transparent text-sm focus:outline-none",
+                        themeStyle.muted,
+                        currentSlide.align === "center" && "text-center",
+                      )}
                     />
                   </div>
                 )}
 
-                <div className={cn("space-y-2.5 pt-2", currentSlide.layout === "split" && "grid sm:grid-cols-2 gap-3 space-y-0")}>
+                <div
+                  className={cn(
+                    "w-full pt-1",
+                    currentSlide.layout === "split" || currentSlide.layout === "summary"
+                      ? "grid sm:grid-cols-2 gap-2.5"
+                      : "space-y-2",
+                  )}
+                >
                   {currentSlide.bullets.map((b, bi) => (
                     <div
                       key={bi}
                       className={cn(
                         "flex items-start gap-2.5",
-                        currentSlide.layout === "split" && cn("rounded-xl border p-3.5", themeStyle.surface, themeStyle.border),
+                        (currentSlide.layout === "split" || currentSlide.layout === "summary") &&
+                          cn("rounded-xl border p-3", themeStyle.surface, themeStyle.border),
+                        currentSlide.align === "center" && currentSlide.layout !== "split" && "justify-center",
                       )}
                     >
-                      <span className={cn("mt-2 h-1.5 w-1.5 rounded-full shrink-0 bg-current", themeStyle.accent)} />
+                      {currentSlide.bulletStyle === "number" ? (
+                        <span className={cn("mt-0.5 text-xs font-extrabold tabular-nums shrink-0", themeStyle.accent)}>
+                          {bi + 1}.
+                        </span>
+                      ) : currentSlide.bulletStyle === "check" ? (
+                        <span className={cn("mt-0.5 text-xs font-extrabold shrink-0", themeStyle.accent)}>✓</span>
+                      ) : (
+                        <span className={cn("mt-2 h-1.5 w-1.5 rounded-full shrink-0", themeStyle.accentBar)} />
+                      )}
                       <input
                         value={b}
                         onChange={(e) => {
@@ -695,7 +858,14 @@ ${activeDeck.slides
                           next[bi] = e.target.value;
                           updateSlide(activeSlideIndex, { bullets: next });
                         }}
-                        className="w-full min-w-0 bg-transparent text-base leading-relaxed focus:outline-none"
+                        className={cn(
+                          "w-full min-w-0 bg-transparent leading-relaxed focus:outline-none",
+                          currentSlide.fontSize === "sm"
+                            ? "text-sm"
+                            : currentSlide.fontSize === "lg"
+                              ? "text-base sm:text-lg"
+                              : "text-sm sm:text-base",
+                        )}
                       />
                       <button
                         type="button"
@@ -714,23 +884,29 @@ ${activeDeck.slides
                   <button
                     type="button"
                     onClick={() => updateSlide(activeSlideIndex, { bullets: [...currentSlide.bullets, "New point"] })}
-                    className={cn("text-xs font-medium opacity-70 hover:opacity-100", themeStyle.muted)}
+                    className={cn("text-xs font-medium opacity-75 hover:opacity-100 text-left", themeStyle.muted)}
                   >
                     + Add point
                   </button>
                 </div>
               </div>
 
-              {currentSlide.callout !== undefined && (
-                <div className={cn("mt-8 rounded-xl px-4 py-3 text-sm", themeStyle.accentBg)}>
-                  <input
-                    value={currentSlide.callout || ""}
-                    onChange={(e) => updateSlide(activeSlideIndex, { callout: e.target.value })}
-                    placeholder="Add a key takeaway or exam tip..."
-                    className="w-full bg-transparent font-medium focus:outline-none placeholder:opacity-60"
-                  />
+              <div className="relative z-10 mt-5 space-y-2.5">
+                {currentSlide.callout !== undefined && (
+                  <div className={cn("rounded-xl px-4 py-2.5 text-xs sm:text-sm", themeStyle.accentBg)}>
+                    <input
+                      value={currentSlide.callout || ""}
+                      onChange={(e) => updateSlide(activeSlideIndex, { callout: e.target.value })}
+                      placeholder="Add a key takeaway or exam tip..."
+                      className="w-full bg-transparent font-medium focus:outline-none placeholder:opacity-60"
+                    />
+                  </div>
+                )}
+                <div className={cn("flex items-center justify-between text-[10px] opacity-60 pt-1 border-t", themeStyle.border)}>
+                  <span className="truncate font-semibold">{activeDeck.title}</span>
+                  <span className="shrink-0">TheStandardStudy · Slide {activeSlideIndex + 1}</span>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Controls, AI Slide Helper & Speaker Notes */}
@@ -767,7 +943,63 @@ ${activeDeck.slides
                     <option value="split">Two-Column Cards</option>
                     <option value="stat">Key Stat Focus</option>
                     <option value="quote">Concept Highlight</option>
-                    <option value="summary">Summary Slide</option>
+                    <option value="summary">Summary Grid</option>
+                  </select>
+                  <div className="inline-flex rounded-lg border border-input bg-background overflow-hidden h-8">
+                    {(["sm", "md", "lg"] as SlideFontSize[]).map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => updateSlide(activeSlideIndex, { fontSize: sz })}
+                        className={cn(
+                          "px-2 text-[11px] font-bold uppercase transition",
+                          (currentSlide.fontSize ?? "md") === sz
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                        title={`Text size: ${sz.toUpperCase()}`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="inline-flex rounded-lg border border-input bg-background overflow-hidden h-8">
+                    <button
+                      type="button"
+                      onClick={() => updateSlide(activeSlideIndex, { align: "left" })}
+                      className={cn(
+                        "px-2 transition",
+                        (currentSlide.align ?? "left") === "left"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                      aria-label="Align left"
+                    >
+                      <AlignLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateSlide(activeSlideIndex, { align: "center" })}
+                      className={cn(
+                        "px-2 transition",
+                        currentSlide.align === "center"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                      aria-label="Align center"
+                    >
+                      <AlignCenter className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <select
+                    value={currentSlide.bulletStyle ?? "dot"}
+                    onChange={(e) => updateSlide(activeSlideIndex, { bulletStyle: e.target.value as BulletStyle })}
+                    className="h-8 rounded-lg border border-input bg-background px-2 text-xs font-medium"
+                    aria-label="Bullet style"
+                  >
+                    <option value="dot">• Dots</option>
+                    <option value="number">1. Numbers</option>
+                    <option value="check">✓ Checks</option>
                   </select>
                   <Button
                     size="sm"

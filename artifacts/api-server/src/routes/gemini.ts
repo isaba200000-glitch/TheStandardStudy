@@ -10,6 +10,7 @@ import {
   PREMIUM_AI_MODEL,
 } from "../lib/openai";
 import { logger } from "../lib/logger";
+import { RELIABILITY_GROUNDING_INSTRUCTION } from "../lib/ai/rag-context";
 
 const router: IRouter = Router();
 
@@ -57,6 +58,7 @@ function buildTutorSystemInstruction(opts: {
     contextParts.length ? `Active student context — ${contextParts.join(" | ")}.` : "",
     `Teaching mode: ${modeRule}`,
     "Formatting rules (IMPORTANT): NEVER use raw LaTeX like \\(...\\), \\[...\\], \\frac, or \\Delta. Write clean plain math everyone can read immediately (for example: a = (v - u) / t, 20 m/s, x^2 + 5x + 6 = 0). Avoid dense Markdown tables unless a tiny 2-column comparison genuinely helps — prefer short numbered lines and bullet points.",
+    RELIABILITY_GROUNDING_INSTRUCTION,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -102,16 +104,32 @@ async function generateAiText(
     return (interaction as { output_text?: string }).output_text?.trim() ?? "";
   }
 
-  const completion = await openai.chat.completions.create({
-    model: PREMIUM_AI_MODEL,
-    temperature: options?.temperature ?? 0.5,
-    ...(options?.json ? { response_format: { type: "json_object" as const } } : {}),
-    messages: [
-      { role: "system", content: systemInstruction },
-      { role: "user", content: userPrompt },
-    ],
-  });
-  return completion.choices[0]?.message?.content?.trim() ?? "";
+  const modelsToTry =
+    activeAiProvider === "groq" && PREMIUM_AI_MODEL !== "openai/gpt-oss-20b"
+      ? [PREMIUM_AI_MODEL, "openai/gpt-oss-20b"]
+      : [PREMIUM_AI_MODEL];
+
+  let lastErr: unknown;
+  for (const model of modelsToTry) {
+    try {
+      const completion = await openai.chat.completions.create({
+        model,
+        temperature: options?.temperature ?? 0.5,
+        ...(options?.json ? { response_format: { type: "json_object" as const } } : {}),
+        messages: [
+          { role: "system", content: systemInstruction },
+          { role: "user", content: userPrompt },
+        ],
+      });
+      const text = completion.choices[0]?.message?.content?.trim() ?? "";
+      if (text) return text;
+    } catch (err) {
+      lastErr = err;
+      logger.warn({ err, model }, "generateAiText model attempt failed");
+    }
+  }
+  if (lastErr) throw lastErr;
+  return "";
 }
 
 router.get("/gemini/status", (_req, res): void => {
@@ -172,8 +190,6 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
     res.writeHead(200, {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-      "Content-Encoding": "identity",
       "X-Accel-Buffering": "no",
     });
     res.flushHeaders?.();
@@ -283,6 +299,7 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
 
   try {
     let reply = "";
+    let usedModel = PREMIUM_AI_MODEL;
     if (activeAiProvider === "gemini" && geminiAi) {
       const input =
         history.length > 0
@@ -306,21 +323,45 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
       });
       reply = (interaction as { output_text?: string }).output_text?.trim() ?? "";
     } else {
-      const completion = await openai.chat.completions.create({
-        model: PREMIUM_AI_MODEL,
-        messages: [
-          { role: "system", content: systemInstruction },
-          ...history.map((m) => ({ role: m.role, content: m.content }) as const),
-          { role: "user", content: message },
-        ],
-      });
-      reply = completion.choices[0]?.message?.content?.trim() ?? "";
+      const modelsToTry =
+        activeAiProvider === "groq" && PREMIUM_AI_MODEL !== "openai/gpt-oss-20b"
+          ? [PREMIUM_AI_MODEL, "openai/gpt-oss-20b"]
+          : [PREMIUM_AI_MODEL];
+
+      let lastErr: unknown;
+      for (const model of modelsToTry) {
+        try {
+          const completion = await openai.chat.completions.create({
+            model,
+            messages: [
+              { role: "system", content: systemInstruction },
+              ...history.map((m) => ({ role: m.role, content: m.content }) as const),
+              { role: "user", content: message },
+            ],
+          });
+          const text = completion.choices[0]?.message?.content?.trim() ?? "";
+          if (text) {
+            reply = text;
+            usedModel = model;
+            break;
+          }
+        } catch (modelErr) {
+          lastErr = modelErr;
+          logger.warn({ err: modelErr, model }, "gemini/tutor model attempt failed");
+        }
+      }
+      if (!reply && lastErr) throw lastErr;
+    }
+
+    if (!reply) {
+      res.status(502).json({ error: "The tutor returned an empty reply. Please tap Retry." });
+      return;
     }
 
     res.json({
       reply,
       provider: activeAiProvider,
-      model: PREMIUM_AI_MODEL,
+      model: usedModel,
     });
   } catch (err) {
     logger.error({ err }, "gemini/tutor request failed");
@@ -367,7 +408,8 @@ Return ONLY valid JSON matching this exact structure (no markdown fences, no ext
     }
   ]
 }
-Generate exactly ${slideCount} slides. Slide 1 MUST have layout "title". The final slide MUST have layout "summary" (Quick Recap). Include a balanced mix of "bullets", "split", and "stat" slides in between.`;
+Generate exactly ${slideCount} slides. Slide 1 MUST have layout "title". The final slide MUST have layout "summary" (Quick Recap). Include a balanced mix of "bullets", "split", and "stat" slides in between.
+${RELIABILITY_GROUNDING_INSTRUCTION}`;
 
   try {
     const raw = await generateAiText(
@@ -506,26 +548,46 @@ router.post("/gemini/ielts-speaking-eval", async (req, res): Promise<void> => {
     return;
   }
 
-  const systemInstruction = `You are a warm, constructive IELTS Speaking practice coach (NOT an official examiner — always treat scores as an estimated practice range).
+  const systemInstruction = `You are a real, warm, attentive IELTS Speaking teacher examining a student's mistake-by-mistake transcript (NOT an official British Council/IDP examiner — always treat scores as an estimated practice range).
 Return ONLY valid JSON:
 {
   "estimatedBandRange": "e.g. 6.0 – 6.5 (Practice Estimate)",
-  "strengths": ["2 short specific strengths from the student's answer"],
-  "improvements": ["2 to 3 actionable improvements covering Fluency, Vocabulary, and Grammar"],
+  "strengths": ["2 short specific strengths from the student's actual words"],
+  "improvements": ["2 to 3 clear actionable fixes covering Fluency, Vocabulary, Grammar, and Cohesion"],
+  "grammarCorrections": [
+    {
+      "original": "Exact short mistake phrase from the student's answer (or close quote)",
+      "corrected": "Natural, grammatically correct version",
+      "reason": "Brief friendly teacher explanation of why"
+    }
+  ],
+  "vocabUpgrades": [
+    {
+      "basic": "Simple word/phrase the student used",
+      "better": "Natural Band 7.5+ alternative"
+    }
+  ],
+  "fluencyTip": "One specific tip on linking words, pacing, or filler words based on their transcript.",
+  "pronunciationTip": "One practical tip on stress, word endings, or intonation for words they used.",
   "upgradedSample": "A natural, human-sounding Band 7.5–8.0 rewrite of the student's own idea (3–5 sentences).",
   "nextTip": "One encouraging sentence to try on their next recording."
-}`;
+}
+Always give concrete, honest corrections tailored strictly to the student's transcript (up to 3 grammarCorrections and 3 vocabUpgrades).`;
 
   try {
     const raw = await generateAiText(
       systemInstruction,
       `IELTS ${part} question: "${question}"\nStudent transcript: "${transcript}"`,
-      { json: true, temperature: 0.4 },
+      { json: true, temperature: 0.35 },
     );
     const parsed = safeParseJson<{
       estimatedBandRange?: string;
       strengths?: string[];
       improvements?: string[];
+      grammarCorrections?: Array<{ original?: string; corrected?: string; reason?: string }>;
+      vocabUpgrades?: Array<{ basic?: string; better?: string }>;
+      fluencyTip?: string;
+      pronunciationTip?: string;
       upgradedSample?: string;
       nextTip?: string;
     }>(raw);
@@ -539,6 +601,27 @@ Return ONLY valid JSON:
       estimatedBandRange: parsed.estimatedBandRange || "Practice feedback ready",
       strengths: Array.isArray(parsed.strengths) ? parsed.strengths.slice(0, 4) : [],
       improvements: Array.isArray(parsed.improvements) ? parsed.improvements.slice(0, 4) : [],
+      grammarCorrections: Array.isArray(parsed.grammarCorrections)
+        ? parsed.grammarCorrections
+            .filter((g) => g && g.original && g.corrected)
+            .slice(0, 4)
+            .map((g) => ({
+              original: String(g.original),
+              corrected: String(g.corrected),
+              reason: String(g.reason || "More natural phrasing."),
+            }))
+        : [],
+      vocabUpgrades: Array.isArray(parsed.vocabUpgrades)
+        ? parsed.vocabUpgrades
+            .filter((v) => v && v.basic && v.better)
+            .slice(0, 4)
+            .map((v) => ({
+              basic: String(v.basic),
+              better: String(v.better),
+            }))
+        : [],
+      fluencyTip: typeof parsed.fluencyTip === "string" ? parsed.fluencyTip : "",
+      pronunciationTip: typeof parsed.pronunciationTip === "string" ? parsed.pronunciationTip : "",
       upgradedSample: typeof parsed.upgradedSample === "string" ? parsed.upgradedSample : "",
       nextTip: typeof parsed.nextTip === "string" ? parsed.nextTip : "Keep speaking naturally every day!",
       provider: activeAiProvider,
@@ -636,9 +719,22 @@ router.post("/gemini/quiz-generate", async (req, res): Promise<void> => {
     return;
   }
 
+  const excludePrompts = Array.isArray(body.excludePrompts)
+    ? body.excludePrompts
+        .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+        .slice(0, 12)
+        .map((x) => x.slice(0, 140))
+    : [];
+  const avoidNote =
+    excludePrompts.length > 0
+      ? `\nDO NOT repeat or closely paraphrase any of these previously asked questions:\n- ${excludePrompts.join("\n- ")}`
+      : "";
+  const count = Math.min(8, Math.max(5, Number(body.count) || 5));
+
   const subjectLine = subject ? ` ${subject}` : "";
   const systemInstruction = `You are a syllabus quiz author for ${board} ${qualification}${subjectLine}.
 Always write questions STRICTLY about the topic "${topic}" (if the topic belongs to a specific subject like Biology, Chemistry, Math, or English, match that subject accurately).
+Every attempt must feel fresh, unique, and exam-accurate.${avoidNote}
 Return ONLY valid JSON:
 {
   "questions": [
@@ -650,13 +746,13 @@ Return ONLY valid JSON:
     }
   ]
 }
-Create exactly 5 multiple-choice questions on "${topic}".`;
+Create exactly ${count} fresh, varied multiple-choice questions on "${topic}".`;
 
   try {
     const raw = await generateAiText(
       systemInstruction,
-      `Generate 5 ${board} ${qualification}${subjectLine} MCQs strictly about "${topic}".`,
-      { json: true, temperature: 0.5 },
+      `Generate ${count} unique ${board} ${qualification}${subjectLine} MCQs strictly about "${topic}". Random seed: ${Date.now() % 100000}.`,
+      { json: true, temperature: 0.75 },
     );
     const parsed = safeParseJson<{ questions?: Array<Record<string, unknown>> }>(raw);
     if (!parsed || !Array.isArray(parsed.questions) || parsed.questions.length === 0) {
@@ -665,7 +761,7 @@ Create exactly 5 multiple-choice questions on "${topic}".`;
     }
 
     res.json({
-      questions: parsed.questions.slice(0, 5).map((q, i) => ({
+      questions: parsed.questions.slice(0, count).map((q, i) => ({
         id: `ai-q-${Date.now()}-${i}`,
         board,
         qualification,
@@ -815,7 +911,8 @@ Return ONLY valid JSON:
     }
   ]
 }
-Treat GCSE, IGCSE, A-Level, SSC, HSC, IB, ICSE, IELTS, and Digital SAT with equal academic seriousness.`;
+Treat GCSE, IGCSE, A-Level, SSC, HSC, IB, ICSE, IELTS, and Digital SAT with equal academic seriousness.
+${RELIABILITY_GROUNDING_INSTRUCTION}`;
 
   try {
     const raw = await generateAiText(
@@ -881,7 +978,7 @@ async function runVisionCompletion(params: {
   const errors: string[] = [];
 
   if (geminiAi) {
-    const geminiModels = ["gemini-3.5-flash-lite", "gemini-helium"];
+    const geminiModels = ["gemini-3.5-flash-lite"];
     for (const model of geminiModels) {
       try {
         const interaction = await geminiAi.interactions.create({
@@ -928,39 +1025,45 @@ async function runVisionCompletion(params: {
   if (activeAiProvider === "groq" || activeAiProvider === "openai") {
     const visionModels =
       activeAiProvider === "groq"
-        ? [
-            "qwen/qwen3.8-27b",
-            "meta-models/muse-spark-open",
-            "meta-llama/llama-4-scout-17b-16e-instruct",
-            "meta-llama/llama-4-maverick-17b-128e-instruct",
-          ]
+        ? ["qwen/qwen3.8-27b"]
         : [PREMIUM_AI_MODEL || "gpt-4o-mini"];
 
+    // Groq on-demand tier enforces a 1,000 output-tokens-per-minute (OTPM) cap on qwen/qwen3.8-27b
+    const maxTokenAttempts =
+      activeAiProvider === "groq" ? [650, 450] : [1400];
+
     for (const model of visionModels) {
-      try {
-        const completion = await openai.chat.completions.create({
-          model,
-          max_tokens: 1600,
-          ...(params.wantJson ? { response_format: { type: "json_object" } } : {}),
-          messages: [
-            { role: "system", content: params.systemInstruction },
-            {
-              role: "user",
-              content: [
-                { type: "text", text: params.promptText },
-                {
-                  type: "image_url",
-                  image_url: { url: `data:${params.mimeType};base64,${params.base64Data}` },
-                },
-              ] as any,
-            },
-          ],
-        });
-        const text = completion.choices[0]?.message?.content?.trim() ?? "";
-        if (text) return { reply: text, provider: activeAiProvider, model };
-        errors.push(`${activeAiProvider}:${model}: empty output`);
-      } catch (err) {
-        errors.push(`${activeAiProvider}:${model}: ${err instanceof Error ? err.message : String(err)}`);
+      for (let attempt = 0; attempt < maxTokenAttempts.length; attempt++) {
+        try {
+          if (attempt > 0) {
+            await new Promise((r) => setTimeout(r, 900));
+          }
+          const completion = await openai.chat.completions.create({
+            model,
+            max_tokens: maxTokenAttempts[attempt],
+            ...(params.wantJson ? { response_format: { type: "json_object" } } : {}),
+            messages: [
+              { role: "system", content: params.systemInstruction },
+              {
+                role: "user",
+                content: [
+                  { type: "text", text: params.promptText },
+                  {
+                    type: "image_url",
+                    image_url: { url: `data:${params.mimeType};base64,${params.base64Data}` },
+                  },
+                ] as any,
+              },
+            ],
+          });
+          const text = completion.choices[0]?.message?.content?.trim() ?? "";
+          if (text) return { reply: text, provider: activeAiProvider, model };
+          errors.push(`${activeAiProvider}:${model}#${attempt + 1}: empty output`);
+        } catch (err) {
+          errors.push(
+            `${activeAiProvider}:${model}#${attempt + 1}: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
       }
     }
   }
@@ -1008,22 +1111,40 @@ router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
   const board = typeof body.board === "string" ? body.board.trim().slice(0, 60) : "";
   const qualification =
     typeof body.qualification === "string" ? body.qualification.trim().slice(0, 40) : "";
+  const rawHistory = Array.isArray(body.history) ? body.history : [];
+  const historySummary = rawHistory
+    .slice(-6)
+    .map((m) => {
+      if (!m || typeof m !== "object") return null;
+      const role = (m as any).role === "assistant" ? "Teacher" : "Student";
+      const text = typeof (m as any).content === "string" ? (m as any).content.trim().slice(0, 300) : "";
+      return text ? `${role}: ${text}` : null;
+    })
+    .filter(Boolean)
+    .join("\n");
 
   const systemInstruction = [
-    "You are TheStandardStudy's kind, patient school teacher helping a student understand a photo of their textbook, handwritten notes, worksheet, or exam question.",
-    "Always write in simple, clear, everyday English words that a school student can easily follow. NEVER use raw LaTeX like \\(...\\) or \\frac — write clean plain math (e.g., F = m * a, v^2 = u^2 + 2as).",
-    "Structure your answer clearly:",
-    "1. **What this page/question shows** — 1–2 simple sentences summarizing what you read in the photo (mention exact numbers, formulas, or headings you see).",
-    "2. **Step-by-step explanation** — short numbered steps in easy language. Show every math/science line with exact SI units.",
-    "3. **Key Takeaway / Final Answer** — highlight the main point or final answer clearly.",
-    "4. **Watch out for** — 1 quick common mistake to avoid in exams.",
-    "If any part of the photo is blurry or unreadable, say honestly which part is unclear instead of guessing.",
+    "You are TheStandardStudy's kind, patient school teacher inside the main study chat.",
+    "Analyze ONLY this single attached photo — never mention or imagine other uploaded images.",
+    "Always write in simple, clear, everyday English. NEVER use raw LaTeX like \\(...\\) or \\frac — write clean plain math (e.g., F = m * a, v^2 = u^2 + 2as).",
+    "Adapt directly to what the photo contains:",
+    "- If it shows **student work / handwritten answers**: carefully CHECK every line, clearly say what is RIGHT, point out any exact mistake, and give the corrected working + final answer.",
+    "- If it shows a **question / exam paper**: read the exact question and solve it step by step with SI units and exam marks style.",
+    "- If it shows **textbook notes / diagram**: summarize what it shows and explain it simply with one exam tip.",
+    "Keep formatting crisp and easy to read on a phone (short headings, numbered steps, concise final answer).",
+    "If part of the photo is genuinely blurry or dark to read, say honestly which line is unclear and ask for a closer/brighter angle — never guess numbers.",
   ].join("\n");
 
   const contextLabel = [qualification, board, subject].filter(Boolean).join(" · ");
-  const promptText = question
-    ? `Student context: ${contextLabel}.\nStudent question about this photo: "${question}"\nRead the photo carefully and explain clearly.`
-    : `Student context: ${contextLabel}.\nRead everything important in this photo carefully and explain it simply like a real teacher sitting next to the student.`;
+  const promptText = [
+    contextLabel ? `Student context: ${contextLabel}.` : "",
+    historySummary ? `Recent chat context:\n${historySummary}` : "",
+    question
+      ? `Student message with this photo: "${question}"\nExamine this single photo carefully and answer directly like a helpful teacher.`
+      : "Examine this single photo carefully — check any student working for mistakes, solve any question shown, or explain the page clearly like a real teacher.",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   try {
     const out = await runVisionCompletion({
@@ -1040,7 +1161,7 @@ router.post("/gemini/explain-photo", async (req, res): Promise<void> => {
   } catch (err) {
     logger.error({ err }, "gemini/explain-photo failed");
     res.status(502).json({
-      error: "We couldn't read this photo right now. Please try a brighter, closer image (JPG or PNG), or ask the AI Tutor directly.",
+      error: "I couldn't read this photo right now. Please try a brighter, closer shot (JPG or PNG) or tap Retry.",
     });
   }
 });

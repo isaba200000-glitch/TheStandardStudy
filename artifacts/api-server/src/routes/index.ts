@@ -22,6 +22,7 @@ import pushNotificationsRouter from "./push-notifications";
 import whopWebhookRouter from "./whop-webhook";
 import geminiRouter from "./gemini";
 import databaseRouter from "./database";
+import aiEngineRouter from "./ai-engine";
 import { createRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
@@ -35,7 +36,9 @@ router.use("/assistant", aiLimiter);
 router.use("/openai", aiLimiter);
 router.use("/quizzes", aiLimiter);
 router.use("/gemini", aiLimiter);
+router.use("/ai", aiLimiter);
 router.use(geminiRouter);
+router.use(aiEngineRouter);
 
 router.use(healthRouter);
 router.use(dashboardRouter);

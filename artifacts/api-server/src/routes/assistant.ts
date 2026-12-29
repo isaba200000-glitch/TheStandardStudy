@@ -21,6 +21,10 @@ import { isPremiumActive } from "../lib/premium";
 import { isOwnerRequest } from "../lib/owner";
 import { dhakaDay } from "../lib/language";
 import { FREE_DAILY_AI_MESSAGES, AI_MESSAGE_LIMIT_MESSAGE } from "../lib/quotas";
+import {
+  buildStudentRagContext,
+  RELIABILITY_GROUNDING_INSTRUCTION,
+} from "../lib/ai/rag-context";
 
 const router: IRouter = Router();
 
@@ -340,18 +344,30 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
       .values({ conversationId: conversation.id, role: "user", content: text });
 
     res.writeHead(200, {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache",
-      Connection: "keep-alive",
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
       "X-Accel-Buffering": "no",
     });
+
+    // Retrieve grounded context from this student's saved documents & notes (strictly userId-scoped)
+    const rag = await buildStudentRagContext({
+      userId,
+      query: text,
+      board: cleanBoard,
+      topK: 4,
+      includeLibrary: true,
+    });
+    const baseSystem = `${systemPrompt(tier, educationLevel, cleanMode, cleanBoard, cleanCode)}\n\n${RELIABILITY_GROUNDING_INSTRUCTION}`;
+    const enrichedSystem = rag.contextBlock
+      ? `${baseSystem}\n\nRETRIEVED STUDENT STUDY MATERIAL (cite inline as [DOC-n] when used):\n${rag.contextBlock}`
+      : baseSystem;
 
     const stream = await openai.chat.completions.create({
       model: PREMIUM_AI_MODEL,
        max_completion_tokens: 5000,
       stream: true,
       messages: [
-        { role: "system", content: systemPrompt(tier, educationLevel, cleanMode, cleanBoard, cleanCode) },
+        { role: "system", content: enrichedSystem },
         ...history.map((m) => ({ role: m.role, content: m.content }) as const),
         { role: "user", content: text },
       ],
@@ -371,7 +387,7 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
         model: PREMIUM_AI_MODEL,
         max_completion_tokens: 3000,
         messages: [
-          { role: "system", content: systemPrompt(tier, educationLevel, cleanMode, cleanBoard, cleanCode) },
+          { role: "system", content: enrichedSystem },
           ...history.map((m) => ({ role: m.role, content: m.content }) as const),
           { role: "user", content: text },
         ],
@@ -403,6 +419,7 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
           done: true,
           conversationId: conversation.id,
           limits: limitsFor(tier, used),
+          citations: rag.citations,
         })}\n\n`,
       );
     }

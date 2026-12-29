@@ -34,6 +34,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
+import { computeStreakStatus, formatLocalDateKey } from "@/lib/study-streak";
 
 const CHART_COLORS = ["#6366f1", "#10b981", "#f59e0b", "#0ea5e9", "#ec4899"];
 
@@ -48,6 +49,7 @@ export default function ProgressPage() {
     quizHistory,
     classrooms,
   } = useLearnovaStore();
+  const streakStatus = computeStreakStatus(profile, formatLocalDateKey());
 
   const totalFlashcards = useMemo(
     () => flashcardDecks.reduce((acc, d) => acc + d.cards.length, 0),
@@ -209,7 +211,7 @@ export default function ProgressPage() {
           <div className="flex gap-3 shrink-0">
             <div className="flex min-w-[92px] flex-col items-center rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
               <Flame className="h-5 w-5 text-amber-300" />
-              <span className="mt-1 text-xl font-extrabold tabular-nums">{profile.streak}</span>
+              <span className="mt-1 text-xl font-extrabold tabular-nums">{streakStatus.currentStreak}</span>
               <span className="text-[10px] uppercase tracking-wider text-indigo-100">Streak</span>
             </div>
             <div className="flex min-w-[92px] flex-col items-center rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">

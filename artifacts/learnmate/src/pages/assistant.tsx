@@ -47,12 +47,25 @@ import {
   ChevronDown,
   ChevronUp,
   X,
+  Upload,
+  SwitchCamera,
+  SunMedium,
 } from "lucide-react";
-import { PhotoExplainerCard } from "@/components/shared/photo-explainer-card";
+import {
+  compressImageToDataUrl,
+  isSupportedImageFile,
+  processVideoFrameToDataUrl,
+} from "@/lib/image-utils";
 
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  imageDataUrl?: string;
+}
+
+interface PendingPhoto {
+  dataUrl: string;
+  wasBrightened: boolean;
 }
 
 const EXPLANATION_MODE_OPTIONS = [
@@ -90,15 +103,101 @@ export default function AssistantPage() {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [subject, setSubject] = useState<SubjectId>("all");
   const [explanationMode, setExplanationMode] = useState<ExplanationModeId>("exam_focused");
-  const [lastError, setLastError] = useState<{ message: string; prompt: string } | null>(null);
-  const [photoOpen, setPhotoOpen] = useState<boolean>(() => {
+  const [lastError, setLastError] = useState<{
+    message: string;
+    prompt: string;
+    imageDataUrl?: string;
+    needsReload?: boolean;
+  } | null>(null);
+  const [photoMenuOpen, setPhotoMenuOpen] = useState<boolean>(() => {
     try {
       return new URLSearchParams(window.location.search).get("photo") === "1";
     } catch {
       return false;
     }
   });
+  const [pendingPhoto, setPendingPhoto] = useState<PendingPhoto | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [cameraModalOpen, setCameraModalOpen] = useState(false);
+  const [cameraFacing, setCameraFacing] = useState<"environment" | "user">("environment");
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const [cameraReady, setCameraReady] = useState(false);
+  const [capturedPreview, setCapturedPreview] = useState<PendingPhoto | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const mobileCameraInputRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const photoMenuRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const stopCameraStream = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setCameraReady(false);
+  };
+
+  useEffect(() => {
+    if (!cameraModalOpen || capturedPreview) {
+      stopCameraStream();
+      return;
+    }
+    let cancelled = false;
+    setCameraError(null);
+    setCameraReady(false);
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError("Live camera is not available in this browser. Tap Upload Photo instead.");
+      return;
+    }
+
+    navigator.mediaDevices
+      .getUserMedia({
+        video: {
+          facingMode: { ideal: cameraFacing },
+          width: { ideal: 1280 },
+          height: { ideal: 960 },
+        },
+        audio: false,
+      })
+      .then((stream) => {
+        if (cancelled) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        streamRef.current = stream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          void videoRef.current.play().catch(() => {});
+        }
+        setCameraReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setCameraError(
+            "Camera access was blocked or no camera was found. You can still upload a photo from your device.",
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      stopCameraStream();
+    };
+  }, [cameraModalOpen, cameraFacing, capturedPreview]);
+
+  useEffect(() => {
+    if (!photoMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (photoMenuRef.current && !photoMenuRef.current.contains(e.target as Node)) {
+        setPhotoMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [photoMenuOpen]);
 
   useEffect(() => {
     try {
@@ -108,12 +207,70 @@ export default function AssistantPage() {
         setInput(prefill.trim());
       }
       if (params.get("photo") === "1") {
-        setPhotoOpen(true);
+        setPhotoMenuOpen(true);
       }
     } catch {
       // ignore invalid query string
     }
   }, []);
+
+  const handlePhotoFilePicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    setPhotoMenuOpen(false);
+    if (!file) return;
+    if (!isSupportedImageFile(file)) {
+      toast({
+        title: "Please choose an image file (JPG, PNG, or WebP).",
+        variant: "destructive",
+      });
+      return;
+    }
+    try {
+      const processed = await compressImageToDataUrl(file);
+      setPendingPhoto({
+        dataUrl: processed.dataUrl,
+        wasBrightened: processed.wasBrightened,
+      });
+      setLastError(null);
+      if (processed.wasBrightened) {
+        toast({ title: "Photo brightened automatically for clearer reading." });
+      }
+    } catch (err) {
+      toast({
+        title: err instanceof Error ? err.message : "Could not load photo.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleTakePhotoClick = () => {
+    setPhotoMenuOpen(false);
+    const isTouchPhone =
+      typeof window !== "undefined" &&
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isTouchPhone) {
+      mobileCameraInputRef.current?.click();
+    } else {
+      setCapturedPreview(null);
+      setCameraError(null);
+      setCameraModalOpen(true);
+    }
+  };
+
+  const handleCaptureFrame = () => {
+    const video = videoRef.current;
+    if (!video || !cameraReady) return;
+    try {
+      const processed = processVideoFrameToDataUrl(video);
+      setCapturedPreview({
+        dataUrl: processed.dataUrl,
+        wasBrightened: processed.wasBrightened,
+      });
+    } catch {
+      setCameraError("Could not snap photo. Please try again or upload a file.");
+    }
+  };
 
   const detail = useGetAssistantConversation(activeId ?? 0, {
     query: { queryKey: getGetAssistantConversationQueryKey(activeId ?? 0), enabled: activeId !== null },
@@ -217,17 +374,134 @@ export default function AssistantPage() {
     }
   };
 
-  const send = async (textOverride?: string) => {
-    const text = (textOverride ?? input).trim();
-    if (!text || streaming) return;
+  const send = async (textOverride?: string, photoOverride?: string) => {
+    const activePhotoUrl = photoOverride ?? pendingPhoto?.dataUrl;
+    const rawText = (textOverride ?? input).trim();
+    const text = rawText || (activePhotoUrl ? "Please check and explain this photo." : "");
+    if ((!text && !activePhotoUrl) || streaming) return;
+
     setLastError(null);
+    setPhotoMenuOpen(false);
+    const priorHistory = messages.slice(-10).map((m) => ({
+      role: m.role,
+      content: m.content,
+    }));
+
+    // ── Photo message goes straight into the SAME chatbot thread ──
+    if (activePhotoUrl) {
+      setInput("");
+      if (!photoOverride) setPendingPhoto(null);
+      setStreaming(true);
+      setDraft((d) => [
+        ...d,
+        { role: "user", content: text, imageDataUrl: activePhotoUrl },
+        { role: "assistant", content: "" },
+      ]);
+
+      const photoController = new AbortController();
+      const photoTimeout = window.setTimeout(() => photoController.abort(), 50_000);
+      try {
+        const payload = JSON.stringify({
+          imageDataUrl: activePhotoUrl,
+          question: rawText,
+          subject: subject !== "all" ? subject : profile.subjects[0] || "General Study",
+          board: profile.examBoard,
+          qualification: profile.qualification,
+          history: priorHistory,
+        });
+        const sameOriginPhotoAbs =
+          typeof window !== "undefined"
+            ? `${window.location.origin}/api/gemini/explain-photo`
+            : "/api/gemini/explain-photo";
+        const urls = Array.from(
+          new Set([sameOriginPhotoAbs, "/api/gemini/explain-photo", apiUrl("/gemini/explain-photo")]),
+        );
+        let replyText = "";
+        let lastPhotoErr: Error | null = null;
+        let photoNeedsReload = false;
+        for (const u of urls) {
+          try {
+            const r = await fetch(u, {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: payload,
+              signal: photoController.signal,
+            });
+            const rCt = r.headers.get("content-type") || "";
+            if (r.redirected || rCt.includes("text/html")) {
+              photoNeedsReload = true;
+              lastPhotoErr = new Error(
+                "Your session expired or the page needs a refresh. Tap Reload to reconnect.",
+              );
+              continue;
+            }
+            const data = (await r.json().catch(() => ({}))) as {
+              reply?: string;
+              error?: string;
+            };
+            if (!r.ok || !data.reply?.trim()) {
+              lastPhotoErr = new Error(
+                data.error ||
+                  (r.status === 404
+                    ? "Photo service route not found (404). Tap Reload to update."
+                    : r.status === 429
+                      ? "Too many requests right now. Wait 5 seconds and tap Retry."
+                      : `Could not read this photo (HTTP ${r.status}). Please tap Retry.`),
+              );
+              continue;
+            }
+            replyText = data.reply.trim();
+            break;
+          } catch (e) {
+            lastPhotoErr = e instanceof Error ? e : new Error("Could not reach the tutor.");
+          }
+        }
+        if (!replyText) {
+          const finalErr =
+            lastPhotoErr ?? new Error("Could not read this photo right now. Please tap Retry.");
+          (finalErr as Error & { needsReload?: boolean }).needsReload = photoNeedsReload;
+          throw finalErr;
+        }
+        setDraft((d) => {
+          const last = d[d.length - 1];
+          if (!last || last.role !== "assistant") return d;
+          return [...d.slice(0, -1), { ...last, content: replyText }];
+        });
+        awardXp(15, "Checked a study photo with AI Study Teacher");
+      } catch (err) {
+        const msg =
+          err instanceof Error && err.name === "AbortError"
+            ? "Reading the photo took too long. Please tap Retry."
+            : err instanceof Error && err.message && !/failed to fetch/i.test(err.message)
+              ? err.message
+              : "Could not read this photo right now. Please tap Reload or Retry.";
+        setDraft((d) => d.slice(0, -2));
+        setInput(rawText);
+        setPendingPhoto({ dataUrl: activePhotoUrl, wasBrightened: false });
+        setLastError({
+          message: msg,
+          prompt: rawText,
+          imageDataUrl: activePhotoUrl,
+          needsReload:
+            Boolean((err as { needsReload?: boolean })?.needsReload) ||
+            /reload|refresh|404/i.test(msg),
+        });
+        toast({ title: msg, variant: "destructive" });
+      } finally {
+        window.clearTimeout(photoTimeout);
+        setStreaming(false);
+      }
+      return;
+    }
+
     const token = isClerkActive ? await getAuthToken() : null;
     const useGeminiDirect = !isClerkActive || overview.isError || !token;
     if (!useGeminiDirect && limits && limits.remaining !== null && limits.remaining <= 0) {
       setLimitHit(true);
       return;
     }
-    const priorHistory = messages.slice(-12);
     setInput("");
     setStreaming(true);
     setDraft((d) => [...d, { role: "user", content: text }, { role: "assistant", content: "" }]);
@@ -235,6 +509,7 @@ export default function AssistantPage() {
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 45_000);
 
+    let needsReloadHint = false;
     try {
       const targetUrl = apiUrl(useGeminiDirect ? "/gemini/tutor" : "/assistant/chat");
       const requestBody = useGeminiDirect
@@ -244,7 +519,9 @@ export default function AssistantPage() {
             mode: explanationMode,
             board: profile.examBoard,
             qualification: profile.qualification,
-            stream: true,
+            ...(subject !== "all" ? { subject } : {}),
+            // Use fast JSON instead of SSE so Cloud Run / iframe / mobile proxies never drop streams.
+            stream: false,
           }
         : {
             conversationId: activeId ?? undefined,
@@ -253,30 +530,76 @@ export default function AssistantPage() {
           };
 
       const fetchFallbackJson = async (): Promise<boolean> => {
-        if (!useGeminiDirect) return false;
-        const fbRes = await fetch(targetUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "same-origin",
-          body: JSON.stringify({ ...requestBody, stream: false }),
+        const payload = JSON.stringify({
+          message: text,
+          history: priorHistory,
+          mode: explanationMode,
+          board: profile.examBoard,
+          qualification: profile.qualification,
+          ...(subject !== "all" ? { subject } : {}),
+          stream: false,
         });
-        if (!fbRes.ok) {
-          const fbBody = (await fbRes.json().catch(() => null)) as { error?: string } | null;
-          throw new Error(fbBody?.error ?? "Unable to reach AI Tutor right now.");
+        const sameOriginAbs =
+          typeof window !== "undefined"
+            ? `${window.location.origin}/api/gemini/tutor`
+            : "/api/gemini/tutor";
+        const urls = Array.from(
+          new Set([sameOriginAbs, "/api/gemini/tutor", apiUrl("/gemini/tutor")]),
+        );
+        let lastFbErr: unknown = null;
+        for (const fbUrl of urls) {
+          try {
+            const fbRes = await fetch(fbUrl, {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: payload,
+            });
+            const fbCt = fbRes.headers.get("content-type") || "";
+            if (fbRes.redirected || fbCt.includes("text/html")) {
+              needsReloadHint = true;
+              lastFbErr = new Error(
+                "Your session expired or the page needs a refresh. Tap Reload to reconnect.",
+              );
+              continue;
+            }
+            if (!fbRes.ok) {
+              const fbBody = (await fbRes.json().catch(() => null)) as { error?: string } | null;
+              lastFbErr = new Error(
+                fbBody?.error ??
+                  (fbRes.status === 404
+                    ? "Tutor service route was not found (404). Please tap Reload."
+                    : fbRes.status === 429
+                      ? "Too many messages right now. Please wait 5 seconds and tap Retry."
+                      : `Tutor server returned an error (HTTP ${fbRes.status}). Please tap Retry.`),
+              );
+              continue;
+            }
+            const fbData = (await fbRes.json()) as { reply?: string };
+            const replyText = typeof fbData?.reply === "string" ? fbData.reply.trim() : "";
+            if (!replyText) {
+              lastFbErr = new Error("AI Tutor returned an empty response. Please tap Retry.");
+              continue;
+            }
+            setDraft((d) => {
+              const last = d[d.length - 1];
+              if (!last || last.role !== "assistant") return d;
+              return [...d.slice(0, -1), { ...last, content: replyText }];
+            });
+            awardXp(5, "Studied with AI Study Assistant");
+            return true;
+          } catch (fbErr) {
+            lastFbErr = fbErr;
+          }
         }
-        const fbData = (await fbRes.json()) as { reply?: string };
-        const replyText = typeof fbData?.reply === "string" ? fbData.reply.trim() : "";
-        if (!replyText) return false;
-        setDraft((d) => {
-          const last = d[d.length - 1];
-          if (!last || last.role !== "assistant") return d;
-          return [...d.slice(0, -1), { ...last, content: replyText }];
-        });
-        return true;
+        if (lastFbErr) throw lastFbErr;
+        return false;
       };
 
       const res = await fetch(targetUrl, {
         method: "POST",
+        cache: "no-store",
         headers: {
           "Content-Type": "application/json",
           ...(token && !useGeminiDirect ? { Authorization: `Bearer ${token}` } : {}),
@@ -285,6 +608,14 @@ export default function AssistantPage() {
         body: JSON.stringify(requestBody),
         signal: controller.signal,
       });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (res.redirected || contentType.includes("text/html")) {
+        needsReloadHint = true;
+        throw new Error(
+          "Your session expired or the page needs a quick refresh. Tap Reload to reconnect.",
+        );
+      }
 
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -297,12 +628,19 @@ export default function AssistantPage() {
           setLimitHit(true);
           setLimitsOverride((l) => l ?? (limits ? { ...limits, remaining: 0 } : null));
         } else {
-          toast({ title: body?.error ?? "Something went wrong. Please try again.", variant: "destructive" });
+          const errText =
+            body?.error ??
+            (res.status === 404
+              ? "Tutor service route not found (404). Please tap Reload."
+              : res.status === 429
+                ? "Too many messages right now. Wait 5 seconds and tap Retry."
+                : `Tutor returned HTTP ${res.status}. Please tap Retry.`);
+          setLastError({ message: errText, prompt: text, needsReload: res.status === 404 });
+          toast({ title: errText, variant: "destructive" });
         }
         return;
       }
 
-      const contentType = res.headers.get("content-type") || "";
       if (useGeminiDirect && contentType.includes("application/json")) {
         const data = (await res.json()) as { reply?: string; error?: string };
         if (data.error) throw new Error(data.error);
@@ -421,45 +759,88 @@ export default function AssistantPage() {
       }
       setDraft([]);
     } catch (err) {
-      if (useGeminiDirect) {
-        try {
-          const retryRes = await fetch(apiUrl("/gemini/tutor"), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "same-origin",
-            body: JSON.stringify({
-              message: text,
-              history: priorHistory,
-              mode: explanationMode,
-              board: profile.examBoard,
-              qualification: profile.qualification,
-              stream: false,
-            }),
-          });
-          if (retryRes.ok) {
-            const retryData = (await retryRes.json()) as { reply?: string };
-            if (retryData.reply?.trim()) {
-              setDraft((d) => {
-                const last = d[d.length - 1];
-                if (!last || last.role !== "assistant") return d;
-                return [...d.slice(0, -1), { ...last, content: retryData.reply!.trim() }];
-              });
-              return;
+      let detailedErrMsg = "";
+      try {
+        const sameOriginAbs =
+          typeof window !== "undefined"
+            ? `${window.location.origin}/api/gemini/tutor`
+            : "/api/gemini/tutor";
+        const urls = Array.from(
+          new Set([sameOriginAbs, "/api/gemini/tutor", apiUrl("/gemini/tutor")]),
+        );
+        const payload = JSON.stringify({
+          message: text,
+          history: priorHistory,
+          mode: explanationMode,
+          board: profile.examBoard,
+          qualification: profile.qualification,
+          ...(subject !== "all" ? { subject } : {}),
+          stream: false,
+        });
+        for (const retryUrl of urls) {
+          try {
+            const retryRes = await fetch(retryUrl, {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: payload,
+            });
+            const retryCt = retryRes.headers.get("content-type") || "";
+            if (retryRes.redirected || retryCt.includes("text/html")) {
+              needsReloadHint = true;
+              detailedErrMsg =
+                "Your session expired or the page needs a quick refresh. Tap Reload to reconnect.";
+              continue;
+            }
+            if (retryRes.ok) {
+              const retryData = (await retryRes.json()) as { reply?: string };
+              if (retryData.reply?.trim()) {
+                setDraft((d) => {
+                  const last = d[d.length - 1];
+                  if (!last || last.role !== "assistant") return d;
+                  return [...d.slice(0, -1), { ...last, content: retryData.reply!.trim() }];
+                });
+                awardXp(5, "Studied with AI Study Assistant");
+                return;
+              }
+            } else {
+              const retryBody = (await retryRes.json().catch(() => null)) as {
+                error?: string;
+              } | null;
+              detailedErrMsg =
+                retryBody?.error ||
+                (retryRes.status === 404
+                  ? "Tutor service route was not found (404). Tap Reload to update."
+                  : retryRes.status === 429
+                    ? "Too many messages right now. Wait 5 seconds and tap Retry."
+                    : `Tutor server returned HTTP ${retryRes.status}. Please tap Retry.`);
+            }
+          } catch (retryErr) {
+            if (!detailedErrMsg && retryErr instanceof Error && retryErr.message) {
+              detailedErrMsg = /failed to fetch/i.test(retryErr.message)
+                ? ""
+                : retryErr.message;
             }
           }
-        } catch {
-          // Fall through to error toast below
         }
+      } catch {
+        // Fall through to diagnostic error message below
       }
       const msg =
-        err instanceof Error && err.name === "AbortError"
+        detailedErrMsg ||
+        (err instanceof Error && err.name === "AbortError"
           ? "The tutor took a little too long. Tap Retry to ask again."
           : err instanceof Error && err.message && !/failed to fetch/i.test(err.message)
             ? err.message
-            : "Could not reach the tutor right now. Please tap Retry.";
+            : "Could not reach the tutor right now. Please tap Reload or check your connection.");
       setDraft((d) => d.slice(0, -2));
       setInput(text);
-      setLastError({ message: msg, prompt: text });
+      setLastError({
+        message: msg,
+        prompt: text,
+        needsReload: needsReloadHint || /reload|refresh|404|reach the tutor/i.test(msg),
+      });
       toast({
         title: msg,
         variant: "destructive",
@@ -476,7 +857,7 @@ export default function AssistantPage() {
   );
 
   const regenerate = () => {
-    if (lastUser && !streaming) send(lastUser.content);
+    if (lastUser && !streaming) void send(lastUser.content, lastUser.imageDataUrl);
   };
 
   const copyMessage = async (idx: number, content: string) => {
@@ -559,7 +940,7 @@ export default function AssistantPage() {
   ), [overview.isLoading, conversations, activeId, streaming, openConversation, deleteConversation, queryClient]);
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-9.5rem)] md:h-[calc(100dvh-6.25rem)] w-full max-w-7xl gap-4">
+    <div className="mx-auto flex h-[calc(100dvh-9.1rem)] md:h-[calc(100dvh-6.25rem)] w-full max-w-7xl gap-4">
       {/* ── Conversations sidebar (desktop only) ── */}
       <aside className="hidden w-56 shrink-0 flex-col gap-2 md:flex">
         <div className="flex items-center gap-2 mb-1 px-1">
@@ -612,21 +993,11 @@ export default function AssistantPage() {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant={photoOpen ? "default" : "outline"}
-              onClick={() => setPhotoOpen((v) => !v)}
-              className="rounded-lg h-8 gap-1.5 text-xs"
-            >
-              {photoOpen ? <X className="h-3.5 w-3.5" /> : <Camera className="h-3.5 w-3.5" />}
-              {photoOpen ? "Close Camera" : "Snap Notes Photo"}
-            </Button>
+          <div className="flex items-center gap-2 shrink-0">
             {streaming && (
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Loader2 className="h-3 w-3 animate-spin" />
-                <span>Thinking…</span>
+                <span className="hidden sm:inline">Thinking…</span>
               </div>
             )}
             {remainingText && (
@@ -640,22 +1011,6 @@ export default function AssistantPage() {
             )}
           </div>
         </div>
-
-        {/* Camera / Photo Upload Explainer Panel */}
-        {photoOpen && (
-          <div className="border-b border-border bg-background/60 p-4 max-h-[60%] overflow-y-auto">
-            <PhotoExplainerCard
-              compact
-              onExplainComplete={({ question, explanation }) => {
-                setDraft((d) => [
-                  ...d,
-                  { role: "user", content: `[Photo] ${question}` },
-                  { role: "assistant", content: explanation },
-                ]);
-              }}
-            />
-          </div>
-        )}
 
         {/* Subject tabs */}
         <div className="flex items-center gap-2 px-4 py-2 border-b border-border/30 bg-card/30 overflow-x-auto">
@@ -677,7 +1032,7 @@ export default function AssistantPage() {
         </div>
 
         {/* Messages */}
-        <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5">
+        <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-3.5 sm:p-5">
           {messages.length === 0 && !detail.isLoading && (
             <MotionFade key={`empty-${subject}`}>
               <div className="flex h-full flex-col items-center justify-center gap-5 text-center py-6">
@@ -750,22 +1105,35 @@ export default function AssistantPage() {
               onRegenerate={regenerate}
               onVisualize={() => visualize(i, m.content)}
               onSaveToNotes={(imageUrl) => saveToNotes(i, m.content, imageUrl)}
+              onImageClick={(url) => setLightboxImage(url)}
             />
           ))}
         </div>
 
-        {/* Error + Retry banner */}
+        {/* Error + Retry / Reload banner */}
         {lastError && !streaming && (
-          <div className="mx-4 mb-2 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-medium text-destructive">{lastError.message}</p>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => void send(lastError.prompt)}
-              className="rounded-lg h-8 gap-1.5 text-xs"
-            >
-              <RefreshCw className="h-3.5 w-3.5" /> Retry
-            </Button>
+          <div className="mx-4 mb-2 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-destructive min-w-0 flex-1">{lastError.message}</p>
+            <div className="flex items-center gap-2 shrink-0">
+              {lastError.needsReload && (
+                <Button
+                  size="sm"
+                  variant="default"
+                  onClick={() => window.location.reload()}
+                  className="rounded-lg h-8 gap-1.5 text-xs"
+                >
+                  Reload Page
+                </Button>
+              )}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => void send(lastError.prompt, lastError.imageDataUrl)}
+                className="rounded-lg h-8 gap-1.5 text-xs"
+              >
+                <RefreshCw className="h-3.5 w-3.5" /> Retry
+              </Button>
+            </div>
           </div>
         )}
 
@@ -788,8 +1156,25 @@ export default function AssistantPage() {
           </div>
         )}
 
-        {/* Explanation Mode Selector + Quick commands + Input Area */}
-        <div className="border-t border-border/40 p-3 bg-card/40 space-y-2">
+        {/* Hidden file inputs for native mobile camera & gallery/file picker */}
+        <input
+          ref={mobileCameraInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={handlePhotoFilePicked}
+          className="hidden"
+        />
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/*"
+          onChange={handlePhotoFilePicked}
+          className="hidden"
+        />
+
+        {/* Explanation Mode Selector + Quick commands + ChatGPT-style Input Area */}
+        <div className="border-t border-border/40 p-2.5 sm:p-3 bg-card/60 space-y-2">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="Explanation mode">
             <span className="text-[11px] font-semibold text-muted-foreground shrink-0 mr-1">Mode:</span>
             {EXPLANATION_MODE_OPTIONS.map((opt) => (
@@ -827,30 +1212,133 @@ export default function AssistantPage() {
               </motion.button>
             ))}
           </div>
-          <div className="flex items-end gap-2">
+
+          {/* Inline ChatGPT-style photo preview inside the SAME composer */}
+          {pendingPhoto && (
+            <div className="flex items-center gap-3 rounded-xl border border-primary/30 bg-background p-2 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setLightboxImage(pendingPhoto.dataUrl)}
+                className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border bg-white"
+                title="View full photo"
+              >
+                <img
+                  src={pendingPhoto.dataUrl}
+                  alt="Attached study photo"
+                  className="h-full w-full object-cover"
+                />
+              </button>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-foreground truncate">
+                  Photo attached to this chat
+                </p>
+                <p className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                  {pendingPhoto.wasBrightened ? (
+                    <>
+                      <SunMedium className="h-3 w-3 text-amber-500 shrink-0" />
+                      Auto-brightened for clear reading
+                    </>
+                  ) : (
+                    "Ask a question or tap Send to check & explain"
+                  )}
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setPendingPhoto(null)}
+                className="h-8 w-8 shrink-0 rounded-lg text-muted-foreground hover:text-foreground"
+                aria-label="Remove attached photo"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
+
+          <div className="flex items-end gap-1.5 sm:gap-2">
             <Textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();
-                  send();
+                  void send();
                 }
               }}
-              placeholder="Ask a study question… (English or বাংলা)"
-              className="max-h-32 min-h-[44px] flex-1 resize-none bg-secondary/30 border-border/40 focus-visible:border-primary/50 rounded-xl"
+              placeholder={
+                pendingPhoto
+                  ? "Ask about this photo, or tap Send to check & explain…"
+                  : "Ask a study question… (English or বাংলা)"
+              }
+              className="max-h-32 min-h-[44px] flex-1 min-w-0 resize-none bg-secondary/30 border-border/40 focus-visible:border-primary/50 rounded-xl text-base sm:text-sm"
               data-testid="input-chat-message"
             />
+            <div ref={photoMenuRef} className="relative shrink-0">
+              {photoMenuOpen && (
+                <div className="absolute bottom-13 right-0 z-30 w-48 rounded-2xl border border-border bg-card p-1.5 shadow-xl space-y-1">
+                  <button
+                    type="button"
+                    onClick={handleTakePhotoClick}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+                    data-testid="button-take-photo"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary shrink-0">
+                      <Camera className="h-4 w-4" />
+                    </span>
+                    Take Photo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPhotoMenuOpen(false);
+                      fileInputRef.current?.click();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+                    data-testid="button-upload-photo"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
+                      <Upload className="h-4 w-4" />
+                    </span>
+                    Upload Photo
+                  </button>
+                </div>
+              )}
+              <Button
+                type="button"
+                variant={photoMenuOpen || pendingPhoto ? "default" : "outline"}
+                size="icon"
+                onClick={() => setPhotoMenuOpen((v) => !v)}
+                aria-label="Add photo to chat"
+                title="Take or upload a photo"
+                className={cn(
+                  "h-11 w-11 shrink-0 rounded-xl",
+                  photoMenuOpen || pendingPhoto
+                    ? "bg-primary text-primary-foreground"
+                    : "border-border/60 bg-background hover:bg-muted",
+                )}
+                data-testid="button-camera-photo"
+              >
+                <Camera className="h-5 w-5" />
+              </Button>
+            </div>
             <Button
-              onClick={() => send()}
-              disabled={streaming || !input.trim()}
-              className="h-11 shrink-0 rounded-xl gradient-btn shadow-sm px-4 gap-2"
+              onClick={() => void send()}
+              disabled={streaming || (!input.trim() && !pendingPhoto)}
+              aria-label="Send message"
+              className="h-11 w-11 sm:w-auto shrink-0 rounded-xl gradient-btn shadow-sm px-0 sm:px-4 gap-2"
               data-testid="button-send-message"
             >
               {streaming ? (
-                <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</>
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span className="hidden sm:inline">Sending…</span>
+                </>
               ) : (
-                <><Send className="h-4 w-4" /> Send</>
+                <>
+                  <Send className="h-4 w-4" />
+                  <span className="hidden sm:inline">Send</span>
+                </>
               )}
             </Button>
           </div>
@@ -867,6 +1355,178 @@ export default function AssistantPage() {
           )}
         </div>
       </div>
+
+      {/* Clean, Bright Live Camera Modal (Desktop/Laptop) */}
+      {cameraModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          onClick={() => {
+            stopCameraStream();
+            setCameraModalOpen(false);
+          }}
+        >
+          <div
+            className="w-full max-w-lg overflow-hidden rounded-3xl border border-border bg-card shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
+              <div className="flex items-center gap-2">
+                <Camera className="h-4 w-4 text-primary" />
+                <h2 className="text-sm font-bold text-foreground">Take Study Photo</h2>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 rounded-lg"
+                onClick={() => {
+                  stopCameraStream();
+                  setCameraModalOpen(false);
+                }}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+
+            <div className="p-4 space-y-4">
+              {capturedPreview ? (
+                <div className="overflow-hidden rounded-2xl border border-border bg-white">
+                  <img
+                    src={capturedPreview.dataUrl}
+                    alt="Captured preview"
+                    className="max-h-80 w-full object-contain mx-auto"
+                  />
+                </div>
+              ) : cameraError ? (
+                <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-muted/40 p-8 text-center">
+                  <Camera className="h-8 w-8 text-muted-foreground" />
+                  <p className="text-sm text-foreground font-medium max-w-sm">{cameraError}</p>
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      setCameraModalOpen(false);
+                      fileInputRef.current?.click();
+                    }}
+                    className="rounded-xl gap-2"
+                  >
+                    <Upload className="h-4 w-4" /> Upload Photo Instead
+                  </Button>
+                </div>
+              ) : (
+                <div className="relative overflow-hidden rounded-2xl border border-border bg-slate-100 aspect-[4/3]">
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    className="h-full w-full object-cover"
+                  />
+                  {!cameraReady && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-card/90 text-muted-foreground">
+                      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                      <span className="text-xs font-medium">Opening bright camera…</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                {capturedPreview ? (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setCapturedPreview(null)}
+                      className="rounded-xl gap-1.5"
+                    >
+                      <RefreshCw className="h-4 w-4" /> Retake
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setPendingPhoto(capturedPreview);
+                        setCapturedPreview(null);
+                        setCameraModalOpen(false);
+                        setLastError(null);
+                        if (capturedPreview.wasBrightened) {
+                          toast({ title: "Photo brightened automatically for clearer reading." });
+                        }
+                      }}
+                      className="rounded-xl gap-1.5 px-5"
+                    >
+                      <Check className="h-4 w-4" /> Attach to Chat
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          setCameraFacing((f) => (f === "environment" ? "user" : "environment"))
+                        }
+                        className="rounded-xl gap-1.5"
+                        disabled={!!cameraError}
+                      >
+                        <SwitchCamera className="h-4 w-4" /> Flip
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          stopCameraStream();
+                          setCameraModalOpen(false);
+                          fileInputRef.current?.click();
+                        }}
+                        className="rounded-xl gap-1.5"
+                      >
+                        <Upload className="h-4 w-4" /> Upload
+                      </Button>
+                    </div>
+                    <Button
+                      type="button"
+                      onClick={handleCaptureFrame}
+                      disabled={!cameraReady || !!cameraError}
+                      className="rounded-xl gap-2 px-5"
+                    >
+                      <Camera className="h-4 w-4" /> Capture
+                    </Button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-size Photo Lightbox */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          onClick={() => setLightboxImage(null)}
+        >
+          <div className="relative max-h-[90vh] max-w-3xl" onClick={(e) => e.stopPropagation()}>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon"
+              onClick={() => setLightboxImage(null)}
+              className="absolute right-2 top-2 h-9 w-9 rounded-full shadow-lg"
+              aria-label="Close photo preview"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+            <img
+              src={lightboxImage}
+              alt="Full size study photo"
+              className="max-h-[85vh] w-auto rounded-2xl bg-white object-contain shadow-2xl"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -885,6 +1545,7 @@ function ChatBubble({
   onRegenerate,
   onVisualize,
   onSaveToNotes,
+  onImageClick,
 }: {
   message: ChatMessage;
   index: number;
@@ -897,6 +1558,7 @@ function ChatBubble({
   onRegenerate: () => void;
   onVisualize: () => void;
   onSaveToNotes: (imageUrl: string) => void;
+  onImageClick: (url: string) => void;
 }) {
   const isUser = message.role === "user";
   const isAssistant = message.role === "assistant";
@@ -933,11 +1595,27 @@ function ChatBubble({
         )}
       >
         {isUser ? (
-          <p className="leading-relaxed whitespace-pre-wrap break-words">{message.content}</p>
+          <div className="space-y-2">
+            {message.imageDataUrl && (
+              <button
+                type="button"
+                onClick={() => onImageClick(message.imageDataUrl!)}
+                className="block overflow-hidden rounded-xl border border-white/25 bg-white shadow-xs"
+                title="Tap to view full photo"
+              >
+                <img
+                  src={message.imageDataUrl}
+                  alt="Study photo sent by student"
+                  className="max-h-56 w-auto max-w-full object-contain"
+                />
+              </button>
+            )}
+            <p className="leading-relaxed whitespace-pre-wrap break-words">{message.content}</p>
+          </div>
         ) : isStreamingThis ? (
           <div className="flex items-center gap-2.5 text-muted-foreground py-0.5">
             <Loader2 className="h-4 w-4 animate-spin text-primary shrink-0" />
-            <span className="text-xs font-medium">Thinking through your question…</span>
+            <span className="text-xs font-medium">Checking and thinking through your question…</span>
           </div>
         ) : message.content ? (
           <>

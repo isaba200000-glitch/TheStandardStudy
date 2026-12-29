@@ -15,46 +15,22 @@ import { apiUrl } from "@/lib/api-url";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { awardXp } from "@/lib/rewards";
 import { useToast } from "@/hooks/use-toast";
+import {
+  compressImageToDataUrl,
+  isSupportedImageFile,
+} from "@/lib/image-utils";
 
 interface PhotoExplainerCardProps {
   compact?: boolean;
+  onClose?: () => void;
   onExplainComplete?: (result: { question: string; explanation: string }) => void;
 }
 
-const MAX_DIM = 1280;
-
-function compressImageToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Could not read that image file."));
-    reader.onload = () => {
-      const src = String(reader.result || "");
-      const img = new Image();
-      img.onerror = () => reject(new Error("Please pick a valid photo (JPG, PNG, or WebP)."));
-      img.onload = () => {
-        const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
-        const targetW = Math.max(1, Math.round(img.width * scale));
-        const targetH = Math.max(1, Math.round(img.height * scale));
-        const canvas = document.createElement("canvas");
-        canvas.width = targetW;
-        canvas.height = targetH;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) {
-          resolve(src);
-          return;
-        }
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, targetW, targetH);
-        ctx.drawImage(img, 0, 0, targetW, targetH);
-        resolve(canvas.toDataURL("image/jpeg", 0.82));
-      };
-      img.src = src;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-export function PhotoExplainerCard({ compact = false, onExplainComplete }: PhotoExplainerCardProps) {
+export function PhotoExplainerCard({
+  compact = false,
+  onClose,
+  onExplainComplete,
+}: PhotoExplainerCardProps) {
   const { profile } = useLearnovaStore();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -71,15 +47,18 @@ export function PhotoExplainerCard({ compact = false, onExplainComplete }: Photo
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
+    if (!isSupportedImageFile(file)) {
       toast({ title: "Please choose an image file (JPG, PNG, or WebP).", variant: "destructive" });
       return;
     }
     setErrorMsg(null);
     setAnswer(null);
     try {
-      const compressed = await compressImageToDataUrl(file);
-      setImageDataUrl(compressed);
+      const processed = await compressImageToDataUrl(file);
+      setImageDataUrl(processed.dataUrl);
+      if (processed.wasBrightened) {
+        toast({ title: "Photo brightened automatically for clearer reading." });
+      }
     } catch (err) {
       toast({
         title: err instanceof Error ? err.message : "Could not load photo.",
@@ -94,28 +73,48 @@ export function PhotoExplainerCard({ compact = false, onExplainComplete }: Photo
     setErrorMsg(null);
 
     try {
-      const res = await fetch(apiUrl("/gemini/explain-photo"), {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          imageDataUrl,
-          question: question.trim(),
-          subject,
-          board: profile.examBoard,
-          qualification: profile.qualification,
-        }),
+      const payload = JSON.stringify({
+        imageDataUrl,
+        question: question.trim(),
+        subject,
+        board: profile.examBoard,
+        qualification: profile.qualification,
       });
-      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
-      if (!res.ok || !data.reply) {
-        throw new Error(data.error || "Could not read this photo right now. Please try again.");
+      const urls = Array.from(
+        new Set([apiUrl("/gemini/explain-photo"), "/api/gemini/explain-photo"]),
+      );
+      let replyText = "";
+      let lastErr: Error | null = null;
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+          });
+          const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
+          if (!res.ok || !data.reply?.trim()) {
+            lastErr = new Error(
+              data.error || "Could not read this photo right now. Please try again.",
+            );
+            continue;
+          }
+          replyText = data.reply.trim();
+          break;
+        } catch (e) {
+          lastErr = e instanceof Error ? e : new Error("Could not reach the tutor.");
+        }
       }
-      setAnswer(data.reply);
+      if (!replyText) {
+        throw lastErr ?? new Error("Could not read this photo right now. Please try again.");
+      }
+      setAnswer(replyText);
       awardXp(15, `Explained a ${subject} study photo`);
       toast({ title: "Photo explained (+15 XP)" });
       onExplainComplete?.({
         question: question.trim() || `Photo of my ${subject} notes/textbook`,
-        explanation: data.reply,
+        explanation: replyText,
       });
     } catch (err) {
       const msg =
@@ -130,44 +129,58 @@ export function PhotoExplainerCard({ compact = false, onExplainComplete }: Photo
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
+    <div className={compact ? "rounded-2xl border border-border bg-card p-3.5 sm:p-4 shadow-sm space-y-3" : "rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm space-y-4"}>
+      <div className="flex flex-wrap items-start justify-between gap-2.5">
+        <div className="space-y-0.5 min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <Camera className="h-4 w-4 text-primary" />
-            <h2 className="text-base font-bold font-display text-foreground">
-              Snap a Photo of Your Notes or Textbook
+            <Camera className="h-4 w-4 text-primary shrink-0" />
+            <h2 className={compact ? "text-sm font-bold font-display text-foreground" : "text-base font-bold font-display text-foreground"}>
+              {compact ? "Photo Notes Explainer" : "Snap a Photo of Your Notes or Textbook"}
             </h2>
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Take a picture of a textbook page, handwritten notes, or exam question — your AI teacher will read it and explain it step by step in simple, clear English.
-          </p>
+          {!compact && (
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Take a picture of a textbook page, handwritten notes, or exam question — your AI teacher will read it and explain it step by step in simple, clear English.
+            </p>
+          )}
         </div>
 
-        <select
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          className="h-9 rounded-lg border border-input bg-background px-3 text-xs font-semibold"
-          aria-label="Subject for photo"
-        >
-          {Array.from(
-            new Set([
-              ...profile.subjects,
-              "Physics",
-              "Mathematics",
-              "Chemistry",
-              "Biology",
-              "ICT",
-              "English",
-              "Economics",
-              "Accounting",
-            ]),
-          ).map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center gap-2">
+          <select
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            className="h-8 rounded-lg border border-input bg-background px-2.5 text-xs font-semibold"
+            aria-label="Subject for photo"
+          >
+            {Array.from(
+              new Set([
+                ...profile.subjects,
+                "Physics",
+                "Mathematics",
+                "Chemistry",
+                "Biology",
+                "ICT",
+                "English",
+                "Economics",
+                "Accounting",
+              ]),
+            ).map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close photo panel"
+              className="rounded-lg border border-border px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              Close
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Hidden inputs for Camera & File Upload */}
@@ -231,7 +244,7 @@ export function PhotoExplainerCard({ compact = false, onExplainComplete }: Photo
             onChange={(e) => setQuestion(e.target.value)}
             rows={2}
             placeholder="Optional: Ask something specific about this photo (e.g., 'Explain question 3 in easy words' or leave blank to explain the whole page)..."
-            className="rounded-xl resize-none text-sm"
+            className="rounded-xl resize-none text-base sm:text-sm"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2">

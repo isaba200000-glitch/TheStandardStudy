@@ -33,6 +33,7 @@ import {
   type Qualification,
 } from "@/lib/learnova-store";
 import FlashcardsPage from "./flashcards";
+import TopicSummarizer from "@/components/study/topic-summarizer";
 
 const QUAL_CHIPS: Array<"All" | Qualification> = [
   "All",
@@ -43,12 +44,12 @@ const QUAL_CHIPS: Array<"All" | Qualification> = [
   "HSC",
 ];
 
-type StudyTab = "guides" | "flashcards" | "tools" | "techniques";
+type StudyTab = "guides" | "summarizer" | "flashcards" | "tools" | "techniques";
 
 function getInitialTab(): StudyTab {
   try {
     const t = new URLSearchParams(window.location.search).get("tab");
-    if (t === "flashcards" || t === "tools" || t === "techniques") return t;
+    if (t === "summarizer" || t === "flashcards" || t === "tools" || t === "techniques") return t;
     return "guides";
   } catch {
     return "guides";
@@ -366,6 +367,18 @@ export default function StudyMaterialsPage() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab("summarizer")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "summarizer"
+                ? "bg-white text-[#0d3b3e] shadow-sm"
+                : "bg-amber-400/20 text-amber-100 hover:bg-amber-400/30"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            AI Summarizer
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab("flashcards")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === "flashcards"
@@ -403,7 +416,9 @@ export default function StudyMaterialsPage() {
         </div>
       </div>
 
-      {activeTab === "flashcards" ? (
+      {activeTab === "summarizer" ? (
+        <TopicSummarizer />
+      ) : activeTab === "flashcards" ? (
         <FlashcardsPage embedded />
       ) : activeTab === "tools" ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

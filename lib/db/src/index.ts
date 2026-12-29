@@ -54,10 +54,23 @@ if (isDatabaseConfigured) {
       password: sqlPassword,
       database: sqlDbName,
       max: 10,
-      connectionTimeoutMillis: 15000,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 15_000,
+      keepAlive: true,
+      keepAliveInitialDelayMillis: 10_000,
     });
-    global._postgresPool.on("error", (err) => {
-      console.error("Unexpected error on idle SQL pool client:", err);
+    global._postgresPool.on("error", (err: Error & { code?: string }) => {
+      const isTransientDisconnect =
+        err?.code === "57P01" ||
+        err?.code === "08006" ||
+        err?.code === "ECONNRESET" ||
+        /Connection terminated unexpectedly|terminated by administrator/i.test(err?.message || "");
+      if (isTransientDisconnect) {
+        // Cloud SQL scale-to-zero closes idle sockets; pg.Pool automatically reconnects on the next query.
+        console.warn("[db] Idle SQL client closed by server; pool will reconnect automatically.");
+        return;
+      }
+      console.error("[db] Unexpected error on idle SQL pool client:", err?.message || err);
     });
   }
   pool = global._postgresPool;

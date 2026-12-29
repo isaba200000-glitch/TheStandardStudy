@@ -240,6 +240,15 @@
     font-family: var(--app-font-display);
   }
   * { -webkit-text-size-adjust: 100%; }
+  /* Prevent Tailwind grids that only specify sm:/md:/lg:/xl:grid-cols-* from
+     falling back to CSS `auto` track sizing on phones and clipping horizontally.
+     @layer utilities classes (grid-cols-2, md:grid-cols-3, etc.) always override this. */
+  .grid:not(.grid-flow-col) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > * {
+    min-width: 0;
+  }
   @media (max-width: 480px) {
     h1 { font-size: clamp(1.35rem, 5.2vw, 1.95rem); }
     h2 { font-size: clamp(1.08rem, 4.1vw, 1.45rem); }

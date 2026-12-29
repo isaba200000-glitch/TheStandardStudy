@@ -30,6 +30,8 @@ export type ExamBoard =
   | "Cambridge CAIE"
   | "Edexcel"
   | "AQA"
+  | "OCR"
+  | "WJEC Eduqas"
   | "CISCE"
   | "NCTB"
   | "College Board"
@@ -57,6 +59,9 @@ export interface StudentAcademicProfile {
   subjects: string[];
   xp: number;
   streak: number;
+  longestStreak?: number;
+  lastStudyDate?: string;
+  studyHistoryDates?: string[];
   level: number;
   overallProgress: number;
   /** Default is Free for all students; Premium is unlocked only by purchase or owner account. */
@@ -611,7 +616,9 @@ export const DEFAULT_STATE: LearnovaState = {
     academicYear: "2026–2027",
     subjects: ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Computer Science"],
     xp: 0,
-    streak: 1,
+    streak: 0,
+    longestStreak: 0,
+    studyHistoryDates: [],
     level: 1,
     overallProgress: 0,
     plan: "Free",
@@ -2111,7 +2118,7 @@ export const DEFAULT_STATE: LearnovaState = {
       body: "Practise Part 1, 2 & 3 speaking out loud with live speech transcription and band-boosting tips.",
       time: "Today",
       read: false,
-      href: "/ielts-speaking",
+      href: "/ielts?tab=speaking",
     },
   ],
   isAdminUnlocked: false,

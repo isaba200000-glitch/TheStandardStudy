@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { RoadmapChecklist, type RoadmapPhase } from "@/components/shared/roadmap-checklist";
 import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
 import { IeltsMockTests } from "@/components/ielts/ielts-mock-tests";
+import { IeltsSpeakingStudio } from "@/pages/ielts-speaking";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
 
@@ -198,9 +199,25 @@ const READING_QUESTIONS: ReadingQuestion[] = [
   },
 ];
 
+const VALID_IELTS_TABS: IeltsTab[] = [
+  "overview",
+  "mocks",
+  "roadmap",
+  "speaking",
+  "writing",
+  "reading",
+  "courses",
+];
+
+function getInitialIeltsTab(): IeltsTab {
+  if (typeof window === "undefined") return "overview";
+  const raw = new URLSearchParams(window.location.search).get("tab") as IeltsTab | null;
+  return raw && VALID_IELTS_TABS.includes(raw) ? raw : "overview";
+}
+
 export default function IeltsHubPage() {
   const { teacherListings } = useLearnovaStore();
-  const [tab, setTab] = useState<IeltsTab>("overview");
+  const [tab, setTab] = useState<IeltsTab>(getInitialIeltsTab);
   const [selectedPromptId, setSelectedPromptId] = useState(WRITING_PROMPTS[0].id);
   const [essay, setEssay] = useState("");
   const [showAnalysis, setShowAnalysis] = useState(false);
@@ -284,13 +301,12 @@ export default function IeltsHubPage() {
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">
               <Button
-                asChild
+                type="button"
+                onClick={() => setTab("speaking")}
                 className="rounded-xl bg-[#b8862d] text-[#0f1d33] hover:bg-[#ca9638] font-bold whitespace-nowrap"
               >
-                <Link href="/ielts-speaking">
-                  <Mic className="mr-1.5 h-4 w-4" />
-                  Speaking Voice Coach
-                </Link>
+                <Mic className="mr-1.5 h-4 w-4" />
+                Speaking Studio
               </Button>
               <a
                 href="https://wa.me/8801711388418?text=Hello%20TheStandardStudy%2C%20I%20want%20to%20talk%20to%20an%20IELTS%20teacher%20about%20courses%20and%20batches."
@@ -304,8 +320,8 @@ export default function IeltsHubPage() {
             </div>
           </div>
 
-        {/* Mobile-friendly tabs on a calm dark glass strip */}
-        <div className="inline-flex w-fit max-w-full flex-wrap gap-1.5 rounded-2xl border border-white/15 bg-[#0d1d33]/55 p-1.5 backdrop-blur-sm">
+        {/* Mobile-friendly horizontally scrollable tabs on a calm dark glass strip */}
+        <div className="flex w-full overflow-x-auto sm:inline-flex sm:w-fit max-w-full sm:flex-wrap gap-1.5 rounded-2xl border border-white/15 bg-[#0d1d33]/55 p-1.5 backdrop-blur-sm">
           {(
             [
               { id: "overview", label: "Overview", icon: BookOpen },
@@ -370,8 +386,8 @@ export default function IeltsHubPage() {
               title: "Speaking (11–14 min)",
               desc: "Part 1 everyday Q&A, Part 2 cue card (1-min prep + 2-min talk), Part 3 abstract discussion.",
               cta: "Open Voice Coach",
-              href: "/ielts-speaking",
-              action: undefined,
+              href: undefined,
+              action: () => setTab("speaking"),
               icon: Mic,
               color: "text-pink-500 bg-pink-500/10",
             },
@@ -498,52 +514,10 @@ export default function IeltsHubPage() {
         </div>
       )}
 
-      {/* TAB: SPEAKING */}
+      {/* TAB: SPEAKING — Embedded directly inside IELTS Courses */}
       {tab === "speaking" && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-4 lg:col-span-7">
-            <Badge className="bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/20">
-              Live Interactive Voice Practice
-            </Badge>
-            <h2 className="text-xl font-extrabold font-display text-foreground">
-              IELTS AI Speaking Studio
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Practice natural spoken responses across Part 1, Part 2 cue cards, and Part 3 follow-ups inside our dedicated voice coach. Review fluency pacing, filler words, and vocabulary upgrades immediately after speaking.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild className="rounded-xl gap-2">
-                <Link href="/ielts-speaking">
-                  <Mic className="h-4 w-4" /> Open Live Speaking Studio
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="rounded-xl gap-2">
-                <Link
-                  href={`/assistant?prompt=${encodeURIComponent(
-                    "Give me a realistic IELTS Speaking Part 2 cue card with 4 bullet prompts and sample Band 8-level vocabulary phrases (without inventing an official score).",
-                  )}`}
-                >
-                  <Bot className="h-4 w-4" /> Generate Cue Card
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-3 lg:col-span-5">
-            <h3 className="text-sm font-bold font-display text-foreground">
-              Exam Timing &amp; Structure
-            </h3>
-            {[
-              { part: "Part 1 (4–5 min)", text: "Familiar topics: hometown, studies, technology, hobbies. Aim for 2–3 natural sentences per answer." },
-              { part: "Part 2 (3–4 min)", text: "1 minute to jot bullet notes, 1–2 minutes uninterrupted talk. Use Past–Present–Future framing." },
-              { part: "Part 3 (4–5 min)", text: "Abstract discussion linked to Part 2. Support claims with reasons, contrasts, and broader examples." },
-            ].map((item) => (
-              <div key={item.part} className="rounded-xl bg-muted/60 p-3.5 text-xs space-y-1">
-                <div className="font-bold text-primary">{item.part}</div>
-                <div className="text-muted-foreground leading-relaxed">{item.text}</div>
-              </div>
-            ))}
-          </div>
+        <div className="space-y-5">
+          <IeltsSpeakingStudio embedded />
         </div>
       )}
 

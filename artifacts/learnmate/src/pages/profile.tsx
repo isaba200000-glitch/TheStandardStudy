@@ -26,6 +26,7 @@ import {
   type ExamBoard,
 } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
+import { computeStreakStatus, formatLocalDateKey } from "@/lib/study-streak";
 
 const ALL_SUBJECTS = [
   "Mathematics",
@@ -61,6 +62,7 @@ export default function ProfilePage() {
   const [academicYear, setAcademicYear] = useState(profile.academicYear);
   const [subjects, setSubjects] = useState<string[]>(profile.subjects);
   const [leaderboardOptIn, setLeaderboardOptIn] = useState(profile.leaderboardOptIn);
+  const streakStatus = computeStreakStatus(profile, formatLocalDateKey());
 
   const toggleSubject = (sub: string) => {
     setSubjects((prev) =>
@@ -125,7 +127,7 @@ export default function ProfilePage() {
               </span>
               <span className="inline-flex items-center gap-1">
                 <Flame className="h-3.5 w-3.5 text-orange-500" />
-                {profile.streak}-day streak
+                {streakStatus.currentStreak}-day streak
               </span>
               <span className="inline-flex items-center gap-1">
                 <BookOpen className="h-3.5 w-3.5 text-primary" />

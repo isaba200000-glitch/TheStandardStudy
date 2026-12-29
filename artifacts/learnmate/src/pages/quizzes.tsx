@@ -5,14 +5,19 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  Loader2,
   Play,
   RotateCcw,
+  Sparkles,
   Target,
   Trophy,
   XCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { apiUrl } from "@/lib/api-url";
+import { useToast } from "@/hooks/use-toast";
 import {
   SYLLABUS_QUIZ_BANK,
   type SyllabusQuizQuestion,
@@ -29,13 +34,39 @@ const QUALS = ["All", "IGCSE", "A-Level", "ICSE", "SSC", "HSC"] as const;
 const SUBJECTS = ["All", "Physics", "Mathematics", "Chemistry"] as const;
 const DIFFS = ["All", "Standard", "Extended", "Hard"] as const;
 
+const SEEN_QUIZ_KEY = "thestandardstudy_seen_quiz_ids_v1";
+
+function loadSeenQuizIds(): string[] {
+  try {
+    const raw = localStorage.getItem(SEEN_QUIZ_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function shuffleArray<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export default function QuizzesPage() {
+  const { toast } = useToast();
   const { quizHistory, profile } = useLearnovaStore();
 
   const [board, setBoard] = useState<string>("All");
   const [qualification, setQualification] = useState<string>("All");
   const [subject, setSubject] = useState<string>("All");
   const [difficulty, setDifficulty] = useState<string>("All");
+
+  const [seenIds, setSeenIds] = useState<string[]>(loadSeenQuizIds);
+  const [aiTopic, setAiTopic] = useState("");
+  const [generatingAi, setGeneratingAi] = useState(false);
 
   const [activeQuestions, setActiveQuestions] = useState<SyllabusQuizQuestion[] | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -52,14 +83,107 @@ export default function QuizzesPage() {
     });
   }, [board, qualification, subject, difficulty]);
 
-  const startQuiz = (customPool?: SyllabusQuizQuestion[]) => {
+  const unseenCount = useMemo(
+    () => matchingPool.filter((q) => !seenIds.includes(q.id)).length,
+    [matchingPool, seenIds],
+  );
+
+  const markQuestionsSeen = (ids: string[]) => {
+    setSeenIds((prev) => {
+      const merged = Array.from(new Set([...prev, ...ids])).slice(-300);
+      try {
+        localStorage.setItem(SEEN_QUIZ_KEY, JSON.stringify(merged));
+      } catch {
+        // ignore storage limits
+      }
+      return merged;
+    });
+  };
+
+  const startQuiz = (customPool?: SyllabusQuizQuestion[], allowSeenExact = false) => {
     const source = customPool ?? matchingPool;
     if (source.length === 0) return;
-    const shuffled = [...source].sort(() => Math.random() - 0.5).slice(0, 10);
-    setActiveQuestions(shuffled);
+
+    let picked: SyllabusQuizQuestion[];
+    if (allowSeenExact) {
+      picked = shuffleArray(source);
+    } else {
+      const unseen = source.filter((q) => !seenIds.includes(q.id));
+      const poolToUse = unseen.length > 0 ? unseen : source;
+      if (unseen.length === 0 && source.length > 0) {
+        toast({
+          title: "Fresh cycle started",
+          description: "You finished every question in this filter once — shuffling a fresh cycle now.",
+        });
+      }
+      picked = shuffleArray(poolToUse).slice(0, 10);
+      // If fewer than 10 unseen remain, top up from shuffled seen questions without duplicating
+      if (picked.length < Math.min(10, source.length)) {
+        const pickedIds = new Set(picked.map((q) => q.id));
+        const extra = shuffleArray(source.filter((q) => !pickedIds.has(q.id))).slice(
+          0,
+          Math.min(10, source.length) - picked.length,
+        );
+        picked = [...picked, ...extra];
+      }
+    }
+
+    const withShuffledOptions = picked.map((q) => ({
+      ...q,
+      options: shuffleArray(q.options),
+    }));
+    markQuestionsSeen(withShuffledOptions.map((q) => q.id));
+    setActiveQuestions(withShuffledOptions);
     setCurrentIndex(0);
     setAnswers({});
     setSubmitted(false);
+  };
+
+  const generateFreshAiQuiz = async () => {
+    const cleanTopic = aiTopic.trim();
+    if (!cleanTopic || generatingAi) return;
+    setGeneratingAi(true);
+    try {
+      const res = await fetch(apiUrl("/gemini/quiz-generate"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: cleanTopic,
+          board: board === "All" ? profile.examBoard : board,
+          qualification: qualification === "All" ? profile.qualification : qualification,
+          subject: subject === "All" ? "" : subject,
+          count: 6,
+          excludePrompts: quizHistory.slice(0, 6).flatMap((h) => h.missedTopics),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        questions?: SyllabusQuizQuestion[];
+        error?: string;
+      };
+      if (!res.ok || !Array.isArray(data.questions) || data.questions.length === 0) {
+        throw new Error(data.error || "Could not create a fresh AI quiz right now.");
+      }
+      const prepared = data.questions.map((q) => ({
+        ...q,
+        options: shuffleArray(q.options),
+      }));
+      setActiveQuestions(prepared);
+      setCurrentIndex(0);
+      setAnswers({});
+      setSubmitted(false);
+      toast({
+        title: `Fresh AI Quiz ready (${prepared.length} new Qs)`,
+        description: `Generated uniquely for "${cleanTopic}".`,
+      });
+    } catch (err) {
+      toast({
+        title: err instanceof Error ? err.message : "Could not generate AI quiz.",
+        variant: "destructive",
+      });
+    } finally {
+      setGeneratingAi(false);
+    }
   };
 
   const finishQuiz = () => {
@@ -153,9 +277,9 @@ export default function QuizzesPage() {
               <Button
                 variant="outline"
                 className="rounded-xl border-white/30 bg-white/10 text-white hover:bg-white/20"
-                onClick={() => startQuiz(activeQuestions)}
+                onClick={() => startQuiz(matchingPool)}
               >
-                <RotateCcw className="h-4 w-4 mr-1.5" /> Retake Set
+                <RotateCcw className="h-4 w-4 mr-1.5" /> Start New Non-Repeating Set
               </Button>
               <Button asChild variant="outline" className="rounded-xl border-white/30 bg-white/10 text-white hover:bg-white/20">
                 <Link href="/progress">View My Progress</Link>
@@ -412,18 +536,82 @@ export default function QuizzesPage() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <span className="text-xs font-medium text-muted-foreground">
-            {matchingPool.length} syllabus questions match your selection
-          </span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+            <span>
+              {matchingPool.length} matching ·{" "}
+              <strong className="text-emerald-700 dark:text-emerald-400">
+                {unseenCount} new unseen
+              </strong>
+            </span>
+            {seenIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSeenIds([]);
+                  try {
+                    localStorage.removeItem(SEEN_QUIZ_KEY);
+                  } catch {
+                    // ignore
+                  }
+                  toast({ title: "Quiz history cleared — all questions are fresh again." });
+                }}
+                className="underline hover:text-foreground"
+              >
+                Reset seen
+              </button>
+            )}
+          </div>
           <Button
             className="rounded-xl px-6 bg-primary text-white hover:bg-primary/90 gap-2"
             disabled={matchingPool.length === 0}
             onClick={() => startQuiz()}
           >
             <Play className="h-4 w-4" fill="currentColor" />
-            Start Syllabus Quiz ({Math.min(10, matchingPool.length)} Qs)
+            Start Fresh Quiz ({Math.min(10, matchingPool.length)} Qs)
           </Button>
         </div>
+      </div>
+
+      {/* Unlimited Unique AI Quiz Generator */}
+      <div className="rounded-2xl border border-primary/25 bg-primary/[0.04] p-5 shadow-sm space-y-3">
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-primary shrink-0" />
+          <h2 className="text-base font-bold font-display text-foreground">
+            Generate a Brand-New Unique AI Quiz
+          </h2>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Every quiz generated here creates fresh questions specifically for your topic so students never get stuck repeating the exact same test.
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void generateFreshAiQuiz();
+          }}
+          className="flex flex-col gap-2 sm:flex-row"
+        >
+          <Input
+            value={aiTopic}
+            onChange={(e) => setAiTopic(e.target.value)}
+            placeholder="Enter any topic (e.g., Photosynthesis, Quadratic Equations, Circular Motion)…"
+            className="rounded-xl bg-background flex-1 text-base sm:text-sm"
+          />
+          <Button
+            type="submit"
+            disabled={!aiTopic.trim() || generatingAi}
+            className="rounded-xl gap-2 whitespace-nowrap shrink-0"
+          >
+            {generatingAi ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" /> Creating Unique Quiz…
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-4 w-4" /> Create 6 Fresh Qs
+              </>
+            )}
+          </Button>
+        </form>
       </div>
 
       {/* Quick Board Launchers */}

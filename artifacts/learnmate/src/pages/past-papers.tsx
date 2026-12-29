@@ -32,6 +32,11 @@ import {
   type PastPaperRecord,
   type Qualification,
 } from "@/lib/learnova-store";
+import {
+  CURRICULUM_CATALOG,
+  OFFICIAL_BOARD_PORTALS,
+  type HubLevel,
+} from "@/lib/curriculum-catalog";
 import { useToast } from "@/hooks/use-toast";
 
 const QUALIFICATIONS: Array<"All" | Qualification> = [
@@ -48,9 +53,21 @@ const BOARDS: Array<"All" | ExamBoard> = [
   "Cambridge CAIE",
   "Edexcel",
   "AQA",
+  "OCR",
+  "WJEC Eduqas",
   "CISCE",
   "NCTB",
 ];
+
+function matchCatalogBoard(boardFilter: "All" | ExamBoard, catalogBoard: string): boolean {
+  if (boardFilter === "All") return true;
+  if (boardFilter === "Cambridge CAIE") return catalogBoard === "Cambridge International";
+  if (boardFilter === "Edexcel") return catalogBoard === "Pearson Edexcel";
+  if (boardFilter === "NCTB") return catalogBoard === "NCTB (Bangladesh)";
+  return catalogBoard === boardFilter;
+}
+
+const HUB_LEVELS: HubLevel[] = ["IGCSE", "GCSE", "A-Level", "SSC", "HSC"];
 const RESOURCE_TYPES: Array<"All" | PaperResourceType> = [
   "All",
   "Question Paper",
@@ -136,10 +153,15 @@ export default function PastPapersPage() {
     [visibleCatalog],
   );
 
-  const subjects = useMemo(
-    () => ["All", ...Array.from(new Set(visibleCatalog.map((p) => p.subject))).sort()],
-    [visibleCatalog],
-  );
+  const subjects = useMemo(() => {
+    const set = new Set<string>(visibleCatalog.map((p) => p.subject));
+    for (const lvl of HUB_LEVELS) {
+      for (const s of CURRICULUM_CATALOG[lvl]) {
+        set.add(s.name.split(" — ")[0].replace(/ \([^)]*\)/g, "").trim());
+      }
+    }
+    return ["All", ...Array.from(set).sort()];
+  }, [visibleCatalog]);
 
   const years = useMemo(
     () => [
@@ -156,7 +178,7 @@ export default function PastPapersPage() {
     return visibleCatalog.filter((p) => {
       if (qualification !== "All" && p.qualification !== qualification) return false;
       if (board !== "All" && p.board !== board) return false;
-      if (subject !== "All" && p.subject !== subject) return false;
+      if (subject !== "All" && !p.subject.toLowerCase().includes(subject.toLowerCase())) return false;
       if (resourceType !== "All" && p.resourceType !== resourceType) return false;
       if (yearFilter !== "All" && String(p.year) !== yearFilter) return false;
       if (savedOnly && !profile.bookmarkedPaperIds.includes(p.id)) return false;
@@ -177,6 +199,29 @@ export default function PastPapersPage() {
     search,
     profile.bookmarkedPaperIds,
   ]);
+
+  const officialSubjects = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const activeLevels: HubLevel[] =
+      qualification === "All"
+        ? HUB_LEVELS
+        : HUB_LEVELS.includes(qualification as HubLevel)
+        ? [qualification as HubLevel]
+        : [];
+    return activeLevels.flatMap((lvl) =>
+      CURRICULUM_CATALOG[lvl]
+        .filter((s) => {
+          if (!matchCatalogBoard(board, s.board)) return false;
+          if (subject !== "All" && !s.name.toLowerCase().includes(subject.toLowerCase())) return false;
+          if (q) {
+            const hay = `${s.name} ${s.specCode} ${s.board} ${s.category} ${s.qualification} ${lvl}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .map((s) => ({ ...s, hubLevel: lvl })),
+    );
+  }, [qualification, board, subject, search]);
 
   const toggleBookmark = (paperId: string) => {
     updateLearnovaStore((prev) => {
@@ -224,19 +269,19 @@ export default function PastPapersPage() {
   ).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0">
       {/* Header Banner */}
       <div className="rounded-2xl bg-gradient-to-br from-[#0e1436] via-[#1c2764] to-[#2e3aa0] p-6 text-white shadow-[0_12px_32px_-14px_rgba(16,21,56,0.55)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2 max-w-2xl">
             <div className="text-xs font-semibold text-indigo-200">
-              In-Site PDF Library · GCSE · IGCSE · A-Level &amp; IAL · ICSE · SSC EV · HSC EV
+              Official Downloads &amp; In-Site PDFs · IGCSE · GCSE · A-Level &amp; IAL · SSC · HSC
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-              Exam Papers & Split Mark Scheme Viewer
+              Past Papers &amp; Official Download Library
             </h1>
             <p className="text-sm text-indigo-100/90 leading-relaxed">
-              Open real multi-page Question Papers and matching Mark Schemes directly inside TheStandardStudy with side-by-side split view, timed exam mode, and instant downloads — zero bouncing to external sites.
+              Browse verified official past paper downloads for every IGCSE, GCSE, A-Level/IAL, SSC, and HSC subject — plus built-in practice PDFs with side-by-side Mark Scheme view and an exam timer.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -299,14 +344,8 @@ export default function PastPapersPage() {
             Direct official sources — never fake papers
           </span>
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {[
-            { name: "Cambridge International", meta: "IGCSE & A-Level", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/past-papers/" },
-            { name: "Pearson Edexcel", meta: "GCSE, IGCSE & IAL", url: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html" },
-            { name: "AQA Official", meta: "GCSE & A-Level", url: "https://www.aqa.org.uk/find-past-papers-and-mark-schemes" },
-            { name: "OCR Official", meta: "GCSE & A-Level", url: "https://www.ocr.org.uk/qualifications/past-paper-finder/" },
-            { name: "NCTB Bangladesh", meta: "SSC & HSC Textbooks", url: "https://nctb.gov.bd/" },
-          ].map((portal) => (
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          {OFFICIAL_BOARD_PORTALS.map((portal) => (
             <a
               key={portal.name}
               href={portal.url}
@@ -318,12 +357,12 @@ export default function PastPapersPage() {
                 <span className="text-xs font-bold text-foreground group-hover:text-primary">{portal.name}</span>
                 <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />
               </div>
-              <span className="mt-1 text-[11px] text-muted-foreground">{portal.meta}</span>
+              <span className="mt-1 text-[11px] text-muted-foreground">{portal.qualifications}</span>
             </a>
           ))}
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Copyright honesty: Official Cambridge, Edexcel, AQA, OCR, and NCTB past papers are linked directly to their official portals above so you always get genuine PDFs. Below are {embeddedPdfCount} built-in exam-format practice PDFs you can open side-by-side inside TheStandardStudy, plus any licensed official PDFs uploaded by the owner.
+          Copyright honesty: Every Cambridge, Edexcel, AQA, OCR, WJEC Eduqas, and NCTB subject below links straight to its verified official portal so you always download genuine past papers. Built-in exam-format practice PDFs ({embeddedPdfCount}) are also included below for side-by-side timed practice inside TheStandardStudy.
         </p>
       </div>
 
@@ -420,7 +459,73 @@ export default function PastPapersPage() {
         </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Complete Official Subject-by-Subject Past-Paper Download Directory */}
+      {officialSubjects.length > 0 && (
+        <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold font-display text-foreground">
+                All Official Past Paper Downloads ({officialSubjects.length} Subjects)
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Synced across IGCSE, GCSE, A-Level/IAL, SSC &amp; HSC — tap any subject to open its genuine official past papers or syllabus.
+              </p>
+            </div>
+            <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+              Verified Official Links
+            </span>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 max-h-[520px] overflow-y-auto pr-1">
+            {officialSubjects.map((sub) => (
+              <div
+                key={`dir-${sub.hubLevel}-${sub.id}`}
+                className="flex flex-col justify-between rounded-xl border border-border/80 bg-background/60 p-3.5 gap-2.5 min-w-0"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-semibold text-muted-foreground">
+                    <span className="rounded bg-muted px-1.5 py-0.5 text-foreground">{sub.hubLevel}</span>
+                    <span className="font-mono text-primary">{sub.specCode}</span>
+                    <span>· {sub.board}</span>
+                  </div>
+                  <div className="mt-1 text-sm font-bold text-foreground font-display leading-snug">
+                    {sub.name}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground truncate">{sub.category}</div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href={sub.officialPapersUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
+                  >
+                    Download Papers <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={sub.officialSpecUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-8 items-center justify-center rounded-lg border border-border bg-card px-2.5 text-[11px] font-semibold text-foreground hover:bg-muted whitespace-nowrap"
+                  >
+                    Syllabus
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Results Grid (Built-In Practice PDFs) */}
+      <div className="flex items-center justify-between gap-2 px-1">
+        <h2 className="text-sm font-bold font-display text-foreground">
+          Built-In In-Site Practice PDFs ({filtered.length})
+        </h2>
+        <span className="text-xs text-muted-foreground">
+          Open side-by-side with exam timer
+        </span>
+      </div>
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-border/80 bg-card p-12 text-center">
           <FileText className="mx-auto h-10 w-10 text-muted-foreground/50" />

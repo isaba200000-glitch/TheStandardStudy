@@ -154,11 +154,15 @@ interface AiEvaluation {
   estimatedBandRange: string;
   strengths: string[];
   improvements: string[];
+  grammarCorrections?: Array<{ original: string; corrected: string; reason: string }>;
+  vocabUpgrades?: Array<{ basic: string; better: string }>;
+  fluencyTip?: string;
+  pronunciationTip?: string;
   upgradedSample: string;
   nextTip: string;
 }
 
-export default function IeltsSpeakingPage() {
+export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }) {
   const { toast } = useToast();
   const { isOwner, isPremium } = usePremium();
   const hasUnlimitedVoice = isOwner || isPremium;
@@ -746,34 +750,59 @@ export default function IeltsSpeakingPage() {
   };
 
   return (
-    <div className="space-y-6 pb-10">
-      {/* Header */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-[#132540] to-[#1f416e] p-5 sm:p-6 text-white sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="text-xs font-medium text-[#f3d89c]">
-            IELTS Practice · Live Listen &amp; Talk Voice Tutor
+    <div className={cn("space-y-5", !embedded && "pb-10")}>
+      {/* Header (compact strip when embedded inside IELTS Courses) */}
+      {embedded ? (
+        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold font-display text-foreground">
+              Interactive IELTS Speaking Studio (Part 1, 2 &amp; 3)
+            </h2>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Hold a live voice chat or cue-card drill, then get mistake-by-mistake grammar, vocabulary, fluency &amp; pronunciation feedback like a real IELTS teacher.
+            </p>
           </div>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold font-display tracking-tight">
-            IELTS Speaking Studio
-          </h1>
-          <p className="mt-1 text-sm text-slate-100/90 max-w-2xl">
-            Hold a real back-and-forth voice conversation with a warm IELTS tutor who listens, replies aloud, and gives structured band feedback afterwards.
-          </p>
+          <button
+            type="button"
+            onClick={() => {
+              const next = !voiceEnabled;
+              setVoiceEnabled(next);
+              if (!next) window.speechSynthesis?.cancel();
+            }}
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted self-start sm:self-center whitespace-nowrap shrink-0"
+          >
+            {voiceEnabled ? <Volume2 className="h-4 w-4 text-primary" /> : <VolumeX className="h-4 w-4 text-muted-foreground" />}
+            Tutor Voice: {voiceEnabled ? "On" : "Muted"}
+          </button>
         </div>
+      ) : (
+        <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-[#132540] to-[#1f416e] p-5 sm:p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="text-xs font-medium text-[#f3d89c]">
+              IELTS Practice · Live Listen &amp; Talk Voice Tutor
+            </div>
+            <h1 className="mt-1 text-2xl sm:text-3xl font-bold font-display tracking-tight">
+              IELTS Speaking Studio
+            </h1>
+            <p className="mt-1 text-sm text-slate-100/90 max-w-2xl">
+              Hold a real back-and-forth voice conversation with a warm IELTS tutor who listens, replies aloud, and gives structured band feedback afterwards.
+            </p>
+          </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            const next = !voiceEnabled;
-            setVoiceEnabled(next);
-            if (!next) window.speechSynthesis?.cancel();
-          }}
-          className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 self-start sm:self-center whitespace-nowrap"
-        >
-          {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          Tutor Voice: {voiceEnabled ? "On" : "Muted"}
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => {
+              const next = !voiceEnabled;
+              setVoiceEnabled(next);
+              if (!next) window.speechSynthesis?.cancel();
+            }}
+            className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 self-start sm:self-center whitespace-nowrap"
+          >
+            {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            Tutor Voice: {voiceEnabled ? "On" : "Muted"}
+          </button>
+        </div>
+      )}
 
       {/* Mode Switcher + Free/Unlimited Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1346,6 +1375,62 @@ export default function IeltsSpeakingPage() {
                 </div>
               </div>
 
+              {/* Mistake-by-mistake Real IELTS Teacher Grammar Corrections */}
+              {aiEval.grammarCorrections && aiEval.grammarCorrections.length > 0 && (
+                <div className="rounded-xl border border-rose-500/25 bg-card p-4 space-y-2.5">
+                  <div className="text-xs font-bold text-rose-700 dark:text-rose-300">
+                    Grammar &amp; Sentence Corrections (Examiner Review)
+                  </div>
+                  <div className="space-y-2">
+                    {aiEval.grammarCorrections.map((item, idx) => (
+                      <div key={idx} className="rounded-lg bg-muted/50 p-2.5 text-xs space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="line-through text-rose-600 dark:text-rose-400">“{item.original}”</span>
+                          <span className="text-muted-foreground">→</span>
+                          <span className="font-semibold text-emerald-700 dark:text-emerald-300">“{item.corrected}”</span>
+                        </div>
+                        <p className="text-muted-foreground leading-snug">{item.reason}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Vocabulary Upgrades */}
+              {aiEval.vocabUpgrades && aiEval.vocabUpgrades.length > 0 && (
+                <div className="rounded-xl border border-primary/20 bg-card p-4 space-y-2">
+                  <div className="text-xs font-bold text-primary">
+                    Natural Vocabulary Upgrades
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {aiEval.vocabUpgrades.map((v, idx) => (
+                      <div key={idx} className="rounded-lg bg-primary/[0.05] px-3 py-2 text-xs">
+                        <div className="text-muted-foreground">{v.basic}</div>
+                        <div className="font-bold text-foreground mt-0.5">→ {v.better}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Fluency & Pronunciation Notes */}
+              {(aiEval.fluencyTip || aiEval.pronunciationTip) && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {aiEval.fluencyTip && (
+                    <div className="rounded-xl border border-border bg-card p-3.5 text-xs space-y-1">
+                      <div className="font-bold text-foreground">Fluency &amp; Coherence Tip</div>
+                      <p className="text-muted-foreground leading-relaxed">{aiEval.fluencyTip}</p>
+                    </div>
+                  )}
+                  {aiEval.pronunciationTip && (
+                    <div className="rounded-xl border border-border bg-card p-3.5 text-xs space-y-1">
+                      <div className="font-bold text-foreground">Pronunciation &amp; Stress Tip</div>
+                      <p className="text-muted-foreground leading-relaxed">{aiEval.pronunciationTip}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {aiEval.upgradedSample && (
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
@@ -1381,4 +1466,8 @@ export default function IeltsSpeakingPage() {
       )}
     </div>
   );
+}
+
+export default function IeltsSpeakingPage() {
+  return <IeltsSpeakingStudio embedded={false} />;
 }

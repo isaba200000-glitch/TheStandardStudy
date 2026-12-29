@@ -190,8 +190,25 @@ router.delete("/openai/conversations/:id", requireAuth, async (req, res): Promis
 });
 
 router.get("/openai/conversations/:id/messages", requireAuth, async (req, res): Promise<void> => {
+  const userId = (req as AuthRequest).userId;
   const raw = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
   const id = parseInt(raw, 10);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: "Invalid conversation id" });
+    return;
+  }
+
+  const [convo] = await db
+    .select({ id: conversationsTable.id })
+    .from(conversationsTable)
+    .where(and(eq(conversationsTable.id, id), eq(conversationsTable.userId, userId)))
+    .limit(1);
+
+  if (!convo) {
+    res.status(404).json({ error: "Conversation not found" });
+    return;
+  }
 
   const msgs = await db
     .select()
@@ -281,9 +298,9 @@ router.post("/openai/conversations/:id/messages", requireAuth, async (req, res):
   ];
 
   // Stream SSE response
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache");
-  res.setHeader("Connection", "keep-alive");
+  res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("X-Accel-Buffering", "no");
 
   let fullResponse = "";
 

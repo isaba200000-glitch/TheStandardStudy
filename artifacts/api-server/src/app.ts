@@ -51,7 +51,9 @@ app.use(cors({
       if (
         u.hostname === "localhost" ||
         u.hostname === "127.0.0.1" ||
-        u.hostname.endsWith(".run.app")
+        u.hostname.endsWith(".run.app") ||
+        u.hostname.endsWith(".web.app") ||
+        u.hostname.endsWith(".firebaseapp.com")
       ) {
         return cb(null, true);
       }
@@ -61,6 +63,10 @@ app.use(cors({
     return cb(null, false);
   },
 }));
+app.use("/api/gemini", (_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+  next();
+});
 app.use(
   express.json({
     limit: "10mb",

@@ -300,9 +300,9 @@ export default function CoursesPage() {
               className="h-10 rounded-xl pl-9"
             />
           </div>
-          <Link href="/ielts-speaking">
+          <Link href="/ielts?tab=speaking">
             <Button variant="outline" className="h-10 rounded-xl whitespace-nowrap w-full sm:w-auto">
-              IELTS Voice Coach
+              IELTS Speaking Studio
             </Button>
           </Link>
         </div>

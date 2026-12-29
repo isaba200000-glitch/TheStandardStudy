@@ -18,6 +18,9 @@ import {
   Cpu,
   Zap,
   Mic,
+  Award,
+  Trophy,
+  Rocket,
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -46,8 +49,8 @@ const FAQS = [
     a: "Yes! You can install TheStandardStudy straight to your phone home screen. On iPhone (Safari), tap Share → Add to Home Screen. On Android (Chrome), tap Install App or the ⋮ menu → Install app / Add to Home screen.",
   },
   {
-    q: "Are the IGCSE, A-Level, SSC, and HSC past papers genuine?",
-    a: "Yes. TheStandardStudy links directly to official Cambridge International (cambridgeinternational.org), Pearson Edexcel (qualifications.pearson.com), AQA, OCR, and NCTB (nctb.gov.bd) portals so students always get genuine question papers, mark schemes, and textbooks — never fake PDFs.",
+    q: "Are the IGCSE, GCSE, A-Level, SSC, and HSC past papers genuine?",
+    a: "Yes. TheStandardStudy links directly to official Cambridge International (cambridgeinternational.org), Pearson Edexcel (qualifications.pearson.com), AQA, OCR, WJEC Eduqas, and NCTB (nctb.gov.bd) portals so students always get genuine question papers, mark schemes, and textbooks — never fake PDFs.",
   },
   {
     q: "What if the AI Assistant Tutor shows an error or takes too long?",
@@ -109,6 +112,7 @@ export default function LandingPage() {
             <a href="#papers" className="hover:text-foreground transition whitespace-nowrap">Past Papers</a>
             <a href="#teachers" className="hover:text-foreground transition whitespace-nowrap">Courses</a>
             <a href="#pricing" className="hover:text-foreground transition whitespace-nowrap">Pricing</a>
+            <Link href="/about" className="hover:text-foreground transition whitespace-nowrap">About Us</Link>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -174,7 +178,7 @@ export default function LandingPage() {
                 />
                 <div className="pt-2 border-t border-slate-100">
                   <div className="text-sm font-bold text-[#142642]">Your School, Simplified</div>
-                  <div className="text-xs text-slate-500">IGCSE · A-Level · SSC · HSC · IELTS · SAT</div>
+                  <div className="text-xs text-slate-500">IGCSE · GCSE · A-Level · SSC · HSC · IELTS · SAT</div>
                 </div>
               </div>
             </div>
@@ -189,7 +193,7 @@ export default function LandingPage() {
             Built for Real Exam Success
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            From Lower Grades to IGCSE, A-Level, SSC, HSC, SAT, IELTS, and hands-on Robotics & AI.
+            From Lower Grades to IGCSE, GCSE, A-Level, SSC, HSC, SAT, IELTS, and hands-on Robotics & AI.
           </p>
         </div>
 
@@ -213,7 +217,7 @@ export default function LandingPage() {
               icon: Mic,
               title: "IELTS Speaking Voice Coach",
               desc: "Speak aloud to practice Part 1, 2 & 3 with live transcripts and spoken examiner prompts.",
-              href: "/ielts-speaking",
+              href: "/ielts?tab=speaking",
               color: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
             },
             {
@@ -505,6 +509,91 @@ export default function LandingPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Meet the Founder & CEO — Visible BEFORE Login */}
+      <section id="about" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 lg:p-10 shadow-sm">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-4 max-w-xs sm:max-w-sm w-full mx-auto">
+              <div className="overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-md">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#132540]">
+                  <img
+                    src="/founder-photo.jpeg"
+                    alt="Mohammad Isaba, Founder and CEO of TheStandardStudy, Co-Founder and CEO of Robo Kids Academy, Vice President of Sylhet Robotics Club"
+                    className="h-full w-full object-cover object-[50%_22%]"
+                  />
+                </div>
+                <div className="border-t border-border bg-card px-4 py-3 text-center">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                    Founder &amp; CEO
+                  </div>
+                  <div className="text-base font-extrabold font-display text-foreground mt-0.5">
+                    Mohammad Isaba
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    16 Years Old · Bangladeshi · Living in Portugal
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-5 min-w-0">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-xl bg-primary/10 px-3 py-1 text-xs font-semibold text-primary mb-2">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  About Us · Meet the Founder
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display">
+                  Mohammad Isaba
+                </h2>
+                <p className="mt-1 text-sm font-semibold text-foreground/85">
+                  Founder &amp; CEO of TheStandardStudy · Co-Founder &amp; CEO of Robo Kids Academy · Vice President of Sylhet Robotics Club
+                </p>
+              </div>
+
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Built by 16-year-old Bangladeshi student innovator <strong>Mohammad Isaba</strong> (living in Portugal), TheStandardStudy gives IGCSE, GCSE, A-Level, SSC, HSC, IELTS, and SAT students a calm, structured place to study with official exam board resources, interactive mock tests, and teacher-style AI guidance.
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { icon: Rocket, text: "Founder & CEO — TheStandardStudy" },
+                  { icon: Cpu, text: "Co-Founder & CEO — Robo Kids Academy" },
+                  { icon: Zap, text: "Vice President — Sylhet Robotics Club" },
+                  { icon: Award, text: "BIICC International Gold Medalist (Biotech)" },
+                  { icon: Trophy, text: "BYSIS 2× National Silver & Bronze Medalist" },
+                ].map(({ icon: Icon, text }) => (
+                  <div
+                    key={text}
+                    className="flex items-center gap-2 rounded-xl bg-muted/70 border border-border px-3 py-1.5 text-xs font-medium text-foreground"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span>{text}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link href="/about">
+                  <Button className="rounded-xl gap-1.5 bg-primary text-primary-foreground">
+                    Read Full About Us
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <a
+                  href={OWNER_WA_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 transition"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp {OWNER_WHATSAPP_DISPLAY}
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -306,11 +306,60 @@ function estimateBandFromPct(pct: number): string {
   return "4.0 – 4.5 (Practice Estimate)";
 }
 
+const MOCK_HISTORY_KEY = "thestandardstudy_ielts_attempts_v1";
+
+const EXTRA_SPEAKING_POOLS = {
+  part1: [
+    "How do you usually organize your study notes before an exam?",
+    "Do you prefer reading printed books or digital articles? Why?",
+    "Is there a neighborhood cafe or park where you like to relax?",
+    "What kind of weather makes you feel most productive?",
+    "Do you enjoy learning new languages or technical skills in your free time?",
+    "How has your hometown changed over the last five years?",
+  ],
+  cueCards: [
+    "Describe a project or challenge you completed with a friend or classmate. Explain what the goal was, how you divided the work, and what you learned from the experience.",
+    "Describe a place in your country you would recommend to an international student. Mention where it is, what makes it special, and the best time to visit.",
+    "Describe a daily habit you adopted that improved your health or focus. Say how you started it, what made it tricky at first, and how it helps you today.",
+  ],
+  part3: [
+    "How can schools help students manage exam stress in healthier ways?",
+    "Do you think international collaboration among young people is easier today than 20 years ago?",
+    "Should practical communication skills be tested more heavily than memorization in exams?",
+    "What makes a community library valuable even when almost everything is online?",
+  ],
+};
+
+function shuffleWithCorrect(q: MockMcq, seed: number): MockMcq {
+  const tagged = q.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === q.correctIndex,
+    sortKey: Math.sin(seed * 9301 + idx * 49297 + q.id.length * 233) * 10000,
+  }));
+  tagged.sort((a, b) => (a.sortKey % 1) - (b.sortKey % 1));
+  return {
+    ...q,
+    options: tagged.map((t) => t.text),
+    correctIndex: Math.max(0, tagged.findIndex((t) => t.isCorrect)),
+  };
+}
+
+function loadMockHistory(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(MOCK_HISTORY_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+  } catch {
+    return {};
+  }
+}
+
 export function IeltsMockTests() {
   const { isOwner, isPremium } = usePremium();
   const hasFullAccess = isOwner || isPremium;
 
   const [activeMockId, setActiveMockId] = useState<string>("mock-1");
+  const [attemptSeed, setAttemptSeed] = useState<number>(() => Math.floor(Math.random() * 100000));
+  const [mockHistory, setMockHistory] = useState<Record<string, number>>(loadMockHistory);
   const [section, setSection] = useState<MockSection>("listening");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [task1Text, setTask1Text] = useState("");
@@ -323,7 +372,36 @@ export function IeltsMockTests() {
   const [aiWritingFeedback, setAiWritingFeedback] = useState<string | null>(null);
   const [loadingFeedback, setLoadingFeedback] = useState(false);
 
-  const mock = IELTS_MOCK_TESTS.find((m) => m.id === activeMockId) || IELTS_MOCK_TESTS[0];
+  const baseMock = IELTS_MOCK_TESTS.find((m) => m.id === activeMockId) || IELTS_MOCK_TESTS[0];
+  const mock = useMemo<IeltsMockTest>(() => {
+    const variantIdx = (attemptSeed + (mockHistory[baseMock.id] ?? 0)) % EXTRA_SPEAKING_POOLS.cueCards.length;
+    const isRepeatAttempt = (mockHistory[baseMock.id] ?? 0) > 0;
+    return {
+      ...baseMock,
+      listeningQuestions: baseMock.listeningQuestions.map((q, i) =>
+        shuffleWithCorrect(q, attemptSeed + i * 17),
+      ),
+      readingQuestions: baseMock.readingQuestions.map((q, i) =>
+        shuffleWithCorrect(q, attemptSeed + i * 31 + 7),
+      ),
+      speakingPart1: isRepeatAttempt
+        ? [
+            EXTRA_SPEAKING_POOLS.part1[(attemptSeed + 0) % EXTRA_SPEAKING_POOLS.part1.length],
+            EXTRA_SPEAKING_POOLS.part1[(attemptSeed + 2) % EXTRA_SPEAKING_POOLS.part1.length],
+            EXTRA_SPEAKING_POOLS.part1[(attemptSeed + 4) % EXTRA_SPEAKING_POOLS.part1.length],
+          ]
+        : baseMock.speakingPart1,
+      speakingCueCard: isRepeatAttempt
+        ? EXTRA_SPEAKING_POOLS.cueCards[variantIdx]
+        : baseMock.speakingCueCard,
+      speakingPart3: isRepeatAttempt
+        ? [
+            EXTRA_SPEAKING_POOLS.part3[attemptSeed % EXTRA_SPEAKING_POOLS.part3.length],
+            EXTRA_SPEAKING_POOLS.part3[(attemptSeed + 1) % EXTRA_SPEAKING_POOLS.part3.length],
+          ]
+        : baseMock.speakingPart3,
+    };
+  }, [baseMock, attemptSeed, mockHistory]);
   const isLocked = !mock.isFree && !hasFullAccess;
 
   useEffect(() => {
@@ -394,6 +472,7 @@ export function IeltsMockTests() {
       window.speechSynthesis.cancel();
     }
     if (nextId) setActiveMockId(nextId);
+    setAttemptSeed(Math.floor(Math.random() * 100000) + Date.now() % 997);
     setSection("listening");
     setAnswers({});
     setTask1Text("");
@@ -436,6 +515,15 @@ export function IeltsMockTests() {
   const handleSubmitMock = () => {
     setSubmitted(true);
     setTimerRunning(false);
+    setMockHistory((prev) => {
+      const next = { ...prev, [baseMock.id]: (prev[baseMock.id] ?? 0) + 1 };
+      try {
+        localStorage.setItem(MOCK_HISTORY_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
     awardXp(45, `Completed IELTS ${mock.title}`, true);
     if (task1Text.trim().length > 20 || task2Text.trim().length > 20) {
       void requestWritingFeedback();
@@ -481,6 +569,11 @@ export function IeltsMockTests() {
               </div>
               <h3 className="mt-2 text-sm font-bold font-display text-foreground">{item.title}</h3>
               <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{item.subtitle}</p>
+              <div className="mt-2 text-[11px] font-medium text-primary">
+                {(mockHistory[item.id] ?? 0) > 0
+                  ? `Completed ${mockHistory[item.id]}× · Fresh shuffled variant ready`
+                  : "Fresh attempt ready"}
+              </div>
             </button>
           );
         })}
@@ -783,8 +876,8 @@ export function IeltsMockTests() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border/60">
                 <Button asChild variant="outline" className="rounded-xl gap-2">
-                  <Link href="/ielts-speaking">
-                    <Mic className="h-4 w-4 text-primary" /> Practice These Aloud in Live Voice Studio
+                  <Link href="/ielts?tab=speaking">
+                    <Mic className="h-4 w-4 text-primary" /> Open Speaking Studio
                   </Link>
                 </Button>
                 <Button onClick={handleSubmitMock} className="rounded-xl gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">

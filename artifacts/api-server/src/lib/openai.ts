@@ -2,9 +2,18 @@ import OpenAI from "openai";
 import { GoogleGenAI } from "@google/genai";
 import { logger } from "./logger";
 
-const openaiApiKey =
+function isRealApiKey(val: string | undefined): val is string {
+  if (!val) return false;
+  const t = val.trim();
+  if (t.length < 20) return false;
+  return !/^(MY_GEMINI|YOUR_|REPLACE_|CHANGE_ME|PLACEHOLDER|EXAMPLE)/i.test(t) && !/xxxx/i.test(t);
+}
+
+const rawOpenaiKey =
   process.env.OPENAI_API_KEY ?? process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
-const geminiApiKey = process.env.GEMINI_API_KEY?.trim() || "";
+const openaiApiKey = isRealApiKey(rawOpenaiKey) ? rawOpenaiKey.trim() : undefined;
+const rawGeminiKey = process.env.GEMINI_API_KEY?.trim() || "";
+const geminiApiKey = isRealApiKey(rawGeminiKey) ? rawGeminiKey : "";
 
 // Groq API keys always start with "gsk_". If the key looks like a Groq key and
 // no explicit base URL is set we automatically point at Groq's endpoint.

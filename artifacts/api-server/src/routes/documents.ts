@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { eq, and } from "drizzle-orm";
 import { db, documentsTable } from "@workspace/db";
 import { requireAuth, type AuthRequest } from "../middlewares/auth";
+import { chunkDocument, cleanDocumentText } from "../lib/ai/rag-engine";
 
 const router: IRouter = Router();
 
@@ -29,13 +30,13 @@ function countSyllables(word: string): number {
   return m ? Math.max(1, m.length) : 1;
 }
 
-function analyzeDocument(raw: string): { summary: string; keyConcepts: string[] } {
-  const text = raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+function analyzeDocument(raw: string, filename = ""): { summary: string; keyConcepts: string[]; chunkCount: number } {
+  const text = cleanDocumentText(raw, filename);
   const words = text.split(/\s+/).filter(w => w.length > 0);
   const wordCount = words.length;
 
   if (wordCount < 5) {
-    return { summary: "Document is too short to analyze.", keyConcepts: [] };
+    return { summary: "Document is too short to analyze.", keyConcepts: [], chunkCount: 0 };
   }
 
   const sentences     = text.split(/[.!?]+/).filter(s => s.trim().length > 4);
@@ -79,7 +80,8 @@ function analyzeDocument(raw: string): { summary: string; keyConcepts: string[] 
     .slice(0, 10)
     .map(([w]) => w.charAt(0).toUpperCase() + w.slice(1));
 
-  return { summary, keyConcepts };
+  const chunkCount = chunkDocument(raw, { documentId: "preview", title: filename || "Document" }, { filename }).length;
+  return { summary, keyConcepts, chunkCount };
 }
 
 // ─── Routes ──────────────────────────────────────────────────────────────────
@@ -175,7 +177,7 @@ router.post("/documents/:id/process", requireAuth, async (req, res): Promise<voi
     .set({ status: "processing" })
     .where(eq(documentsTable.id, id));
 
-  const { summary, keyConcepts } = analyzeDocument(doc.content ?? "");
+  const { summary, keyConcepts, chunkCount } = analyzeDocument(doc.content ?? "", doc.filename);
 
   const [updated] = await db
     .update(documentsTable)
@@ -183,7 +185,7 @@ router.post("/documents/:id/process", requireAuth, async (req, res): Promise<voi
     .where(eq(documentsTable.id, id))
     .returning();
 
-  res.json(toDoc(updated!));
+  res.json({ ...toDoc(updated!), chunkCount });
 });
 
 export default router;

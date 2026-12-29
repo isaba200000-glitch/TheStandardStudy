@@ -9,11 +9,13 @@ import {
   ExternalLink,
   FileText,
   Layers,
+  Search,
   ShieldCheck,
   Sparkles,
   Target,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { CURRICULUM_CATALOG, type HubLevel } from "@/lib/curriculum-catalog";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { RoadmapChecklist } from "@/components/shared/roadmap-checklist";
@@ -43,51 +45,56 @@ const HUB_META: Record<
     heading: string;
     description: string;
     gradient: string;
-    heroImage: string;
     papersHref: string;
     integrityNote: string;
   }
 > = {
   IGCSE: {
-    eyebrow: "IGCSE & GCSE Learning Centre",
-    heading: "Board-Specific IGCSE & GCSE Syllabuses",
+    eyebrow: "IGCSE Learning Centre",
+    heading: "Complete Cambridge & Edexcel IGCSE Syllabuses",
     description:
-      "Every examination board and specification code is kept strictly separate. Explore Cambridge International (0625, 0580), Pearson Edexcel (4PH1, 1MA1), AQA (8463), and OCR (J277) topics, equations, official portals, and linked practice PDFs.",
-    gradient: "from-[#0b1f36]/95 via-[#0f3f4f]/85 to-[#065f46]/70",
-    heroImage: "/banners/igcse-hero.jpg",
+      "Every Cambridge International (0500–0697) and Pearson Edexcel International GCSE (4MA1–4GE1) subject, kept strictly separate by board with official past-paper download links and linked practice PDFs.",
+    gradient: "from-[#0b1f36] via-[#0f3f4f] to-[#065f46]",
     papersHref: "/past-papers?qualification=IGCSE",
     integrityNote:
-      "Specifications are never mixed across Cambridge International, Pearson Edexcel, AQA, and OCR. Official past papers link directly to each board's verified portal; TheStandardStudy practice PDFs are clearly labelled as non-official.",
+      "Specifications are never mixed across Cambridge International and Pearson Edexcel. Official past papers link directly to each board's verified portal; built-in practice PDFs are clearly labelled.",
+  },
+  GCSE: {
+    eyebrow: "UK GCSE Learning Centre",
+    heading: "Complete AQA, Edexcel, OCR & Eduqas GCSE Syllabuses",
+    description:
+      "Dedicated UK GCSE (9–1) hub covering Maths, English, Triple & Combined Sciences, Computer Science, Humanities, Business, MFL, and Art with direct official past-paper links.",
+    gradient: "from-[#161a3b] via-[#262b63] to-[#3b3a8a]",
+    papersHref: "/past-papers?qualification=GCSE",
+    integrityNote:
+      "AQA, Pearson Edexcel, OCR, and WJEC Eduqas codes remain strictly separated so exam structure and mark-scheme rules never clash.",
   },
   "A-Level": {
     eyebrow: "A-Level & International A-Level Learning Centre",
-    heading: "Board-Specific A-Level & IAL Syllabuses",
+    heading: "Complete A-Level & IAL Syllabuses",
     description:
-      "Master Cambridge International (9702, 9709), Pearson Edexcel IAL (WPH11, WMA11), AQA (7408), and OCR (H420) units with derivations, formulas, examiner pitfalls, and instant AI Tutor handoff.",
-    gradient: "from-[#0f1f3d]/95 via-[#1a3357]/85 to-[#78531b]/55",
-    heroImage: "/banners/alevel-hero.jpg",
+      "Master every major Cambridge International (9709, 9231, 9702, 9701, 9700, 9618, 9708 & more), Pearson Edexcel IAL (WMA11–14, WPH11–16, WCH, WBI, WEC), AQA, OCR, and Eduqas subject.",
+    gradient: "from-[#0f1f3d] via-[#1a3357] to-[#78531b]",
     papersHref: "/past-papers?qualification=A-Level",
     integrityNote:
       "AS, A2, and International A-Level unit codes remain strictly separated per board. Always verify exam-series updates through each board's official portal link.",
   },
   SSC: {
     eyebrow: "NCTB SSC (English Version) Learning Centre",
-    heading: "Structured SSC Syllabuses & CQ Mastery",
+    heading: "All SSC Subjects & Creative Question (CQ) Mastery",
     description:
-      "Dedicated English Version preparation for Bangladesh NCTB SSC students across Physics (136), Mathematics (109), and Chemistry (137) — with Creative Question (a/b/c/d) tips, SI formulas, and matched practice papers.",
-    gradient: "from-[#0d261d]/95 via-[#164b35]/85 to-[#0f3f4f]/60",
-    heroImage: "/banners/ssc-hero.jpg",
+      "Full English Version coverage for Bangladesh NCTB SSC across Compulsory Core, Science, Business Studies, Humanities, and Optional 4th subjects — with official NCTB & Education Board links.",
+    gradient: "from-[#0d261d] via-[#164b35] to-[#0f3f4f]",
     papersHref: "/past-papers?qualification=SSC",
     integrityNote:
-      "Aligned specifically to the NCTB Bangladesh English Version syllabus (CQ + MCQ + Practical format). Official textbooks and circulars link directly to nctb.gov.bd and educationboard.gov.bd.",
+      "Aligned specifically to the NCTB Bangladesh English Version syllabus (CQ + MCQ + Practical format). Official textbooks and board notices link directly to nctb.gov.bd and dhakaeducationboard.gov.bd.",
   },
   HSC: {
     eyebrow: "NCTB HSC (English Version) Learning Centre",
-    heading: "Structured HSC Syllabuses & Derivations",
+    heading: "All HSC Subjects (1st & 2nd Paper) & Derivations",
     description:
-      "Advanced English Version preparation for Bangladesh NCTB HSC students across Physics 1st Paper (174), Higher Mathematics 1st Paper (265), and Chemistry 1st Paper (176) — built for board CQ, MCQ, and admission readiness.",
-    gradient: "from-[#0d2238]/95 via-[#173b5e]/85 to-[#0c5c75]/65",
-    heroImage: "/banners/hsc-hero.jpg",
+      "Full English Version coverage for Bangladesh NCTB HSC across Bangla, English, ICT, Science, Business Studies, and Humanities — built for board CQ, MCQ, and admission readiness.",
+    gradient: "from-[#0d2238] via-[#173b5e] to-[#0c5c75]",
     papersHref: "/past-papers?qualification=HSC",
     integrityNote:
       "Aligned specifically to the NCTB Bangladesh English Version HSC syllabus. Kept completely separate from Cambridge and Edexcel specifications to avoid formula or notation confusion.",
@@ -96,6 +103,7 @@ const HUB_META: Record<
 
 const ALL_HUBS: { level: HubLevel; label: string; href: string }[] = [
   { level: "IGCSE", label: "IGCSE", href: "/igcse" },
+  { level: "GCSE", label: "GCSE", href: "/gcse" },
   { level: "A-Level", label: "A-Level", href: "/alevel" },
   { level: "SSC", label: "SSC", href: "/ssc" },
   { level: "HSC", label: "HSC", href: "/hsc" },
@@ -111,21 +119,38 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
     [subjects],
   );
 
+  const categories = useMemo(
+    () => Array.from(new Set(subjects.map((s) => s.category))),
+    [subjects],
+  );
+
   const [selectedBoard, setSelectedBoard] = useState<string>("All");
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [subjectSearch, setSubjectSearch] = useState<string>("");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
     () => subjects[0]?.id ?? "",
   );
 
-  // Reset board and active subject cleanly when switching between /igcse, /alevel, /ssc, /hsc
+  // Reset filters cleanly when switching between /igcse, /gcse, /alevel, /ssc, /hsc
   useEffect(() => {
     setSelectedBoard("All");
+    setSelectedCategory("All");
+    setSubjectSearch("");
     setSelectedSubjectId(CURRICULUM_CATALOG[level][0]?.id ?? "");
   }, [level]);
 
   const filteredSubjects = useMemo(() => {
-    if (selectedBoard === "All") return subjects;
-    return subjects.filter((s) => s.board === selectedBoard);
-  }, [subjects, selectedBoard]);
+    const q = subjectSearch.trim().toLowerCase();
+    return subjects.filter((s) => {
+      if (selectedBoard !== "All" && s.board !== selectedBoard) return false;
+      if (selectedCategory !== "All" && s.category !== selectedCategory) return false;
+      if (q) {
+        const hay = `${s.name} ${s.specCode} ${s.board} ${s.category} ${s.tierLabel}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [subjects, selectedBoard, selectedCategory, subjectSearch]);
 
   const activeSubject = useMemo(() => {
     const match = filteredSubjects.find((s) => s.id === selectedSubjectId);
@@ -139,28 +164,29 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
       (p) =>
         p.licenseStatus !== "Takedown" &&
         (p.syllabusCode.toLowerCase().includes(code) ||
-          ((p.qualification === level ||
-            (level === "IGCSE" && p.qualification === "GCSE")) &&
+          (p.qualification === level &&
             p.subject.toLowerCase().includes(activeSubject.name.toLowerCase().split(" ")[0]))),
     );
   }, [papers, activeSubject, level]);
 
   return (
-    <div className="space-y-6 pb-8">
-      {/* Hero Banner with Editorial Photo */}
-      <section className="relative overflow-hidden rounded-3xl shadow-lg text-white min-h-[260px]">
-        <img
-          src={meta.heroImage}
-          alt={meta.heading}
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
+    <div className="space-y-6 pb-8 min-w-0">
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl shadow-lg text-white min-h-[240px]">
         <div
           className={cn(
             "absolute inset-0 bg-gradient-to-br",
             meta.gradient,
           )}
         />
-        <div className="relative z-10 p-6 sm:p-8 flex flex-col gap-5">
+        <div
+          className="absolute inset-0 opacity-20 pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 85% 20%, rgba(243,216,156,0.45), transparent 45%), radial-gradient(circle at 12% 85%, rgba(255,255,255,0.2), transparent 40%)",
+          }}
+        />
+        <div className="relative z-10 p-5 sm:p-8 flex flex-col gap-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-2">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#f3d89c]">
@@ -263,9 +289,11 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl">
               {level === "IGCSE"
-                ? "Most schools group IGCSE options into core and elective areas. Check the official Cambridge IGCSE or Edexcel portal for exact syllabus codes."
+                ? "All Cambridge International (0500–0697) and Pearson Edexcel International GCSE (4MA1–4GE1) subjects organized by stream."
+                : level === "GCSE"
+                ? "All UK GCSE (9–1) subjects across AQA, Pearson Edexcel, OCR, and WJEC Eduqas."
                 : level === "A-Level"
-                ? "At A Level, subjects narrow down to deeper theory, lab work, or essay writing."
+                ? "Complete AS, A-Level, and International A-Level (IAL) catalogue organized by discipline."
                 : STREAM_OVERVIEW[level]?.description}
             </p>
           </div>
@@ -379,7 +407,9 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
             ? "Your 8-Week HSC (English Version) Study Roadmap"
             : level === "A-Level"
             ? "Your 8-Week AS & A-Level Study Roadmap"
-            : "Your 8-Week IGCSE & GCSE Study Roadmap"
+            : level === "GCSE"
+            ? "Your 8-Week UK GCSE Study Roadmap"
+            : "Your 8-Week IGCSE Study Roadmap"
         }
         subtitle="Follow one simple stage at a time, tick off each task as you finish it, and earn XP as you build real exam readiness."
         phases={
@@ -401,7 +431,7 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
               Official Board Portals · Free &amp; Genuine PDFs
             </div>
             <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
-              Official {level} Past Papers &amp; Mark Schemes
+              Official {level} Past Papers &amp; Mark Schemes ({filteredSubjects.length} Subjects)
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 max-w-2xl">
               Open genuine exam question papers, mark schemes, and syllabus specifications straight from each official board — never rewritten or invented files.
@@ -414,44 +444,82 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
           </Button>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {filteredSubjects.map((sub) => (
-            <div
-              key={`paper-${sub.id}`}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-background/60 p-4 space-y-3"
-            >
-              <div>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="font-mono font-bold text-primary">{sub.specCode}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{sub.board}</span>
-                </div>
-                <h3 className="mt-1 text-base font-bold font-display text-foreground">
-                  {sub.name}
-                </h3>
-                <p className="mt-0.5 text-xs text-muted-foreground">{sub.tierLabel}</p>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-border/60">
-                <a
-                  href={sub.officialPapersUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
-                >
-                  Past Papers <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={sub.officialSpecUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-muted whitespace-nowrap"
-                >
-                  Syllabus
-                </a>
-              </div>
-            </div>
-          ))}
+        {/* Search + Stream Category Filter */}
+        <div className="space-y-3">
+          <div className="relative max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={subjectSearch}
+              onChange={(e) => setSubjectSearch(e.target.value)}
+              placeholder={`Search ${level} subject or code (e.g. Physics, 0625, 136)...`}
+              className="pl-9 rounded-xl"
+            />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {["All", ...categories].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={cn(
+                  "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition whitespace-nowrap",
+                  selectedCategory === cat
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background text-foreground/80 hover:bg-muted",
+                )}
+              >
+                {cat === "All" ? `All Streams (${subjects.length})` : cat}
+              </button>
+            ))}
+          </div>
         </div>
+
+        {filteredSubjects.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+            No {level} subjects match "{subjectSearch}". Try clearing the search or stream filter.
+          </div>
+        ) : (
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {filteredSubjects.map((sub) => (
+              <div
+                key={`paper-${sub.id}`}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-background/60 p-4 space-y-3 min-w-0"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+                    <span className="font-mono font-bold text-primary">{sub.specCode}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{sub.board}</span>
+                  </div>
+                  <h3 className="mt-1 text-base font-bold font-display text-foreground">
+                    {sub.name}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {sub.category} · {sub.tierLabel}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+                  <a
+                    href={sub.officialPapersUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
+                  >
+                    Past Papers <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={sub.officialSpecUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-muted whitespace-nowrap"
+                  >
+                    Syllabus
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Study-Based Learning Projects for SSC & HSC */}
@@ -516,10 +584,11 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
 
       {/* Main Split View: Subjects List + Topic Explorer */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <aside className="space-y-2.5 lg:col-span-4">
+        <aside className="space-y-2.5 lg:col-span-4 min-w-0">
           <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1">
             Configured Specifications ({filteredSubjects.length})
           </h2>
+          <div className="space-y-2.5 lg:max-h-[780px] lg:overflow-y-auto lg:pr-1">
           {filteredSubjects.map((sub) => {
             const active = activeSubject?.id === sub.id;
             return (
@@ -551,6 +620,7 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
               </button>
             );
           })}
+          </div>
         </aside>
 
         <div className="space-y-5 lg:col-span-8">

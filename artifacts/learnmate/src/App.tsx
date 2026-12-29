@@ -27,7 +27,6 @@ const IeltsHubPage = lazy(() => import("./pages/ielts-hub"));
 const SatHubPage = lazy(() => import("./pages/sat-hub"));
 const StudyMaterialsPage = lazy(() => import("./pages/study-materials"));
 const QuestionSolverPage = lazy(() => import("./pages/question-solver"));
-const IeltsSpeakingPage = lazy(() => import("./pages/ielts-speaking"));
 const FocusStudioPage = lazy(() => import("./pages/focus-studio"));
 const NotesPage = lazy(() => import("./pages/notes"));
 const QuizzesPage = lazy(() => import("./pages/quizzes"));
@@ -169,6 +168,19 @@ function ProtectedRoute({ component: Component }: { component: ComponentType<any
   );
 }
 
+function AboutRoute() {
+  const { isSignedIn, authReady } = useAppAuth();
+  if (!authReady) return <PageLoader />;
+  if (isSignedIn) {
+    return (
+      <AppLayout>
+        <AboutPage />
+      </AppLayout>
+    );
+  }
+  return <AboutPage isPublic />;
+}
+
 function ClerkAuthConfigurator() {
   const { getToken } = useAuth();
   useEffect(() => {
@@ -241,7 +253,7 @@ function AppRoutes() {
 
         <Route path="/dashboard" component={() => <ProtectedRoute component={DashboardPage} />} />
         <Route path="/igcse" component={() => <ProtectedRoute component={() => <QualificationHubPage level="IGCSE" />} />} />
-        <Route path="/gcse" component={() => <Redirect to="/igcse" />} />
+        <Route path="/gcse" component={() => <ProtectedRoute component={() => <QualificationHubPage level="GCSE" />} />} />
         <Route path="/alevel" component={() => <ProtectedRoute component={() => <QualificationHubPage level="A-Level" />} />} />
         <Route path="/ssc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="SSC" />} />} />
         <Route path="/hsc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="HSC" />} />} />
@@ -254,7 +266,7 @@ function AppRoutes() {
         <Route path="/past-papers" component={() => <ProtectedRoute component={PastPapersPage} />} />
         <Route path="/study-materials" component={() => <ProtectedRoute component={StudyMaterialsPage} />} />
         <Route path="/question-solver" component={() => <ProtectedRoute component={QuestionSolverPage} />} />
-        <Route path="/ielts-speaking" component={() => <ProtectedRoute component={IeltsSpeakingPage} />} />
+        <Route path="/ielts-speaking" component={() => <Redirect to="/ielts?tab=speaking" />} />
         <Route path="/tutor" component={() => <ProtectedRoute component={FocusStudioPage} />} />
         <Route path="/focus-studio" component={() => <Redirect to="/tutor" />} />
         <Route path="/notes" component={() => <ProtectedRoute component={NotesPage} />} />
@@ -274,7 +286,7 @@ function AppRoutes() {
         <Route path="/profile" component={() => <ProtectedRoute component={ProfilePage} />} />
         <Route path="/courses" component={() => <ProtectedRoute component={CoursesPage} />} />
         <Route path="/exam-calendar" component={() => <ProtectedRoute component={ExamCalendarPage} />} />
-        <Route path="/about" component={() => <ProtectedRoute component={AboutPage} />} />
+        <Route path="/about" component={AboutRoute} />
         <Route path="/privacy-policy" component={() => <Suspense fallback={null}><PrivacyPolicyPage /></Suspense>} />
         <Route path="/support" component={() => <Suspense fallback={null}><SupportPage /></Suspense>} />
 

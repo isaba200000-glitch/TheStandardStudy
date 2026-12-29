@@ -81,7 +81,7 @@ export function ExamCountdownWidget() {
   return (
     <section
       aria-label="Exam Countdown Timer"
-      className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)]"
+      className="rounded-2xl border border-border/80 bg-card p-3.5 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)]"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -130,7 +130,7 @@ export function ExamCountdownWidget() {
           return (
             <div
               key={exam.id}
-              className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${exam.accentFrom} ${exam.accentTo} p-5 text-white shadow-md`}
+              className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${exam.accentFrom} ${exam.accentTo} p-3.5 sm:p-5 text-white shadow-md`}
             >
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 blur-2xl pointer-events-none" />
               <div className="relative flex flex-wrap items-start justify-between gap-2">
@@ -149,7 +149,7 @@ export function ExamCountdownWidget() {
                 </span>
               </div>
 
-              <div className="relative mt-4 grid grid-cols-4 gap-2 text-center">
+              <div className="relative mt-3.5 sm:mt-4 grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
                 {[
                   { label: "Days", value: String(left.days) },
                   { label: "Hours", value: pad2(left.hours) },
@@ -158,12 +158,12 @@ export function ExamCountdownWidget() {
                 ].map((unit) => (
                   <div
                     key={unit.label}
-                    className="rounded-xl bg-black/20 px-2 py-2.5 backdrop-blur-sm border border-white/10"
+                    className="rounded-xl bg-black/20 px-1 sm:px-2 py-2 sm:py-2.5 backdrop-blur-sm border border-white/10 min-w-0"
                   >
-                    <div className="font-mono text-2xl sm:text-3xl font-extrabold tabular-nums leading-none">
+                    <div className="font-mono text-xl sm:text-3xl font-extrabold tabular-nums leading-none">
                       {unit.value}
                     </div>
-                    <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
+                    <div className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/75">
                       {unit.label}
                     </div>
                   </div>

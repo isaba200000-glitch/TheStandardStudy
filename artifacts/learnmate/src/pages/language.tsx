@@ -1,509 +1,822 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   Flame,
+  Globe,
+  Headphones,
   Heart,
+  Infinity as InfinityIcon,
   Loader2,
   Lock,
+  RefreshCw,
+  RotateCcw,
   Sparkles,
   Star,
   Trophy,
   Volume2,
   VolumeX,
   X,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiUrl } from "@/lib/api-url";
 import {
   awardXp,
   isSoundEnabled,
+  launchConfetti,
   playChime,
   setSoundEnabled,
 } from "@/lib/rewards";
-import { useLearnovaStore } from "@/lib/learnova-store";
+import { updateLearnovaStore, useLearnovaStore } from "@/lib/learnova-store";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { computeStreakStatus, formatLocalDateKey, recordDailyStudy } from "@/lib/study-streak";
+import {
+  LANGUAGE_TRACKS,
+  calculateComboBonusXp,
+  getAvailableUnitsForLanguage,
+  getFallbackExercisesForUnit,
+  getFluencyTier,
+  getLanguageTrack,
+  getLeagueFromXp,
+  type LanguageExercise,
+  type LanguageUnitNode,
+} from "@/lib/language-curriculum";
+import { playNaturalVoice, stopNaturalVoice } from "@/lib/natural-voice";
 
-interface LanguageMeta {
-  id: string;
-  name: string;
-  native: string;
-  speechLang: string;
-  accent: string;
-  greeting: string;
+interface LanguageProgressMap {
+  [langId: string]: {
+    completedUnits: string[];
+    practicedPrompts: string[];
+    xpEarned: number;
+    bestCombo: number;
+    dailyXp: number;
+    dailyDate: string;
+  };
 }
 
-const LANGUAGES: LanguageMeta[] = [
-  { id: "Spanish", name: "Spanish", native: "Español", speechLang: "es-ES", accent: "#059669", greeting: "¡Hola!" },
-  { id: "French", name: "French", native: "Français", speechLang: "fr-FR", accent: "#2563eb", greeting: "Bonjour!" },
-  { id: "German", name: "German", native: "Deutsch", speechLang: "de-DE", accent: "#d97706", greeting: "Hallo!" },
-  { id: "Arabic", name: "Arabic", native: "العربية", speechLang: "ar-SA", accent: "#0f766e", greeting: "مرحباً!" },
-  { id: "Japanese", name: "Japanese", native: "日本語", speechLang: "ja-JP", accent: "#dc2626", greeting: "こんにちは!" },
-  { id: "Korean", name: "Korean", native: "한국어", speechLang: "ko-KR", accent: "#4f46e5", greeting: "안녕하세요!" },
-  { id: "English", name: "English", native: "English", speechLang: "en-GB", accent: "#0284c7", greeting: "Hello!" },
-  { id: "Italian", name: "Italian", native: "Italiano", speechLang: "it-IT", accent: "#16a34a", greeting: "Ciao!" },
-];
+const PROGRESS_STORAGE_KEY = "thestandardstudy_lang_progress_v2";
+const ACTIVE_LANG_KEY = "thestandardstudy_lang_active_v2";
+const DAILY_XP_GOAL = 60;
 
-interface LessonExercise {
-  id: string;
-  kind: "choice";
-  prompt: string;
-  targetPhrase: string;
-  pronunciation?: string;
-  options: string[];
-  answer: string;
-  explanation: string;
-}
-
-interface UnitNode {
-  id: string;
-  number: number;
-  title: string;
-  subtitle: string;
-  level: "Beginner" | "Intermediate" | "Confident";
-  xp: number;
-  offsetClass: string;
-}
-
-const LEARNING_PATH: UnitNode[] = [
-  { id: "u1", number: 1, title: "Greetings & Hello", subtitle: "Say hi and introduce yourself", level: "Beginner", xp: 20, offsetClass: "translate-x-0" },
-  { id: "u2", number: 2, title: "Polite Phrases", subtitle: "Please, thank you, excuse me", level: "Beginner", xp: 25, offsetClass: "translate-x-10 sm:translate-x-16" },
-  { id: "u3", number: 3, title: "Numbers & Time", subtitle: "Count, schedule, and prices", level: "Beginner", xp: 25, offsetClass: "-translate-x-10 sm:-translate-x-16" },
-  { id: "u4", number: 4, title: "Food & Café", subtitle: "Order coffee and meals naturally", level: "Beginner", xp: 30, offsetClass: "translate-x-0" },
-  { id: "u5", number: 5, title: "School & Study", subtitle: "Books, classes, and exams", level: "Intermediate", xp: 35, offsetClass: "translate-x-10 sm:translate-x-16" },
-  { id: "u6", number: 6, title: "Travel & Directions", subtitle: "Find places and ask for help", level: "Intermediate", xp: 35, offsetClass: "-translate-x-10 sm:-translate-x-16" },
-  { id: "u7", number: 7, title: "Everyday Conversations", subtitle: "Talk about hobbies and plans", level: "Confident", xp: 45, offsetClass: "translate-x-0" },
-];
-
-const BUILTIN_DECKS: Record<string, LessonExercise[]> = {
-  Spanish: [
-    { id: "es-1", kind: "choice", prompt: "What does 'Buenos días' mean?", targetPhrase: "Buenos días", pronunciation: "bweh-nos DEE-ahs", options: ["Good morning", "Good night", "Thank you", "See you later"], answer: "Good morning", explanation: "'Buenos días' is used politely throughout the morning." },
-    { id: "es-2", kind: "choice", prompt: "How do you say 'Thank you very much'?", targetPhrase: "Muchas gracias", pronunciation: "MOO-chas GRAH-syahs", options: ["Por favor", "Muchas gracias", "Lo siento", "De nada"], answer: "Muchas gracias", explanation: "'Gracias' means thanks, and 'muchas' adds warmth." },
-    { id: "es-3", kind: "choice", prompt: "What does '¿Cómo estás?' ask?", targetPhrase: "¿Cómo estás?", pronunciation: "KOH-moh ehs-TAHS", options: ["Where are you?", "How are you?", "What time is it?", "Who is that?"], answer: "How are you?", explanation: "A friendly everyday greeting between friends and classmates." },
-    { id: "es-4", kind: "choice", prompt: "Choose the Spanish word for 'Water':", targetPhrase: "Agua", pronunciation: "AH-gwah", options: ["Pan", "Agua", "Café", "Leche"], answer: "Agua", explanation: "'Un vaso de agua' means a glass of water." },
-    { id: "es-5", kind: "choice", prompt: "What does 'Hasta mañana' mean?", targetPhrase: "Hasta mañana", pronunciation: "AHS-tah mah-NYAH-nah", options: ["See you tomorrow", "Nice to meet you", "Excuse me", "I understand"], answer: "See you tomorrow", explanation: "'Mañana' means both morning and tomorrow." },
-  ],
-  French: [
-    { id: "fr-1", kind: "choice", prompt: "What does 'Bonjour' mean?", targetPhrase: "Bonjour", pronunciation: "bohn-ZHOOR", options: ["Hello / Good day", "Goodbye", "Sorry", "Please"], answer: "Hello / Good day", explanation: "The classic warm French greeting during daytime." },
-    { id: "fr-2", kind: "choice", prompt: "How do you say 'Thank you' in French?", targetPhrase: "Merci", pronunciation: "mehr-SEE", options: ["Pardon", "Merci", "Oui", "Salut"], answer: "Merci", explanation: "Add 'beaucoup' to say thank you very much." },
-    { id: "fr-3", kind: "choice", prompt: "What does 'S'il vous plaît' mean?", targetPhrase: "S'il vous plaît", pronunciation: "seel voo PLEH", options: ["Excuse me", "Please", "Welcome", "Good night"], answer: "Please", explanation: "Used whenever you politely ask for something." },
-    { id: "fr-4", kind: "choice", prompt: "Which word means 'Book'?", targetPhrase: "Un livre", pronunciation: "uhn LEEV-ruh", options: ["Une table", "Un livre", "Un stylo", "Une école"], answer: "Un livre", explanation: "Very handy for school and university vocabulary!" },
-    { id: "fr-5", kind: "choice", prompt: "What does 'À bientôt' mean?", targetPhrase: "À bientôt", pronunciation: "ah byan-TOH", options: ["See you soon", "Good evening", "I am tired", "Wait a second"], answer: "See you soon", explanation: "A friendly way to say goodbye when you will meet again." },
-  ],
-  German: [
-    { id: "de-1", kind: "choice", prompt: "What does 'Guten Morgen' mean?", targetPhrase: "Guten Morgen", pronunciation: "GOO-ten MOR-gen", options: ["Good morning", "Good evening", "Thank you", "Hello friend"], answer: "Good morning", explanation: "Used in German-speaking countries until around midday." },
-    { id: "de-2", kind: "choice", prompt: "How do you say 'Thank you'?", targetPhrase: "Danke schön", pronunciation: "DAHN-keh shurn", options: ["Bitte", "Danke schön", "Entschuldigung", "Tschüss"], answer: "Danke schön", explanation: "'Danke' is thanks; 'schön' makes it extra warm." },
-    { id: "de-3", kind: "choice", prompt: "Which phrase means 'Excuse me'?", targetPhrase: "Entschuldigung", pronunciation: "ent-SHOOL-dee-goong", options: ["Wie geht's?", "Entschuldigung", "Ja, bitte", "Gute Nacht"], answer: "Entschuldigung", explanation: "Great for politely getting someone's attention." },
-    { id: "de-4", kind: "choice", prompt: "What does 'Wasser' mean?", targetPhrase: "Wasser", pronunciation: "VAH-ser", options: ["Bread", "Tea", "Water", "Milk"], answer: "Water", explanation: "Sounds very similar to English 'water'!" },
-    { id: "de-5", kind: "choice", prompt: "What does 'Bis bald' mean?", targetPhrase: "Bis bald", pronunciation: "biss bahlt", options: ["See you soon", "My name is", "I like it", "Good luck"], answer: "See you soon", explanation: "A casual, cheerful way to say goodbye." },
-  ],
-  Arabic: [
-    { id: "ar-1", kind: "choice", prompt: "What does 'مرحباً' (Marhaban) mean?", targetPhrase: "مرحباً", pronunciation: "mar-HA-ban", options: ["Hello / Welcome", "Goodbye", "Thank you", "Water"], answer: "Hello / Welcome", explanation: "A warm, universal Arabic greeting." },
-    { id: "ar-2", kind: "choice", prompt: "How do you say 'Thank you' in Arabic?", targetPhrase: "شكراً", pronunciation: "SHUK-ran", options: ["عفواً", "شكراً", "نعم", "لا"], answer: "شكراً", explanation: "People often reply 'Afwan' (you're welcome)." },
-    { id: "ar-3", kind: "choice", prompt: "What does 'من فضلك' (Min fadlik) mean?", targetPhrase: "من فضلك", pronunciation: "min FAD-lik", options: ["Please", "Excuse me", "Good night", "My friend"], answer: "Please", explanation: "Literally means 'from your kindness'." },
-    { id: "ar-4", kind: "choice", prompt: "Which word means 'Book'?", targetPhrase: "كتاب", pronunciation: "ki-TAAB", options: ["قلم", "كتاب", "بيت", "ماء"], answer: "كتاب", explanation: "The Arabic word 'Kitab' is also used in Bangla and Urdu!" },
-    { id: "ar-5", kind: "choice", prompt: "What does 'إلى اللقاء' mean?", targetPhrase: "إلى اللقاء", pronunciation: "i-la li-QAA", options: ["See you again", "Good morning", "How are you?", "I understand"], answer: "See you again", explanation: "A polite phrase meaning 'until we meet again'." },
-  ],
-  Japanese: [
-    { id: "ja-1", kind: "choice", prompt: "What does 'こんにちは' (Konnichiwa) mean?", targetPhrase: "こんにちは", pronunciation: "kon-nee-chee-wah", options: ["Hello / Good afternoon", "Thank you", "Sorry", "Goodbye"], answer: "Hello / Good afternoon", explanation: "The most common daytime greeting in Japan." },
-    { id: "ja-2", kind: "choice", prompt: "How do you say 'Thank you' politely?", targetPhrase: "ありがとうございます", pronunciation: "ah-ree-GAH-toh go-zai-masu", options: ["すみません", "ありがとうございます", "おはよう", "はい"], answer: "ありがとうございます", explanation: "Use 'Arigatou gozaimasu' for polite appreciation." },
-    { id: "ja-3", kind: "choice", prompt: "What does 'すみません' (Sumimasen) mean?", targetPhrase: "すみません", pronunciation: "soo-mee-mah-sen", options: ["Excuse me / Sorry", "Delicious", "Good night", "See you"], answer: "Excuse me / Sorry", explanation: "Super useful when ordering food or asking directions." },
-    { id: "ja-4", kind: "choice", prompt: "What does 'みず' (Mizu) mean?", targetPhrase: "みず", pronunciation: "MEE-zoo", options: ["Rice", "Tea", "Water", "Bread"], answer: "Water", explanation: "Say 'Mizu o kudasai' to politely ask for water." },
-    { id: "ja-5", kind: "choice", prompt: "What does 'またね' (Mata ne) mean?", targetPhrase: "またね", pronunciation: "mah-tah neh", options: ["See you later", "I am fine", "Let's eat", "Welcome home"], answer: "See you later", explanation: "A friendly, casual goodbye among friends." },
-  ],
-  Korean: [
-    { id: "ko-1", kind: "choice", prompt: "What does '안녕하세요' mean?", targetPhrase: "안녕하세요", pronunciation: "an-nyeong-ha-se-yo", options: ["Hello (polite)", "Thank you", "Excuse me", "Good night"], answer: "Hello (polite)", explanation: "Used with almost everyone you meet in Korea." },
-    { id: "ko-2", kind: "choice", prompt: "How do you say 'Thank you' politely?", targetPhrase: "감사합니다", pronunciation: "gam-sa-ham-ni-da", options: ["미안합니다", "감사합니다", "네", "아니요"], answer: "감사합니다", explanation: "Formal and respectful way to express gratitude." },
-    { id: "ko-3", kind: "choice", prompt: "What does '물' (Mul) mean?", targetPhrase: "물", pronunciation: "mool", options: ["Coffee", "Water", "Book", "School"], answer: "Water", explanation: "Ask politely with 'Mul juseyo' (water, please)." },
-    { id: "ko-4", kind: "choice", prompt: "What does '죄송합니다' mean?", targetPhrase: "죄송합니다", pronunciation: "jwe-song-ham-ni-da", options: ["I'm sorry (polite)", "Nice to meet you", "Goodbye", "Please sit"], answer: "I'm sorry (polite)", explanation: "A respectful apology in everyday situations." },
-    { id: "ko-5", kind: "choice", prompt: "What does '화이팅!' (Hwaiting) mean?", targetPhrase: "화이팅", pronunciation: "hwa-ee-ting", options: ["You got this! / Keep going", "Be careful", "Good morning", "Time to sleep"], answer: "You got this! / Keep going", explanation: "Used to cheer on friends before exams or matches!" },
-  ],
-  English: [
-    { id: "en-1", kind: "choice", prompt: "Choose the most natural academic upgrade for 'very big':", targetPhrase: "Substantial", pronunciation: "sub-STAN-shul", options: ["Substantial", "Mini", "Soft", "Quick"], answer: "Substantial", explanation: "'Substantial' lifts essays and IELTS Writing immediately." },
-    { id: "en-2", kind: "choice", prompt: "Which sentence uses the correct tense?", targetPhrase: "She has lived here since 2020.", pronunciation: "present perfect", options: ["She lived here since 2020.", "She has lived here since 2020.", "She is living here since 2020.", "She live here since 2020."], answer: "She has lived here since 2020.", explanation: "Use present perfect with 'since' for actions continuing to now." },
-    { id: "en-3", kind: "choice", prompt: "Pick the best linking phrase to show contrast:", targetPhrase: "Nevertheless", pronunciation: "nev-er-the-LESS", options: ["Furthermore", "Nevertheless", "Consequently", "For example"], answer: "Nevertheless", explanation: "'Nevertheless' introduces a contrasting point smoothly." },
-    { id: "en-4", kind: "choice", prompt: "Choose the correctly spelled word:", targetPhrase: "Accommodation", pronunciation: "uh-kom-uh-DAY-shun", options: ["Acomodation", "Accomodation", "Accommodation", "Acommadation"], answer: "Accommodation", explanation: "Double 'c' and double 'm' — a classic exam spelling test!" },
-    { id: "en-5", kind: "choice", prompt: "What does 'concise' mean?", targetPhrase: "Concise", pronunciation: "kon-SYSE", options: ["Long and confusing", "Clear and brief", "Loud and excited", "Old-fashioned"], answer: "Clear and brief", explanation: "Examiners love concise answers that hit the mark scheme directly." },
-  ],
-  Italian: [
-    { id: "it-1", kind: "choice", prompt: "What does 'Buongiorno' mean?", targetPhrase: "Buongiorno", pronunciation: "bwon-JOR-noh", options: ["Good morning / Good day", "Goodbye", "Thank you", "Please"], answer: "Good morning / Good day", explanation: "The warm polite Italian greeting used in the morning and afternoon." },
-    { id: "it-2", kind: "choice", prompt: "How do you say 'Thank you'?", targetPhrase: "Grazie", pronunciation: "GRAH-tsyeh", options: ["Prego", "Grazie", "Scusa", "Ciao"], answer: "Grazie", explanation: "People warmly respond with 'Prego' (you're welcome)." },
-    { id: "it-3", kind: "choice", prompt: "What does 'Per favore' mean?", targetPhrase: "Per favore", pronunciation: "pehr fah-VOH-reh", options: ["Please", "Excuse me", "Good night", "See you"], answer: "Please", explanation: "Polite phrase when ordering or asking for help." },
-    { id: "it-4", kind: "choice", prompt: "Which word means 'Water'?", targetPhrase: "Acqua", pronunciation: "AHK-wah", options: ["Pane", "Acqua", "Latte", "Vino"], answer: "Acqua", explanation: "'Acqua naturale' means still water." },
-    { id: "it-5", kind: "choice", prompt: "What does 'A presto' mean?", targetPhrase: "A presto", pronunciation: "ah PREH-stoh", options: ["See you soon", "Good luck", "Nice to meet you", "Have fun"], answer: "See you soon", explanation: "A friendly phrase when you expect to meet again shortly." },
-  ],
-};
-
-const PROGRESS_KEY = "learnova_lang_path_v1";
-
-function loadCompletedMap(): Record<string, string[]> {
+function loadProgress(): LanguageProgressMap {
   try {
-    const raw = localStorage.getItem(PROGRESS_KEY);
-    return raw ? (JSON.parse(raw) as Record<string, string[]>) : {};
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as LanguageProgressMap;
+    return parsed && typeof parsed === "object" ? parsed : {};
   } catch {
     return {};
   }
 }
 
+function saveProgress(next: LanguageProgressMap): void {
+  try {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function getLangEntry(map: LanguageProgressMap, langId: string) {
+  const today = formatLocalDateKey(new Date());
+  const cur = map[langId];
+  if (!cur) {
+    return {
+      completedUnits: [] as string[],
+      practicedPrompts: [] as string[],
+      xpEarned: 0,
+      bestCombo: 0,
+      dailyXp: 0,
+      dailyDate: today,
+    };
+  }
+  return {
+    ...cur,
+    dailyXp: cur.dailyDate === today ? cur.dailyXp || 0 : 0,
+    dailyDate: today,
+  };
+}
+
+const CEFR_BADGE_STYLE: Record<string, string> = {
+  A1: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+  A2: "bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300",
+  B1: "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300",
+  B2: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300",
+  C1: "bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300",
+  C2: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+};
+
 export default function LanguagePage() {
   const { toast } = useToast();
-  const { profile } = useLearnovaStore();
+  const store = useLearnovaStore();
 
   const [selectedLangId, setSelectedLangId] = useState<string>(() => {
     try {
-      return localStorage.getItem("learnova_lang_choice") || "Spanish";
+      return localStorage.getItem(ACTIVE_LANG_KEY) || "Portuguese";
     } catch {
-      return "Spanish";
+      return "Portuguese";
     }
   });
-  const [completedMap, setCompletedMap] = useState<Record<string, string[]>>(loadCompletedMap);
-  const [soundOn, setSoundOn] = useState(isSoundEnabled);
+  const [progressMap, setProgressMap] = useState<LanguageProgressMap>(() => loadProgress());
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
 
   // Active lesson state
-  const [activeUnit, setActiveUnit] = useState<UnitNode | null>(null);
-  const [exercises, setExercises] = useState<LessonExercise[]>([]);
+  const [activeUnit, setActiveUnit] = useState<LanguageUnitNode | null>(null);
   const [loadingLesson, setLoadingLesson] = useState(false);
-  const [exIndex, setExIndex] = useState(0);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false);
+  const [exercises, setExercises] = useState<LanguageExercise[]>([]);
+  const [culturalTip, setCulturalTip] = useState<string>("");
+  const [usedFallback, setUsedFallback] = useState(false);
+  const [fallbackError, setFallbackError] = useState<string | null>(null);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [isReviewRound, setIsReviewRound] = useState(false);
+  const [missedQueue, setMissedQueue] = useState<LanguageExercise[]>([]);
+
+  // Interaction state
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [builtIndices, setBuiltIndices] = useState<number[]>([]);
+  const [checkedState, setCheckedState] = useState<"idle" | "correct" | "wrong">("idle");
   const [hearts, setHearts] = useState(5);
   const [correctCount, setCorrectCount] = useState(0);
-  const [lessonDone, setLessonDone] = useState(false);
-
-  const lang = useMemo(
-    () => LANGUAGES.find((l) => l.id === selectedLangId) ?? LANGUAGES[0],
-    [selectedLangId],
-  );
-  const completedIds = completedMap[lang.id] ?? [];
+  const [totalAnswered, setTotalAnswered] = useState(0);
+  const [comboStreak, setComboStreak] = useState(0);
+  const [bestComboInLesson, setBestComboInLesson] = useState(0);
+  const [lessonFinished, setLessonFinished] = useState(false);
+  const [lessonAwardedXp, setLessonAwardedXp] = useState(0);
+  const [speakingMode, setSpeakingMode] = useState<"idle" | "normal" | "slow">("idle");
+  const [voiceEngine, setVoiceEngine] = useState<"neural" | "browser" | null>(null);
+  const activeMountedRef = useRef(true);
 
   useEffect(() => {
+    activeMountedRef.current = true;
+    return () => {
+      activeMountedRef.current = false;
+      stopNaturalVoice();
+    };
+  }, []);
+
+  const track = useMemo(() => getLanguageTrack(selectedLangId), [selectedLangId]);
+  const langEntry = useMemo(
+    () => getLangEntry(progressMap, track.id),
+    [progressMap, track.id],
+  );
+  const units = useMemo(
+    () => getAvailableUnitsForLanguage(track.id, langEntry.completedUnits),
+    [track.id, langEntry.completedUnits],
+  );
+  const completedCount = langEntry.completedUnits.length;
+  const fluency = useMemo(() => getFluencyTier(completedCount), [completedCount]);
+  const league = useMemo(() => getLeagueFromXp(langEntry.xpEarned), [langEntry.xpEarned]);
+
+  const streakStatus = useMemo(
+    () =>
+      computeStreakStatus(
+        {
+          streak: store.profile.streak,
+          longestStreak: store.profile.longestStreak,
+          lastStudyDate: store.profile.lastStudyDate,
+          studyHistoryDates: store.profile.studyHistoryDates,
+        },
+        formatLocalDateKey(new Date()),
+      ),
+    [
+      store.profile.studyHistoryDates,
+      store.profile.streak,
+      store.profile.lastStudyDate,
+      store.profile.longestStreak,
+    ],
+  );
+
+  const handleSelectLanguage = (langId: string) => {
+    stopNaturalVoice();
+    setSelectedLangId(langId);
+    setActiveUnit(null);
+    setLessonFinished(false);
     try {
-      localStorage.setItem("learnova_lang_choice", lang.id);
+      localStorage.setItem(ACTIVE_LANG_KEY, langId);
     } catch {
       // ignore
     }
-  }, [lang.id]);
-
-  const speakPhrase = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang.speechLang;
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
   };
 
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
     setSoundEnabled(next);
+    if (!next) stopNaturalVoice();
   };
 
-  const startUnit = async (unit: UnitNode, useAi = true) => {
+  const speakPhrase = async (text: string, slow = false) => {
+    if (!text) return;
+    setSpeakingMode(slow ? "slow" : "normal");
+    const engine = await playNaturalVoice(text, track.name, track.speechLang, { slow });
+    if (activeMountedRef.current) {
+      setSpeakingMode("idle");
+      if (engine !== "failed") setVoiceEngine(engine);
+    }
+  };
+
+  const recordStreakStudyDay = () => {
+    const todayKey = formatLocalDateKey(new Date());
+    updateLearnovaStore((prev) => {
+      const result = recordDailyStudy(
+        {
+          streak: prev.profile.streak,
+          longestStreak: prev.profile.longestStreak,
+          lastStudyDate: prev.profile.lastStudyDate,
+          studyHistoryDates: prev.profile.studyHistoryDates,
+        },
+        todayKey,
+      );
+      if (result.alreadyRecordedToday) return prev;
+      return {
+        ...prev,
+        profile: {
+          ...prev.profile,
+          streak: result.next.streak,
+          longestStreak: result.next.longestStreak,
+          lastStudyDate: result.next.lastStudyDate,
+          studyHistoryDates: result.next.studyHistoryDates,
+        },
+      };
+    });
+  };
+
+  const startUnit = async (unit: LanguageUnitNode) => {
+    stopNaturalVoice();
     setActiveUnit(unit);
-    setExIndex(0);
-    setPicked(null);
-    setChecked(false);
+    setLoadingLesson(true);
+    setExercises([]);
+    setCulturalTip("");
+    setUsedFallback(false);
+    setFallbackError(null);
+    setCurrentIdx(0);
+    setIsReviewRound(false);
+    setMissedQueue([]);
+    setSelectedOption(null);
+    setBuiltIndices([]);
+    setCheckedState("idle");
     setHearts(5);
     setCorrectCount(0);
-    setLessonDone(false);
+    setTotalAnswered(0);
+    setComboStreak(0);
+    setBestComboInLesson(0);
+    setLessonFinished(false);
+    setLessonAwardedXp(0);
 
-    if (useAi) {
-      setLoadingLesson(true);
-      try {
-        const res = await fetch(apiUrl("/gemini/language-lesson"), {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            language: lang.name,
-            unitTitle: unit.title,
-            level: unit.level,
-          }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.exercises) && data.exercises.length > 0) {
-            setExercises(data.exercises);
-            setLoadingLesson(false);
-            return;
-          }
-        }
-      } catch {
-        // Fallback seamlessly to built-in deck
+    try {
+      const res = await fetch(apiUrl("/ai/language-challenge"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          language: track.name,
+          unitTitle: unit.title,
+          unitTopic: unit.topic,
+          cefrLevel: unit.cefr,
+          unitNumber: unit.number,
+          excludePrompts: langEntry.practicedPrompts.slice(-14),
+        }),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(
+          typeof errBody?.error === "string"
+            ? errBody.error
+            : `Could not reach the AI lesson generator (${res.status}).`,
+        );
       }
+
+      const data = (await res.json()) as {
+        exercises?: LanguageExercise[];
+        culturalTip?: string;
+      };
+      if (!data.exercises?.length) {
+        throw new Error("The AI returned an empty lesson. Please retry.");
+      }
+
+      setExercises(data.exercises);
+      setCulturalTip(data.culturalTip || "");
+    } catch (err) {
+      const fallback = getFallbackExercisesForUnit(track.id, unit.number);
+      setExercises(fallback);
+      setUsedFallback(true);
+      setFallbackError(
+        err instanceof Error ? err.message : "Live AI lesson unavailable right now.",
+      );
+      toast({
+        title: "Using offline practice deck",
+        description: "Tap Retry AI anytime for a brand-new personalized lesson.",
+      });
+    } finally {
       setLoadingLesson(false);
     }
-
-    setExercises(BUILTIN_DECKS[lang.id] ?? BUILTIN_DECKS.Spanish);
   };
 
-  const currentEx = exercises[exIndex];
-  const isCorrect = checked && picked === currentEx?.answer;
+  const currentExercise = exercises[currentIdx] ?? null;
 
-  const checkAnswer = () => {
-    if (!picked || !currentEx || checked) return;
-    setChecked(true);
-    if (picked === currentEx.answer) {
+  // Auto-play audio cleanly for listening exercises (once per question)
+  useEffect(() => {
+    if (!activeUnit || loadingLesson || lessonFinished || !currentExercise) return;
+    if (currentExercise.kind === "listening" && soundOn) {
+      const timer = window.setTimeout(() => {
+        void speakPhrase(currentExercise.targetPhrase, false);
+      }, 280);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeUnit?.id, currentIdx, loadingLesson, isReviewRound, lessonFinished]);
+
+  const isBuildSentence = currentExercise?.kind === "build_sentence";
+  const builtPhrase = useMemo(() => {
+    if (!currentExercise?.wordBank?.length) return "";
+    return builtIndices.map((idx) => currentExercise.wordBank![idx]).join(" ");
+  }, [builtIndices, currentExercise]);
+
+  const canCheck = isBuildSentence
+    ? builtIndices.length > 0
+    : Boolean(selectedOption);
+
+  const handleCheckAnswer = () => {
+    if (!currentExercise || !canCheck || checkedState !== "idle") return;
+
+    const normalize = (s: string) =>
+      s.toLowerCase().replace(/[.!?¡¿,;:]/g, "").replace(/\s+/g, " ").trim();
+
+    const userAns = isBuildSentence ? builtPhrase : selectedOption || "";
+    const isRight = normalize(userAns) === normalize(currentExercise.answer);
+
+    setTotalAnswered((n) => n + 1);
+
+    if (isRight) {
+      setCheckedState("correct");
+      const nextCombo = comboStreak + 1;
+      setComboStreak(nextCombo);
+      setBestComboInLesson((b) => Math.max(b, nextCombo));
       setCorrectCount((c) => c + 1);
-      playChime("success");
+      playChime(nextCombo >= 3 ? "complete" : "success");
+      if (nextCombo > 0 && nextCombo % 3 === 0) {
+        launchConfetti();
+      }
     } else {
+      setCheckedState("wrong");
+      setComboStreak(0);
       setHearts((h) => Math.max(0, h - 1));
+      setMissedQueue((q) => {
+        if (q.some((item) => item.id === currentExercise.id)) return q;
+        return [...q, currentExercise];
+      });
       playChime("wrong");
     }
   };
 
-  const nextExercise = () => {
-    if (!activeUnit) return;
-    if (hearts === 0) {
-      toast({
-        title: "Out of hearts — refill and try again!",
-        description: "Reviewing mistakes builds stronger memory.",
-      });
-      setHearts(5);
-      setExIndex(0);
-      setPicked(null);
-      setChecked(false);
-      setCorrectCount(0);
-      return;
-    }
-    if (exIndex < exercises.length - 1) {
-      setExIndex((i) => i + 1);
-      setPicked(null);
-      setChecked(false);
-    } else {
-      setLessonDone(true);
-      const nextCompleted = Array.from(new Set([...completedIds, activeUnit.id]));
-      const nextMap = { ...completedMap, [lang.id]: nextCompleted };
-      setCompletedMap(nextMap);
-      try {
-        localStorage.setItem(PROGRESS_KEY, JSON.stringify(nextMap));
-      } catch {
-        // ignore
-      }
-      awardXp(activeUnit.xp, `Completed ${lang.name}: ${activeUnit.title}`, true);
-    }
+  const finishLesson = (unit: LanguageUnitNode, finalBestCombo: number) => {
+    const totalXp = calculateComboBonusXp(unit.xp, finalBestCombo);
+    setLessonAwardedXp(totalXp);
+    setLessonFinished(true);
+    awardXp(totalXp, `${track.name} · ${unit.title} (${unit.cefr})`, true);
+    recordStreakStudyDay();
+
+    const today = formatLocalDateKey(new Date());
+    setProgressMap((prev) => {
+      const cur = getLangEntry(prev, track.id);
+      const completedSet = new Set(cur.completedUnits);
+      completedSet.add(unit.id);
+      const newPrompts = [
+        ...cur.practicedPrompts,
+        ...exercises.map((e) => e.targetPhrase),
+      ].slice(-28);
+
+      const next: LanguageProgressMap = {
+        ...prev,
+        [track.id]: {
+          completedUnits: Array.from(completedSet),
+          practicedPrompts: newPrompts,
+          xpEarned: cur.xpEarned + totalXp,
+          bestCombo: Math.max(cur.bestCombo, finalBestCombo),
+          dailyXp: (cur.dailyDate === today ? cur.dailyXp : 0) + totalXp,
+          dailyDate: today,
+        },
+      };
+      saveProgress(next);
+      return next;
+    });
   };
 
-  // ── Full Interactive Duolingo-Style Lesson Mode ─────────────────────────────
+  const handleNext = () => {
+    if (!activeUnit) return;
+    stopNaturalVoice();
+
+    if (hearts === 0) {
+      setLessonFinished(true);
+      setLessonAwardedXp(0);
+      return;
+    }
+
+    if (currentIdx + 1 < exercises.length) {
+      setCurrentIdx((i) => i + 1);
+      setSelectedOption(null);
+      setBuiltIndices([]);
+      setCheckedState("idle");
+      return;
+    }
+
+    // Mistake review round so learners master missed phrases!
+    if (!isReviewRound && missedQueue.length > 0) {
+      setIsReviewRound(true);
+      setExercises(missedQueue);
+      setMissedQueue([]);
+      setCurrentIdx(0);
+      setSelectedOption(null);
+      setBuiltIndices([]);
+      setCheckedState("idle");
+      toast({
+        title: "Quick Review Round",
+        description: "Let's nail the phrases you missed to lock them in!",
+      });
+      return;
+    }
+
+    finishLesson(activeUnit, bestComboInLesson);
+  };
+
+  const exitLesson = () => {
+    stopNaturalVoice();
+    setActiveUnit(null);
+    setLessonFinished(false);
+  };
+
+  const dailyPct = Math.min(100, Math.round((langEntry.dailyXp / DAILY_XP_GOAL) * 100));
+
+  // ── Active Lesson View ────────────────────────────────────────────────────
   if (activeUnit) {
-    const progressPct = lessonDone
-      ? 100
-      : exercises.length > 0
-        ? Math.round(((exIndex + (checked ? 1 : 0)) / exercises.length) * 100)
+    const progressPct =
+      exercises.length > 0
+        ? Math.min(100, Math.round(((currentIdx + (checkedState !== "idle" ? 1 : 0)) / exercises.length) * 100))
         : 0;
 
     return (
-      <div className="mx-auto max-w-2xl space-y-6 py-4">
-        {/* Top Progress + Hearts Bar */}
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setActiveUnit(null)}
-            className="rounded-xl p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-            aria-label="Exit lesson"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full rounded-full bg-emerald-500 transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
-            />
+      <div className="mx-auto max-w-2xl px-3 py-4 sm:px-6 sm:py-8">
+        {/* Top bar */}
+        <div className="mb-5 flex items-center gap-3">
+          <Button variant="ghost" size="icon" onClick={exitLesson} aria-label="Exit lesson">
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+          <div className="flex-1">
+            <div className="h-3 w-full overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                style={{ width: `${lessonFinished ? 100 : progressPct}%` }}
+              />
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+              <span>
+                {isReviewRound ? "Mistake Review" : `${track.name} · ${activeUnit.cefr}`}
+              </span>
+              {comboStreak >= 2 && (
+                <span className="inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
+                  <Zap className="h-3 w-3" /> {comboStreak}× Combo!
+                </span>
+              )}
+            </div>
           </div>
-          <div className="flex items-center gap-1 font-bold text-rose-500 tabular-nums">
+          <div className="flex items-center gap-1 text-sm font-bold text-rose-500">
             <Heart className="h-5 w-5 fill-rose-500" />
             <span>{hearts}</span>
           </div>
+          <Button variant="ghost" size="icon" onClick={toggleSound} aria-label="Toggle sound">
+            {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </Button>
         </div>
 
+        {/* Fallback notice */}
+        {usedFallback && !loadingLesson && !lessonFinished && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300/60 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
+            <span>Offline practice deck loaded ({fallbackError || "AI busy"}).</span>
+            <Button
+              size="sm"
+              variant="outline"
+              className="h-7 gap-1 border-amber-400 text-xs"
+              onClick={() => void startUnit(activeUnit)}
+            >
+              <RefreshCw className="h-3 w-3" /> Retry AI
+            </Button>
+          </div>
+        )}
+
+        {/* Loading */}
         {loadingLesson ? (
-          <div className="rounded-2xl border border-border bg-card p-16 text-center space-y-3">
-            <Loader2 className="mx-auto h-8 w-8 animate-spin text-emerald-600" />
-            <p className="text-sm font-semibold text-foreground">
-              Preparing your {lang.name} lesson: {activeUnit.title}…
+          <div className="flex flex-col items-center justify-center rounded-2xl border bg-card px-6 py-20 text-center">
+            <Loader2 className="h-9 w-9 animate-spin text-emerald-600" />
+            <h2 className="mt-4 text-lg font-bold">
+              Preparing your {track.name} {activeUnit.cefr} lesson…
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Building fresh exercises for “{activeUnit.title}”
             </p>
-            <p className="text-xs text-muted-foreground">Personalising audio &amp; quiz prompts.</p>
           </div>
-        ) : lessonDone ? (
-          <div className="rounded-3xl border border-emerald-500/30 bg-card p-8 sm:p-10 text-center space-y-5 shadow-sm">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-400/20 text-amber-500">
-              <Trophy className="h-10 w-10" />
-            </div>
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold font-display text-foreground">
-                Lesson complete!
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                You nailed {correctCount} of {exercises.length} questions in {activeUnit.title}.
-              </p>
-            </div>
-            <div className="flex items-center justify-center gap-6 py-2">
-              <div className="text-center">
-                <div className="text-2xl font-extrabold text-amber-500 tabular-nums">+{activeUnit.xp} XP</div>
-                <div className="text-xs text-muted-foreground">Earned</div>
-              </div>
-              <div className="h-8 w-px bg-border" />
-              <div className="text-center">
-                <div className="text-2xl font-extrabold text-emerald-600 tabular-nums">
-                  {exercises.length ? Math.round((correctCount / exercises.length) * 100) : 100}%
+        ) : lessonFinished ? (
+          <div className="rounded-2xl border bg-card p-6 text-center shadow-sm sm:p-10">
+            {hearts > 0 ? (
+              <>
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300">
+                  <Trophy className="h-9 w-9" />
                 </div>
-                <div className="text-xs text-muted-foreground">Accuracy</div>
-              </div>
-              <div className="h-8 w-px bg-border" />
-              <div className="text-center">
-                <div className="text-2xl font-extrabold text-orange-500 tabular-nums">
-                  {profile.streak}d
-                </div>
-                <div className="text-xs text-muted-foreground">Streak</div>
-              </div>
-            </div>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Button
-                variant="outline"
-                onClick={() => void startUnit(activeUnit, true)}
-                className="rounded-xl"
-              >
-                Practice again
-              </Button>
-              <Button
-                onClick={() => setActiveUnit(null)}
-                className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-7"
-              >
-                Continue Path <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        ) : currentEx ? (
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5">
-              <div className="text-xs font-medium text-muted-foreground">
-                {lang.name} · {activeUnit.title} · {exIndex + 1} of {exercises.length}
-              </div>
+                <h2 className="mt-4 text-2xl font-extrabold tracking-tight">
+                  {activeUnit.title} Complete!
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {activeUnit.isEndless
+                    ? "Mastery round cleared! A new challenge waits on your path."
+                    : `Great work in ${track.name} (${activeUnit.cefr}). Keep your momentum going!`}
+                </p>
 
-              <h2 className="text-xl sm:text-2xl font-bold font-display text-foreground leading-snug">
-                {currentEx.prompt}
-              </h2>
-
-              {currentEx.targetPhrase && (
-                <div className="flex flex-wrap items-center gap-3 rounded-xl bg-muted/50 px-4 py-3">
-                  <button
-                    type="button"
-                    onClick={() => speakPhrase(currentEx.targetPhrase)}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white shadow-sm hover:bg-sky-600 active:scale-95 transition"
-                    aria-label="Listen to pronunciation"
-                  >
-                    <Volume2 className="h-5 w-5" />
-                  </button>
-                  <div>
-                    <div className="text-lg font-bold text-foreground">{currentEx.targetPhrase}</div>
-                    {currentEx.pronunciation && (
-                      <div className="text-xs text-muted-foreground">
-                        Pronunciation: {currentEx.pronunciation}
-                      </div>
-                    )}
+                <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
+                  <div className="rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950/40">
+                    <div className="text-xl font-extrabold text-emerald-700 dark:text-emerald-300">
+                      +{lessonAwardedXp}
+                    </div>
+                    <div className="text-[11px] font-medium text-muted-foreground">XP Earned</div>
+                  </div>
+                  <div className="rounded-xl bg-amber-50 p-3 dark:bg-amber-950/40">
+                    <div className="text-xl font-extrabold text-amber-700 dark:text-amber-300">
+                      {bestComboInLesson}×
+                    </div>
+                    <div className="text-[11px] font-medium text-muted-foreground">Best Combo</div>
+                  </div>
+                  <div className="rounded-xl bg-sky-50 p-3 dark:bg-sky-950/40">
+                    <div className="text-xl font-extrabold text-sky-700 dark:text-sky-300">
+                      {totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 100}%
+                    </div>
+                    <div className="text-[11px] font-medium text-muted-foreground">Accuracy</div>
                   </div>
                 </div>
-              )}
 
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {currentEx.options.map((opt) => {
-                  const isSel = picked === opt;
-                  const showRight = checked && opt === currentEx.answer;
-                  const showWrong = checked && isSel && opt !== currentEx.answer;
+                {culturalTip && (
+                  <div className="mt-5 rounded-xl border bg-muted/40 p-3.5 text-left text-xs text-muted-foreground">
+                    <span className="font-semibold text-foreground">Cultural Tip: </span>
+                    {culturalTip}
+                  </div>
+                )}
+
+                <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
+                  <Button
+                    className="gap-2 bg-emerald-600 hover:bg-emerald-700"
+                    onClick={exitLesson}
+                  >
+                    Continue Learning Path <ArrowRight className="h-4 w-4" />
+                  </Button>
+                  <Button variant="outline" className="gap-2" onClick={() => void startUnit(activeUnit)}>
+                    <RotateCcw className="h-4 w-4" /> Practice New Set
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300">
+                  <Heart className="h-9 w-9" />
+                </div>
+                <h2 className="mt-4 text-2xl font-extrabold">Out of Hearts</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Mistakes are how real fluency grows. Refill hearts and try a fresh set!
+                </p>
+                <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
+                  <Button
+                    className="gap-2 bg-emerald-600 hover:bg-emerald-700"
+                    onClick={() => void startUnit(activeUnit)}
+                  >
+                    <RotateCcw className="h-4 w-4" /> Refill & Retry
+                  </Button>
+                  <Button variant="outline" onClick={exitLesson}>
+                    Back to Path
+                  </Button>
+                </div>
+              </>
+            )}
+          </div>
+        ) : currentExercise ? (
+          <div className="rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span
+                className={cn(
+                  "rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide",
+                  CEFR_BADGE_STYLE[activeUnit.cefr],
+                )}
+              >
+                {currentExercise.kind === "listening"
+                  ? "Listening Challenge"
+                  : currentExercise.kind === "build_sentence"
+                    ? "Sentence Builder"
+                    : currentExercise.kind === "fill_blank"
+                      ? "Fill in the Blank"
+                      : "Phrase Mastery"}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                Question {currentIdx + 1} of {exercises.length}
+              </span>
+            </div>
+
+            <h2 className="text-lg font-bold leading-snug sm:text-xl">
+              {currentExercise.prompt}
+            </h2>
+
+            {/* Natural voice controls */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border bg-muted/35 p-3.5">
+              <Button
+                type="button"
+                size="sm"
+                className="gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700"
+                onClick={() => void speakPhrase(currentExercise.targetPhrase, false)}
+              >
+                {speakingMode === "normal" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Volume2 className="h-4 w-4" />
+                )}
+                Listen
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="gap-1.5"
+                onClick={() => void speakPhrase(currentExercise.targetPhrase, true)}
+              >
+                {speakingMode === "slow" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Headphones className="h-4 w-4" />
+                )}
+                Slow 0.75×
+              </Button>
+
+              {currentExercise.kind !== "listening" || checkedState !== "idle" ? (
+                <div className="min-w-0 flex-1 pl-1">
+                  <p className="text-base font-bold text-foreground sm:text-lg">
+                    {currentExercise.targetPhrase}
+                  </p>
+                  {currentExercise.pronunciation && (
+                    <p className="text-xs italic text-muted-foreground">
+                      /{currentExercise.pronunciation}/
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p className="flex-1 pl-1 text-xs font-medium text-muted-foreground">
+                  Listen closely — the phrase reveals after you check.
+                </p>
+              )}
+            </div>
+
+            {voiceEngine === "neural" && (
+              <p className="mt-1.5 text-[11px] text-emerald-700 dark:text-emerald-400">
+                Natural neural voice active ({track.speechLang})
+              </p>
+            )}
+
+            {/* Answer input area */}
+            {isBuildSentence ? (
+              <div className="mt-5 space-y-4">
+                <div className="flex min-h-[60px] flex-wrap items-center gap-2 rounded-xl border-2 border-dashed border-muted-foreground/30 bg-muted/20 p-3">
+                  {builtIndices.length === 0 ? (
+                    <span className="text-xs text-muted-foreground">
+                      Tap words below in the correct order…
+                    </span>
+                  ) : (
+                    builtIndices.map((wordIdx, pos) => (
+                      <button
+                        key={`${wordIdx}-${pos}`}
+                        type="button"
+                        disabled={checkedState !== "idle"}
+                        onClick={() =>
+                          setBuiltIndices((prev) => prev.filter((_, i) => i !== pos))
+                        }
+                        className="rounded-lg border border-emerald-500 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-100"
+                      >
+                        {currentExercise.wordBank?.[wordIdx]}
+                      </button>
+                    ))
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(currentExercise.wordBank ?? []).map((word, idx) => {
+                    const used = builtIndices.includes(idx);
+                    return (
+                      <button
+                        key={`${word}-${idx}`}
+                        type="button"
+                        disabled={used || checkedState !== "idle"}
+                        onClick={() => setBuiltIndices((prev) => [...prev, idx])}
+                        className={cn(
+                          "rounded-lg border px-3.5 py-2 text-sm font-semibold transition",
+                          used
+                            ? "border-muted bg-muted/50 text-muted-foreground/40"
+                            : "border-border bg-background hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30",
+                        )}
+                      >
+                        {word}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div className="mt-5 grid gap-2.5">
+                {currentExercise.options.map((opt) => {
+                  const isPicked = selectedOption === opt;
+                  const isCorrectOpt = opt === currentExercise.answer;
+                  const showCorrect = checkedState !== "idle" && isCorrectOpt;
+                  const showWrong = checkedState === "wrong" && isPicked && !isCorrectOpt;
+
                   return (
                     <button
                       key={opt}
                       type="button"
-                      disabled={checked}
-                      onClick={() => {
-                        setPicked(opt);
-                        if (opt.length < 30 && lang.id !== "English") speakPhrase(opt);
-                      }}
+                      disabled={checkedState !== "idle"}
+                      onClick={() => setSelectedOption(opt)}
                       className={cn(
-                        "rounded-2xl border-2 px-4 py-4 text-left text-sm font-semibold transition active:scale-[0.98]",
-                        showRight
-                          ? "border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-200"
+                        "flex w-full items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left text-sm font-semibold transition sm:text-base",
+                        showCorrect
+                          ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-100"
                           : showWrong
-                            ? "border-rose-500 bg-rose-500/12 text-rose-800 dark:text-rose-200"
-                            : isSel
-                              ? "border-sky-500 bg-sky-500/10 text-sky-900 dark:text-sky-100"
-                              : "border-border bg-background hover:border-slate-400 dark:hover:border-slate-600",
+                            ? "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-100"
+                            : isPicked
+                              ? "border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/30"
+                              : "border-border bg-background hover:border-emerald-400/70",
                       )}
                     >
-                      {opt}
+                      <span>{opt}</span>
+                      {showCorrect && <Check className="h-5 w-5 shrink-0 text-emerald-600" />}
+                      {showWrong && <X className="h-5 w-5 shrink-0 text-rose-600" />}
                     </button>
                   );
                 })}
               </div>
-            </div>
+            )}
 
-            {/* Tactile Feedback / Action Bar */}
-            <div
-              className={cn(
-                "rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-4 transition-colors",
-                checked
-                  ? isCorrect
-                    ? "border-emerald-500/40 bg-emerald-500/10"
-                    : "border-rose-500/40 bg-rose-500/10"
-                  : "border-border bg-card",
-              )}
-            >
-              {checked ? (
-                <div className="flex items-start gap-3">
-                  <div
-                    className={cn(
-                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white",
-                      isCorrect ? "bg-emerald-500" : "bg-rose-500",
-                    )}
-                  >
-                    {isCorrect ? <Check className="h-5 w-5" /> : <X className="h-5 w-5" />}
-                  </div>
-                  <div>
-                    <div
-                      className={cn(
-                        "text-sm font-bold",
-                        isCorrect
-                          ? "text-emerald-800 dark:text-emerald-200"
-                          : "text-rose-800 dark:text-rose-200",
-                      )}
-                    >
-                      {isCorrect ? "Spot on!" : `Correct answer: ${currentEx.answer}`}
-                    </div>
-                    <p className="text-xs text-foreground/80 mt-0.5">{currentEx.explanation}</p>
-                  </div>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setActiveUnit(null)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" /> Back to path
-                </button>
-              )}
-
-              {checked ? (
-                <Button
-                  onClick={nextExercise}
-                  className={cn(
-                    "rounded-xl px-7 font-bold text-white",
-                    isCorrect
-                      ? "bg-emerald-600 hover:bg-emerald-700"
-                      : "bg-rose-600 hover:bg-rose-700",
+            {/* Feedback banner */}
+            {checkedState !== "idle" && (
+              <div
+                className={cn(
+                  "mt-5 rounded-xl border p-4",
+                  checkedState === "correct"
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-100"
+                    : "border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/40 dark:text-rose-100",
+                )}
+              >
+                <div className="flex items-center gap-2 font-bold">
+                  {checkedState === "correct" ? (
+                    <>
+                      <Sparkles className="h-4 w-4 text-emerald-600" />
+                      <span>
+                        {comboStreak >= 3
+                          ? `Brilliant! ${comboStreak}× streak bonus!`
+                          : "Spot on!"}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <X className="h-4 w-4 text-rose-600" />
+                      <span>Correct answer: {currentExercise.answer}</span>
+                    </>
                   )}
+                </div>
+                {currentExercise.explanation && (
+                  <p className="mt-1 text-xs leading-relaxed opacity-90 sm:text-sm">
+                    {currentExercise.explanation}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Action footer */}
+            <div className="mt-6 flex items-center justify-end gap-2">
+              {checkedState === "idle" ? (
+                <Button
+                  size="lg"
+                  disabled={!canCheck}
+                  onClick={handleCheckAnswer}
+                  className="w-full bg-emerald-600 font-bold hover:bg-emerald-700 sm:w-auto sm:min-w-[160px]"
                 >
-                  {exIndex < exercises.length - 1 ? "Continue" : "Finish Lesson"}
+                  Check Answer
                 </Button>
               ) : (
                 <Button
-                  onClick={checkAnswer}
-                  disabled={!picked}
-                  className="rounded-xl px-7 font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
+                  size="lg"
+                  onClick={handleNext}
+                  className="w-full gap-2 bg-emerald-600 font-bold hover:bg-emerald-700 sm:w-auto sm:min-w-[160px]"
                 >
-                  Check Answer
+                  {hearts === 0
+                    ? "See Summary"
+                    : currentIdx + 1 < exercises.length
+                      ? "Next Question"
+                      : !isReviewRound && missedQueue.length > 0
+                        ? "Start Review Round"
+                        : "Finish Lesson"}
+                  <ArrowRight className="h-4 w-4" />
                 </Button>
               )}
             </div>
@@ -513,221 +826,194 @@ export default function LanguagePage() {
     );
   }
 
-  // ── Main Duolingo-Style Winding Skill Path View ─────────────────────────────
+  // ── Main Language Path Hub ────────────────────────────────────────────────
   return (
-    <div className="space-y-6 pb-12">
-      {/* Clean Header Strip */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="mx-auto max-w-5xl space-y-6 px-3 py-4 sm:px-6 sm:py-8">
+      {/* Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-xs font-medium text-muted-foreground">
-            Language Studio · Bite-sized Daily Practice · {lang.native}
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Globe className="h-3.5 w-3.5" /> Language Mastery Studio
           </div>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold font-display tracking-tight text-foreground">
-            {lang.greeting} Learn {lang.name}
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            {track.greeting} Learn {track.name} ({track.native})
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Follow the guided path, tap to hear real pronunciation, and earn XP to keep your streak alive.
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            {track.regionLabel} · {track.scriptNote}. Every language follows a unique CEFR A1 → C2 path plus endless mastery rounds.
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-sm font-semibold tabular-nums shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
-            <Flame className="h-4 w-4" /> {profile.streak} day streak
-          </span>
-          <span className="text-border">·</span>
-          <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-            <Star className="h-4 w-4 fill-amber-500 text-amber-500" /> {profile.xp.toLocaleString()} XP
-          </span>
-          <button
-            type="button"
-            onClick={toggleSound}
-            className="rounded-lg border border-border p-2 text-muted-foreground hover:text-foreground"
-            aria-label={soundOn ? "Mute lesson chimes" : "Enable lesson chimes"}
-            title={soundOn ? "Sound effects on" : "Sound effects muted"}
-          >
-            {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </button>
-        </div>
+        <Button variant="outline" size="sm" onClick={toggleSound} className="w-fit gap-2">
+          {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          {soundOn ? "Natural Voice On" : "Voice Muted"}
+        </Button>
       </div>
 
-      {/* Language Selector Bar */}
-      <div className="flex flex-wrap gap-2">
-        {LANGUAGES.map((l) => (
-          <button
-            key={l.id}
-            type="button"
-            onClick={() => setSelectedLangId(l.id)}
-            className={cn(
-              "rounded-xl px-4 py-2 text-xs font-semibold border transition whitespace-nowrap",
-              l.id === lang.id
-                ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                : "bg-card text-foreground border-border hover:border-primary/40",
-            )}
-          >
-            {l.name} <span className="opacity-75 font-normal">({l.native})</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Split Layout: Winding Skill Path + Daily Motivation Sidebar */}
-      <div className="grid gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-8 rounded-3xl border border-border bg-card p-6 sm:p-10">
-          <div className="mb-8 flex items-center justify-between border-b border-border pb-4">
-            <div>
-              <h2 className="text-lg font-bold font-display text-foreground">
-                {lang.name} Foundations Path
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                {completedIds.length} of {LEARNING_PATH.length} units completed
-              </p>
-            </div>
-            <div className="h-2.5 w-32 overflow-hidden rounded-full bg-muted">
-              <div
-                className="h-full rounded-full bg-emerald-500 transition-all"
-                style={{ width: `${Math.round((completedIds.length / LEARNING_PATH.length) * 100)}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Winding Path Nodes */}
-          <div className="flex flex-col items-center gap-7 py-2">
-            {LEARNING_PATH.map((unit, idx) => {
-              const isDone = completedIds.includes(unit.id);
-              const prevDone = idx === 0 || completedIds.includes(LEARNING_PATH[idx - 1].id);
-              const isUnlocked = prevDone || isDone;
-              const isNext = isUnlocked && !isDone;
-
-              return (
-                <div
-                  key={unit.id}
-                  className={cn("flex flex-col items-center transition-transform", unit.offsetClass)}
-                >
-                  <button
-                    type="button"
-                    disabled={!isUnlocked}
-                    onClick={() => void startUnit(unit, true)}
-                    className={cn(
-                      "group relative flex h-20 w-20 items-center justify-center rounded-full border-b-4 transition active:translate-y-0.5 active:border-b-0",
-                      isDone
-                        ? "bg-amber-400 border-amber-600 text-amber-950 shadow-md"
-                        : isNext
-                          ? "bg-emerald-500 border-emerald-700 text-white shadow-lg ring-4 ring-emerald-500/20"
-                          : "bg-muted border-border text-muted-foreground cursor-not-allowed opacity-70",
-                    )}
-                    aria-label={`${unit.title} (${isDone ? "Completed" : isUnlocked ? "Start" : "Locked"})`}
-                  >
-                    {isDone ? (
-                      <Check className="h-8 w-8 stroke-[3]" />
-                    ) : isUnlocked ? (
-                      <Star className="h-8 w-8 fill-white/30" />
-                    ) : (
-                      <Lock className="h-6 w-6" />
-                    )}
-                  </button>
-
-                  <div className="mt-2.5 text-center max-w-[200px]">
-                    <div className="text-sm font-bold text-foreground">
-                      {unit.number}. {unit.title}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {unit.level} · +{unit.xp} XP
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Right Side: Quick Phrase & Progress Card */}
-        <div className="lg:col-span-4 space-y-4">
-          <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
-            <h3 className="text-base font-bold font-display text-foreground">
-              Today&apos;s Quick Goal
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Just 5 minutes of speaking and listening builds lasting fluency. Tap the next green circle to start your AI-personalised round.
-            </p>
-            <Button
-              onClick={() => {
-                const nextUnit =
-                  LEARNING_PATH.find((u) => !completedIds.includes(u.id)) ?? LEARNING_PATH[0];
-                void startUnit(nextUnit, true);
-              }}
-              className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-2"
+      {/* Language selector */}
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {LANGUAGE_TRACKS.map((lang) => {
+          const active = lang.id === track.id;
+          return (
+            <button
+              key={lang.id}
+              type="button"
+              onClick={() => handleSelectLanguage(lang.id)}
+              className={cn(
+                "flex shrink-0 flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition",
+                active
+                  ? "border-emerald-600 bg-emerald-50 shadow-sm dark:bg-emerald-950/40"
+                  : "border-border bg-card hover:border-emerald-400/60",
+              )}
             >
-              <Sparkles className="h-4 w-4" /> Start Next Lesson
-            </Button>
-          </div>
+              <span className="text-sm font-bold">{lang.name}</span>
+              <span className="text-[11px] text-muted-foreground">{lang.native}</span>
+            </button>
+          );
+        })}
+      </div>
 
-          <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
-            <h3 className="text-sm font-bold font-display text-foreground">
-              Starter Phrasebook ({lang.name})
-            </h3>
-            <div className="space-y-2">
-              {(BUILTIN_DECKS[lang.id] ?? BUILTIN_DECKS.Spanish).slice(0, 4).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => speakPhrase(item.targetPhrase)}
-                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-border px-3.5 py-2.5 text-left hover:border-primary/40 transition"
+      {/* Stats row */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-xl border bg-card p-3.5">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <Flame className="h-4 w-4 text-orange-500" /> Study Streak
+          </div>
+          <div className="mt-1 text-xl font-extrabold">{streakStatus.currentStreak} days</div>
+        </div>
+        <div className="rounded-xl border bg-card p-3.5">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <Trophy className="h-4 w-4 text-amber-500" /> {league.name}
+          </div>
+          <div className="mt-1 text-xl font-extrabold">{langEntry.xpEarned} XP</div>
+          {league.nextXp && (
+            <div className="text-[11px] text-muted-foreground">
+              {league.nextXp - langEntry.xpEarned} XP to next league
+            </div>
+          )}
+        </div>
+        <div className="rounded-xl border bg-card p-3.5">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <Star className="h-4 w-4 text-emerald-500" /> Fluency Tier
+          </div>
+          <div className="mt-1 text-sm font-extrabold leading-tight">{fluency.label}</div>
+          <div className="mt-0.5 text-[11px] text-muted-foreground">
+            Est. CEFR {fluency.cefrEstimate} · {completedCount} cleared
+          </div>
+        </div>
+        <div className="rounded-xl border bg-card p-3.5">
+          <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+            <span>Daily Goal</span>
+            <span>
+              {langEntry.dailyXp}/{DAILY_XP_GOAL} XP
+            </span>
+          </div>
+          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-all"
+              style={{ width: `${dailyPct}%` }}
+            />
+          </div>
+          <div className="mt-1 text-[11px] text-muted-foreground">
+            {dailyPct >= 100 ? "Goal crushed today!" : "Complete a unit to hit your goal"}
+          </div>
+        </div>
+      </div>
+
+      {/* Distinct winding CEFR + Endless Mastery Path */}
+      <div className="rounded-2xl border bg-card p-5 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-extrabold">{track.name} Roadmap (A1 → C2 + Endless)</h2>
+            <p className="text-xs text-muted-foreground">
+              Every lesson generates fresh listening, translation, fill-in-the-blank, and sentence-building exercises with natural pronunciation.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <InfinityIcon className="h-3.5 w-3.5" /> Never stops early
+          </span>
+        </div>
+
+        <div className="mx-auto flex max-w-xl flex-col items-center gap-5 py-2">
+          {units.map((unit, idx) => {
+            const isCompleted = langEntry.completedUnits.includes(unit.id);
+            const prevCompleted =
+              idx === 0 || langEntry.completedUnits.includes(units[idx - 1].id);
+            const isUnlocked = isCompleted || prevCompleted || idx <= 1;
+
+            return (
+              <div
+                key={unit.id}
+                className={cn(
+                  "flex w-full items-center gap-3.5 rounded-2xl border p-3.5 transition sm:p-4",
+                  unit.offsetClass,
+                  isCompleted
+                    ? "border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/30"
+                    : isUnlocked
+                      ? "border-border bg-background shadow-sm hover:border-emerald-500"
+                      : "border-border/60 bg-muted/30 opacity-75",
+                )}
+              >
+                <div
+                  className={cn(
+                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold shadow-xs",
+                    isCompleted
+                      ? "bg-emerald-600 text-white"
+                      : isUnlocked
+                        ? "bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950"
+                        : "bg-muted text-muted-foreground",
+                  )}
                 >
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-foreground truncate">
-                      {item.targetPhrase}
-                    </div>
-                    <div className="text-xs text-muted-foreground truncate">
-                      {item.pronunciation}
-                    </div>
-                  </div>
-                  <Volume2 className="h-4 w-4 shrink-0 text-sky-500" />
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-bold font-display text-foreground">
-                Fluency Roadmap (A1 → B2)
-              </h3>
-              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
-                {Math.round((completedIds.length / LEARNING_PATH.length) * 100)}%
-              </span>
-            </div>
-            <div className="space-y-2.5 text-xs">
-              {[
-                { stage: "A1 · Starter", range: "Units 1–2", desc: "Greetings, polite requests & survival phrases", need: 2 },
-                { stage: "A2 · Everyday", range: "Units 3–4", desc: "Numbers, shopping, food & café chats", need: 4 },
-                { stage: "B1 · Independent", range: "Units 5–6", desc: "School, travel, directions & short stories", need: 6 },
-                { stage: "B2 · Confident", range: "Unit 7+", desc: "Natural daily conversations & opinions", need: 7 },
-              ].map((step) => {
-                const done = completedIds.length >= step.need;
-                const active = !done && completedIds.length >= Math.max(0, step.need - 2);
-                return (
-                  <div
-                    key={step.stage}
-                    className={cn(
-                      "rounded-xl border px-3 py-2.5 transition",
-                      done
-                        ? "border-emerald-500/40 bg-emerald-500/10"
-                        : active
-                          ? "border-sky-500/40 bg-sky-500/[0.06]"
-                          : "border-border/70 bg-muted/30",
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-2 font-bold text-foreground">
-                      <span className="flex items-center gap-1.5">
-                        {done && <Check className="h-3.5 w-3.5 text-emerald-600" />}
-                        {step.stage}
+                  {isCompleted ? (
+                    <Check className="h-6 w-6" />
+                  ) : !isUnlocked ? (
+                    <Lock className="h-5 w-5" />
+                  ) : unit.isEndless ? (
+                    <InfinityIcon className="h-5 w-5" />
+                  ) : (
+                    unit.number
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={cn(
+                        "rounded px-1.5 py-0.5 text-[10px] font-bold",
+                        CEFR_BADGE_STYLE[unit.cefr],
+                      )}
+                    >
+                      {unit.cefr}
+                    </span>
+                    {unit.isEndless && (
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                        Mastery Round
                       </span>
-                      <span className="text-[10.5px] font-medium text-muted-foreground">{step.range}</span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">{step.desc}</p>
+                    )}
+                    <span className="text-[11px] font-medium text-muted-foreground">
+                      +{unit.xp} XP
+                    </span>
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                  <h3 className="mt-0.5 truncate text-sm font-bold sm:text-base">
+                    {unit.title}
+                  </h3>
+                  <p className="truncate text-xs text-muted-foreground">{unit.subtitle}</p>
+                </div>
+
+                <Button
+                  size="sm"
+                  disabled={!isUnlocked}
+                  variant={isCompleted ? "outline" : "default"}
+                  className={cn(
+                    "shrink-0",
+                    !isCompleted && isUnlocked && "bg-emerald-600 hover:bg-emerald-700",
+                  )}
+                  onClick={() => void startUnit(unit)}
+                >
+                  {isCompleted ? "Replay" : isUnlocked ? "Start" : "Locked"}
+                </Button>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
