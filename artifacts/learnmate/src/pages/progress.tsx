@@ -35,6 +35,7 @@ import { Badge } from "@/components/ui/badge";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
 import { computeStreakStatus, formatLocalDateKey } from "@/lib/study-streak";
+import { ExamTrajectorySuite } from "@/components/progress/exam-trajectory-suite";
 
 const CHART_COLORS = ["#6366f1", "#10b981", "#f59e0b", "#0ea5e9", "#ec4899"];
 
@@ -224,6 +225,14 @@ export default function ProgressPage() {
           </div>
         </div>
       </div>
+
+      {/* Exam Countdown, Band Trajectory, Board Mastery, Weak Spots & PDF Report */}
+      <ExamTrajectorySuite
+        studentName={profile.name || "Student"}
+        missedQuizTopics={weakTopics}
+        avgQuizScore={avgQuizScore}
+        completedPapers={profile.completedPaperIds.length}
+      />
 
       {/* Real-time KPI Row */}
       <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">

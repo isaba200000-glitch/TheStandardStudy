@@ -8,15 +8,17 @@ import { useFocusMode, STRICT_MAX_DISTRACTIONS } from "./focus-mode";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Crown, Flame, MonitorX, Play, ShieldAlert, Timer } from "lucide-react";
 
-const DURATIONS = [10, 15, 25, 30, 45, 60, 90, 120];
+import { usePremium } from "@/hooks/use-premium";
+import { useAppAuth } from "@/lib/auth-context";
+
+const DURATIONS = [10, 15, 25, 30, 45, 60, 90, 120, 180];
 
 const FREE_FALLBACK_OVERVIEW = {
-  limits: { plan: "free" as const, maxMinutes: 25 },
+  limits: { plan: "free" as const, maxMinutes: 120 },
   todaySessions: 0,
   stats: null,
   sessions: [] as Array<{
@@ -31,22 +33,22 @@ const FREE_FALLBACK_OVERVIEW = {
 
 export function FocusModeCard() {
   const { startFocus } = useFocusMode();
+  const { isOwner, isPremium } = usePremium();
+  const { isSignedIn, authReady } = useAppAuth();
   const overview = useGetFocusOverview({
     query: {
       queryKey: getGetFocusOverviewQueryKey(),
+      enabled: authReady && isSignedIn,
       retry: false,
       staleTime: 60_000,
     },
   });
   const [minutes, setMinutes] = useState(25);
 
-  if (overview.isLoading && !overview.isError) {
-    return <Skeleton className="h-48 w-full rounded-3xl" />;
-  }
-
-  const isSignedOut = overview.isError || !overview.data;
+  const isSignedOut = !isSignedIn || overview.isError || !overview.data;
   const { limits, todaySessions, stats, sessions } = overview.data ?? FREE_FALLBACK_OVERVIEW;
-  const premiumish = limits.plan !== "free";
+  const premiumish = isOwner || isPremium || limits.plan !== "free";
+  const maxUnlockedMinutes = Math.max(premiumish ? 180 : 120, limits.maxMinutes);
 
   return (
     <div className="space-y-4">
@@ -57,7 +59,7 @@ export function FocusModeCard() {
             Fullscreen Focus Mode
           </CardTitle>
           <CardDescription>
-            Lock in for a distraction-free study block — switching tabs or leaving counts as a strike.
+            Lock in for a distraction-free study block — free and premium students have full access to the Focus Studio timer.
             {todaySessions > 0 && <> You have completed {todaySessions} session{todaySessions === 1 ? "" : "s"} today.</>}
           </CardDescription>
         </CardHeader>
@@ -66,7 +68,7 @@ export function FocusModeCard() {
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Session length</p>
             <div className="flex flex-wrap gap-2">
               {DURATIONS.map((d) => {
-                const locked = d > limits.maxMinutes;
+                const locked = d > maxUnlockedMinutes;
                 return (
                   <button
                     key={d}
@@ -87,11 +89,11 @@ export function FocusModeCard() {
                 );
               })}
             </div>
-            {!premiumish && (
-              <p className="mt-1.5 text-xs text-muted-foreground">
-                Sessions over {limits.maxMinutes} minutes unlock with Premium.
-              </p>
-            )}
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {premiumish
+                ? "All 10–180 minute timer sessions, focus history, and streaks are unlocked for your account."
+                : "All 10–120 minute timer sessions are free for every student. Premium unlocks 180-minute blocks, history, and streaks."}
+            </p>
           </div>
 
           <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3.5 py-2.5">
@@ -161,7 +163,7 @@ export function FocusModeCard() {
             )}
           </CardContent>
         </Card>
-      ) : !isSignedOut ? (
+      ) : !isSignedOut && !premiumish ? (
         <Card className="rounded-3xl border-[#b8862d]/25 bg-[#b8862d]/[0.06]" data-testid="card-focus-upgrade">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
@@ -169,7 +171,7 @@ export function FocusModeCard() {
               <div>
                 <p className="text-sm font-semibold">Focus history &amp; daily streaks</p>
                 <p className="text-xs text-muted-foreground">
-                  Premium saves your focus stats, daily streaks, and longer 45–120 minute study blocks.
+                  Your timer is always free. Premium saves your full focus history, daily streaks, and up to 180-minute deep study blocks.
                 </p>
               </div>
             </div>

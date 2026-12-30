@@ -43,6 +43,7 @@ import {
   type TeacherCourseListing,
 } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
+import { useAppAuth } from "@/lib/auth-context";
 import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
 
 type CourseTab = "ALL" | "IELTS" | "SAT" | "TECH";
@@ -204,7 +205,8 @@ export default function CoursesPage() {
   const [buyModalCourse, setBuyModalCourse] = useState<PaidTechCourse | null>(null);
   const [readingPdfCourse, setReadingPdfCourse] = useState<PaidTechCourse | null>(null);
   const [buyerRef, setBuyerRef] = useState("");
-  const isOwner = isOwnerAccount(profile.email);
+  const { user } = useAppAuth();
+  const isOwner = isOwnerAccount(user?.email) || isOwnerAccount(profile?.email);
 
   const triggerPdfDownload = (course: PaidTechCourse) => {
     const a = document.createElement("a");

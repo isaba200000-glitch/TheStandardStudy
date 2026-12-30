@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useTheme } from "@/components/theme-provider";
 import { PWAInstallButton } from "@/components/shared/pwa-install-button";
+import { CreditWalletBadge } from "@/components/shared/credit-wallet-badge";
 import { updateLearnovaStore, useLearnovaStore } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
 import { usePremium } from "@/hooks/use-premium";
@@ -26,6 +27,7 @@ import {
   sendBrowserNotification,
 } from "@/lib/rewards";
 import { useToast } from "@/hooks/use-toast";
+import { useLang } from "@/lib/i18n";
 import MobileNav from "./mobile-nav";
 
 export default function Header() {
@@ -34,6 +36,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [, navigate] = useLocation();
   const { theme, toggleTheme } = useTheme();
+  const { lang, toggleLang, t } = useLang();
   const { toast } = useToast();
   const { user } = useAppAuth();
   const { profile, papers, revisionTopics, teacherListings, notifications } = useLearnovaStore();
@@ -157,7 +160,7 @@ export default function Header() {
                   setSearchOpen(false);
                 }
               }}
-              placeholder="Search papers, topics, courses…"
+              placeholder={t("header.search")}
               className="h-10 w-full rounded-full border border-border/70 bg-background pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition"
             />
 
@@ -228,12 +231,33 @@ export default function Header() {
               className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#b8862e] to-[#d4a34b] px-3.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 whitespace-nowrap"
             >
               <Crown className="h-3.5 w-3.5 shrink-0" />
-              <span>Start Premium</span>
+              <span>{t("header.upgrade")}</span>
             </Link>
           )}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-2">
+            {user && <CreditWalletBadge className="hidden md:inline-flex" />}
             <PWAInstallButton variant="outline" />
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              const next = lang === "en" ? "bn" : "en";
+              toggleLang();
+              toast({
+                title: next === "bn" ? "বাংলা ভাষা চালু হয়েছে" : "English language active",
+                description: next === "bn"
+                  ? "নেভিগেশন এবং SSC/HSC নির্দেশিকা বাংলায় দেখানো হচ্ছে।"
+                  : "Navigation and interface switched back to English.",
+              });
+            }}
+            className="inline-flex h-8 sm:h-9 items-center gap-1 rounded-full border border-border/70 bg-background px-2.5 text-[11px] font-bold text-foreground transition hover:border-primary/50 hover:bg-muted whitespace-nowrap cursor-pointer"
+            title="Switch between English and Bangla (বাংলা)"
+            aria-label="Switch language between English and Bangla"
+          >
+            <Globe className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span>{lang === "en" ? "বাংলা" : "EN"}</span>
+          </button>
 
           <Button
             variant="ghost"

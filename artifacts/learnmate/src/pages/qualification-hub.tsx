@@ -18,16 +18,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CURRICULUM_CATALOG, type HubLevel } from "@/lib/curriculum-catalog";
 import { useLearnovaStore } from "@/lib/learnova-store";
-import { RoadmapChecklist } from "@/components/shared/roadmap-checklist";
+import { SubjectMasteryPanel } from "@/components/shared/subject-mastery-panel";
 import {
   HSC_PROJECTS,
-  HSC_ROADMAP_PHASES,
   SSC_PROJECTS,
-  SSC_ROADMAP_PHASES,
 } from "@/lib/ssc-hsc-content";
 import {
-  ALEVEL_ROADMAP_PHASES,
-  IGCSE_ROADMAP_PHASES,
   PRACTICAL_STUDY_STEPS,
   STREAM_OVERVIEW,
   STRUCTURED_SUBJECT_GROUPS,
@@ -349,32 +345,39 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
         </div>
       </section>
 
-      {/* Practical Study Plan */}
+      {/* Direct link to Study Planner instead of duplicate 8-week roadmap */}
       <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-primary">
-              Proven Method
+              Attempt First · Work It Yourself
             </div>
             <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
-              Practical Study Plan for {level}
+              How to Prepare for {level}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Follow this 4-stage flow from day one to exam morning.
+              Pick a subject below, tick off syllabus subtopics, attempt real board-style questions before checking mark schemes, and log your week in Study Planner.
             </p>
           </div>
-          <Button asChild size="sm" className="rounded-xl bg-primary text-primary-foreground gap-1.5">
-            <Link href="/planner">
-              <CalendarClock className="h-3.5 w-3.5" /> Create My Routine
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5">
+              <Link href="/chapter-mastery">
+                <Target className="h-3.5 w-3.5 text-primary" /> Open Chapter Mastery
+              </Link>
+            </Button>
+            <Button asChild size="sm" className="rounded-xl bg-primary text-primary-foreground gap-1.5">
+              <Link href="/planner">
+                <CalendarClock className="h-3.5 w-3.5" /> Open Study Planner
+              </Link>
+            </Button>
+          </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           {PRACTICAL_STUDY_STEPS.map((st) => (
             <div
               key={st.step}
-              className="rounded-2xl border border-border bg-background/70 p-4 space-y-2.5 flex flex-col"
+              className="rounded-2xl border border-border bg-background/70 p-4 space-y-2 flex flex-col"
             >
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="rounded-md bg-primary/10 px-2 py-0.5 font-bold text-primary">
@@ -384,44 +387,10 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
               </div>
               <h3 className="text-sm font-bold font-display text-foreground">{st.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{st.summary}</p>
-              <ul className="space-y-1 pt-1 mt-auto border-t border-border/60 text-[11.5px] text-foreground/85">
-                {st.checklist.map((item) => (
-                  <li key={item} className="flex items-start gap-1.5">
-                    <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
       </section>
-
-      {/* Full 8-Week Roadmap for EVERY qualification hub */}
-      <RoadmapChecklist
-        storageKey={`tss_${level.toLowerCase().replace(/[^a-z]/g, "")}_roadmap_v1`}
-        title={
-          level === "SSC"
-            ? "Your 8-Week SSC (English Version) Study Roadmap"
-            : level === "HSC"
-            ? "Your 8-Week HSC (English Version) Study Roadmap"
-            : level === "A-Level"
-            ? "Your 8-Week AS & A-Level Study Roadmap"
-            : level === "GCSE"
-            ? "Your 8-Week UK GCSE Study Roadmap"
-            : "Your 8-Week IGCSE Study Roadmap"
-        }
-        subtitle="Follow one simple stage at a time, tick off each task as you finish it, and earn XP as you build real exam readiness."
-        phases={
-          level === "SSC"
-            ? SSC_ROADMAP_PHASES
-            : level === "HSC"
-            ? HSC_ROADMAP_PHASES
-            : level === "A-Level"
-            ? ALEVEL_ROADMAP_PHASES
-            : IGCSE_ROADMAP_PHASES
-        }
-      />
 
       {/* Dedicated Official Past Paper PDFs & Mark Schemes Directory */}
       <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
@@ -668,11 +637,18 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
                     <span>{linkedPapers.length} Practice PDFs</span>
                   </Link>
                   <Link
-                    href="/study-materials"
+                    href="/chapter-mastery"
+                    className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2.5 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-500/15"
+                  >
+                    <Target className="h-4 w-4 shrink-0" />
+                    <span>Exam Questions</span>
+                  </Link>
+                  <Link
+                    href={`/question-solver?q=${encodeURIComponent(`${activeSubject.specCode} ${activeSubject.name}`)}`}
                     className="flex items-center gap-2 rounded-xl bg-teal-500/10 px-3 py-2.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/15"
                   >
                     <BookOpen className="h-4 w-4 shrink-0" />
-                    <span>Revision Notes</span>
+                    <span>Question Solver</span>
                   </Link>
                   <Link
                     href="/study-materials?tab=flashcards"
@@ -681,19 +657,52 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
                     <Layers className="h-4 w-4 shrink-0" />
                     <span>Flashcards</span>
                   </Link>
-                  <Link
-                    href="/quizzes"
-                    className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2.5 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-500/15"
-                  >
-                    <Target className="h-4 w-4 shrink-0" />
-                    <span>Topic Quizzes</span>
-                  </Link>
                 </div>
+
+                {linkedPapers.length > 0 && (
+                  <div className="pt-3 border-t border-border/60 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-foreground">
+                        Matched {activeSubject.specCode} Past Papers to Attempt
+                      </span>
+                      <Link
+                        href={`/past-papers?q=${encodeURIComponent(activeSubject.linkedPaperQuery)}`}
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        View all ({linkedPapers.length})
+                      </Link>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {linkedPapers.slice(0, 4).map((paper) => (
+                        <Link
+                          key={paper.id}
+                          href={`/past-papers?q=${encodeURIComponent(paper.syllabusCode || activeSubject.specCode)}`}
+                          className="rounded-xl border border-border/70 bg-background/60 px-3 py-2.5 text-xs hover:border-primary/40 transition flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="font-semibold text-foreground truncate">{paper.title}</div>
+                            <div className="text-[11px] text-muted-foreground">
+                              {paper.board} · {paper.session} {paper.year} · {paper.paper}
+                              {paper.variant ? ` (${paper.variant})` : ""}
+                            </div>
+                          </div>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-primary mt-0.5" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
+
+              <SubjectMasteryPanel
+                hubLevel={level}
+                subject={activeSubject}
+                papersHref={meta.papersHref}
+              />
 
               <div className="space-y-3">
                 <h3 className="text-sm font-bold font-display text-foreground px-1">
-                  Syllabus Topics ({activeSubject.topics.length})
+                  Detailed Syllabus Notes &amp; Formulae ({activeSubject.topics.length})
                 </h3>
                 {activeSubject.topics.map((topic) => (
                   <article

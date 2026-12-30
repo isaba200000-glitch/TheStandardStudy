@@ -1,4 +1,4 @@
-const CACHE_NAME = "thestandardstudy-v14";
+const CACHE_NAME = "thestandardstudy-v22";
 const APP_SHELL = [
   "/",
   "/manifest.json",

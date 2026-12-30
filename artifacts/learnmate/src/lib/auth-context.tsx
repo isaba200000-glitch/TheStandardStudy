@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { onAuthStateChanged, type User as FirebaseUser } from "firebase/auth";
+import { setAuthTokenGetter } from "@workspace/api-client-react";
 import { isOwnerAccount, updateLearnovaStore, useLearnovaStore } from "./learnova-store";
 import { firebaseAuth, logOutFirebase } from "./firebase";
 
@@ -34,6 +35,17 @@ export function LocalAuthProvider({
   const [authReady, setAuthReady] = useState(false);
 
   useEffect(() => {
+    setAuthTokenGetter(async () => {
+      try {
+        await firebaseAuth.authStateReady();
+        const current = firebaseAuth.currentUser;
+        if (!current) return null;
+        return await current.getIdToken();
+      } catch {
+        return null;
+      }
+    });
+
     const unsub = onAuthStateChanged(firebaseAuth, (user) => {
       setFbUser(user);
       setAuthReady(true);
@@ -52,7 +64,10 @@ export function LocalAuthProvider({
         }));
       }
     });
-    return () => unsub();
+    return () => {
+      unsub();
+      setAuthTokenGetter(null);
+    };
   }, []);
 
   const displayName = fbUser?.displayName || profile.name || "Student";

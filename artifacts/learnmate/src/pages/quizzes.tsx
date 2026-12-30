@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { apiUrl } from "@/lib/api-url";
+import { getAuthToken } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 import {
   SYLLABUS_QUIZ_BANK,
@@ -144,10 +145,14 @@ export default function QuizzesPage() {
     if (!cleanTopic || generatingAi) return;
     setGeneratingAi(true);
     try {
+      const token = await getAuthToken();
       const res = await fetch(apiUrl("/gemini/quiz-generate"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           topic: cleanTopic,
           board: board === "All" ? profile.examBoard : board,

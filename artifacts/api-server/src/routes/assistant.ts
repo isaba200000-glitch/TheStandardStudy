@@ -25,6 +25,12 @@ import {
   buildStudentRagContext,
   RELIABILITY_GROUNDING_INSTRUCTION,
 } from "../lib/ai/rag-context";
+import {
+  PLAIN_STUDENT_TEACHING_RULE,
+  createStreamSanitizer,
+  sanitizeAiOutput,
+} from "../lib/ai/response-cleaner";
+import { checkAndChargeWallet } from "../lib/ai/wallet-service";
 
 const router: IRouter = Router();
 
@@ -201,7 +207,9 @@ function systemPrompt(
     "• If the question is unrelated to studying or education, kindly redirect the student to their work.\n" +
     (tier === "free"
       ? "• Keep answers high-impact and focused — cover the essential points excellently."
-      : "• Bring expert-level depth (exam pitfalls, examiner's perspective) while staying concise — depth means insight, not length.")
+      : "• Bring expert-level depth (exam pitfalls, examiner's perspective) while staying concise — depth means insight, not length.") +
+    "\n\n" +
+    PLAIN_STUDENT_TEACHING_RULE
   );
 }
 
@@ -298,6 +306,9 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
 
   const { tier, educationLevel } = await tierAndLevel(req, userId);
 
+  const walletOk = await checkAndChargeWallet(req, res, "ai_chat");
+  if (!walletOk) return;
+
   // Resolve or create the conversation BEFORE charging quota.
   let conversation: AssistantConversation | null = null;
   if (conversationId !== undefined && conversationId !== null) {
@@ -374,12 +385,20 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
     });
 
     let full = "";
+    const streamCleaner = createStreamSanitizer();
     for await (const chunk of stream) {
       const delta = chunk.choices[0]?.delta?.content ?? "";
       if (delta) {
         full += delta;
-        res.write(`data: ${JSON.stringify({ delta })}\n\n`);
+        const cleanDelta = streamCleaner.push(delta);
+        if (cleanDelta) {
+          res.write(`data: ${JSON.stringify({ delta: cleanDelta })}\n\n`);
+        }
       }
+    }
+    const tailDelta = streamCleaner.flush();
+    if (tailDelta) {
+      res.write(`data: ${JSON.stringify({ delta: tailDelta })}\n\n`);
     }
 
     if (!full.trim()) {
@@ -392,17 +411,18 @@ router.post("/assistant/chat", requireAuth, async (req, res): Promise<void> => {
           { role: "user", content: text },
         ],
       });
-      const fbText = fb.choices[0]?.message?.content?.trim() ?? "";
+      const fbText = sanitizeAiOutput(fb.choices[0]?.message?.content?.trim() ?? "");
       if (fbText) {
         full = fbText;
         res.write(`data: ${JSON.stringify({ delta: fbText })}\n\n`);
       }
     }
 
-    if (full.trim()) {
+    const sanitizedFull = sanitizeAiOutput(full);
+    if (sanitizedFull) {
       await db
         .insert(assistantMessagesTable)
-        .values({ conversationId: conversation.id, role: "assistant", content: full });
+        .values({ conversationId: conversation.id, role: "assistant", content: sanitizedFull });
       await db
         .update(assistantConversationsTable)
         .set({ updatedAt: sql`now()` })

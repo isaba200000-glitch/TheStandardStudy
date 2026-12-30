@@ -12,6 +12,7 @@ import { requireAuth, type AuthRequest } from "../middlewares/auth";
 import { openai, PREMIUM_AI_MODEL } from "../lib/openai";
 import { isPremiumActive } from "../lib/premium";
 import { isOwnerRequest } from "../lib/owner";
+import { extractJsonObject } from "../lib/ai/routine-schedule";
 
 const router: IRouter = Router();
 
@@ -125,8 +126,10 @@ async function generateSchedule(opts: {
   const { batch, subjects, weakTopics, examDate, dates, deep } = opts;
 
   const explanationRule = deep
-    ? "For each day write a high-quality markdown explanation of the topic (~150-250 words): what the topic is, the key ideas/formulas/definitions in **bold**, one worked example or exam-style pointer, and a common mistake to avoid."
-    : "For each day write a short, clear explanation of the topic (2-4 sentences): what it is and the most important points to revise.";
+    ? dates.length > 14
+      ? "For each day write a focused markdown explanation (~60-90 words): key concept in **bold**, 1 exam tip, and 1 common mistake."
+      : "For each day write a crisp markdown explanation (~90-130 words): key ideas/formulas in **bold**, 1 short worked pointer, and 1 common mistake."
+    : "For each day write a short, clear explanation (2-3 sentences): what it is and the most important point to revise.";
 
   const weakNote = weakTopics.length
     ? `The student is WEAK in these topics — schedule them earlier and more often, with extra-careful explanations: ${weakTopics.join("; ")}.`
@@ -134,14 +137,14 @@ async function generateSchedule(opts: {
   const adjustNote = opts.adjustment ? `Adjustment requested by the student: ${opts.adjustment}.` : "";
 
   const completion = await openai.chat.completions.create({
-    model:  "openai/gpt-oss-120b",
-    max_tokens: 6000,
+    model: PREMIUM_AI_MODEL,
+    max_tokens: 3200,
     response_format: { type: "json_object" },
     messages: [
       {
         role: "system",
         content:
-          "You are TheStandardStudy's exam planner, an expert tutor who builds realistic day-by-day revision schedules. You respond ONLY with valid JSON.",
+          "You are TheStandardStudy's exam planner, an expert tutor who builds realistic day-by-day revision schedules. Respond ONLY with valid compact JSON (no markdown fences, no <br> tags, no HTML).",
       },
       {
         role: "user",
@@ -150,7 +153,7 @@ async function generateSchedule(opts: {
           `Exam date: ${examDate}. Subjects: ${subjects.join(", ")}. ${weakNote} ${adjustNote}\n` +
           `The schedule has EXACTLY ${dates.length} study days (I will assign the dates). ` +
           `Rotate subjects sensibly, put harder/weak topics earlier with revisits, and make the final days revision/past-paper style. ` +
-          `If you run out of genuinely new topics before the days run out, don't reuse the exact same title and description — create a fresh revision angle each time (e.g. "Practice Problems: [topic]", "Past Paper Review: [topic]", "Common Mistakes in [topic]").\n` +
+          `Keep entries concise so all ${dates.length} items fit comfortably inside the token limit.\n` +
           `Pick real topics from this batch's typical syllabus for each subject. ${explanationRule}\n` +
           `Respond as JSON exactly matching: {"days":[{"subject":"...","topic":"...","focus":"one-line goal for the day","explanation":"..."}]} ` +
           `with exactly ${dates.length} items in order.`,
@@ -159,13 +162,11 @@ async function generateSchedule(opts: {
   });
 
   const raw = completion.choices[0]?.message?.content ?? "";
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
+  const parsed = extractJsonObject<{ days?: unknown }>(raw);
+  if (!parsed) {
     throw new Error("unparseable AI response");
   }
-  const days = (parsed as { days?: unknown }).days;
+  const days = parsed.days;
   if (!Array.isArray(days) || days.length === 0) throw new Error("AI returned no days");
 
   const cleaned = days

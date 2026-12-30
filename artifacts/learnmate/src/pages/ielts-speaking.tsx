@@ -22,9 +22,8 @@ import {
   VolumeX,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { apiUrl } from "@/lib/api-url";
+import { getAuthToken } from "@workspace/api-client-react";
 import { usePremium } from "@/hooks/use-premium";
 import {
   awardXp,
@@ -34,7 +33,33 @@ import {
   recordIeltsVoiceSession,
 } from "@/lib/rewards";
 import { useToast } from "@/hooks/use-toast";
+import {
+  IELTS_SPEAKING_BANK,
+  pickNextUnseen,
+  type IeltsSpeakingTopic,
+} from "@/lib/ielts-bank";
+import { fetchIeltsCloudSync, pushIeltsCloudSync } from "@/lib/cloud-sync-client";
 import { cn } from "@/lib/utils";
+
+const SPEAKING_SEEN_KEY = "thestandardstudy_ielts_speaking_seen_v1";
+
+function loadSeenSpeakingIds(): string[] {
+  try {
+    const raw = localStorage.getItem(SPEAKING_SEEN_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSeenSpeakingIds(ids: string[]) {
+  try {
+    localStorage.setItem(SPEAKING_SEEN_KEY, JSON.stringify(ids.slice(-400)));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 type SpeakingPart = "Part 1" | "Part 2" | "Part 3";
 type StudioMode = "live" | "drill";
@@ -45,108 +70,8 @@ interface ChatTurn {
   content: string;
 }
 
-interface SpeakingPrompt {
-  id: string;
-  part: SpeakingPart;
-  topic: string;
-  question: string;
-  cueBullets?: string[];
-  prepSeconds?: number;
-  speakSeconds: number;
-  modelTips: string[];
-  vocabUpgrades: string[];
-}
-
-const PROMPTS: SpeakingPrompt[] = [
-  {
-    id: "p1-hometown",
-    part: "Part 1",
-    topic: "Hometown & Daily Life",
-    question: "Can you tell me about the town or city where you currently live, and what you enjoy most about it?",
-    speakSeconds: 45,
-    modelTips: [
-      "Give 2–3 natural sentences instead of a one-word reply.",
-      "Name a specific feature (transport, cafés, parks, community) and explain why you like it.",
-      "Use present simple and present perfect naturally.",
-    ],
-    vocabUpgrades: ["vibrant community", "well-connected", "peaceful atmosphere", "what stands out most"],
-  },
-  {
-    id: "p1-study",
-    part: "Part 1",
-    topic: "Studies & Goals",
-    question: "Which subject do you find most interesting right now, and how do you usually prepare for exams?",
-    speakSeconds: 45,
-    modelTips: [
-      "State the subject clearly, then give a real reason it appeals to you.",
-      "Mention 2 active study habits (past papers, flashcards, spaced repetition).",
-    ],
-    vocabUpgrades: ["hands-on problem solving", "methodical approach", "break down complex concepts", "consistent revision"],
-  },
-  {
-    id: "p2-tech",
-    part: "Part 2",
-    topic: "Cue Card — Useful Technology",
-    question: "Describe a piece of technology or an app that has helped you learn something new.",
-    cueBullets: [
-      "What the technology or app is",
-      "How you first started using it",
-      "What you learned with it",
-      "Explain why it was especially helpful to you",
-    ],
-    prepSeconds: 60,
-    speakSeconds: 120,
-    modelTips: [
-      "Structure your answer: short intro → how you used it → specific result → reflection.",
-      "Aim for 160–240 words across 1.5 to 2 minutes without long pauses.",
-      "Use discourse markers: 'Initially...', 'What impressed me most...', 'Looking back...'",
-    ],
-    vocabUpgrades: ["streamlined my revision", "interactive feedback", "steep learning curve", "game-changer"],
-  },
-  {
-    id: "p2-teacher",
-    part: "Part 2",
-    topic: "Cue Card — Inspiring Mentor",
-    question: "Describe a teacher or mentor who inspired you to work harder.",
-    cueBullets: [
-      "Who this person is",
-      "What they taught you",
-      "How they encouraged you",
-      "Explain why you still remember their advice",
-    ],
-    prepSeconds: 60,
-    speakSeconds: 120,
-    modelTips: [
-      "Use past tense for your story and present tense for how their advice still helps today.",
-      "Include one short specific example of a moment they helped you.",
-    ],
-    vocabUpgrades: ["encouraged curiosity", "constructive feedback", "boosted my confidence", "lasting impact"],
-  },
-  {
-    id: "p3-ai-edu",
-    part: "Part 3",
-    topic: "Education & AI",
-    question: "Do you think artificial intelligence will replace human teachers in the future, or work alongside them?",
-    speakSeconds: 75,
-    modelTips: [
-      "Balance both sides: strengths of AI (instant feedback, personalisation) vs human teachers (empathy, mentorship).",
-      "Finish with a clear reasoned conclusion.",
-    ],
-    vocabUpgrades: ["complement rather than replace", "personalised pacing", "emotional intelligence", "on the whole"],
-  },
-  {
-    id: "p3-online",
-    part: "Part 3",
-    topic: "Online vs In-Person Learning",
-    question: "What are the main advantages and disadvantages for students studying online from different countries?",
-    speakSeconds: 75,
-    modelTips: [
-      "Give one clear advantage (global access, flexible schedules) with an example.",
-      "Give one clear disadvantage (distractions, time zones) and a practical solution.",
-    ],
-    vocabUpgrades: ["democratises education", "self-discipline", "cross-cultural perspective", "staying accountable"],
-  },
-];
+type SpeakingPrompt = IeltsSpeakingTopic;
+const PROMPTS: SpeakingPrompt[] = IELTS_SPEAKING_BANK;
 
 const FILLER_WORDS = ["um", "uh", "like", "you know", "basically", "actually", "literally", "er"];
 
@@ -178,10 +103,38 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
   const [liveStatus, setLiveStatus] = useState<"idle" | "speaking" | "listening" | "thinking">("idle");
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
   const [liveDraft, setLiveDraft] = useState("");
-  const [typedInput, setTypedInput] = useState("");
-  const [coachNote, setCoachNote] = useState("Tap Start Live Session to chat aloud with your IELTS tutor.");
+  const [coachNote, setCoachNote] = useState("Tap Start Live Session and speak aloud with your IELTS examiner.");
   const [autoListen, setAutoListen] = useState(true);
   const [turnCount, setTurnCount] = useState(1);
+  const [customPrompt, setCustomPrompt] = useState<SpeakingPrompt | null>(null);
+  const [generatingTopic, setGeneratingTopic] = useState(false);
+  const [seenTopics, setSeenTopics] = useState<string[]>([]);
+  const [seenSpeakingIds, setSeenSpeakingIds] = useState<string[]>(() => loadSeenSpeakingIds());
+
+  useEffect(() => {
+    let active = true;
+    fetchIeltsCloudSync().then(({ sync }) => {
+      if (!active || sync.seenIeltsSpeaking.length === 0) return;
+      setSeenSpeakingIds((prev) => {
+        const merged = Array.from(new Set([...prev, ...sync.seenIeltsSpeaking]));
+        saveSeenSpeakingIds(merged);
+        return merged;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const markSpeakingSeen = (id: string) => {
+    setSeenSpeakingIds((prev) => {
+      if (prev.includes(id)) return prev;
+      const next = [...prev, id];
+      saveSeenSpeakingIds(next);
+      void pushIeltsCloudSync({ seenIeltsSpeaking: [id] });
+      return next;
+    });
+  };
 
   // Drill mode state
   const [isListening, setIsListening] = useState(false);
@@ -199,8 +152,13 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
   } | null>(null);
 
   const [micError, setMicError] = useState<string | null>(null);
+  const [recordedAudioUrl, setRecordedAudioUrl] = useState<string | null>(null);
   const [voicesReady, setVoicesReady] = useState<SpeechSynthesisVoice[]>([]);
   const recognitionRef = useRef<any>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordedUrlRef = useRef<string | null>(null);
   const sessionStartRef = useRef<number | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const latestDraftRef = useRef("");
@@ -209,8 +167,36 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
   liveActiveRef.current = liveActive;
   liveStatusRef.current = liveStatus;
 
+  const stopAudioCapture = () => {
+    try {
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+        mediaRecorderRef.current.stop();
+      }
+    } catch {
+      // ignore
+    }
+    mediaRecorderRef.current = null;
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+      mediaStreamRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      stopAudioCapture();
+      if (recordedUrlRef.current) {
+        URL.revokeObjectURL(recordedUrlRef.current);
+        recordedUrlRef.current = null;
+      }
+    };
+  }, []);
+
   const partPrompts = PROMPTS.filter((p) => p.part === partFilter);
-  const currentPrompt = partPrompts[promptIndex % partPrompts.length];
+  const currentPrompt =
+    customPrompt && customPrompt.part === partFilter
+      ? customPrompt
+      : partPrompts[promptIndex % partPrompts.length];
 
   const sessionsRemaining = Math.max(0, IELTS_FREE_DAILY_SESSIONS - quota.sessionsUsed);
   const freeVoiceLocked = !hasUnlimitedVoice && sessionsRemaining <= 0;
@@ -358,18 +344,18 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
 
   const describeMicError = (code?: string): string => {
     if (code === "not-allowed" || code === "service-not-allowed") {
-      return "Microphone permission was blocked. Tap the lock/mic icon in your browser address bar to allow microphone access, or type your answer below.";
+      return "Microphone permission was blocked. Tap the lock/mic icon in your browser address bar to allow microphone access — this speaking room is voice-only so your examiner can evaluate real spoken English.";
     }
     if (code === "audio-capture") {
-      return "No working microphone was found on this device. Connect a headset or type your answer below.";
+      return "No working microphone was found on this device. Connect a headset or mic and tap 'Start Speaking' again.";
     }
     if (code === "no-speech") {
-      return "We didn't hear any speech. Speak closer to the microphone and tap 'Tap to Speak' again.";
+      return "We didn't hear any speech. Speak clearly into your microphone and tap 'Tap to Speak' again.";
     }
     if (code === "network") {
-      return "Speech recognition needs a stable internet connection (or Chrome/Safari browser). You can always type your reply below.";
+      return "Speech recognition needs a stable internet connection (best in Chrome or Safari).";
     }
-    return "Microphone couldn't start inside this browser window. Try opening the app in Chrome or Safari, or type your answer below.";
+    return "Microphone couldn't start inside this browser window. Open the app in Chrome (Android/Desktop) or Safari (iPhone) for live voice recognition.";
   };
 
   const ensureMicPermission = async (): Promise<boolean> => {
@@ -384,7 +370,7 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
       setMicError(describeMicError("not-allowed"));
       toast({
         title: "Microphone access needed",
-        description: "Allow microphone permission in your browser, or type your answer instead.",
+        description: "Allow microphone permission in your browser to talk with the IELTS examiner.",
         variant: "destructive",
       });
       return false;
@@ -395,7 +381,7 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     setMicError(null);
     if (!speechRecognitionSupported) {
       setMicError(
-        "Voice-to-text isn't supported in this browser. Open in Chrome (Android/Desktop) or Safari (iPhone), or type your answer below.",
+        "Voice recognition isn't supported in this browser. Open TheStandardStudy in Chrome (Android/Desktop) or Safari (iPhone) to speak aloud with the examiner.",
       );
       setLiveStatus("idle");
       return;
@@ -445,14 +431,27 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     }
   };
 
+  const buildAuthHeaders = async (): Promise<Record<string, string>> => {
+    const token = await getAuthToken();
+    return {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  };
+
   const sendLiveTurn = async (textOverride?: string) => {
-    const userText = (textOverride ?? (liveDraft || typedInput)).trim();
-    if (!userText) return;
+    const userText = (textOverride ?? liveDraft).trim();
+    if (!userText) {
+      toast({
+        title: "No speech detected yet",
+        description: "Tap the microphone and speak your reply aloud before sending.",
+      });
+      return;
+    }
 
     stopLiveMic();
     setLiveDraft("");
     latestDraftRef.current = "";
-    setTypedInput("");
 
     const userTurn: ChatTurn = {
       id: `u-${Date.now()}`,
@@ -464,10 +463,11 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     setLiveStatus("thinking");
 
     try {
+      const headers = await buildAuthHeaders();
       const res = await fetch(apiUrl("/gemini/ielts-voice-turn"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           part: partFilter,
           message: userText,
@@ -501,8 +501,8 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     } catch {
       setLiveStatus("idle");
       toast({
-        title: "Tutor could not reply right now",
-        description: "Please check your connection and tap send again.",
+        title: "Examiner could not reply right now",
+        description: "Please check your connection and speak again.",
         variant: "destructive",
       });
     }
@@ -526,18 +526,31 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     sessionStartRef.current = Date.now();
 
     try {
+      const headers = await buildAuthHeaders();
+      const pool = PROMPTS.filter((p) => p.part === partFilter);
+      const chosenTopic =
+        (customPrompt && customPrompt.part === partFilter
+          ? customPrompt
+          : pickNextUnseen(pool, seenSpeakingIds)) ?? currentPrompt;
+      markSpeakingSeen(chosenTopic.id);
       const res = await fetch(apiUrl("/gemini/ielts-voice-turn"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ part: partFilter, message: "", history: [], turnCount: 1 }),
+        headers,
+        body: JSON.stringify({
+          part: partFilter,
+          topic: chosenTopic.topic,
+          question: chosenTopic.question,
+          message: "",
+          history: [],
+          turnCount: 1,
+        }),
       });
       const data = res.ok
         ? ((await res.json()) as { reply: string; coachNote?: string })
         : {
-            reply:
-              "Hello! I am your IELTS speaking tutor. Tell me a little about the town or city where you live and what you enjoy most about it.",
-            coachNote: "Speak naturally for 2 to 3 sentences.",
+            reply: `Hello! I am your IELTS speaking examiner for ${partFilter} on ${chosenTopic.topic}. ${chosenTopic.question}`,
+            coachNote: "Speak aloud naturally for 2 to 4 sentences.",
           };
 
       setChatTurns([{ id: `a-start-${Date.now()}`, role: "assistant", content: data.reply }]);
@@ -577,7 +590,7 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     if (!studentSpeech || studentSpeech.length < 10) {
       toast({
         title: "Session ended",
-        description: "Reply at least once during the conversation to receive your IELTS band feedback.",
+        description: "Speak at least once during the conversation to receive your IELTS band feedback.",
       });
       return;
     }
@@ -585,13 +598,14 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     setEvaluating(true);
     runHeuristicFeedback(studentSpeech);
     try {
+      const headers = await buildAuthHeaders();
       const res = await fetch(apiUrl("/gemini/ielts-speaking-eval"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           part: partFilter,
-          question: `Live IELTS ${partFilter} conversation (${chatTurns.filter((t) => t.role === "user").length} spoken turns)`,
+          question: `Live IELTS ${partFilter} spoken conversation (${chatTurns.filter((t) => t.role === "user").length} spoken turns)`,
           transcript: studentSpeech,
         }),
       });
@@ -645,14 +659,60 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
       });
       return;
     }
+    if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaStreamRef.current = stream;
+        audioChunksRef.current = [];
+        const preferredTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+        const chosenMime = preferredTypes.find((t) =>
+          typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(t),
+        );
+        const recorder = chosenMime
+          ? new MediaRecorder(stream, { mimeType: chosenMime })
+          : new MediaRecorder(stream);
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) audioChunksRef.current.push(ev.data);
+        };
+        recorder.onstop = () => {
+          if (audioChunksRef.current.length > 0) {
+            const blob = new Blob(audioChunksRef.current, { type: recorder.mimeType || "audio/webm" });
+            if (recordedUrlRef.current) URL.revokeObjectURL(recordedUrlRef.current);
+            const url = URL.createObjectURL(blob);
+            recordedUrlRef.current = url;
+            setRecordedAudioUrl(url);
+          }
+          if (mediaStreamRef.current) {
+            mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+            mediaStreamRef.current = null;
+          }
+        };
+        mediaRecorderRef.current = recorder;
+        recorder.start(250);
+      } catch {
+        setMicError(describeMicError("not-allowed"));
+        return;
+      }
+    } else {
+      const ok = await ensureMicPermission();
+      if (!ok) return;
+    }
+
     if (!speechRecognitionSupported) {
+      sessionStartRef.current = Date.now();
+      setFeedback(null);
+      setAiEval(null);
+      const maxSec = hasUnlimitedVoice
+        ? currentPrompt.speakSeconds
+        : Math.min(currentPrompt.speakSeconds, IELTS_FREE_MAX_SECONDS_PER_SESSION);
+      setTimerMode("speak");
+      setSecondsLeft(maxSec);
+      setIsListening(true);
       setMicError(
-        "Voice-to-text isn't supported in this browser. Open in Chrome or Safari, or type your answer below.",
+        "Recording your audio for playback. Live speech-to-text isn't supported in this browser — type your transcript below to get AI band feedback.",
       );
       return;
     }
-    const ok = await ensureMicPermission();
-    if (!ok) return;
 
     try {
       const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -671,10 +731,14 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
         if (event?.error !== "aborted") {
           setMicError(describeMicError(event?.error));
         }
+        stopAudioCapture();
         setIsListening(false);
         setTimerMode("idle");
       };
-      rec.onend = () => setIsListening(false);
+      rec.onend = () => {
+        stopAudioCapture();
+        setIsListening(false);
+      };
       recognitionRef.current = rec;
       sessionStartRef.current = Date.now();
       setFeedback(null);
@@ -688,6 +752,7 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
       rec.start();
     } catch {
       setMicError(describeMicError());
+      stopAudioCapture();
       setIsListening(false);
       setTimerMode("idle");
     }
@@ -699,6 +764,7 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     } catch {
       // ignore
     }
+    stopAudioCapture();
     if (sessionStartRef.current) {
       const elapsed = Math.max(1, Math.round((Date.now() - sessionStartRef.current) / 1000));
       sessionStartRef.current = null;
@@ -717,10 +783,11 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     setAiEval(null);
     runHeuristicFeedback(clean);
     try {
+      const headers = await buildAuthHeaders();
       const res = await fetch(apiUrl("/gemini/ielts-speaking-eval"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           part: currentPrompt.part,
           question: currentPrompt.question,
@@ -739,14 +806,76 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
     }
   };
 
+  const generateFreshTopic = async () => {
+    setGeneratingTopic(true);
+    try {
+      const headers = await buildAuthHeaders();
+      const res = await fetch(apiUrl("/gemini/ielts-speaking-topic"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers,
+        body: JSON.stringify({
+          part: partFilter,
+          avoid: [
+            ...PROMPTS.filter((p) => p.part === partFilter).map((p) => p.question),
+            ...seenTopics,
+          ].slice(-40),
+        }),
+      });
+      if (!res.ok) throw new Error("Sign in to generate fresh topics");
+      const rawFresh = (await res.json()) as Partial<SpeakingPrompt>;
+      const fresh: SpeakingPrompt = {
+        id: rawFresh.id || `ai-sp-${Date.now()}`,
+        part: partFilter,
+        domain: rawFresh.domain || "Fresh AI Topic",
+        topic: rawFresh.topic || `${partFilter} Challenge`,
+        question: rawFresh.question || currentPrompt.question,
+        cueBullets: rawFresh.cueBullets,
+        prepSeconds: partFilter === "Part 2" ? 60 : undefined,
+        speakSeconds: partFilter === "Part 2" ? 120 : partFilter === "Part 3" ? 75 : 45,
+        modelTips: rawFresh.modelTips || currentPrompt.modelTips,
+        vocabUpgrades: rawFresh.vocabUpgrades || currentPrompt.vocabUpgrades,
+      };
+      stopListening();
+      setTranscript("");
+      setFeedback(null);
+      setAiEval(null);
+      setTimerMode("idle");
+      setSecondsLeft(0);
+      setCustomPrompt(fresh);
+      setSeenTopics((prev) => [...prev.slice(-39), fresh.question]);
+      toast({
+        title: `Fresh ${partFilter} topic ready`,
+        description: fresh.topic,
+      });
+    } catch (err) {
+      toast({
+        title: "Could not generate a fresh topic",
+        description: err instanceof Error ? err.message : "Please try again shortly.",
+        variant: "destructive",
+      });
+    } finally {
+      setGeneratingTopic(false);
+    }
+  };
+
   const nextPrompt = () => {
     stopListening();
+    setCustomPrompt(null);
     setTranscript("");
     setFeedback(null);
     setAiEval(null);
     setTimerMode("idle");
     setSecondsLeft(0);
-    setPromptIndex((i) => i + 1);
+    const pool = PROMPTS.filter((p) => p.part === partFilter);
+    const next = pickNextUnseen(pool, seenSpeakingIds, currentPrompt.id);
+    if (next) {
+      const idx = pool.findIndex((p) => p.id === next.id);
+      setPromptIndex(idx >= 0 ? idx : (i) => i + 1);
+      markSpeakingSeen(next.id);
+    } else {
+      setPromptIndex((i) => i + 1);
+    }
   };
 
   return (
@@ -878,7 +1007,7 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Free accounts include {IELTS_FREE_DAILY_SESSIONS} live sessions/day (up to {IELTS_FREE_MAX_SECONDS_PER_SESSION}s per drill). Typing stays unlimited.
+              Voice-only speaking exam room: Free accounts include {IELTS_FREE_DAILY_SESSIONS} live voice sessions/day (up to {IELTS_FREE_MAX_SECONDS_PER_SESSION}s per drill). Upgrade for unlimited examiner sessions.
             </p>
           </div>
           <Button asChild size="sm" className="rounded-xl gap-1.5 shrink-0">
@@ -905,6 +1034,27 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
           >
             Dismiss
           </button>
+        </div>
+      )}
+
+      {/* Recorded Audio Playback (real captured mic audio) */}
+      {recordedAudioUrl && (
+        <div className="rounded-xl border border-border bg-card px-4 py-3 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-foreground">Your recorded answer (playback)</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (recordedUrlRef.current) URL.revokeObjectURL(recordedUrlRef.current);
+                recordedUrlRef.current = null;
+                setRecordedAudioUrl(null);
+              }}
+              className="text-muted-foreground hover:text-foreground underline"
+            >
+              Clear recording
+            </button>
+          </div>
+          <audio controls src={recordedAudioUrl} className="w-full h-9" />
         </div>
       )}
 
@@ -944,8 +1094,8 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
                         : liveStatus === "thinking"
                           ? "Tutor is thinking…"
                           : liveActive
-                            ? "Your turn — speak or type"
-                            : `Live ${partFilter} Tutor Ready`}
+                            ? "Your turn — tap the mic & speak aloud"
+                            : `Live ${partFilter} Voice Examiner Ready`}
                   </div>
                   <div className="text-xs text-muted-foreground">{coachNote}</div>
                 </div>
@@ -1044,83 +1194,67 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
               <div ref={chatEndRef} />
             </div>
 
-            {/* Voice + Text Reply Bar */}
+            {/* Strictly Voice-Only Reply Bar (no text input) */}
             {liveActive && (
-              <div className="border-t border-border bg-muted/30 p-4 space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  {speechRecognitionSupported && (
+              <div className="border-t border-border bg-muted/30 p-4 sm:p-5 space-y-3">
+                <div className="flex flex-col items-center justify-center gap-3 text-center">
+                  {speechRecognitionSupported ? (
                     liveStatus === "listening" ? (
-                      <Button
-                        size="sm"
-                        onClick={() => void sendLiveTurn(liveDraft)}
-                        className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 font-semibold"
-                      >
-                        <Send className="h-4 w-4" />
-                        Done Speaking — Send
-                      </Button>
+                      <div className="flex flex-wrap items-center justify-center gap-2.5">
+                        <Button
+                          size="lg"
+                          onClick={() => void sendLiveTurn(liveDraft)}
+                          disabled={!liveDraft.trim()}
+                          className="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white gap-2 font-bold px-6 shadow-md"
+                        >
+                          <Send className="h-4 w-4" />
+                          Finish Turn &amp; Let Examiner Reply
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            stopLiveMic();
+                            setLiveStatus("idle");
+                          }}
+                          className="rounded-xl gap-1.5"
+                        >
+                          <MicOff className="h-4 w-4" /> Pause Mic
+                        </Button>
+                      </div>
                     ) : (
                       <Button
-                        size="sm"
-                        variant="outline"
+                        size="lg"
                         disabled={liveStatus === "thinking"}
                         onClick={() => {
                           window.speechSynthesis?.cancel();
-                          startLiveMic();
+                          void startLiveMic();
                         }}
-                        className="rounded-xl gap-1.5 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
+                        className="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white gap-2.5 font-bold px-7 shadow-md"
                       >
-                        <Mic className="h-4 w-4" />
-                        Tap to Speak
+                        <Mic className="h-5 w-5" />
+                        {liveStatus === "thinking" ? "Examiner is preparing…" : "Tap to Speak Aloud"}
                       </Button>
                     )
+                  ) : (
+                    <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200 max-w-md">
+                      This speaking exam is voice-only. Please open TheStandardStudy in Chrome (Android/Desktop) or Safari (iPhone) with microphone permission enabled.
+                    </div>
                   )}
 
-                  {liveStatus === "listening" && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => {
-                        stopLiveMic();
-                        setLiveStatus("idle");
-                      }}
-                      className="rounded-xl gap-1.5 text-muted-foreground"
-                    >
-                      <MicOff className="h-4 w-4" /> Pause Mic
-                    </Button>
-                  )}
-
-                  <label className="ml-auto inline-flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={autoListen}
-                      onChange={(e) => setAutoListen(e.target.checked)}
-                      className="rounded accent-emerald-600"
-                    />
-                    Auto-listen after tutor speaks
-                  </label>
+                  <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+                    <span>Voice-only exam mode — speak naturally, no typing allowed.</span>
+                    <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={autoListen}
+                        onChange={(e) => setAutoListen(e.target.checked)}
+                        className="rounded accent-emerald-600"
+                      />
+                      Auto-listen after examiner speaks
+                    </label>
+                  </div>
                 </div>
-
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void sendLiveTurn(typedInput);
-                  }}
-                  className="flex gap-2"
-                >
-                  <Input
-                    value={typedInput}
-                    onChange={(e) => setTypedInput(e.target.value)}
-                    placeholder="Or type your spoken reply here if your mic is muted…"
-                    className="rounded-xl bg-background"
-                  />
-                  <Button
-                    type="submit"
-                    disabled={!typedInput.trim() || liveStatus === "thinking"}
-                    className="rounded-xl px-5"
-                  >
-                    Send
-                  </Button>
-                </form>
               </div>
             )}
           </div>
@@ -1210,15 +1344,29 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
                     1-Min Prep Timer
                   </Button>
                 )}
-                <Button variant="ghost" className="rounded-xl gap-1.5 ml-auto" onClick={nextPrompt}>
-                  Next Question <ArrowRight className="h-4 w-4" />
+                <Button
+                  variant="outline"
+                  className="rounded-xl gap-1.5 ml-auto"
+                  disabled={generatingTopic}
+                  onClick={() => void generateFreshTopic()}
+                >
+                  {generatingTopic ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 text-primary" />}
+                  New AI Topic
+                </Button>
+                <Button variant="ghost" className="rounded-xl gap-1.5" onClick={nextPrompt}>
+                  Next Unseen ({seenSpeakingIds.length}/{PROMPTS.length}) <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             </div>
 
             <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-sm font-bold text-foreground">Your Spoken Answer (or type)</h3>
+                <div>
+                  <h3 className="text-sm font-bold text-foreground">Voice-Only Spoken Response</h3>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    No typing box — speak directly into your microphone so the AI examiner grades real spoken English.
+                  </p>
+                </div>
                 {speechRecognitionSupported ? (
                   isListening ? (
                     <Button onClick={stopListening} variant="destructive" className="rounded-xl gap-2">
@@ -1235,17 +1383,34 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
                     </Button>
                   )
                 ) : (
-                  <span className="text-xs text-muted-foreground">Type your response below</span>
+                  <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
+                    Open in Chrome or Safari to enable microphone
+                  </span>
                 )}
               </div>
 
-              <Textarea
-                value={transcript}
-                onChange={(e) => setTranscript(e.target.value)}
-                rows={5}
-                placeholder="Click 'Start Speaking' to record or type your answer…"
-                className="rounded-xl text-sm leading-relaxed"
-              />
+              {/* Read-only live transcript of what the examiner heard */}
+              <div
+                aria-live="polite"
+                className={cn(
+                  "min-h-[124px] rounded-xl border p-4 text-sm leading-relaxed",
+                  isListening
+                    ? "border-emerald-500/60 bg-emerald-500/[0.06] text-foreground"
+                    : "border-dashed border-border bg-muted/35 text-foreground",
+                )}
+              >
+                <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <Mic className={cn("h-3 w-3", isListening && "text-emerald-600 animate-pulse")} />
+                  {isListening ? "Listening live — what the examiner hears:" : "What the examiner heard (read-only transcript)"}
+                </div>
+                {transcript ? (
+                  <p className="whitespace-pre-wrap">{transcript}</p>
+                ) : (
+                  <p className="text-muted-foreground italic">
+                    Tap &ldquo;Start Speaking&rdquo; above and answer aloud into your microphone. Your live transcript will appear here automatically.
+                  </p>
+                )}
+              </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Button

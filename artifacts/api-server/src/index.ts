@@ -6,6 +6,7 @@ import { logger } from "./lib/logger";
 import { pruneOldConversations } from "./routes/assistant";
 import { pruneOldAnswers } from "./routes/language";
 import { prewarmTopicImages, prewarmLessonImages, prewarmLessonStepImages } from "./routes/courses";
+import { seedPastPapersDatabase } from "./lib/exam-database-seed";
 
 const rawPort = process.env["PORT"] || "3000";
 const port = Number(rawPort);
@@ -54,6 +55,15 @@ server.listen(port, "0.0.0.0", () => {
   );
   runPrune();
   setInterval(runPrune, DAILY_INTERVAL_MS);
+
+  // ── Seed verified exam-board past paper metadata idempotently ───────────
+  seedPastPapersDatabase()
+    .then((summary) => {
+      logger.info({ summary }, "Verified examination database synced");
+    })
+    .catch((err) => {
+      logger.error({ err }, "Failed to sync verified examination database");
+    });
 
   // ── Pre-warm topic hero images, free lesson illustrations, then step images ─
   (async () => {

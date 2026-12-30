@@ -50,6 +50,8 @@ import {
   Upload,
   SwitchCamera,
   SunMedium,
+  PanelLeft,
+  PanelLeftClose,
 } from "lucide-react";
 import {
   compressImageToDataUrl,
@@ -85,6 +87,7 @@ export default function AssistantPage() {
   const [, setLocation] = useLocation();
   const { isClerkActive } = useAppAuth();
   const { profile } = useLearnovaStore();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const overview = useGetAssistantOverview({
     query: { queryKey: getGetAssistantOverviewQueryKey(), enabled: isClerkActive },
@@ -153,6 +156,16 @@ export default function AssistantPage() {
       return;
     }
 
+    let readyTimer: number | null = window.setTimeout(() => {
+      if (cancelled) return;
+      const v = videoRef.current;
+      if (!v || v.videoWidth === 0 || v.readyState < 2) {
+        setCameraError(
+          "Live camera preview stayed blank in this browser (common on iPhone Safari or in-app browsers like WhatsApp). Tap Upload Photo or open your device camera instead.",
+        );
+      }
+    }, 4000);
+
     navigator.mediaDevices
       .getUserMedia({
         video: {
@@ -168,14 +181,38 @@ export default function AssistantPage() {
           return;
         }
         streamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          void videoRef.current.play().catch(() => {});
+        const v = videoRef.current;
+        if (v) {
+          v.srcObject = stream;
+          v.setAttribute("playsinline", "true");
+          v.setAttribute("muted", "true");
+          const markReady = () => {
+            if (cancelled) return;
+            if (v.videoWidth > 0) {
+              if (readyTimer !== null) {
+                window.clearTimeout(readyTimer);
+                readyTimer = null;
+              }
+              setCameraReady(true);
+            }
+          };
+          v.onloadedmetadata = markReady;
+          v.onplaying = markReady;
+          void v.play().then(markReady).catch(() => {
+            if (!cancelled) {
+              setCameraError(
+                "Tap Upload Photo to take or pick a clear picture using your device camera.",
+              );
+            }
+          });
         }
-        setCameraReady(true);
       })
       .catch(() => {
         if (!cancelled) {
+          if (readyTimer !== null) {
+            window.clearTimeout(readyTimer);
+            readyTimer = null;
+          }
           setCameraError(
             "Camera access was blocked or no camera was found. You can still upload a photo from your device.",
           );
@@ -184,6 +221,9 @@ export default function AssistantPage() {
 
     return () => {
       cancelled = true;
+      if (readyTimer !== null) {
+        window.clearTimeout(readyTimer);
+      }
       stopCameraStream();
     };
   }, [cameraModalOpen, cameraFacing, capturedPreview]);
@@ -342,7 +382,7 @@ export default function AssistantPage() {
   const visualize = async (msgIndex: number, content: string) => {
     setImageStates((s) => ({ ...s, [msgIndex]: { loading: true } }));
     try {
-      const token = isClerkActive ? await getAuthToken() : null;
+      const token = await getAuthToken();
       const endpoint = token ? "/assistant/visualize" : "/gemini/visualize";
       const controller = new AbortController();
       const timeoutId = window.setTimeout(() => controller.abort(), 70_000);
@@ -940,22 +980,39 @@ export default function AssistantPage() {
   ), [overview.isLoading, conversations, activeId, streaming, openConversation, deleteConversation, queryClient]);
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-9.1rem)] md:h-[calc(100dvh-6.25rem)] w-full max-w-7xl gap-4">
-      {/* ── Conversations sidebar (desktop only) ── */}
-      <aside className="hidden w-56 shrink-0 flex-col gap-2 md:flex">
-        <div className="flex items-center gap-2 mb-1 px-1">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10">
-            <Bot className="h-4 w-4 text-primary" />
+    <div className="flex h-full w-full min-h-0 overflow-hidden bg-background">
+      {/* ── Collapsible chat history rail (desktop, ChatGPT / Claude style) ── */}
+      {sidebarOpen && (
+        <aside className="hidden w-[272px] shrink-0 flex-col gap-2 border-r border-border/60 bg-card/50 p-3 md:flex">
+          <div className="flex items-center justify-between gap-2 px-1 mb-1">
+            <div className="flex items-center gap-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+                <Bot className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Study Chats
+              </span>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => setSidebarOpen(false)}
+              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-foreground"
+              aria-label="Hide chat sidebar"
+              title="Hide chat sidebar"
+            >
+              <PanelLeftClose className="h-4 w-4" />
+            </Button>
           </div>
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Chats</span>
-        </div>
-        {conversationList}
-      </aside>
+          {conversationList}
+        </aside>
+      )}
 
-      {/* ── Chat area ── */}
-      <div className="flex min-w-0 flex-1 flex-col glass-card rounded-2xl overflow-hidden">
-        {/* Chat Header — premium gradient icon + subject tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 px-4 py-3 bg-card/60 backdrop-blur-sm">
+      {/* ── Full-width ChatGPT / Gemini / Claude Workspace ── */}
+      <div className="flex min-w-0 flex-1 flex-col bg-background overflow-hidden">
+        {/* Clean minimal top bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 px-4 sm:px-6 py-3 bg-background/95 backdrop-blur-sm shrink-0">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {/* History button — mobile only */}
             <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
@@ -972,31 +1029,48 @@ export default function AssistantPage() {
               </SheetContent>
             </Sheet>
 
-            <div className="flex items-center gap-3 min-w-0" data-testid="text-page-title">
+            {!sidebarOpen && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setSidebarOpen(true)}
+                className="hidden md:inline-flex h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
+                aria-label="Show chat sidebar"
+                title="Show chat sidebar"
+              >
+                <PanelLeft className="h-4 w-4" />
+              </Button>
+            )}
+
+            <div className="flex items-center gap-2.5 min-w-0" data-testid="text-page-title">
               <div className="relative shrink-0">
-                <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+                <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
                   <Bot className="h-5 w-5" />
                 </div>
                 <span
                   className={cn(
-                    "absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card",
+                    "absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-background",
                     streaming ? "bg-amber-400" : "bg-emerald-500",
                   )}
                   aria-hidden
                 />
               </div>
               <div className="min-w-0">
-                <h1 className="text-sm font-bold leading-none">AI Study Teacher</h1>
+                <h1 className="text-sm sm:text-base font-bold leading-none font-display">
+                  AI Study Teacher
+                </h1>
                 <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
-                  Simple, clear explanations · {streaming ? "Writing…" : "Ready"}
+                  Structured step-by-step tutoring · {streaming ? "Writing…" : "Ready"}
                 </p>
               </div>
             </div>
           </div>
+
           <div className="flex items-center gap-2 shrink-0">
             {streaming && (
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Loader2 className="h-3 w-3 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 <span className="hidden sm:inline">Thinking…</span>
               </div>
             )}
@@ -1012,15 +1086,15 @@ export default function AssistantPage() {
           </div>
         </div>
 
-        {/* Subject tabs */}
-        <div className="flex items-center gap-2 px-4 py-2 border-b border-border/30 bg-card/30 overflow-x-auto">
+        {/* Clean Subject tabs strip */}
+        <div className="flex items-center justify-center px-4 sm:px-6 py-2 border-b border-border/40 bg-muted/20 overflow-x-auto shrink-0">
           <Tabs value={subject} onValueChange={(v) => setSubject(v as SubjectId)}>
-            <TabsList className="bg-muted/30 border border-border/30 h-9">
+            <TabsList className="bg-background/80 border border-border/50 h-9">
               {SUBJECTS.map((s) => (
                 <TabsTrigger
                   key={s.id}
                   value={s.id}
-                  className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-xs h-7"
+                  className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-xs h-7 px-3"
                   data-testid={`tab-subject-${s.id}`}
                 >
                   <span className="mr-1.5">{s.emoji}</span>
@@ -1031,83 +1105,89 @@ export default function AssistantPage() {
           </Tabs>
         </div>
 
-        {/* Messages */}
-        <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-3.5 sm:p-5">
-          {messages.length === 0 && !detail.isLoading && (
-            <MotionFade key={`empty-${subject}`}>
-              <div className="flex h-full flex-col items-center justify-center gap-5 text-center py-6">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
-                    <Sparkles className="h-8 w-8" />
+        {/* Spacious centered message canvas */}
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain min-h-0">
+          <div className="mx-auto w-full max-w-4xl px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+            {messages.length === 0 && !detail.isLoading && (
+              <MotionFade key={`empty-${subject}`}>
+                <div className="flex flex-col items-center justify-center gap-7 text-center py-10 sm:py-16">
+                  <div className="flex flex-col items-center gap-3.5">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
+                      <Sparkles className="h-8 w-8" />
+                    </div>
+                    <div className="space-y-2">
+                      <h2 className="font-bold font-display text-2xl sm:text-3xl tracking-tight text-foreground">
+                        What shall we master today?
+                      </h2>
+                      <p className="max-w-xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+                        Clear step-by-step maths, science, essays, past papers &amp; সৃজনশীল answers in English or Bangla — structured for IGCSE, GCSE, A-Level, SSC, HSC &amp; IELTS.
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-bold text-xl">Ask me anything</p>
-                    <p className="max-w-md text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                      Maths steps, science explanations, essay help, সৃজনশীল questions — in English or Bangla,
-                      tuned to GCSE, A Level, SSC and HSC.
-                    </p>
-                  </div>
+                  <MotionStagger
+                    key={`chips-${subject}`}
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl"
+                  >
+                    {promptsFor(subject).map((p, i) => (
+                      <MotionStaggerItem key={`${subject}-${i}-${p.text}`}>
+                        <motion.button
+                          whileHover={{ scale: 1.015 }}
+                          whileTap={{ scale: 0.985 }}
+                          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                          onClick={() => setInput(p.text)}
+                          className="text-left text-xs sm:text-sm px-4 py-3.5 rounded-2xl border border-border/70 bg-card hover:bg-muted/50 hover:border-primary/40 transition-colors text-foreground/90 font-medium flex items-start gap-3 w-full shadow-xs"
+                        >
+                          <span className="text-lg shrink-0 mt-0.5">{p.emoji}</span>
+                          <span className="leading-snug">{p.text}</span>
+                        </motion.button>
+                      </MotionStaggerItem>
+                    ))}
+                  </MotionStagger>
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => {
+                      const p = surprisePrompt();
+                      setInput(p.text);
+                    }}
+                    className="text-xs font-semibold text-primary hover:text-primary/80 inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors"
+                    data-testid="button-surprise"
+                  >
+                    <Wand2 className="h-3.5 w-3.5" /> Surprise me with a question
+                  </motion.button>
                 </div>
-                <MotionStagger key={`chips-${subject}`} className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-lg">
-                  {promptsFor(subject).map((p, i) => (
-                    <MotionStaggerItem key={`${subject}-${i}-${p.text}`}>
-                      <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                        onClick={() => setInput(p.text)}
-                        className="text-left text-xs px-3 py-2.5 rounded-xl glass-card border-border/40 hover:bg-muted/30 transition-colors text-muted-foreground hover:text-foreground font-medium flex items-center gap-2 w-full"
-                      >
-                        <span className="text-base shrink-0">{p.emoji}</span>
-                        <span className="leading-snug">{p.text}</span>
-                      </motion.button>
-                    </MotionStaggerItem>
-                  ))}
-                </MotionStagger>
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => {
-                    const p = surprisePrompt();
-                    setInput(p.text);
-                  }}
-                  className="text-xs font-semibold text-primary hover:text-primary/80 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors"
-                  data-testid="button-surprise"
-                >
-                  <Wand2 className="h-3.5 w-3.5" /> Surprise me
-                </motion.button>
-              </div>
-            </MotionFade>
-          )}
+              </MotionFade>
+            )}
 
-          {detail.isLoading && (
-            <div className="space-y-4">
-              <div className="flex justify-start">
-                <Skeleton className="h-16 w-2/3 rounded-2xl" />
+            {detail.isLoading && (
+              <div className="space-y-4">
+                <div className="flex justify-start">
+                  <Skeleton className="h-16 w-2/3 rounded-2xl" />
+                </div>
+                <div className="flex justify-end">
+                  <Skeleton className="h-10 w-1/2 rounded-2xl" />
+                </div>
               </div>
-              <div className="flex justify-end">
-                <Skeleton className="h-10 w-1/2 rounded-2xl" />
-              </div>
-            </div>
-          )}
+            )}
 
-          {messages.map((m, i) => (
-            <ChatBubble
-              key={i}
-              message={m}
-              index={i}
-              isLast={i === messages.length - 1}
-              streaming={streaming}
-              imageState={imageStates[i]}
-              savingToNotes={savingToNotes[i]}
-              copied={copiedIdx === i}
-              onCopy={() => copyMessage(i, m.content)}
-              onRegenerate={regenerate}
-              onVisualize={() => visualize(i, m.content)}
-              onSaveToNotes={(imageUrl) => saveToNotes(i, m.content, imageUrl)}
-              onImageClick={(url) => setLightboxImage(url)}
-            />
-          ))}
+            {messages.map((m, i) => (
+              <ChatBubble
+                key={i}
+                message={m}
+                index={i}
+                isLast={i === messages.length - 1}
+                streaming={streaming}
+                imageState={imageStates[i]}
+                savingToNotes={savingToNotes[i]}
+                copied={copiedIdx === i}
+                onCopy={() => copyMessage(i, m.content)}
+                onRegenerate={regenerate}
+                onVisualize={() => visualize(i, m.content)}
+                onSaveToNotes={(imageUrl) => saveToNotes(i, m.content, imageUrl)}
+                onImageClick={(url) => setLightboxImage(url)}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Error + Retry / Reload banner */}
@@ -1173,8 +1253,9 @@ export default function AssistantPage() {
           className="hidden"
         />
 
-        {/* Explanation Mode Selector + Quick commands + ChatGPT-style Input Area */}
-        <div className="border-t border-border/40 p-2.5 sm:p-3 bg-card/60 space-y-2">
+        {/* Spacious grounded ChatGPT-style composer */}
+        <div className="border-t border-border/40 bg-background/95 px-4 sm:px-8 pt-3 pb-4 shrink-0">
+          <div className="mx-auto w-full max-w-4xl space-y-2.5">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="Explanation mode">
             <span className="text-[11px] font-semibold text-muted-foreground shrink-0 mr-1">Mode:</span>
             {EXPLANATION_MODE_OPTIONS.map((opt) => (
@@ -1353,6 +1434,7 @@ export default function AssistantPage() {
               </button>
             </div>
           )}
+          </div>
         </div>
       </div>
 

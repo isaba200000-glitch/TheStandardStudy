@@ -6,6 +6,7 @@ import { NAV_SECTIONS } from "./nav-items";
 import { PWAInstallButton } from "@/components/shared/pwa-install-button";
 import { isOwnerAccount, useLearnovaStore } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
+import { useLang } from "@/lib/i18n";
 
 interface MobileNavProps {
   open: boolean;
@@ -16,7 +17,8 @@ export default function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const [location] = useLocation();
   const { profile } = useLearnovaStore();
   const { user } = useAppAuth();
-  const isOwner = isOwnerAccount(user.email || profile.email);
+  const { t } = useLang();
+  const isOwner = isOwnerAccount(user?.email) || isOwnerAccount(profile?.email);
   const hasPremium = isOwner || profile.plan === "Premium";
 
   return (
@@ -47,14 +49,17 @@ export default function MobileNav({ open, onOpenChange }: MobileNavProps) {
             <div key={si}>
               {section.label && (
                 <div className="px-3 pb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-300/60">
-                  {section.label}
+                  {t(`section.${section.label}`, section.label)}
                 </div>
               )}
               <ul className="space-y-0.5">
                 {section.items.map((item) => {
-                  const isActive =
-                    location === item.href ||
-                    (item.href !== "/dashboard" && location.startsWith(item.href + "/"));
+                  const [itemPath, itemQuery] = item.href.split("?");
+                  const currentSearch = typeof window !== "undefined" ? window.location.search : "";
+                  const isActive = itemQuery
+                    ? location === itemPath && currentSearch === `?${itemQuery}`
+                    : location === item.href ||
+                      (item.href !== "/dashboard" && !itemQuery && location.startsWith(itemPath + "/"));
                   return (
                     <li key={item.href}>
                       <Link
@@ -68,7 +73,7 @@ export default function MobileNav({ open, onOpenChange }: MobileNavProps) {
                         )}
                       >
                         <item.icon className="h-[17px] w-[17px] shrink-0" />
-                        <span className="truncate">{item.label}</span>
+                        <span className="truncate">{t(`nav.${item.label}`, item.label)}</span>
                       </Link>
                     </li>
                   );

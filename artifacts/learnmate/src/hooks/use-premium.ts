@@ -9,15 +9,19 @@ import { useAppAuth } from "@/lib/auth-context";
 /**
  * Reads the current user's subscription status. Cached and shared across the
  * app (sidebar badge, premium pages, gated features).
- * Grants immediate lifetime Premium & Admin access to the owner account
- * (isaba200000@gmail.com) and unlocked admin sessions.
+ * Grants immediate lifetime Premium & Admin access to the owner accounts
+ * (isaba200000@gmail.com, monakkanasim@gmail.com) and unlocked admin sessions.
  */
 export function usePremium() {
-  const query = useGetSubscription({
-    query: { queryKey: getGetSubscriptionQueryKey() },
-  });
   const { profile, isAdminUnlocked } = useLearnovaStore();
-  const { user } = useAppAuth();
+  const { user, isSignedIn, authReady } = useAppAuth();
+  const query = useGetSubscription({
+    query: {
+      queryKey: getGetSubscriptionQueryKey(),
+      enabled: authReady && isSignedIn,
+      retry: false,
+    },
+  });
 
   const subscription: SubscriptionInfo | undefined = query.data;
   const isOwner =

@@ -2,31 +2,43 @@ import { getAuth, clerkClient } from "@clerk/express";
 import { type Request } from "express";
 import { adminAuth } from "./firebase-admin";
 
-// The single owner account (admin + lifetime premium). The email can be
-// overridden without a code change via the OWNER_EMAIL env var.
-const RAW_OWNER_EMAIL = process.env.OWNER_EMAIL;
-const OWNER_EMAIL = (
-  RAW_OWNER_EMAIL ??
-  (process.env.NODE_ENV === "production" ? "" : "isaba200000@gmail.com")
-)
-  .trim()
-  .toLowerCase();
+// Verified owner accounts (admin + lifetime premium).
+// Both founder/owner accounts are included by default and can be extended
+// via the comma-separated OWNER_EMAIL env var without a code change.
+export const DEFAULT_OWNER_EMAILS = [
+  "isaba200000@gmail.com",
+  "monakkanasim@gmail.com",
+] as const;
 
-if (!RAW_OWNER_EMAIL && process.env.NODE_ENV === "production") {
-  console.warn(
-    "[owner] OWNER_EMAIL is not set in production — owner bypass is disabled.",
-  );
-} else {
-  console.info(
-    `[owner] owner access bound to: ${OWNER_EMAIL}${
-      RAW_OWNER_EMAIL ? " (from OWNER_EMAIL env)" : " (default — fine for dev, NOT for production)"
-    }`,
-  );
+export function parseOwnerEmails(rawEnv?: string | null): Set<string> {
+  const emails = new Set<string>(DEFAULT_OWNER_EMAILS.map((e) => e.toLowerCase()));
+  if (rawEnv && rawEnv.trim().length > 0) {
+    for (const part of rawEnv.split(",")) {
+      const normalized = part.trim().toLowerCase();
+      if (normalized && normalized.includes("@")) {
+        emails.add(normalized);
+      }
+    }
+  }
+  return emails;
 }
 
-export function isOwnerEmail(email: unknown): boolean {
-  if (!OWNER_EMAIL) return false;
-  return typeof email === "string" && email.trim().toLowerCase() === OWNER_EMAIL;
+const RAW_OWNER_EMAIL = process.env.OWNER_EMAIL;
+const OWNER_EMAILS = parseOwnerEmails(RAW_OWNER_EMAIL);
+
+console.info(
+  `[owner] owner access bound to ${OWNER_EMAILS.size} verified account(s): ${Array.from(
+    OWNER_EMAILS,
+  ).join(", ")}${RAW_OWNER_EMAIL ? " (with OWNER_EMAIL env)" : ""}`,
+);
+
+export function isOwnerEmail(
+  email: unknown,
+  allowlist: ReadonlySet<string> = OWNER_EMAILS,
+): boolean {
+  if (typeof email !== "string") return false;
+  const normalized = email.trim().toLowerCase();
+  return normalized.length > 0 && allowlist.has(normalized);
 }
 
 // Cache Clerk lookups (positive AND negative) so premium/admin gates don't
@@ -39,6 +51,12 @@ const cache = new Map<string, { isOwner: boolean; expiresAt: number }>();
  * OR Clerk session. Entirely verified server-side.
  */
 export async function isOwnerRequest(req: Request): Promise<boolean> {
+  // Fast path: already verified by requireAuth middleware
+  const authed = req as Request & { userEmail?: string; userEmailVerified?: boolean };
+  if (authed.userEmail && authed.userEmailVerified !== false && isOwnerEmail(authed.userEmail)) {
+    return true;
+  }
+
   // Fast path: Firebase ID token in Authorization header
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {

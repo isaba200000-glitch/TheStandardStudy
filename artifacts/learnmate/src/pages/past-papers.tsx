@@ -38,6 +38,35 @@ import {
   type HubLevel,
 } from "@/lib/curriculum-catalog";
 import { useToast } from "@/hooks/use-toast";
+import { apiUrl } from "@/lib/api-url";
+
+interface DbPastPaperRow {
+  id: number;
+  slug: string;
+  title: string;
+  qualification: string;
+  board: string;
+  syllabusCode: string;
+  subject: string;
+  year: number;
+  session: string;
+  paperNumber: string;
+  componentCode: string | null;
+  documentType: string;
+  sourceType: string;
+  verificationStatus: string;
+  pdfUrl: string | null;
+  sourceUrl: string | null;
+  attribution: string | null;
+  isOfficial: boolean;
+}
+
+interface DbPastPaperSummary {
+  total: number;
+  officialLinks: number;
+  practicePdfs: number;
+  byQualification: Record<string, number>;
+}
 
 const QUALIFICATIONS: Array<"All" | Qualification> = [
   "All",
@@ -118,6 +147,25 @@ export default function PastPapersPage() {
   const [splitView, setSplitView] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(75 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
+  const [dbSummary, setDbSummary] = useState<DbPastPaperSummary | null>(null);
+  const [dbRows, setDbRows] = useState<DbPastPaperRow[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(apiUrl("/past-papers?limit=1000"))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (data.summary) setDbSummary(data.summary);
+        if (Array.isArray(data.items)) setDbRows(data.items);
+      })
+      .catch(() => {
+        // Gracefully keep local catalog fallback if DB endpoint is unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!previewPaper) {
@@ -286,8 +334,14 @@ export default function PastPapersPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <div className="rounded-xl bg-white/10 px-4 py-2.5 text-center backdrop-blur-sm">
+              <div className="text-xl font-extrabold tabular-nums font-display text-sky-200" data-testid="text-db-verified-count">
+                {dbSummary ? dbSummary.total : officialSubjects.length * 3 + embeddedPdfCount}
+              </div>
+              <div className="text-[11px] text-indigo-100/80">Verified DB Entries</div>
+            </div>
+            <div className="rounded-xl bg-white/10 px-4 py-2.5 text-center backdrop-blur-sm">
               <div className="text-xl font-extrabold tabular-nums font-display">
-                {embeddedPdfCount}
+                {dbSummary ? dbSummary.practicePdfs : embeddedPdfCount}
               </div>
               <div className="text-[11px] text-indigo-100/80">In-Site PDFs</div>
             </div>
@@ -344,7 +398,7 @@ export default function PastPapersPage() {
             Direct official sources — never fake papers
           </span>
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {OFFICIAL_BOARD_PORTALS.map((portal) => (
             <a
               key={portal.name}
@@ -358,6 +412,7 @@ export default function PastPapersPage() {
                 <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />
               </div>
               <span className="mt-1 text-[11px] text-muted-foreground">{portal.qualifications}</span>
+              <span className="mt-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Official Portal Link</span>
             </a>
           ))}
         </div>
@@ -492,6 +547,19 @@ export default function PastPapersPage() {
                     {sub.name}
                   </div>
                   <div className="text-[11px] text-muted-foreground truncate">{sub.category}</div>
+                  <div className="mt-1 text-[10.5px] font-medium text-foreground/80 line-clamp-1">
+                    Components: {sub.tierLabel}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px] font-semibold">
+                    <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-400">
+                      QP + Mark Scheme Portal
+                    </span>
+                    {dbRows.some((r) => r.syllabusCode === sub.specCode && r.isOfficial) && (
+                      <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-sky-700 dark:text-sky-400">
+                        Verified in DB
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <a

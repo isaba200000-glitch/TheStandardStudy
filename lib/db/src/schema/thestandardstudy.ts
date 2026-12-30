@@ -64,6 +64,61 @@ export const presentationsTable = pgTable(
   ],
 );
 
+export const syllabusTopicMasteryTable = pgTable(
+  "syllabus_topic_mastery",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    hubLevel: text("hub_level").notNull(),
+    subjectId: text("subject_id").notNull(),
+    board: text("board").notNull().default(""),
+    topicId: text("topic_id").notNull(),
+    status: text("status").notNull().default("not_started"),
+    confidence: integer("confidence").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    uniqueIndex("idx_syllabus_mastery_user_topic").on(t.userId, t.subjectId, t.topicId),
+    index("idx_syllabus_mastery_user_hub").on(t.userId, t.hubLevel),
+  ],
+);
+
+export const studentSyncStateTable = pgTable("student_sync_state", {
+  userId: text("user_id").primaryKey(),
+  seenIeltsSpeaking: text("seen_ielts_speaking").array().notNull().default([]),
+  seenIeltsWriting: text("seen_ielts_writing").array().notNull().default([]),
+  seenIeltsReading: text("seen_ielts_reading").array().notNull().default([]),
+  seenIeltsListening: text("seen_ielts_listening").array().notNull().default([]),
+  targetExamType: text("target_exam_type").notNull().default("IELTS"),
+  targetExamDate: text("target_exam_date"),
+  targetBandScore: text("target_band_score").notNull().default("7.5"),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
+
+export const creditWalletLedgerTable = pgTable(
+  "credit_wallet_ledger",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    periodKey: text("period_key").notNull(),
+    feature: text("feature").notNull(),
+    cost: integer("cost").notNull().default(1),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("idx_credit_wallet_user_period").on(t.userId, t.periodKey),
+  ],
+);
+
 export type RoadmapTrial = typeof roadmapTrialsTable.$inferSelect;
 export type MockTestAttempt = typeof mockTestAttemptsTable.$inferSelect;
 export type PresentationRecord = typeof presentationsTable.$inferSelect;
+export type SyllabusTopicMasteryRecord = typeof syllabusTopicMasteryTable.$inferSelect;
+export type StudentSyncStateRecord = typeof studentSyncStateTable.$inferSelect;
+export type CreditWalletLedgerRecord = typeof creditWalletLedgerTable.$inferSelect;

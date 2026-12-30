@@ -3,11 +3,13 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Eye,
   Flame,
   Globe,
   Headphones,
   Heart,
   Infinity as InfinityIcon,
+  Lightbulb,
   Loader2,
   Lock,
   RefreshCw,
@@ -22,6 +24,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiUrl } from "@/lib/api-url";
+import { getAuthToken } from "@workspace/api-client-react";
 import {
   awardXp,
   isSoundEnabled,
@@ -41,6 +44,7 @@ import {
   getFluencyTier,
   getLanguageTrack,
   getLeagueFromXp,
+  shouldRevealTargetPhrase,
   type LanguageExercise,
   type LanguageUnitNode,
 } from "@/lib/language-curriculum";
@@ -137,7 +141,8 @@ export default function LanguagePage() {
   // Interaction state
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [builtIndices, setBuiltIndices] = useState<number[]>([]);
-  const [checkedState, setCheckedState] = useState<"idle" | "correct" | "wrong">("idle");
+  const [checkedState, setCheckedState] = useState<"idle" | "correct" | "wrong" | "revealed">("idle");
+  const [hintVisible, setHintVisible] = useState(false);
   const [hearts, setHearts] = useState(5);
   const [correctCount, setCorrectCount] = useState(0);
   const [totalAnswered, setTotalAnswered] = useState(0);
@@ -258,6 +263,7 @@ export default function LanguagePage() {
     setSelectedOption(null);
     setBuiltIndices([]);
     setCheckedState("idle");
+    setHintVisible(false);
     setHearts(5);
     setCorrectCount(0);
     setTotalAnswered(0);
@@ -267,16 +273,21 @@ export default function LanguagePage() {
     setLessonAwardedXp(0);
 
     try {
+      const token = await getAuthToken();
       const res = await fetch(apiUrl("/ai/language-challenge"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           language: track.name,
           unitTitle: unit.title,
           unitTopic: unit.topic,
           cefrLevel: unit.cefr,
           unitNumber: unit.number,
-          excludePrompts: langEntry.practicedPrompts.slice(-14),
+          excludePrompts: langEntry.practicedPrompts.slice(-30),
         }),
       });
 
@@ -373,6 +384,19 @@ export default function LanguagePage() {
     }
   };
 
+  const handleRevealAnswer = () => {
+    if (!currentExercise || checkedState !== "idle") return;
+    setCheckedState("revealed");
+    setHintVisible(true);
+    setComboStreak(0);
+    setTotalAnswered((n) => n + 1);
+    setMissedQueue((q) => {
+      if (q.some((item) => item.id === currentExercise.id)) return q;
+      return [...q, currentExercise];
+    });
+    void speakPhrase(currentExercise.targetPhrase, false);
+  };
+
   const finishLesson = (unit: LanguageUnitNode, finalBestCombo: number) => {
     const totalXp = calculateComboBonusXp(unit.xp, finalBestCombo);
     setLessonAwardedXp(totalXp);
@@ -421,6 +445,7 @@ export default function LanguagePage() {
       setSelectedOption(null);
       setBuiltIndices([]);
       setCheckedState("idle");
+      setHintVisible(false);
       return;
     }
 
@@ -653,7 +678,7 @@ export default function LanguagePage() {
                 Slow 0.75×
               </Button>
 
-              {currentExercise.kind !== "listening" || checkedState !== "idle" ? (
+              {shouldRevealTargetPhrase(currentExercise, checkedState) ? (
                 <div className="min-w-0 flex-1 pl-1">
                   <p className="text-base font-bold text-foreground sm:text-lg">
                     {currentExercise.targetPhrase}
@@ -666,7 +691,9 @@ export default function LanguagePage() {
                 </div>
               ) : (
                 <p className="flex-1 pl-1 text-xs font-medium text-muted-foreground">
-                  Listen closely — the phrase reveals after you check.
+                  {currentExercise.kind === "listening"
+                    ? "Listen closely — the written phrase stays hidden until you answer."
+                    : "Try answering first! Phrase and pronunciation reveal after you check."}
                 </p>
               )}
             </div>
@@ -757,6 +784,18 @@ export default function LanguagePage() {
               </div>
             )}
 
+            {/* On-demand Hint panel (shown only when learner requests a hint) */}
+            {hintVisible && checkedState === "idle" && (
+              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/35 dark:text-amber-100">
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <div>
+                  <span className="font-bold">Hint: </span>
+                  {currentExercise.hint ||
+                    "Listen slowly at 0.75× and look closely at the context words to eliminate wrong choices."}
+                </div>
+              </div>
+            )}
+
             {/* Feedback banner */}
             {checkedState !== "idle" && (
               <div
@@ -764,7 +803,9 @@ export default function LanguagePage() {
                   "mt-5 rounded-xl border p-4",
                   checkedState === "correct"
                     ? "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-100"
-                    : "border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/40 dark:text-rose-100",
+                    : checkedState === "revealed"
+                      ? "border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-700 dark:bg-sky-950/40 dark:text-sky-100"
+                      : "border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/40 dark:text-rose-100",
                 )}
               >
                 <div className="flex items-center gap-2 font-bold">
@@ -776,6 +817,11 @@ export default function LanguagePage() {
                           ? `Brilliant! ${comboStreak}× streak bonus!`
                           : "Spot on!"}
                       </span>
+                    </>
+                  ) : checkedState === "revealed" ? (
+                    <>
+                      <Eye className="h-4 w-4 text-sky-600" />
+                      <span>Answer revealed: {currentExercise.answer} (0 XP — queued for review!)</span>
                     </>
                   ) : (
                     <>
@@ -792,22 +838,46 @@ export default function LanguagePage() {
               </div>
             )}
 
-            {/* Action footer */}
-            <div className="mt-6 flex items-center justify-end gap-2">
+            {/* Action footer: Hint + Show Me the Answer + Check Answer */}
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               {checkedState === "idle" ? (
-                <Button
-                  size="lg"
-                  disabled={!canCheck}
-                  onClick={handleCheckAnswer}
-                  className="w-full bg-emerald-600 font-bold hover:bg-emerald-700 sm:w-auto sm:min-w-[160px]"
-                >
-                  Check Answer
-                </Button>
+                <>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setHintVisible(true)}
+                      className="gap-1.5 rounded-xl border-amber-400/60 text-amber-800 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-amber-950/40"
+                    >
+                      <Lightbulb className="h-3.5 w-3.5" />
+                      {hintVisible ? "Hint Shown" : "Get a Hint"}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={handleRevealAnswer}
+                      className="gap-1.5 rounded-xl text-muted-foreground hover:text-foreground"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      Show Me the Answer
+                    </Button>
+                  </div>
+                  <Button
+                    size="lg"
+                    disabled={!canCheck}
+                    onClick={handleCheckAnswer}
+                    className="w-full bg-emerald-600 font-bold hover:bg-emerald-700 sm:w-auto sm:min-w-[160px]"
+                  >
+                    Check Answer
+                  </Button>
+                </>
               ) : (
                 <Button
                   size="lg"
                   onClick={handleNext}
-                  className="w-full gap-2 bg-emerald-600 font-bold hover:bg-emerald-700 sm:w-auto sm:min-w-[160px]"
+                  className="ml-auto w-full gap-2 bg-emerald-600 font-bold hover:bg-emerald-700 sm:w-auto sm:min-w-[160px]"
                 >
                   {hearts === 0
                     ? "See Summary"
@@ -938,7 +1008,7 @@ export default function LanguagePage() {
             const isCompleted = langEntry.completedUnits.includes(unit.id);
             const prevCompleted =
               idx === 0 || langEntry.completedUnits.includes(units[idx - 1].id);
-            const isUnlocked = isCompleted || prevCompleted || idx <= 1;
+            const isUnlocked = isCompleted || prevCompleted || idx === 0;
 
             return (
               <div

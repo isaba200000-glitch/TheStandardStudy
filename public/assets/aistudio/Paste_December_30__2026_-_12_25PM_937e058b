@@ -1,0 +1,1360 @@
+# THESTANDARDSTUDY — COMPLETE PLATFORM UPGRADE AND DEVELOPMENT
+
+## MAIN OBJECTIVE
+
+Transform the existing TheStandardStudy website and mobile application into a professional, reliable, comprehensive examination-learning platform.
+
+I do not want a website that simply displays AI-generated answers, generic notes, disconnected educational tools or attractive but empty dashboards.
+
+I want a serious educational platform that teaches students like an experienced professional subject teacher, follows real examination syllabuses, provides reliable educational resources, prepares students for examinations and helps them understand difficult concepts.
+
+The platform must support:
+
+- Cambridge IGCSE
+- Pearson Edexcel IGCSE and GCSE
+- Other supported GCSE specifications
+- Cambridge International A Levels
+- Pearson Edexcel A Levels
+- Bangladesh SSC
+- Bangladesh HSC
+- SAT
+- IELTS
+
+The website must provide a structured learning experience from selecting an examination board to studying individual syllabus topics, practising questions, revising, taking assessments and preparing for examinations.
+
+IMPORTANT DEVELOPMENT RULES:
+
+1. First inspect the entire existing project.
+2. Preserve existing working functionality.
+3. Do not unnecessarily rebuild working components.
+4. Do not remove existing APIs, authentication, database connections or payment integrations.
+5. Do not invent educational information, syllabus topics, teachers, examination questions or official resources.
+6. Do not create decorative features that do not work.
+7. Do not use generic AI-generated educational content as a substitute for verified syllabus coverage.
+8. Implement and test the project in phases.
+9. Keep the existing academic branding, navy blue, white and gold colour identity.
+10. Maintain a consistent experience across the website and mobile application.
+
+---
+
+# PART 1 — COMPLETE NAVIGATION REDESIGN
+
+Redesign the existing sidebar based on the screenshots provided.
+
+Create the following navigation structure.
+
+## WORKSPACE
+- Home
+- AI Tutor
+- Language Learning
+
+## EXAMINATIONS
+- IGCSE
+- GCSE
+- A Level
+- SSC
+- HSC
+- SAT
+
+## LEARNING & REVISION
+- My Subjects & Syllabus
+- Topic Lessons
+- Revision Centre
+- Past Paper Centre
+- Flashcards
+- Study Resources
+
+## EXAM PREPARATION
+- Study Planner
+- Eight-Week Roadmap
+- Weekly Tests
+- Mock Examinations
+
+## PROGRESS & COMMUNITY
+- Performance
+- Classroom
+- Focus Studio
+
+## ACCOUNT
+- Premium
+- Profile & Settings
+
+## OWNER ONLY
+- Super Admin
+
+Only authorised owner accounts may access Super Admin.
+
+### Navigation requirements
+
+- Every menu item must open its actual functional page.
+- Use consistent navigation across mobile and desktop.
+- Make mobile navigation independently scrollable.
+- Keep the bottom account section fixed.
+- Implement a collapsible desktop sidebar.
+- Prevent overlapping content.
+- Add clear active-page indicators.
+- Use consistent icons, typography and spacing.
+- Avoid unnecessary duplicate sections.
+
+Students should be able to understand the platform without needing technical knowledge.
+
+---
+
+# PART 2 — COMPLETE EXAMINATION CENTRES
+
+Every qualification must have its own dedicated examination centre.
+
+Do not mix different examination boards or syllabus specifications.
+
+For example, the IGCSE centre must provide:
+
+1. Examination board selection.
+2. Subject selection.
+3. Official syllabus and specification.
+4. Syllabus version and examination year.
+5. Units and chapters.
+6. Individual topics and subtopics.
+7. Professional teacher explanations.
+8. Revision guides.
+9. Worked examples.
+10. Topic-based quizzes.
+11. Past-paper questions.
+12. Mark schemes.
+13. AI question solver.
+14. Weekly assessments.
+15. Mock examinations.
+16. Eight-week roadmap.
+17. Study planner.
+18. Performance tracking.
+
+Implement the equivalent structure for GCSE, A Level, SSC and HSC.
+
+For international examinations, separate Cambridge and Pearson Edexcel content.
+
+For Bangladesh examinations, follow the applicable NCTB curriculum, textbook editions and official examination requirements.
+
+### Subject selection
+
+Students must be able to select subjects appropriate to their qualification and examination board.
+
+Examples include:
+
+- Mathematics
+- Additional Mathematics
+- Physics
+- Chemistry
+- Biology
+- English
+- Computer Science
+- Economics
+- Business Studies
+- Accounting
+- Other supported subjects.
+
+Do not display subjects or syllabus specifications as officially supported until their content has been verified.
+
+---
+
+# PART 3 — REAL SYLLABUS AND CURRICULUM SYSTEM
+
+This is one of the most important parts of the platform.
+
+I want real examination syllabus coverage, not randomly generated chapter lists.
+
+Use official examination-board specifications, official subject syllabuses and authorised educational sources.
+
+For Bangladesh SSC and HSC, use the relevant NCTB textbooks, curriculum documents and official educational publications.
+
+For Cambridge and Pearson Edexcel, use the correct official specifications.
+
+### Required hierarchy
+
+Examination → Board → Qualification → Subject → Syllabus Code → Syllabus Version → Unit → Chapter → Topic → Subtopic.
+
+Every topic must have its own dedicated page.
+
+### Topic page structure
+
+Each topic page should contain:
+
+- Topic title.
+- Syllabus reference.
+- Learning objectives.
+- Prerequisite knowledge.
+- Detailed teaching explanation.
+- Important terminology.
+- Definitions.
+- Diagrams.
+- Worked examples.
+- Formula sections where relevant.
+- Common misconceptions.
+- Examination techniques.
+- Past-paper-style questions.
+- Model answers.
+- Marking explanations.
+- Topic summary.
+- Practice quiz.
+- Revision materials.
+
+### Reliable educational resources
+
+Create a categorised resource system.
+
+Categories:
+
+1. Official examination-board specifications.
+2. Official textbooks and curriculum documents.
+3. Official past papers and mark schemes.
+4. Official examiner reports.
+5. University educational resources.
+6. Government educational publications.
+7. Reputable educational institutions.
+8. Trusted subject-specific learning resources.
+
+For each resource, maintain:
+
+- Resource title.
+- Publisher or institution.
+- Subject.
+- Examination board.
+- Qualification.
+- Relevant syllabus topic.
+- Publication or syllabus year.
+- Source URL.
+- Verification status.
+- Copyright and access permissions.
+
+Do not present unverified sources as official.
+
+Do not fabricate citations, links or references.
+
+Use a retrieval-based educational knowledge system behind the scenes to connect reliable documents with the AI Tutor. Do not expose technical implementation terminology to students.
+
+---
+
+# PART 4 — PROFESSIONAL TEACHER-QUALITY LEARNING SYSTEM
+
+IMPORTANT:
+
+I want the website to explain every subject and topic like a highly experienced, professional human teacher.
+
+I do not want short generic AI answers, shallow summaries or robotic textbook-style paragraphs.
+
+The teaching must be accurate, detailed, natural, logical and educationally effective.
+
+## 4.1 How every topic must be taught
+
+Use the following teaching sequence where appropriate:
+
+1. Introduction to the topic.
+2. Why the concept matters.
+3. Required previous knowledge.
+4. Learning objectives.
+5. Basic concepts.
+6. Detailed explanations.
+7. Step-by-step concept development.
+8. Relevant diagrams and illustrations.
+9. Important definitions and terminology.
+10. Formulas and equations.
+11. Worked examples.
+12. Real-world applications.
+13. Common student mistakes.
+14. Advanced understanding.
+15. Examination techniques.
+16. Examination-standard questions.
+17. Model answers.
+18. Mark-scheme explanations.
+19. Topic summary.
+20. Knowledge assessment.
+
+Adapt the structure to the subject. Do not force identical teaching formats onto every discipline.
+
+## 4.2 Teaching standards
+
+Every explanation must:
+
+- Explain WHY something happens, not only WHAT happens.
+- Build knowledge progressively.
+- Break difficult concepts into understandable stages.
+- Explain technical terms.
+- Use relevant examples.
+- Demonstrate reasoning.
+- Show complete mathematical calculations.
+- Explain scientific processes.
+- Interpret diagrams.
+- Connect related topics.
+- Identify misconceptions.
+- Explain incorrect answers.
+- Teach examination-answer techniques.
+- Follow the depth required by the actual syllabus.
+
+Use natural, professional educational writing.
+
+Avoid repetitive AI introductions, unnecessary motivational sentences, vague statements and artificial wording.
+
+Do not unnecessarily simplify advanced concepts.
+
+## 4.3 Subject-specific teaching
+
+Mathematics:
+- Mathematical principles.
+- Formulas and derivations where required.
+- Complete calculations.
+- Alternative methods.
+- Worked examples.
+- Common errors.
+- Progressive exercises.
+
+Physics:
+- Scientific principles.
+- Labelled diagrams.
+- Physical quantities and units.
+- Formulas and applications.
+- Practical investigations.
+- Scientific reasoning.
+- Examination calculations.
+
+Chemistry:
+- Chemical concepts.
+- Reactions and equations.
+- Chemical processes.
+- Calculations.
+- Practical applications.
+- Scientific terminology.
+
+Biology:
+- Biological structures.
+- Functions and processes.
+- Labelled diagrams.
+- Logical explanations of biological systems.
+- Important terminology.
+- Examination-specific knowledge.
+
+English and humanities:
+- Vocabulary and terminology.
+- Conceptual explanations.
+- Reading comprehension.
+- Analytical writing.
+- Structured model answers.
+- Evidence-based reasoning.
+- Examination techniques.
+
+Apply equally appropriate subject-specific teaching methods to all other subjects.
+
+---
+
+# PART 5 — AI TUTOR AND QUESTION SOLVER
+
+Upgrade the existing AI Assistant into a professional AI Tutor.
+
+It must be aware of:
+
+- Student's examination.
+- Examination board.
+- Qualification.
+- Selected subject.
+- Syllabus version.
+- Current unit.
+- Current topic.
+- Student's previous learning progress.
+
+### AI Tutor capabilities
+
+1. Explain any supported syllabus topic.
+2. Solve questions step by step.
+3. Analyse uploaded images.
+4. Analyse PDFs and study documents.
+5. Explain diagrams.
+6. Solve mathematical problems.
+7. Explain scientific calculations.
+8. Analyse examination questions.
+9. Explain mark schemes.
+10. Generate practice questions.
+11. Identify misconceptions.
+12. Recommend related topics.
+13. Provide detailed feedback.
+14. Generate study notes.
+15. Summarise uploaded learning materials.
+
+### Answer-quality requirements
+
+The AI Tutor must:
+
+- Understand the actual question before answering.
+- Use reliable educational information.
+- Explain reasoning.
+- Distinguish verified information from uncertain information.
+- Avoid fabricated references.
+- Follow examination-board requirements.
+- Never pretend to have analysed an image or PDF when processing failed.
+- Clearly communicate when it cannot verify an answer.
+
+### Image question analysis
+
+Image uploading and camera capture must work properly.
+
+Students should be able to:
+
+- Take a photograph of a question.
+- Upload an existing image.
+- Crop or select the relevant question.
+- Analyse mathematical notation.
+- Analyse scientific diagrams.
+- Receive a structured explanation.
+- Ask follow-up questions.
+
+Test actual image processing and backend integration.
+
+---
+
+# PART 6 — REVISION CENTRE
+
+Create a separate, comprehensive Revision Centre.
+
+Students must select:
+
+Board → Qualification → Subject → Unit → Topic.
+
+Each board must have separate revision materials.
+
+### Revision guide structure
+
+- Topic overview.
+- Learning objectives.
+- Key definitions.
+- Important concepts.
+- Detailed explanations.
+- Formula sheets.
+- Diagrams.
+- Worked examples.
+- Common misconceptions.
+- Examination tips.
+- Frequently tested concepts, where supported by past-paper analysis.
+- Past-paper-based questions.
+- Model answers.
+- Mark-scheme explanations.
+- Quick revision summary.
+
+### Revision categories
+
+- Topic Revision.
+- Unit Revision.
+- Chapter Revision.
+- Full Subject Revision.
+- Past-Paper Revision.
+- Examination Preparation.
+
+Keep revision materials organised and easy to navigate.
+
+Do not combine unrelated boards, subjects or syllabus versions.
+
+---
+
+# PART 7 — PAST PAPER CENTRE
+
+Create a complete Past Paper Centre.
+
+Students must be able to filter by:
+
+- Examination board.
+- Qualification.
+- Subject.
+- Syllabus code.
+- Year.
+- Examination session.
+- Paper.
+- Question.
+- Topic.
+
+### Features
+
+- Past-paper library.
+- Official mark schemes.
+- Examiner reports.
+- Topic-based question practice.
+- AI past-paper solver.
+- Step-by-step solutions.
+- Model answers.
+- Mark-scheme explanations.
+- Question difficulty classification.
+- Student answer analysis.
+- Performance tracking.
+
+Only label a question as an actual past-paper question when the source has been verified.
+
+Clearly distinguish actual past-paper questions from newly generated examination-style practice questions.
+
+Respect official document copyright and redistribution permissions. Link to authorised sources where necessary.
+
+---
+
+# PART 8 — FLASHCARDS AND QUIZ SYSTEM
+
+Create a dedicated Flashcards section.
+
+### Flashcard generation
+
+Students should be able to generate flashcards from:
+
+- Individual syllabus topics.
+- Chapters.
+- Textbook content.
+- Personal notes.
+- Uploaded PDFs.
+- Past-paper questions.
+- Important definitions.
+- Formulas.
+- Scientific terminology.
+
+Flashcards must contain accurate questions and answers.
+
+Include:
+
+- Question side.
+- Answer side.
+- Topic classification.
+- Difficulty.
+- Review status.
+- Revision history.
+
+### Flashcard revision
+
+Implement a proper review system using spaced repetition.
+
+Allow students to organise flashcards by examination, subject, unit and topic.
+
+### Quiz system
+
+Provide:
+
+- Multiple-choice questions.
+- Short-answer questions.
+- Structured questions.
+- Mathematical problems.
+- Logical reasoning questions.
+- Diagram-based questions.
+- Past-paper-style questions.
+
+Every question must have a correct answer and a useful explanation.
+
+Generate different questions when students repeat a quiz. Avoid unnecessarily repeating identical questions.
+
+---
+
+# PART 9 — WEEKLY TESTS AND MOCK EXAMINATIONS
+
+Create a dedicated assessment system.
+
+### Weekly tests
+
+Every weekly test must be based on:
+
+- Actual syllabus coverage.
+- Previously studied topics.
+- Relevant examination-board requirements.
+- Appropriate examination difficulty.
+
+Include:
+
+- Question papers.
+- Time limits where appropriate.
+- Automatic marking for suitable questions.
+- Detailed explanations.
+- Structured-answer evaluation.
+- Topic-level performance.
+- Weakness identification.
+
+### Mock examinations
+
+Create examination-style mock assessments.
+
+Support appropriate question formats, examination timing, mark allocation and detailed feedback.
+
+Do not invent official examination papers or misrepresent generated questions.
+
+---
+
+# PART 10 — EIGHT-WEEK ROADMAP
+
+The Eight-Week Roadmap must be a major learning feature, not a small card or confusing single-page list.
+
+Create eight individually accessible weekly sections.
+
+Each week must have a large, readable, structured layout.
+
+### Weekly roadmap table
+
+| Day | Subject | Unit | Topic | Learning Activity | Practice | Expected Outcome |
+|---|---|---|---|---|---|---|
+
+Each week should include:
+
+- Weekly learning objectives.
+- Subjects covered.
+- Units and topics.
+- Daily study schedule.
+- Topic explanations.
+- Revision activities.
+- Practice questions.
+- Past-paper practice.
+- Weekly assessment.
+- Progress indicators.
+- Completion status.
+
+Connect the roadmap to:
+
+- Actual syllabus.
+- Examination date.
+- Student availability.
+- Selected subjects.
+- Completed topics.
+- Performance.
+- Weak areas.
+
+Automatically adjust the plan when students fall behind or complete topics early.
+
+Never create a generic roadmap unrelated to the student's examination.
+
+---
+
+# PART 11 — ADVANCED STUDY PLANNER
+
+Upgrade the existing Study Planner.
+
+Include:
+
+- Daily study schedules.
+- Weekly timetables.
+- Subject allocation.
+- Topic-based tasks.
+- Revision scheduling.
+- Examination countdown.
+- Study targets.
+- Completion tracking.
+- Missed-task recovery.
+- Automatic schedule adjustments.
+- Assessment scheduling.
+
+Connect the Study Planner with the Eight-Week Roadmap and Performance system.
+
+Students must be able to understand what they need to study today, what they have completed and what remains.
+
+---
+
+# PART 12 — PERFORMANCE AND PROGRESS
+
+Create a meaningful academic performance system.
+
+Track:
+
+- Subject progress.
+- Topic mastery.
+- Completed syllabus coverage.
+- Quiz results.
+- Weekly test results.
+- Mock examination results.
+- Weak topics.
+- Revision history.
+- Study consistency.
+- Learning improvements.
+
+Provide clear recommendations about what the student should study next.
+
+Do not use arbitrary scores as proof of examination readiness.
+
+Base progress indicators on actual student activity and assessment results.
+
+---
+
+# PART 13 — LANGUAGE LEARNING
+
+Upgrade the existing Language Learning section.
+
+Make it a structured language education platform rather than a collection of generic AI conversations.
+
+Support:
+
+- Step-by-step courses.
+- Beginner, intermediate and advanced levels.
+- Vocabulary.
+- Grammar.
+- Pronunciation.
+- Listening.
+- Speaking.
+- Reading.
+- Writing.
+- Dialogues.
+- Everyday situations.
+- Quizzes.
+- Progress tracking.
+
+Every course must have structured lessons, learning objectives, examples, exercises and assessments.
+
+Provide detailed explanations and useful corrections.
+
+Keep IELTS preparation separate from general language learning where appropriate.
+
+---
+
+# PART 14 — STUDY RESOURCES
+
+Create a well-organised Study Resources library.
+
+Categories:
+
+- Textbooks.
+- Notes.
+- Diagrams.
+- Formula sheets.
+- Revision sheets.
+- Worksheets.
+- Practice questions.
+- Past papers.
+- Mark schemes.
+- Examiner reports.
+- Presentations.
+- Educational documents.
+
+Allow filtering by examination, board, qualification, subject, unit and topic.
+
+Show the source and verification status of educational resources.
+
+Respect copyright and document access permissions.
+
+---
+
+# PART 15 — FREE AND PREMIUM SUBSCRIPTION SYSTEM
+
+Build a complete Free and Premium subscription system.
+
+IMPORTANT:
+
+Premium-only features must be locked for Free students.
+
+Free students receive limited access to selected features and a restricted number of AI operations.
+
+Premium students receive expanded access and higher generation and usage limits.
+
+All subscription permissions must be enforced securely in the backend.
+
+Do not rely only on frontend visibility.
+
+## 15.1 FREE PLAN
+
+### Free learning features
+
+- Student dashboard.
+- Basic examination-centre access.
+- Selected syllabus topics.
+- Selected complete topic explanations.
+- Basic learning materials.
+- Selected diagrams and examples.
+- Limited revision guides.
+- Selected educational resources.
+
+### Free AI features
+
+- Limited AI Tutor questions.
+- Basic subject explanations.
+- Limited question-solving assistance.
+- Limited image question analysis, if enabled.
+- Restricted document analysis.
+
+### Free practice
+
+- Selected practice questions.
+- Limited topic quizzes.
+- Basic knowledge assessments.
+- Selected examination-style questions.
+
+### Free flashcards
+
+- Five AI flashcard-generation operations for the entire lifetime of the account.
+- Ability to review previously generated flashcards.
+- No additional generation after the lifetime allowance is exhausted unless the student upgrades.
+
+This must be a persistent backend-controlled lifetime limit.
+
+### Other free features
+
+- Basic Study Planner.
+- Basic Performance tracking.
+- Selected language-learning lessons.
+- Selected study resources.
+- Basic account functionality.
+
+## 15.2 PREMIUM PLAN
+
+### Premium Feature 1 — Complete Syllabus Access
+
+- Full available syllabus coverage.
+- All available units.
+- All available chapters.
+- Complete available topic explanations.
+- Advanced worked examples.
+- Expanded learning resources.
+
+### Premium Feature 2 — Advanced AI Tutor
+
+- Higher daily or monthly AI allowance.
+- Detailed explanations.
+- Advanced subject reasoning.
+- Advanced question solving.
+- Expanded image analysis.
+- Expanded PDF analysis.
+- Syllabus-aware tutoring.
+- Detailed answer feedback.
+
+### Premium Feature 3 — Complete Revision Centre
+
+- Complete available board-specific revision guides.
+- Full unit revision.
+- Full topic revision.
+- Advanced examination techniques.
+- Formula sheets.
+- Detailed marking guidance.
+- Past-paper-based revision.
+
+### Premium Feature 4 — Advanced Past Paper Solver
+
+- Expanded past-paper learning access.
+- AI question analysis.
+- Step-by-step solutions.
+- Detailed model answers.
+- Mark-scheme explanations.
+- Question classification.
+- Answer feedback.
+- Topic weakness identification.
+
+### Premium Feature 5 — Advanced Flashcard Generator
+
+- Higher daily flashcard generation allowance.
+- Flashcards from syllabus topics.
+- Flashcards from textbooks.
+- Flashcards from PDFs.
+- Flashcards from notes.
+- Flashcards from past-paper questions.
+- Custom flashcard generation.
+- Spaced-repetition revision.
+
+### Premium Feature 6 — Weekly Tests
+
+- Expanded weekly assessments.
+- Full available syllabus-based tests.
+- Past-paper-style questions.
+- Logical reasoning assessments.
+- Structured questions.
+- Detailed performance feedback.
+
+### Premium Feature 7 — Advanced Eight-Week Roadmap
+
+- Personalised syllabus-based roadmap.
+- Daily and weekly targets.
+- Revision scheduling.
+- Past-paper scheduling.
+- Weak-topic prioritisation.
+- Advanced progress monitoring.
+
+### Premium Feature 8 — Advanced Study Planner
+
+- Personalised schedules.
+- Automatic study adjustments.
+- Subject-based planning.
+- Advanced revision scheduling.
+- Examination preparation tracking.
+
+### Premium Feature 9 — Detailed Performance Analytics
+
+- Detailed subject analytics.
+- Topic mastery.
+- Weakness identification.
+- Assessment history.
+- Progress comparisons.
+- Examination readiness indicators.
+- Personalised learning recommendations.
+
+### Premium Feature 10 — Advanced Language Learning
+
+- Expanded language courses.
+- Additional lessons.
+- More speaking practice.
+- Listening exercises.
+- Writing feedback.
+- Expanded vocabulary and grammar training.
+
+## 15.3 FREE AND PREMIUM COMPARISON
+
+| Feature | Free | Premium |
+|---|---|---|
+| Dashboard | Basic | Advanced |
+| Syllabus | Selected topics | Full available syllabus |
+| Topic lessons | Limited | Expanded/full access |
+| AI Tutor | Limited | Higher allowance |
+| Image solver | Limited | Higher allowance |
+| PDF analysis | Limited/restricted | Expanded allowance |
+| Revision guides | Selected | Complete available guides |
+| Past-paper AI solver | Limited | Advanced access |
+| Flashcard generation | 5 lifetime | Higher daily allowance |
+| Flashcard review | Yes | Yes |
+| Topic quizzes | Limited | Expanded |
+| Weekly tests | Selected | Full available system |
+| Mock examinations | Restricted | Expanded |
+| Eight-week roadmap | Basic | Advanced |
+| Study Planner | Basic | Advanced |
+| Performance | Basic | Detailed analytics |
+| Language learning | Selected lessons | Expanded courses |
+
+## 15.4 USAGE AND GENERATION MANAGEMENT
+
+Create a central subscription entitlement and usage management system.
+
+Every feature must have configurable limits.
+
+Examples:
+
+- AI Tutor: daily or monthly question allowance.
+- Image analysis: daily allowance.
+- PDF analysis: document and processing allowance.
+- Flashcards: five lifetime Free generations and higher daily Premium generations.
+- Weekly assessments: subscription-based access.
+- Language learning: configurable lesson and practice allowances.
+
+Premium limits must be higher than Free limits wherever both plans provide the same feature.
+
+Do not hardcode arbitrary quotas throughout the application.
+
+Allow the Super Admin to configure:
+
+- Free limits.
+- Premium limits.
+- Daily allowances.
+- Monthly allowances.
+- Lifetime generation allowances.
+- Feature access.
+- Reset periods.
+- Subscription entitlements.
+
+### Usage interface
+
+Display:
+
+- Current subscription.
+- Available features.
+- Remaining generations.
+- Remaining AI usage.
+- Reset date.
+- Upgrade requirements.
+
+When a limit is reached, clearly explain the restriction.
+
+## 15.5 PREMIUM SECURITY
+
+For Free students:
+
+- Lock premium-only pages.
+- Lock premium-only content.
+- Prevent direct URL bypasses.
+- Protect premium API endpoints.
+- Check entitlements before generation.
+- Prevent access to restricted backend operations.
+
+For Premium students:
+
+- Unlock entitled features.
+- Check usage before processing.
+- Deduct usage only after successful operations.
+- Prevent duplicate deductions.
+- Maintain accurate usage records.
+
+For Owner accounts:
+
+- Preserve Owner Premium privileges.
+- Preserve Super Admin access.
+- Allow configuration of all subscription limits and permissions.
+
+### Premium upgrade page
+
+Create a professional Premium page.
+
+Explain:
+
+- What Premium includes.
+- Why each feature is useful.
+- Differences between Free and Premium.
+- Available usage allowances.
+- Subscription information.
+- Upgrade process.
+
+Use clear, honest explanations. Avoid aggressive upgrade pop-ups.
+
+---
+
+# PART 16 — SUPER ADMIN MANAGEMENT
+
+Preserve and improve the existing Super Admin area.
+
+The owner must be able to manage:
+
+- Subscription plans.
+- Feature entitlements.
+- Free usage limits.
+- Premium usage limits.
+- Generation allowances.
+- Educational resource categories.
+- Syllabus availability.
+- Subject availability.
+- User subscription status.
+- Usage records.
+- Relevant platform settings.
+
+Protect all administrative operations with proper server-side authorization.
+
+Do not expose Super Admin functionality to ordinary students.
+
+---
+
+# PART 17 — WEBSITE AND MOBILE APPLICATION EXPERIENCE
+
+The website and mobile application must have a consistent educational structure.
+
+### Visual requirements
+
+- Existing navy blue and gold identity.
+- Professional academic appearance.
+- Clear typography.
+- Readable educational content.
+- Proper heading hierarchy.
+- Spacious topic pages.
+- Structured tables.
+- Organised learning cards.
+- Clear progress indicators.
+- Consistent buttons.
+- Accessible contrast.
+
+Do not make the website look like a generic AI dashboard.
+
+Avoid excessive gradients, unnecessary animations, overcrowded cards, excessive technical language and decorative elements.
+
+### Mobile requirements
+
+- Responsive sidebar.
+- Independent navigation scrolling.
+- Fixed account section.
+- Readable study tables.
+- Properly responsive diagrams.
+- Functional image uploading.
+- Comfortable reading layouts.
+- No horizontal overflow.
+- No overlapping controls.
+
+### Desktop requirements
+
+- Collapsible sidebar.
+- Spacious content area.
+- Clear multi-section page layouts.
+- Readable tables and diagrams.
+- Consistent navigation.
+
+The eight-week roadmap and study planner must use large, readable layouts with properly structured tables.
+
+---
+
+# PART 18 — PHASED IMPLEMENTATION PLAN
+
+Do not attempt to rebuild the complete platform in one uncontrolled operation.
+
+Implement the project phase by phase.
+
+Maintain a master development checklist.
+
+Complete and test each phase before proceeding to the next.
+
+## PHASE 0 — COMPLETE PROJECT AUDIT
+
+Before modifying the application:
+
+1. Inspect the complete codebase.
+2. Identify frontend and backend architecture.
+3. Inspect existing routes and components.
+4. Review the database.
+5. Review APIs and integrations.
+6. Review authentication.
+7. Review subscription and payment functionality.
+8. Identify existing broken features.
+9. Identify incomplete functionality.
+10. Identify reusable components.
+11. Create a safe version-control checkpoint or backup.
+
+Deliver:
+- Architecture report.
+- Feature inventory.
+- Technical issues report.
+- Implementation plan.
+- Database impact assessment.
+
+Do not make major changes yet.
+
+## PHASE 1 — NAVIGATION AND DESIGN SYSTEM
+
+Implement:
+
+- New sidebar.
+- Navigation categories.
+- Responsive mobile navigation.
+- Desktop sidebar.
+- Page layouts.
+- Typography.
+- Colour system.
+- Reusable components.
+- Route integration.
+- Owner-only navigation protection.
+
+Test every route.
+
+## PHASE 2 — EXAMINATION AND SYLLABUS ARCHITECTURE
+
+Implement:
+
+- Examination centres.
+- Board separation.
+- Subject selection.
+- Syllabus structures.
+- Syllabus codes.
+- Syllabus versions.
+- Units.
+- Chapters.
+- Topics.
+- Subtopics.
+- Source verification.
+
+Test the complete examination-to-topic navigation.
+
+## PHASE 3 — PROFESSIONAL TEACHING SYSTEM
+
+Implement:
+
+- Individual topic pages.
+- Teacher-quality explanations.
+- Diagrams.
+- Worked examples.
+- Formula explanations.
+- Topic summaries.
+- Common misconceptions.
+- Examination questions.
+- Model answers.
+- Knowledge checks.
+
+Test teaching quality and syllabus relevance.
+
+## PHASE 4 — AI TUTOR AND IMAGE ANALYSIS
+
+Implement:
+
+- Syllabus-aware AI Tutor.
+- Reliable educational retrieval.
+- Question solver.
+- Image analysis.
+- Camera capture.
+- PDF analysis.
+- Step-by-step answers.
+- Follow-up questions.
+- Answer verification.
+
+Test actual backend functionality.
+
+## PHASE 5 — REVISION AND PAST PAPER CENTRE
+
+Implement:
+
+- Board-specific revision.
+- Unit revision.
+- Topic revision.
+- Past-paper library.
+- Mark schemes.
+- Examiner reports.
+- Question filtering.
+- AI past-paper analysis.
+
+Test resource accuracy and navigation.
+
+## PHASE 6 — STUDY PLANNER AND ROADMAP
+
+Implement:
+
+- Eight-week roadmap.
+- Eight individual weekly sections.
+- Large weekly tables.
+- Daily planning.
+- Examination countdown.
+- Topic tracking.
+- Revision scheduling.
+- Automatic adjustments.
+
+Test personalisation and progress persistence.
+
+## PHASE 7 — FLASHCARDS AND ASSESSMENTS
+
+Implement:
+
+- Flashcard generation.
+- Lifetime Free generation limit.
+- Premium daily generation allowance.
+- Spaced repetition.
+- Topic quizzes.
+- Weekly tests.
+- Mock examinations.
+- Model answers.
+- Performance feedback.
+
+Test generation limits and assessment accuracy.
+
+## PHASE 8 — SUBSCRIPTIONS AND SECURITY
+
+Implement:
+
+- Free entitlements.
+- Premium entitlements.
+- Feature locking.
+- Usage tracking.
+- Generation limits.
+- Backend authorisation.
+- Subscription expiry handling.
+- Upgrade page.
+- Super Admin quota controls.
+
+Test every permission using separate Free, Premium and Owner accounts.
+
+## PHASE 9 — PERFORMANCE AND LANGUAGE LEARNING
+
+Implement:
+
+- Topic mastery.
+- Subject analytics.
+- Weakness identification.
+- Performance history.
+- Personalised recommendations.
+- Structured language courses.
+- Speaking and listening practice.
+- Writing feedback.
+
+Test data accuracy and progress persistence.
+
+## PHASE 10 — COMPLETE QUALITY ASSURANCE
+
+Test the complete website and application.
+
+Verify:
+
+- All navigation links.
+- All examination centres.
+- All subject pages.
+- All syllabus topics.
+- All educational resources.
+- AI Tutor.
+- Image uploading.
+- Camera capture.
+- PDF analysis.
+- Flashcard generation.
+- Free limits.
+- Premium limits.
+- Past Paper Centre.
+- Weekly assessments.
+- Study Planner.
+- Eight-week roadmap.
+- Performance analytics.
+- Language learning.
+- Authentication.
+- Database persistence.
+- Payment integrations.
+- Super Admin permissions.
+- Mobile responsiveness.
+- Desktop responsiveness.
+- API reliability.
+
+Fix identified errors before declaring completion.
+
+---
+
+# PART 19 — DEVELOPMENT AND QUALITY CONTROL RULES
+
+Throughout development:
+
+1. Preserve existing working functionality.
+2. Use real syllabus information.
+3. Maintain accurate examination-board separation.
+4. Never fabricate official past-paper questions.
+5. Never fabricate educational references.
+6. Never expose premium content through unprotected endpoints.
+7. Never rely exclusively on frontend subscription restrictions.
+8. Avoid duplicate functionality.
+9. Keep educational content readable.
+10. Maintain consistent design.
+11. Test each completed phase.
+12. Clearly communicate unfinished functionality.
+13. Maintain database consistency.
+14. Handle API errors properly.
+15. Protect user data and uploaded documents.
+16. Keep API keys and secrets server-side.
+17. Avoid unnecessary dependencies.
+18. Preserve existing payment and authentication integrations.
+
+---
+
+# PART 20 — REQUIRED DEVELOPMENT REPORT
+
+At the end of every phase, provide a report containing:
+
+| Category | Required information |
+|---|---|
+| Phase | Current phase |
+| Completed | Successfully implemented tasks |
+| Partially completed | Incomplete functionality |
+| Files changed | Actual modified files |
+| Database | Actual database changes |
+| APIs | Connected and tested APIs |
+| Testing | Tests performed |
+| Passed | Verified successful tests |
+| Failed | Errors found |
+| Outstanding | Remaining work |
+| Next phase | Next implementation milestone |
+
+Maintain a master progress checklist.
+
+Do not claim a feature is complete merely because its interface exists.
+
+A feature is complete only when its required frontend, backend, database integration and functionality have been implemented and tested.
+
+# FINAL OBJECTIVE
+
+TheStandardStudy must become a comprehensive, professional examination-learning platform.
+
+Students should be able to:
+
+1. Select their examination and examination board.
+2. Select their subject.
+3. Access their actual syllabus.
+4. Understand every topic through professional teacher-quality explanations.
+5. Study diagrams, examples and formulas.
+6. Practise logical and examination-standard questions.
+7. Analyse past papers.
+8. Revise individual topics and complete units.
+9. Generate and review flashcards.
+10. Take weekly assessments.
+11. Follow an eight-week examination roadmap.
+12. Track their academic progress.
+13. Identify weak topics.
+14. Receive useful learning recommendations.
+
+Free students should receive meaningful but limited educational access.
+
+Premium students should receive a substantially more complete learning experience with higher AI and generation allowances.
+
+The platform must be reliable, educationally accurate, well structured, easy to navigate and genuinely useful for examination preparation.
+
+START NOW WITH PHASE 0.
+
+First inspect the complete existing project and produce the audit report.
+
+Do not immediately rewrite the application.
+
+After the audit, proceed systematically through the implementation phases, preserving existing working features and verifying each milestone before moving forward.

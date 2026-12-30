@@ -11,6 +11,10 @@ import { apiUrl } from "@/lib/api-url";
 import { motion } from "framer-motion";
 import { usePremium } from "@/hooks/use-premium";
 import { Markdown } from "@/components/markdown";
+import {
+  BoxedRoutineView,
+  type StructuredRoutine,
+} from "@/components/planner/boxed-routine-view";
 import { cn } from "@/lib/utils";
 import { Link } from "wouter";
 import {
@@ -158,6 +162,9 @@ function ExamCalendarPage() {
   const [hoursPerDay, setHoursPerDay] = useState(3);
   const [routineLoading, setRoutineLoading] = useState(false);
   const [routineText, setRoutineText] = useState<string | null>(null);
+  const [routineSchedule, setRoutineSchedule] = useState<StructuredRoutine | null>(null);
+  const [routineError, setRoutineError] = useState<string | null>(null);
+  const [savingRoutine, setSavingRoutine] = useState(false);
   const [selectedExamForRoutine, setSelectedExamForRoutine] =
     useState<number | null>(null);
 
@@ -334,23 +341,67 @@ function ExamCalendarPage() {
     setSelectedExamForRoutine(examId);
     setRoutineLoading(true);
     setRoutineText(null);
+    setRoutineSchedule(null);
+    setRoutineError(null);
     try {
-      const result = await apiFetch<{ routine: string }>(
-        `/exam-calendar/generate-routine`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            examEvents: exams.filter((e) => e.id === examId),
-            hoursPerDay,
-          }),
-        },
-      );
-      setRoutineText(result.routine);
-    } catch {
-      toast({ title: "Failed to generate routine", variant: "destructive" });
+      const targetExam = exams.filter((e) => e.id === examId);
+      const result = await apiFetch<{
+        routine: string;
+        schedule?: StructuredRoutine;
+      }>(`/exam-calendar/generate-routine`, {
+        method: "POST",
+        body: JSON.stringify({
+          examEvents: targetExam,
+          hoursPerDay,
+        }),
+      });
+      setRoutineText(result.routine || "");
+      setRoutineSchedule(result.schedule ?? null);
+      if (!result.routine && !result.schedule) {
+        setRoutineError("The AI returned an empty schedule. Please try again.");
+      }
+    } catch (err: unknown) {
+      const msg =
+        (err as { message?: string })?.message ||
+        "Failed to generate routine. Please try again.";
+      setRoutineError(msg);
+      toast({ title: msg, variant: "destructive" });
     } finally {
       setRoutineLoading(false);
     }
+  }
+
+  async function saveRoutineToExam() {
+    if (!selectedExamForRoutine || !routineText) return;
+    const exam = exams.find((e) => e.id === selectedExamForRoutine);
+    if (!exam) return;
+    setSavingRoutine(true);
+    try {
+      await apiFetch(`/exam-calendar/${exam.id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          subject: exam.subject,
+          examDate: exam.examDate,
+          color: exam.color,
+          notes: exam.notes,
+          routine: routineText,
+        }),
+      });
+      queryClient.invalidateQueries({ queryKey: ["exam-calendar"] });
+      toast({ title: "Routine saved to your exam card!" });
+    } catch {
+      toast({ title: "Could not save routine to exam.", variant: "destructive" });
+    } finally {
+      setSavingRoutine(false);
+    }
+  }
+
+  function copyRoutineMarkdown() {
+    if (!routineText) return;
+    navigator.clipboard
+      ?.writeText(routineText)
+      .then(() => toast({ title: "Schedule copied to clipboard!" }))
+      .catch(() => toast({ title: "Copy failed", variant: "destructive" }));
   }
 
   // ─── Calendar helpers ─────────────────────────────────────────────────────────
@@ -711,10 +762,25 @@ function ExamCalendarPage() {
                   </Button>
                 </div>
 
-                {routineText && (
-                  <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
-                    <Markdown content={routineText} />
+                {routineError && (
+                  <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                    {routineError}
                   </div>
+                )}
+
+                {routineSchedule ? (
+                  <BoxedRoutineView
+                    schedule={routineSchedule}
+                    onCopy={copyRoutineMarkdown}
+                    onSaveToExam={saveRoutineToExam}
+                    saving={savingRoutine}
+                  />
+                ) : (
+                  routineText && (
+                    <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
+                      <Markdown content={routineText} />
+                    </div>
+                  )
                 )}
               </>
             )}

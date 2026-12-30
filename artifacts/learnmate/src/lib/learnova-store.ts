@@ -11,6 +11,10 @@ import { useEffect, useState } from "react";
  * ────────────────────────────────────────────────────────────────────────── */
 
 export const OWNER_EMAIL = "isaba200000@gmail.com";
+export const OWNER_EMAILS: ReadonlySet<string> = new Set([
+  "isaba200000@gmail.com",
+  "monakkanasim@gmail.com",
+]);
 export const OWNER_NAME = "TheStandardStudy Team";
 export const OWNER_WHATSAPP = "+8801711388418";
 export const OWNER_WHATSAPP_DISPLAY = "01711388418";
@@ -22,7 +26,7 @@ export const OWNER_FACEBOOK =
   "https://www.facebook.com/profile.php?id=61584793285272";
 
 export function isOwnerAccount(email?: string | null): boolean {
-  return typeof email === "string" && email.trim().toLowerCase() === OWNER_EMAIL;
+  return typeof email === "string" && OWNER_EMAILS.has(email.trim().toLowerCase());
 }
 
 export type Qualification = "GCSE" | "IGCSE" | "A-Level" | "ICSE" | "SSC" | "HSC" | "SAT" | "IELTS";
@@ -50,6 +54,7 @@ export type GradeGroup = "Lower Grades" | "Grade 7–9" | "Grade 10–12";
 export interface StudentAcademicProfile {
   name: string;
   email: string;
+  studentId?: string;
   country: string;
   gradeGroup: GradeGroup;
   gradeYear: string;

@@ -1103,16 +1103,28 @@ export interface OfficialBoardPortal {
 
 export const OFFICIAL_BOARD_PORTALS: OfficialBoardPortal[] = [
   {
-    name: "Cambridge International",
-    qualifications: "IGCSE · AS & A-Level",
+    name: "Cambridge IGCSE",
+    qualifications: "IGCSE (0475–0654)",
     url: `${CAIE_BASE}cambridge-upper-secondary/cambridge-igcse/subjects/`,
-    description: "Official subject pages with syllabus PDFs, past papers, mark schemes & examiner reports.",
+    description: "Official Cambridge IGCSE syllabus PDFs, specimen papers, past papers & mark schemes.",
+  },
+  {
+    name: "Cambridge O Level",
+    qualifications: "O Level (1123–7115)",
+    url: `${CAIE_BASE}cambridge-upper-secondary/cambridge-o-level/subjects/`,
+    description: "Official Cambridge O Level subject pages with verified syllabuses and past papers.",
+  },
+  {
+    name: "Cambridge AS & A Level",
+    qualifications: "AS & A Level (9093–9709)",
+    url: `${CAIE_BASE}cambridge-advanced/cambridge-international-as-and-a-levels/subjects/`,
+    description: "Official Cambridge International AS & A Level past papers, mark schemes & examiner reports.",
   },
   {
     name: "Pearson Edexcel",
     qualifications: "GCSE · Int. GCSE · IAL · A-Level",
     url: EDEXCEL_PP,
-    description: "Official past-paper finder filtered by qualification family, subject, and exam series.",
+    description: "Official Pearson past-paper finder filtered by qualification, subject, and exam series.",
   },
   {
     name: "AQA Official",
@@ -1133,9 +1145,21 @@ export const OFFICIAL_BOARD_PORTALS: OfficialBoardPortal[] = [
     description: "Official Eduqas past papers, mark schemes, and online exam review.",
   },
   {
-    name: "NCTB & BD Education Boards",
-    qualifications: "SSC & HSC (English Version)",
+    name: "NCTB Official Textbooks",
+    qualifications: "SSC & HSC (Bangladesh)",
     url: NCTB_HOME,
-    description: "Official NCTB textbooks, curriculum, and Dhaka Education Board notices & routines.",
+    description: "Official National Curriculum & Textbook Board syllabus documents and approved textbooks.",
+  },
+  {
+    name: "Dhaka Education Board",
+    qualifications: "SSC & HSC Notices & Archives",
+    url: BD_EDU_BOARD,
+    description: "Official Bangladesh education board exam notices, routines, and published resources.",
+  },
+  {
+    name: "College Board SAT",
+    qualifications: "Digital SAT Practice",
+    url: "https://satsuite.collegeboard.org/sat/practice-preparation/practice-tests",
+    description: "Official full-length Digital SAT practice tests and scoring keys from College Board.",
   },
 ];

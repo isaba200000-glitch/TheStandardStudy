@@ -57,7 +57,7 @@ export default function DashboardPage() {
   const { toast } = useToast();
   const { profile, teacherListings, papers } = useLearnovaStore();
   const { user } = useAppAuth();
-  const isOwner = isOwnerAccount(user.email || profile.email);
+  const isOwner = isOwnerAccount(user?.email) || isOwnerAccount(profile?.email);
   const displayPlan = isOwner ? "Owner Premium" : profile.plan;
 
   const firstName = profile.name.split(" ")[0] || "Student";

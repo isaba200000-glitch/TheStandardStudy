@@ -12,10 +12,43 @@ export interface LanguageExercise {
   prompt: string;
   targetPhrase: string;
   pronunciation?: string;
+  hint?: string;
   options: string[];
   wordBank?: string[];
   answer: string;
   explanation: string;
+}
+
+/**
+ * Pure helper ensuring targetPhrase and pronunciation are never leaked before the student
+ * checks or explicitly asks to reveal the answer.
+ * - While checkedState === "idle": always hide targetPhrase on listening, fill_blank,
+ *   build_sentence, or any exercise whose targetPhrase matches/contains the answer.
+ * - After checking ("correct" | "wrong" | "revealed"): always reveal so the learner can study it.
+ */
+export function shouldRevealTargetPhrase(
+  exercise: Pick<LanguageExercise, "kind" | "targetPhrase" | "answer">,
+  checkedState: "idle" | "correct" | "wrong" | "revealed",
+): boolean {
+  if (checkedState !== "idle") return true;
+  if (
+    exercise.kind === "listening" ||
+    exercise.kind === "build_sentence" ||
+    exercise.kind === "fill_blank"
+  ) {
+    return false;
+  }
+  const norm = (s: string) =>
+    s.toLowerCase().replace(/[.!?¡¿,;:]/g, "").replace(/\s+/g, " ").trim();
+  const target = norm(exercise.targetPhrase);
+  const ans = norm(exercise.answer);
+  if (!target || !ans) return false;
+  if (target === ans || target.includes(ans) || ans.includes(target)) {
+    return false;
+  }
+  // Never reveal targetPhrase before checking even on choice exercises so the learner
+  // must read the prompt, listen, or ask for a hint first.
+  return false;
 }
 
 export interface LanguageUnitNode {

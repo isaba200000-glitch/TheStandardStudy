@@ -57,8 +57,8 @@ const EXAM_TRACKS = [
 const MODES: { id: SolverMode; label: string; desc: string; icon: typeof Sparkles }[] = [
   {
     id: "mark-scheme",
-    label: "Paper-Sheet Answer",
-    desc: "Clean step-by-step mark sheet",
+    label: "Mark-Scheme Solution",
+    desc: "Numbered [B1]/[M1]/[A1] working",
     icon: ClipboardCheck,
   },
   {
@@ -153,19 +153,7 @@ export default function QuestionSolverPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [history, setHistory] = useState<SolverEntry[]>([
-    {
-      id: "init-0625",
-      mode: "mark-scheme",
-      examLabel: "IGCSE",
-      boardLabel: "Cambridge CAIE",
-      subject: "Physics",
-      question: EXAM_QUESTION_BANK[0].prompt,
-      solution: EXAM_QUESTION_BANK[0].solution,
-      officialSource: getSourceForExam("IGCSE"),
-      timestamp: "Sample Paper Sheet",
-    },
-  ]);
+  const [history, setHistory] = useState<SolverEntry[]>([]);
 
   const activeTrack = EXAM_TRACKS.find((e) => e.id === selectedExam) ?? EXAM_TRACKS[1];
 
@@ -273,17 +261,24 @@ Question: ${prompt}`,
               SSC · HSC · IGCSE · GCSE · A-Level · IB · ICSE · Digital SAT
             </div>
             <h1 className="mt-1 text-2xl sm:text-3xl font-bold font-display tracking-tight">
-              Paper-Sheet Question Solver
+              Question Solver
             </h1>
             <p className="mt-1.5 text-sm text-emerald-50/85 max-w-2xl">
-              Clear, plain-English answers formatted like a clean school notebook page — numbered steps, exact units, boxed final answer, and official exam board links.
+              Attempt your question first, then get structured mark-scheme steps with exact units, boxed final answers, and official board links.
             </p>
           </div>
-          <Button asChild className="rounded-xl bg-white text-slate-900 hover:bg-emerald-50 shrink-0 gap-1.5 font-semibold">
-            <Link href="/past-papers">
-              <FileText className="h-4 w-4" /> Official Past Papers
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button asChild variant="outline" className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20 gap-1.5 font-semibold">
+              <Link href="/chapter-mastery">
+                <Target className="h-4 w-4" /> Chapter Mastery
+              </Link>
+            </Button>
+            <Button asChild className="rounded-xl bg-white text-slate-900 hover:bg-emerald-50 gap-1.5 font-semibold">
+              <Link href="/past-papers">
+                <FileText className="h-4 w-4" /> Official Past Papers
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -421,6 +416,19 @@ Question: ${prompt}`,
 
       {/* Rendered Paper-Sheet Solutions */}
       <div className="space-y-6">
+        {history.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-border bg-card/60 p-6 text-center space-y-2">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <ClipboardCheck className="h-5 w-5" />
+            </div>
+            <h2 className="text-sm font-bold text-foreground">
+              No question solved yet — pick or type one to start
+            </h2>
+            <p className="mx-auto max-w-md text-xs text-muted-foreground leading-relaxed">
+              Questions are no longer auto-solved when this page opens. Attempt any practice question below first, reveal a hint only when stuck, or submit your own question above.
+            </p>
+          </div>
+        )}
         {history.map((entry) => {
           const sol = entry.solution;
           return (
@@ -587,26 +595,90 @@ Question: ${prompt}`,
   );
 }
 
+type QuestionStatus =
+  | "Unattempted"
+  | "In Progress"
+  | "Attempted"
+  | "Feedback Available"
+  | "Completed";
+
+interface QuestionStateEntry {
+  status: QuestionStatus;
+  bookmarked?: boolean;
+  attempt?: string;
+}
+
+const Q_STATUS_KEY = "tss_question_status_v1";
+
+function loadQuestionStates(): Record<string, QuestionStateEntry> {
+  try {
+    const raw = window.localStorage.getItem(Q_STATUS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, QuestionStateEntry>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveQuestionStates(map: Record<string, QuestionStateEntry>) {
+  try {
+    window.localStorage.setItem(Q_STATUS_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+const STATUS_BADGE_STYLE: Record<QuestionStatus, string> = {
+  Unattempted: "bg-slate-500/10 text-slate-600 dark:text-slate-300",
+  "In Progress": "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  Attempted: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+  "Feedback Available": "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+  Completed: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+};
+
 function ExtraQuestionBankSection({
   onPick,
 }: {
   onPick: (exam: string, subject: string, prompt: string) => void;
 }) {
   const [filter, setFilter] = useState<string>("All");
+  const [statusFilter, setStatusFilter] = useState<"All" | QuestionStatus | "Bookmarked">("All");
+  const [states, setStates] = useState<Record<string, QuestionStateEntry>>(() => loadQuestionStates());
+  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
+  const [openAttemptId, setOpenAttemptId] = useState<string | null>(null);
+
   const tabs = ["All", "IGCSE", "A-Level", "SSC", "HSC", "IELTS", "SAT"];
-  const visible =
-    filter === "All"
-      ? EXTRA_PRACTICE_QUESTIONS
-      : EXTRA_PRACTICE_QUESTIONS.filter((q) => q.exam === filter);
+
+  const updateState = (id: string, patch: Partial<QuestionStateEntry>) => {
+    setStates((prev) => {
+      const current = prev[id] ?? { status: "Unattempted" as QuestionStatus };
+      const next = { ...prev, [id]: { ...current, ...patch } };
+      saveQuestionStates(next);
+      return next;
+    });
+  };
+
+  const visible = EXTRA_PRACTICE_QUESTIONS.filter((q) => {
+    if (filter !== "All" && q.exam !== filter) return false;
+    const entry = states[q.id];
+    const st: QuestionStatus = entry?.status ?? "Unattempted";
+    if (statusFilter === "Bookmarked") return Boolean(entry?.bookmarked);
+    if (statusFilter !== "All" && st !== statusFilter) return false;
+    return true;
+  });
 
   return (
     <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Target className="h-4 w-4 text-primary" />
-          <h2 className="text-base font-bold font-display text-foreground">
-            Exam Practice Question Bank ({visible.length})
-          </h2>
+        <div className="space-y-0.5">
+          <div className="flex items-center gap-2">
+            <Target className="h-4 w-4 text-primary" />
+            <h2 className="text-base font-bold font-display text-foreground">
+              Original Practice Question Bank ({visible.length})
+            </h2>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Exam-style practice questions (not official past-paper scripts). Attempt first, request a hint, then ask for AI feedback when you are ready.
+          </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {tabs.map((tab) => (
@@ -626,40 +698,161 @@ function ExtraQuestionBankSection({
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
-        {visible.map((q) => (
-          <div
-            key={q.id}
-            className="flex flex-col justify-between rounded-xl border border-border bg-background/60 p-4 space-y-2.5 hover:border-primary/40 transition"
-          >
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                <span className="rounded bg-primary/10 px-2 py-0.5 text-primary font-mono">
-                  {q.exam} · {q.subject}
-                </span>
-                <span className="text-muted-foreground">
-                  {q.difficulty} · {q.marks}
-                </span>
-              </div>
-              <div className="text-xs font-bold text-foreground/80">{q.topic}</div>
-              <p className="text-xs sm:text-[13px] leading-relaxed text-foreground">{q.question}</p>
-              <p className="rounded-lg bg-accent/60 px-2.5 py-1.5 text-[11px] text-foreground/80">
-                <strong>Hint:</strong> {q.quickHint}
-              </p>
-            </div>
-            <div className="pt-1">
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => onPick(q.exam, q.subject, q.question)}
-                className="w-full rounded-lg bg-primary text-primary-foreground text-xs font-semibold"
-              >
-                Solve Step-by-Step with AI Teacher
-              </Button>
-            </div>
-          </div>
-        ))}
+      {/* Status Filter */}
+      <div className="flex flex-wrap gap-1.5">
+        {(["All", "Unattempted", "In Progress", "Attempted", "Feedback Available", "Completed", "Bookmarked"] as const).map(
+          (st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                statusFilter === st
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {st}
+            </button>
+          ),
+        )}
       </div>
+
+      {visible.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+          No questions match this filter yet.
+        </div>
+      ) : (
+        <div className="grid gap-3 md:grid-cols-2">
+          {visible.map((q) => {
+            const entry = states[q.id] ?? { status: "Unattempted" as QuestionStatus };
+            const hintOpen = Boolean(revealedHints[q.id]);
+            const attemptOpen = openAttemptId === q.id;
+            return (
+              <div
+                key={q.id}
+                className="flex flex-col justify-between rounded-xl border border-border bg-background/60 p-4 space-y-3 hover:border-primary/40 transition"
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span className="rounded bg-primary/10 px-2 py-0.5 text-primary font-mono">
+                      {q.exam} · {q.subject}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${STATUS_BADGE_STYLE[entry.status]}`}>
+                        {entry.status}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {q.difficulty} · {q.marks}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-xs font-bold text-foreground/80">{q.topic}</div>
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-foreground">{q.question}</p>
+
+                  {attemptOpen && (
+                    <div className="space-y-2 rounded-lg border border-border bg-card p-3">
+                      <Textarea
+                        value={entry.attempt ?? ""}
+                        onChange={(e) =>
+                          updateState(q.id, {
+                            attempt: e.target.value,
+                            status: e.target.value.trim() ? "In Progress" : "Unattempted",
+                          })
+                        }
+                        placeholder="Write your own working or answer here before asking for help…"
+                        className="min-h-[72px] text-xs"
+                      />
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          className="h-7 text-[11px]"
+                          onClick={() => {
+                            if ((entry.attempt ?? "").trim()) {
+                              updateState(q.id, { status: "Attempted" });
+                            }
+                            setOpenAttemptId(null);
+                          }}
+                        >
+                          Save Attempt
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {hintOpen && (
+                    <p className="rounded-lg bg-accent/60 px-2.5 py-2 text-[11px] text-foreground/85">
+                      <strong>Hint:</strong> {q.quickHint}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setOpenAttemptId(attemptOpen ? null : q.id)}
+                    className="h-8 rounded-lg text-[11px] font-semibold"
+                  >
+                    {attemptOpen ? "Hide Work" : entry.attempt ? "Edit Attempt" : "Attempt First"}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      setRevealedHints((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                    }
+                    className="h-8 rounded-lg text-[11px]"
+                  >
+                    {hintOpen ? "Hide Hint" : "Show Hint"}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => {
+                      updateState(q.id, { status: "Feedback Available" });
+                      const composed = entry.attempt?.trim()
+                        ? `${q.question}\n\nMy attempt:\n${entry.attempt.trim()}`
+                        : q.question;
+                      onPick(q.exam, q.subject, composed);
+                    }}
+                    className="h-8 flex-1 rounded-lg bg-primary text-primary-foreground text-[11px] font-semibold"
+                  >
+                    {entry.attempt?.trim() ? "Check My Answer" : "Get AI Solution"}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={entry.status === "Completed" ? "default" : "ghost"}
+                    onClick={() =>
+                      updateState(q.id, {
+                        status: entry.status === "Completed" ? "Attempted" : "Completed",
+                      })
+                    }
+                    className="h-8 rounded-lg px-2 text-[11px]"
+                    title="Mark completed"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={entry.bookmarked ? "secondary" : "ghost"}
+                    onClick={() => updateState(q.id, { bookmarked: !entry.bookmarked })}
+                    className="h-8 rounded-lg px-2 text-[11px]"
+                  >
+                    {entry.bookmarked ? "Saved" : "Save"}
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

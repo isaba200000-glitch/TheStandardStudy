@@ -9,8 +9,8 @@ const router: IRouter = Router();
 
 // ─── Tiers & limits ──────────────────────────────────────────────────────────
 
-const FREE_MAX_MINUTES = 30;
-const PREMIUM_MAX_MINUTES = 120;
+const FREE_MAX_MINUTES = 120;
+const PREMIUM_MAX_MINUTES = 180;
 const MIN_MINUTES = 5;
 export const STRICT_MAX_DISTRACTIONS = 3; // always-on 3-strike rule: reaching this = failed
 const HISTORY_LIMIT = 50;
@@ -32,7 +32,7 @@ function limitsFor(tier: Tier) {
   return {
     plan: tier,
     maxMinutes: premiumish ? PREMIUM_MAX_MINUTES : FREE_MAX_MINUTES,
-    strictAllowed: premiumish,
+    strictAllowed: true,
     historyAllowed: premiumish,
   };
 }

@@ -48,8 +48,11 @@ interface PlanLimits {
 }
 
 async function fetchPlanLimits(): Promise<PlanLimits> {
+  const { getAuthToken } = await import("@workspace/api-client-react");
+  const token = await getAuthToken();
   const res = await fetch(apiUrl("/study-plans/limits"), {
     credentials: "include",
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
   });
   if (!res.ok) throw new Error("Failed to fetch limits");
   return res.json();

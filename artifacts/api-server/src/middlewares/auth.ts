@@ -7,6 +7,7 @@ import { adminAuth } from "../lib/firebase-admin";
 export interface AuthRequest extends Request {
   userId: string;
   userEmail?: string;
+  userEmailVerified?: boolean;
 }
 
 async function upsertUserRecord(
@@ -72,6 +73,7 @@ export const requireAuth = async (
 
         (req as AuthRequest).userId = userId;
         (req as AuthRequest).userEmail = email;
+        (req as AuthRequest).userEmailVerified = decoded.email_verified !== false;
 
         await upsertUserRecord(userId, name, email, photoUrl);
         next();
@@ -105,6 +107,8 @@ export const requireAuth = async (
     "Learner";
   const email = (claims?.["email"] as string) || "";
   (req as AuthRequest).userEmail = email;
+  (req as AuthRequest).userEmailVerified =
+    claims?.["email_verified"] === true || undefined;
 
   try {
     await upsertUserRecord(userId, name, email);

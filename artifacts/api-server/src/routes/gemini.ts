@@ -1,4 +1,6 @@
 import { Router, type IRouter } from "express";
+import { eq } from "drizzle-orm";
+import { db, isDatabaseConfigured, settingsTable, usersTable } from "@workspace/db";
 import {
   activeAiProvider,
   AI_NOT_CONFIGURED_MESSAGE,
@@ -11,6 +13,29 @@ import {
 } from "../lib/openai";
 import { logger } from "../lib/logger";
 import { RELIABILITY_GROUNDING_INSTRUCTION } from "../lib/ai/rag-context";
+import {
+  PLAIN_STUDENT_TEACHING_RULE,
+  createStreamSanitizer,
+  sanitizeAiOutput,
+} from "../lib/ai/response-cleaner";
+import {
+  evaluateFlashcardGeneration,
+  flashcardUsageKey,
+  FREE_LIFETIME_FLASHCARD_GENERATIONS,
+  PREMIUM_DAILY_FLASHCARD_GENERATIONS,
+  type FlashcardPlanTier,
+} from "../lib/ai/flashcard-quota";
+import {
+  evaluateIeltsMockGeneration,
+  FREE_DAILY_IELTS_MOCK_GENERATIONS,
+  ieltsMockUsageKey,
+  PREMIUM_DAILY_IELTS_MOCK_GENERATIONS,
+} from "../lib/ai/ielts-quota";
+import { requireAuth, type AuthRequest } from "../middlewares/auth";
+import { isOwnerRequest } from "../lib/owner";
+import { isPremiumActive } from "../lib/premium";
+import { dhakaDay } from "../lib/language";
+import { checkAndChargeWallet } from "../lib/ai/wallet-service";
 
 const router: IRouter = Router();
 
@@ -57,7 +82,7 @@ function buildTutorSystemInstruction(opts: {
     "Be accurate and trustworthy. Never invent official past paper codes, fake teachers, or official exam band/SAT scores.",
     contextParts.length ? `Active student context — ${contextParts.join(" | ")}.` : "",
     `Teaching mode: ${modeRule}`,
-    "Formatting rules (IMPORTANT): NEVER use raw LaTeX like \\(...\\), \\[...\\], \\frac, or \\Delta. Write clean plain math everyone can read immediately (for example: a = (v - u) / t, 20 m/s, x^2 + 5x + 6 = 0). Avoid dense Markdown tables unless a tiny 2-column comparison genuinely helps — prefer short numbered lines and bullet points.",
+    PLAIN_STUDENT_TEACHING_RULE,
     RELIABILITY_GROUNDING_INSTRUCTION,
   ]
     .filter(Boolean)
@@ -196,6 +221,7 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
     res.write(": connected\n\n");
 
     let gotDelta = false;
+    const streamCleaner = createStreamSanitizer();
     try {
       if (activeAiProvider === "gemini" && geminiAi) {
         const input =
@@ -227,7 +253,10 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
             event?.delta?.text
           ) {
             gotDelta = true;
-            res.write(`data: ${JSON.stringify({ delta: event.delta.text })}\n\n`);
+            const cleanDelta = streamCleaner.push(String(event.delta.text));
+            if (cleanDelta) {
+              res.write(`data: ${JSON.stringify({ delta: cleanDelta })}\n\n`);
+            }
           }
         }
       } else {
@@ -245,9 +274,16 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
           const delta = chunk.choices[0]?.delta?.content ?? "";
           if (delta) {
             gotDelta = true;
-            res.write(`data: ${JSON.stringify({ delta })}\n\n`);
+            const cleanDelta = streamCleaner.push(delta);
+            if (cleanDelta) {
+              res.write(`data: ${JSON.stringify({ delta: cleanDelta })}\n\n`);
+            }
           }
         }
+      }
+      const tailDelta = streamCleaner.flush();
+      if (tailDelta) {
+        res.write(`data: ${JSON.stringify({ delta: tailDelta })}\n\n`);
       }
 
       if (!gotDelta) {
@@ -359,7 +395,7 @@ router.post("/gemini/tutor", async (req, res): Promise<void> => {
     }
 
     res.json({
-      reply,
+      reply: sanitizeAiOutput(reply),
       provider: activeAiProvider,
       model: usedModel,
     });
@@ -697,7 +733,7 @@ Create exactly 5 varied, engaging beginner/level-appropriate exercises for ${lan
 });
 
 // ── AI Syllabus Quiz Generator ────────────────────────────────────────────────
-router.post("/gemini/quiz-generate", async (req, res): Promise<void> => {
+router.post("/gemini/quiz-generate", requireAuth, async (req, res): Promise<void> => {
   if (!isOpenAIConfigured) {
     res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
     return;
@@ -713,11 +749,20 @@ router.post("/gemini/quiz-generate", async (req, res): Promise<void> => {
     typeof body.subject === "string" && body.subject.trim().toLowerCase() !== "all"
       ? body.subject.trim().slice(0, 60)
       : "";
+  const subtopics = Array.isArray(body.subtopics)
+    ? body.subtopics
+        .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+        .slice(0, 8)
+        .map((x) => x.trim().slice(0, 80))
+    : [];
 
   if (!topic) {
     res.status(400).json({ error: "Please enter a quiz topic." });
     return;
   }
+
+  const walletOk = await checkAndChargeWallet(req, res, "language_drill");
+  if (!walletOk) return;
 
   const excludePrompts = Array.isArray(body.excludePrompts)
     ? body.excludePrompts
@@ -729,12 +774,15 @@ router.post("/gemini/quiz-generate", async (req, res): Promise<void> => {
     excludePrompts.length > 0
       ? `\nDO NOT repeat or closely paraphrase any of these previously asked questions:\n- ${excludePrompts.join("\n- ")}`
       : "";
-  const count = Math.min(8, Math.max(5, Number(body.count) || 5));
+  const subtopicNote =
+    subtopics.length > 0 ? `\nFocus specifically across these subtopics: ${subtopics.join(", ")}.` : "";
+  const count = Math.min(8, Math.max(4, Number(body.count) || 5));
 
   const subjectLine = subject ? ` ${subject}` : "";
-  const systemInstruction = `You are a syllabus quiz author for ${board} ${qualification}${subjectLine}.
-Always write questions STRICTLY about the topic "${topic}" (if the topic belongs to a specific subject like Biology, Chemistry, Math, or English, match that subject accurately).
-Every attempt must feel fresh, unique, and exam-accurate.${avoidNote}
+  const systemInstruction = `You are a senior syllabus quiz examiner for ${board} ${qualification}${subjectLine}.
+Always write questions STRICTLY about the topic "${topic}" following ${board} terminology and mark-scheme rules — never mix examination boards.${subtopicNote}
+Every attempt must feel fresh, challenging, and exam-accurate.${avoidNote}
+Use plain student-friendly wording — zero HTML <br> tags or messy LaTeX symbols.
 Return ONLY valid JSON:
 {
   "questions": [
@@ -742,6 +790,8 @@ Return ONLY valid JSON:
       "question": "Clear exam-style question",
       "options": ["Option 1", "Option 2", "Option 3", "Option 4"],
       "correctAnswer": "Exact string matching one of options",
+      "hint": "One helpful hint that guides thinking WITHOUT giving away the answer",
+      "markTag": "[M1/A1]",
       "explanation": "Concise mark-scheme explanation"
     }
   ]
@@ -760,20 +810,28 @@ Create exactly ${count} fresh, varied multiple-choice questions on "${topic}".`;
       return;
     }
 
+    const clean = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
     res.json({
-      questions: parsed.questions.slice(0, count).map((q, i) => ({
-        id: `ai-q-${Date.now()}-${i}`,
-        board,
-        qualification,
-        syllabusCode: "AI-TOPIC",
-        subject: subject || "General",
-        topic,
-        difficulty: "Extended",
-        question: String(q.question || ""),
-        options: Array.isArray(q.options) ? q.options.map(String).slice(0, 4) : [],
-        correctAnswer: String(q.correctAnswer || ""),
-        explanation: String(q.explanation || ""),
-      })),
+      questions: parsed.questions.slice(0, count).map((q, i) => {
+        const options = Array.isArray(q.options) ? q.options.map(clean).filter(Boolean).slice(0, 4) : [];
+        const rawCorrect = clean(q.correctAnswer);
+        const correctAnswer = options.includes(rawCorrect) ? rawCorrect : options[0] ?? rawCorrect;
+        return {
+          id: `ai-q-${Date.now()}-${i}`,
+          board,
+          qualification,
+          syllabusCode: "CHAPTER-QUIZ",
+          subject: subject || "General",
+          topic,
+          difficulty: "Extended",
+          question: clean(q.question),
+          options,
+          correctAnswer,
+          hint: clean(q.hint) || "Eliminate options that violate definitions or SI units first.",
+          markTag: clean(q.markTag) || "[M1]",
+          explanation: clean(q.explanation),
+        };
+      }),
     });
   } catch (err) {
     logger.error({ err }, "gemini/quiz-generate failed");
@@ -783,7 +841,7 @@ Create exactly ${count} fresh, varied multiple-choice questions on "${topic}".`;
 });
 
 // ── Real Conversational IELTS Voice Tutor (Listen & Talk Loop) ───────────────
-router.post("/gemini/ielts-voice-turn", async (req, res): Promise<void> => {
+router.post("/gemini/ielts-voice-turn", requireAuth, async (req, res): Promise<void> => {
   if (!isOpenAIConfigured) {
     res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
     return;
@@ -791,6 +849,8 @@ router.post("/gemini/ielts-voice-turn", async (req, res): Promise<void> => {
 
   const body = (req.body ?? {}) as Record<string, unknown>;
   const part = typeof body.part === "string" ? body.part.slice(0, 20) : "Part 1";
+  const seedTopic = typeof body.topic === "string" ? body.topic.trim().slice(0, 120) : "";
+  const seedQuestion = typeof body.question === "string" ? body.question.trim().slice(0, 420) : "";
   const message = typeof body.message === "string" ? body.message.trim().slice(0, 1800) : "";
   const turnCount = Number(body.turnCount) || 1;
   const rawHistory = Array.isArray(body.history) ? body.history : [];
@@ -808,27 +868,62 @@ router.post("/gemini/ielts-voice-turn", async (req, res): Promise<void> => {
     .filter((m): m is { role: "user" | "assistant"; content: string } => m !== null);
 
   if (!message && history.length === 0) {
-    res.json({
-      reply:
+    if (seedQuestion) {
+      const cleanSeed = sanitizeAiOutput(seedQuestion).trim();
+      const opener =
         part === "Part 2"
-          ? "Hello! I am your IELTS speaking tutor. For Part 2, I would like you to describe a piece of technology that helped you learn something new. Take a breath, and tell me about it whenever you are ready."
-          : part === "Part 3"
-            ? "Welcome back! Let us move into Part 3 discussion. Do you think artificial intelligence will replace human teachers in the future, or work alongside them? Share your honest thoughts."
-            : "Hello! Welcome to your live IELTS speaking session. I am here to listen and chat with you just like a real tutor. To start, could you tell me about the city or town where you live and what you enjoy most about it?",
-      coachNote: "Speak naturally for 2 to 3 sentences. Tap the mic when ready.",
+          ? `Welcome to your IELTS Speaking ${part} exam${seedTopic ? ` on ${seedTopic}` : ""}. Please listen carefully: ${cleanSeed} Whenever you are ready, speak aloud for up to two minutes.`
+          : `Welcome to your IELTS Speaking ${part} room${seedTopic ? ` — today's topic is ${seedTopic}` : ""}. Let us begin: ${cleanSeed}`;
+      res.json({
+        reply: opener,
+        coachNote:
+          part === "Part 2"
+            ? "Aim for 90–120 seconds with a clear story, reasons, and natural linking words."
+            : "Speak aloud naturally for 2 to 4 sentences with one concrete example.",
+        turnCount: 1,
+      });
+      return;
+    }
+    const part1Openers = [
+      "Hello! Welcome to your live IELTS speaking test. Let us begin with Part 1. Could you tell me about the neighborhood where you live and what you enjoy most about it?",
+      "Good day! I am your IELTS speaking examiner today. Let us start Part 1 with a warm-up: do you prefer studying early in the morning or late at night, and why?",
+      "Hello! Welcome to the speaking room. For Part 1, tell me about a hobby or weekend activity that helps you relax after a busy week.",
+      "Welcome! Let us start Part 1. What kind of food do you enjoy cooking or eating most with your family, and how often do you have it?",
+      "Hello and welcome! Let us begin Part 1: do you usually prefer reading books, watching films, or listening to podcasts in your free time?",
+    ];
+    const part2Openers = [
+      "Hello! I am your IELTS examiner. For Part 2, I would like you to describe a piece of technology or app that helped you learn something new. Begin speaking whenever you are ready.",
+      "Welcome! For your Part 2 long turn, describe a memorable journey or day trip you took recently. Explain where you went, who you were with, and why it stood out.",
+      "Hello! In Part 2 today, please describe a teacher, coach, or mentor who positively influenced you. Take a breath, then speak for about two minutes.",
+      "Welcome back! For Part 2, describe a quiet place in your town or city where you like to think or study. Tell me what it looks like and why you go there.",
+    ];
+    const part3Openers = [
+      "Welcome back! Let us move into Part 3 discussion. Do you think artificial intelligence will replace human teachers in the future, or work alongside them? Explain your reasoning.",
+      "Let us begin Part 3. How has social media changed the way young people form friendships compared to ten years ago?",
+      "Welcome to Part 3. Should governments spend more money on public transport or on building wider roads for private cars? What is your view?",
+      "In Part 3 today, let us discuss work and life. Do you believe working from home makes people more productive, or does it create new challenges?",
+    ];
+    const pool = part === "Part 2" ? part2Openers : part === "Part 3" ? part3Openers : part1Openers;
+    const opener = pool[Math.floor(Math.random() * pool.length)];
+    res.json({
+      reply: opener,
+      coachNote: "Speak aloud into your microphone for 2 to 3 natural sentences.",
       turnCount: 1,
     });
     return;
   }
 
-  const systemInstruction = `You are a warm, attentive, realistic human IELTS Speaking tutor holding a live spoken conversation (${part}, turn ${turnCount}).
+  const walletOk = await checkAndChargeWallet(req, res, "ielts_voice_turn");
+  if (!walletOk) return;
+
+  const systemInstruction = `You are a real, experienced senior IELTS Speaking teacher & examiner holding a live spoken exam (${part}${seedTopic ? ` — ${seedTopic}` : ""}, turn ${turnCount}).
 Rules for SPOKEN output (your reply will be read aloud by text-to-speech!):
-- Reply in 2 to 3 natural, friendly spoken sentences ONLY.
-- NEVER use Markdown, asterisks, bullet points, numbered lists, emojis, or headings.
-- React specifically to something the student just said so they feel genuinely heard.
-- If helpful, gently suggest one small natural word upgrade or praise one strong phrase.
-- Always end with ONE clear, natural IELTS ${part} follow-up question to keep the conversation flowing smoothly.
-- Keep total reply under 75 words so the student gets maximum speaking time.`;
+- Reply in 2 to 3 crisp, natural spoken sentences ONLY.
+- NEVER use Markdown, asterisks, bullet points, numbered lists, HTML <br> tags, emojis, or headings.
+- React specifically to what the student just said — if their answer was vague or too short, politely press them like a real teacher to justify their claim or give a concrete example.
+- Briefly model one sharper Band 7.5+ phrase upgrade when helpful.
+- Always end with ONE probing, realistic IELTS ${part} follow-up question that pushes their reasoning deeper.
+- Keep total reply under 80 words so the student speaks more than you.`;
 
   try {
     let reply = "";
@@ -861,15 +956,15 @@ Rules for SPOKEN output (your reply will be read aloud by text-to-speech!):
       reply = completion.choices[0]?.message?.content?.trim() ?? "";
     }
 
-    const cleanReply = reply.replace(/[*_`#]+/g, "").trim();
+    const cleanReply = sanitizeAiOutput(reply.replace(/[*_`#]+/g, "")).trim();
     res.json({
       reply:
         cleanReply ||
         "That was a really clear point! Could you give me one quick real-life example to support your answer?",
       coachNote:
         turnCount >= 3
-          ? "Great rhythm! You can keep chatting or tap 'End & Get Band Feedback' for your full IELTS report."
-          : "Keep building natural answers with a reason and one example.",
+          ? "Great rhythm! Keep speaking aloud or tap 'End & Get Band Feedback' for your examiner report."
+          : "Keep building natural spoken answers with a reason and one example.",
       turnCount: turnCount + 1,
     });
   } catch (err) {
@@ -1267,7 +1362,77 @@ router.post("/gemini/photo-quiz", async (req, res): Promise<void> => {
   }
 });
 
-router.post("/gemini/flashcards-generate", async (req, res): Promise<void> => {
+const flashcardLocks = new Map<string, Promise<unknown>>();
+async function withFlashcardLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const prev = flashcardLocks.get(key) ?? Promise.resolve();
+  const next = prev.catch(() => undefined).then(fn);
+  flashcardLocks.set(key, next);
+  try {
+    return await next;
+  } finally {
+    if (flashcardLocks.get(key) === next) flashcardLocks.delete(key);
+  }
+}
+
+async function resolveFlashcardTier(
+  req: Parameters<typeof isOwnerRequest>[0],
+  userId: string,
+): Promise<FlashcardPlanTier> {
+  if (await isOwnerRequest(req)) return "owner";
+  if (!isDatabaseConfigured) return "free";
+  const [user] = await db
+    .select({ premiumExpiresAt: usersTable.premiumExpiresAt })
+    .from(usersTable)
+    .where(eq(usersTable.userId, userId))
+    .limit(1);
+  return isPremiumActive(user?.premiumExpiresAt) ? "premium" : "free";
+}
+
+async function readFlashcardUsage(key: string): Promise<number> {
+  if (!isDatabaseConfigured) return 0;
+  const [row] = await db
+    .select({ value: settingsTable.value })
+    .from(settingsTable)
+    .where(eq(settingsTable.key, key))
+    .limit(1);
+  const n = Number(row?.value ?? "0");
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+}
+
+async function writeFlashcardUsage(key: string, value: number): Promise<void> {
+  if (!isDatabaseConfigured) return;
+  const safeVal = String(Math.max(0, Math.floor(value)));
+  await db
+    .insert(settingsTable)
+    .values({ key, value: safeVal })
+    .onConflictDoUpdate({
+      target: settingsTable.key,
+      set: { value: safeVal, updatedAt: new Date() },
+    });
+}
+
+router.get("/gemini/flashcards-generate/quota", requireAuth, async (req, res): Promise<void> => {
+  const userId = (req as AuthRequest).userId;
+  const tier = await resolveFlashcardTier(req, userId);
+  const day = dhakaDay();
+  const key = flashcardUsageKey(tier, userId, day);
+  const used = tier === "owner" ? 0 : await readFlashcardUsage(key);
+  if (tier === "owner") {
+    res.json({ plan: "owner", period: "unlimited", limit: null, used: 0, remaining: null });
+    return;
+  }
+  const limit =
+    tier === "premium" ? PREMIUM_DAILY_FLASHCARD_GENERATIONS : FREE_LIFETIME_FLASHCARD_GENERATIONS;
+  res.json({
+    plan: tier,
+    period: tier === "premium" ? "daily" : "lifetime",
+    limit,
+    used,
+    remaining: Math.max(0, limit - used),
+  });
+});
+
+router.post("/gemini/flashcards-generate", requireAuth, async (req, res): Promise<void> => {
   if (!isOpenAIConfigured) {
     res.status(503).json({
       error: AI_NOT_CONFIGURED_MESSAGE,
@@ -1275,6 +1440,11 @@ router.post("/gemini/flashcards-generate", async (req, res): Promise<void> => {
     });
     return;
   }
+
+  const userId = (req as AuthRequest).userId;
+  const tier = await resolveFlashcardTier(req, userId);
+  const day = dhakaDay();
+  const usageKey = flashcardUsageKey(tier, userId, day);
 
   const body = (req.body ?? {}) as Record<string, unknown>;
   const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 300) : "";
@@ -1288,10 +1458,42 @@ router.post("/gemini/flashcards-generate", async (req, res): Promise<void> => {
     return;
   }
 
+  const quotaDecision = await withFlashcardLock(usageKey, async () => {
+    const currentUsed = tier === "owner" ? 0 : await readFlashcardUsage(usageKey);
+    const decision = evaluateFlashcardGeneration({ tier, currentUsed });
+    if (decision.allowed && tier !== "owner") {
+      await writeFlashcardUsage(usageKey, decision.used);
+    }
+    return decision;
+  });
+
+  if (!quotaDecision.allowed) {
+    res.status(403).json({
+      error: quotaDecision.reason || "AI flashcard generation limit reached.",
+      upgrade: tier === "free",
+      quota: {
+        plan: quotaDecision.plan,
+        period: quotaDecision.period,
+        limit: quotaDecision.limit,
+        used: quotaDecision.used,
+        remaining: quotaDecision.remaining,
+      },
+    });
+    return;
+  }
+
+  const refundUsage = async () => {
+    if (tier === "owner") return;
+    await withFlashcardLock(usageKey, async () => {
+      const current = await readFlashcardUsage(usageKey);
+      await writeFlashcardUsage(usageKey, Math.max(0, current - 1));
+    }).catch(() => {});
+  };
+
   const systemInstruction = [
     `You are an expert ${qualification} ${board} ${subject} teacher creating active-recall flashcards.`,
     "Each card must have a clear focused question on the front, a crisp accurate answer on the back, and a short memory hint.",
-    "Write in friendly plain English with ZERO raw LaTeX.",
+    PLAIN_STUDENT_TEACHING_RULE,
     `Return ONLY valid JSON: {"cards":[{"front":"...","back":"...","hint":"..."}]}`,
   ].join("\n");
 
@@ -1304,18 +1506,29 @@ router.post("/gemini/flashcards-generate", async (req, res): Promise<void> => {
       .filter((c) => typeof c.front === "string" && typeof c.back === "string" && c.front.trim() && c.back.trim())
       .map((c, i) => ({
         id: `ai-card-${Date.now()}-${i}`,
-        front: c.front!.trim(),
-        back: c.back!.trim(),
-        hint: typeof c.hint === "string" ? c.hint.trim() : "",
+        front: sanitizeAiOutput(c.front!.trim()),
+        back: sanitizeAiOutput(c.back!.trim()),
+        hint: typeof c.hint === "string" ? sanitizeAiOutput(c.hint.trim()) : "",
       }));
 
     if (cards.length === 0) {
+      await refundUsage();
       res.status(502).json({ error: "Could not generate flashcards for that topic. Please try again." });
       return;
     }
 
-    res.json({ cards });
+    res.json({
+      cards,
+      quota: {
+        plan: quotaDecision.plan,
+        period: quotaDecision.period,
+        limit: quotaDecision.limit,
+        used: quotaDecision.used,
+        remaining: quotaDecision.remaining,
+      },
+    });
   } catch (err) {
+    await refundUsage();
     logger.error({ err }, "gemini/flashcards-generate failed");
     res.status(502).json({ error: "Could not generate flashcards right now. Please try again." });
   }
@@ -1346,6 +1559,580 @@ router.post("/gemini/visualize", async (req, res): Promise<void> => {
     res.status(502).json({
       error: "Illustration took too long. Please try again in a moment.",
     });
+  }
+});
+
+// ── IELTS Fresh Mock Generator, Speaking Topic, Writing Eval & Reading/Listening ──
+router.get("/gemini/ielts-mock-generate/quota", requireAuth, async (req, res): Promise<void> => {
+  const userId = (req as AuthRequest).userId;
+  const tier = await resolveFlashcardTier(req, userId);
+  const day = dhakaDay();
+  const key = ieltsMockUsageKey(userId, day);
+  if (tier === "owner") {
+    res.json({ plan: "owner", period: "unlimited", limit: null, used: 0, remaining: null });
+    return;
+  }
+  const used = await readFlashcardUsage(key);
+  const limit =
+    tier === "premium" ? PREMIUM_DAILY_IELTS_MOCK_GENERATIONS : FREE_DAILY_IELTS_MOCK_GENERATIONS;
+  res.json({
+    plan: tier,
+    period: "daily",
+    limit,
+    used,
+    remaining: Math.max(0, limit - used),
+  });
+});
+
+router.post("/gemini/ielts-mock-generate", requireAuth, async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+  const userId = (req as AuthRequest).userId;
+  const tier = await resolveFlashcardTier(req, userId);
+  const day = dhakaDay();
+  const usageKey = ieltsMockUsageKey(userId, day);
+
+  const quotaDecision = await withFlashcardLock(usageKey, async () => {
+    const currentUsed = tier === "owner" ? 0 : await readFlashcardUsage(usageKey);
+    const decision = evaluateIeltsMockGeneration({ tier, currentUsed });
+    if (decision.allowed && tier !== "owner") {
+      await writeFlashcardUsage(usageKey, decision.used);
+    }
+    return decision;
+  });
+
+  if (!quotaDecision.allowed) {
+    res.status(403).json({
+      error: quotaDecision.reason || "Daily IELTS AI mock limit reached.",
+      upgrade: tier === "free",
+      quota: {
+        plan: quotaDecision.plan,
+        period: quotaDecision.period,
+        limit: quotaDecision.limit,
+        used: quotaDecision.used,
+        remaining: quotaDecision.remaining,
+      },
+    });
+    return;
+  }
+
+  const walletOk = await checkAndChargeWallet(req, res, "ielts_mock_gen");
+  if (!walletOk) return;
+
+  const refundMockUsage = async () => {
+    if (tier === "owner") return;
+    await withFlashcardLock(usageKey, async () => {
+      const current = await readFlashcardUsage(usageKey);
+      await writeFlashcardUsage(usageKey, Math.max(0, current - 1));
+    }).catch(() => {});
+  };
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const track = body.track === "General Training" ? "General Training" : "Academic";
+  const themeHint =
+    typeof body.theme === "string" && body.theme.trim()
+      ? body.theme.trim().slice(0, 80)
+      : "";
+  const themes = [
+    "renewable energy & coastal cities",
+    "remote education & lifelong learning",
+    "urban biodiversity & community gardens",
+    "sustainable tourism & cultural heritage",
+    "sleep science & digital wellbeing",
+    "space research & satellite climate monitoring",
+    "modern libraries & open knowledge",
+    "food security & vertical farming",
+  ];
+  const chosenTheme = themeHint || themes[Math.floor(Math.random() * themes.length)];
+
+  const systemInstruction = `You are a veteran IELTS ${track} examiner designing a completely original, realistic 4-section practice mock test around the theme "${chosenTheme}".
+Rules:
+- Every question, option, passage, listening script, writing prompt, and speaking card must be 100% original and authentic IELTS style.
+- Use clean plain English only (no HTML <br> tags, no markdown symbols).
+- Listening script: ~110-140 words of realistic spoken monologue or dialogue with specific times, numbers, prices, or names so questions test real listening comprehension.
+- Reading passage: ~160-200 words of crisp academic/informative prose.
+- Include 4 Listening MCQs and 4 Reading MCQs (at least one Reading item must be TRUE / FALSE / NOT GIVEN with options ["TRUE", "FALSE", "NOT GIVEN"]).
+- Ensure "correctIndex" accurately matches the 0-based index of the correct answer in "options".
+Return ONLY valid JSON matching:
+{
+  "title": "Short engaging mock test title",
+  "subtitle": "1-sentence description",
+  "listeningScript": "...",
+  "listeningQuestions": [{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"..."}],
+  "readingTitle": "...",
+  "readingPassage": "...",
+  "readingQuestions": [{"question":"...","options":["..."],"correctIndex":0,"explanation":"..."}],
+  "writingTask1": "Clear Task 1 data summary or letter prompt (150+ words)",
+  "writingTask2": "Clear Task 2 essay prompt (250+ words)",
+  "speakingPart1": ["Q1","Q2","Q3"],
+  "speakingCueCard": "Describe ... You should say: ...",
+  "speakingPart3": ["Q1","Q2"]
+}`;
+
+  try {
+    const raw = await generateAiText(
+      systemInstruction,
+      `Generate a fresh IELTS ${track} full mock test. Seed: ${Date.now()}-${Math.floor(Math.random() * 99999)}. Theme: ${chosenTheme}.`,
+      { json: true, temperature: 0.8 },
+    );
+    const parsed = safeParseJson<Record<string, unknown>>(raw);
+    if (
+      !parsed ||
+      typeof parsed.listeningScript !== "string" ||
+      typeof parsed.readingPassage !== "string" ||
+      !Array.isArray(parsed.listeningQuestions) ||
+      !Array.isArray(parsed.readingQuestions)
+    ) {
+      await refundMockUsage();
+      res.status(502).json({ error: "Could not build a fresh mock test right now. Please try again." });
+      return;
+    }
+
+    const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    const mapMcqs = (arr: unknown[], prefix: string) =>
+      arr
+        .map((item, i) => {
+          const obj = (item ?? {}) as Record<string, unknown>;
+          const question = cleanStr(obj.question);
+          const options = Array.isArray(obj.options) ? obj.options.map(cleanStr).filter(Boolean) : [];
+          if (!question || options.length < 2) return null;
+          const idx = Number(obj.correctIndex);
+          const safeIdx = Number.isInteger(idx) && idx >= 0 && idx < options.length ? idx : 0;
+          return {
+            id: `${prefix}-${Date.now()}-${i}`,
+            question,
+            options,
+            correctIndex: safeIdx,
+            explanation: cleanStr(obj.explanation) || "Check the key sentence directly in the passage or script.",
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null)
+        .slice(0, 4);
+
+    const listeningQuestions = mapMcqs(parsed.listeningQuestions, "ai-l");
+    const readingQuestions = mapMcqs(parsed.readingQuestions, "ai-r");
+    if (listeningQuestions.length < 2 || readingQuestions.length < 2) {
+      await refundMockUsage();
+      res.status(502).json({ error: "Generated mock test was incomplete. Please try again." });
+      return;
+    }
+
+    res.json({
+      mock: {
+        id: `ai-mock-${Date.now()}`,
+        number: 0,
+        title: cleanStr(parsed.title) || `Fresh AI ${track} Mock`,
+        subtitle: cleanStr(parsed.subtitle) || `Unique AI-generated 4-section ${track} practice test.`,
+        isFree: true,
+        isAiGenerated: true,
+        durationMinutes: 60,
+        listeningScript: cleanStr(parsed.listeningScript),
+        listeningQuestions,
+        readingTitle: cleanStr(parsed.readingTitle) || "Reading Passage",
+        readingPassage: cleanStr(parsed.readingPassage),
+        readingQuestions,
+        writingTask1: cleanStr(parsed.writingTask1),
+        writingTask2: cleanStr(parsed.writingTask2),
+        speakingPart1: Array.isArray(parsed.speakingPart1)
+          ? parsed.speakingPart1.map(cleanStr).filter(Boolean).slice(0, 3)
+          : ["Do you enjoy learning about new technology? Why?"],
+        speakingCueCard: cleanStr(parsed.speakingCueCard),
+        speakingPart3: Array.isArray(parsed.speakingPart3)
+          ? parsed.speakingPart3.map(cleanStr).filter(Boolean).slice(0, 2)
+          : ["How might this topic change over the next twenty years?"],
+      },
+      quota: {
+        plan: quotaDecision.plan,
+        period: quotaDecision.period,
+        limit: quotaDecision.limit,
+        used: quotaDecision.used,
+        remaining: quotaDecision.remaining,
+      },
+    });
+  } catch (err) {
+    await refundMockUsage();
+    logger.error({ err }, "gemini/ielts-mock-generate failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
+  }
+});
+
+router.post("/gemini/ielts-speaking-topic", requireAuth, async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const part =
+    body.part === "Part 2" || body.part === "Part 3" ? (body.part as "Part 2" | "Part 3") : "Part 1";
+  const avoid = Array.isArray(body.avoid)
+    ? body.avoid.filter((x): x is string => typeof x === "string").slice(-40)
+    : [];
+  const avoidNote = avoid.length ? `\nSTRICTLY avoid repeating or closely paraphrasing these topics/questions:\n- ${avoid.join("\n- ")}` : "";
+
+  const systemInstruction = `You are a senior, strict IELTS Speaking examiner creating ONE brand-new, challenging, authentic ${part} speaking prompt that differs sharply from standard cliché questions.${avoidNote}
+Return ONLY valid JSON:
+{
+  "domain": "Short subject category (e.g. Urban Design, Ethics, Science, Media, Economics)",
+  "topic": "Short distinctive topic label",
+  "question": "Natural examiner question requiring thoughtful reasoning",
+  "cueBullets": ["Bullet 1", "Bullet 2", "Bullet 3", "Bullet 4"],
+  "modelTips": ["Examiner-grade Tip 1", "Tip 2", "Tip 3"],
+  "vocabUpgrades": ["Band 7.5+ phrase 1", "phrase 2", "phrase 3", "phrase 4"]
+}
+Only include cueBullets (4 authentic items) for Part 2; use [] for Part 1 and Part 3. Plain text only, no <br> or markdown.`;
+
+  try {
+    const raw = await generateAiText(
+      systemInstruction,
+      `Generate a fresh, realistic IELTS Speaking ${part} prompt. Seed: ${Date.now()}-${Math.floor(Math.random() * 9999)}.`,
+      { json: true, temperature: 0.85 },
+    );
+    const parsed = safeParseJson<Record<string, unknown>>(raw);
+    if (!parsed || typeof parsed.question !== "string") {
+      res.status(502).json({ error: "Could not generate a fresh topic right now." });
+      return;
+    }
+    const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    res.json({
+      id: `ai-sp-${Date.now()}`,
+      part,
+      topic: cleanStr(parsed.topic) || `${part} Fresh Topic`,
+      question: cleanStr(parsed.question),
+      cueBullets:
+        part === "Part 2" && Array.isArray(parsed.cueBullets)
+          ? parsed.cueBullets.map(cleanStr).filter(Boolean).slice(0, 4)
+          : undefined,
+      prepSeconds: part === "Part 2" ? 60 : undefined,
+      speakSeconds: part === "Part 2" ? 120 : part === "Part 3" ? 75 : 45,
+      modelTips: Array.isArray(parsed.modelTips)
+        ? parsed.modelTips.map(cleanStr).filter(Boolean).slice(0, 4)
+        : ["Give a direct answer, a clear reason, and a brief personal example."],
+      vocabUpgrades: Array.isArray(parsed.vocabUpgrades)
+        ? parsed.vocabUpgrades.map(cleanStr).filter(Boolean).slice(0, 5)
+        : ["what stands out most", "in the long run"],
+    });
+  } catch (err) {
+    logger.error({ err }, "gemini/ielts-speaking-topic failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
+  }
+});
+
+router.post("/gemini/ielts-writing-eval", requireAuth, async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const task = typeof body.task === "string" ? body.task.trim().slice(0, 40) : "Task 2";
+  const prompt = typeof body.prompt === "string" ? body.prompt.trim().slice(0, 1200) : "";
+  const essay = typeof body.essay === "string" ? body.essay.trim().slice(0, 6000) : "";
+
+  if (essay.length < 25) {
+    res.status(400).json({ error: "Please write at least a few sentences before requesting examiner grading." });
+    return;
+  }
+
+  const walletOk = await checkAndChargeWallet(req, res, "ielts_eval");
+  if (!walletOk) return;
+
+  const wordCount = essay.split(/\s+/).filter(Boolean).length;
+  const minWords = /task\s*1/i.test(task) ? 150 : 250;
+  const lengthNote =
+    wordCount < minWords
+      ? `IMPORTANT: The student wrote only ${wordCount} words, which is UNDER the ${minWords}-word IELTS requirement. Explicitly factor this into Task Achievement/Response and coach them on developing paragraphs cleanly.`
+      : `The student wrote ${wordCount} words (meets the ${minWords}-word target).`;
+
+  const systemInstruction = `You are a real, strict, fair senior IELTS Writing teacher & examiner marking a student's ${task} practice response.
+${lengthNote}
+Grade rigorously across all 4 official-style criteria: Task Achievement/Response, Coherence & Cohesion, Lexical Resource, and Grammatical Range & Accuracy.
+Quote EXACT phrases from the student's draft in your corrections — never invent generic errors.
+Plain student-friendly language ONLY — never use HTML <br> tags or markdown symbols.
+Always describe bands as "Estimated practice band" (never claim an official British Council or IDP score).
+Return ONLY valid JSON:
+{
+  "estimatedBandRange": "Estimated practice band: e.g. 6.0 – 6.5",
+  "criteria": [
+    {"name": "Task Achievement / Response", "band": "6.0", "comment": "Specific feedback"},
+    {"name": "Coherence & Cohesion", "band": "6.5", "comment": "Specific feedback"},
+    {"name": "Lexical Resource", "band": "6.0", "comment": "Specific feedback"},
+    {"name": "Grammatical Range & Accuracy", "band": "6.0", "comment": "Specific feedback"}
+  ],
+  "strengths": ["Concrete strength 1", "Concrete strength 2"],
+  "corrections": [{"original": "Exact phrase from student essay", "corrected": "Improved phrase", "reason": "Short grammar/vocab explanation"}],
+  "upgradedParagraph": "A concise Band 7.5–8.0 style rewrite of one weak paragraph from the essay",
+  "nextFocus": "One actionable study goal before the next draft"
+}`;
+
+  try {
+    const raw = await generateAiText(
+      systemInstruction,
+      `Task: ${task}\nPrompt: ${prompt}\n\nStudent Essay:\n${essay}`,
+      { json: true, temperature: 0.35 },
+    );
+    const parsed = safeParseJson<Record<string, unknown>>(raw);
+    if (!parsed) {
+      res.status(502).json({ error: "Could not evaluate your essay right now. Please try again." });
+      return;
+    }
+    const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    res.json({
+      estimatedBandRange: cleanStr(parsed.estimatedBandRange) || "Estimated practice band: 5.5 – 6.5",
+      criteria: Array.isArray(parsed.criteria)
+        ? parsed.criteria.slice(0, 4).map((c: any) => ({
+            name: cleanStr(c?.name),
+            band: cleanStr(c?.band),
+            comment: cleanStr(c?.comment),
+          }))
+        : [],
+      strengths: Array.isArray(parsed.strengths) ? parsed.strengths.map(cleanStr).filter(Boolean).slice(0, 4) : [],
+      corrections: Array.isArray(parsed.corrections)
+        ? parsed.corrections.slice(0, 5).map((item: any) => ({
+            original: cleanStr(item?.original),
+            corrected: cleanStr(item?.corrected),
+            reason: cleanStr(item?.reason),
+          }))
+        : [],
+      upgradedParagraph: cleanStr(parsed.upgradedParagraph),
+      nextFocus: cleanStr(parsed.nextFocus),
+    });
+  } catch (err) {
+    logger.error({ err }, "gemini/ielts-writing-eval failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
+  }
+});
+
+router.post("/gemini/ielts-reading-listening-generate", requireAuth, async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+  const walletOk = await checkAndChargeWallet(req, res, "ielts_rl_gen");
+  if (!walletOk) return;
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const skill = body.skill === "listening" ? "listening" : "reading";
+  const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 120) : "";
+  const section = typeof body.section === "string" ? body.section.trim().slice(0, 40) : "";
+  const focus = typeof body.focus === "string" ? body.focus.trim().slice(0, 120) : "";
+  const difficulty = typeof body.difficulty === "string" ? body.difficulty.trim().slice(0, 40) : "Band 7.5+";
+
+  const topicLine = topic
+    ? `Specific required topic: "${topic}"${section ? ` (${section})` : ""}${focus ? ` — Question focus: ${focus}` : ""}. Difficulty: ${difficulty}.`
+    : `Difficulty: ${difficulty}. Pick an uncommon, intellectually serious academic topic.`;
+
+  const systemInstruction =
+    skill === "listening"
+      ? `You are a senior IELTS Listening examiner creating a brand-new, IELTS-qualified, genuinely challenging audio script and 5 exam-style comprehension questions packed with realistic distractors (self-corrections, overlapping dates, prices, synonyms, numbers, spelling traps).
+${topicLine}
+Return ONLY valid JSON:
+{
+  "title": "Section title",
+  "text": "Realistic spoken monologue or dialogue (~180-240 words) reflecting true IELTS pacing and distractors",
+  "tip": "1-sentence senior-teacher listening strategy warning about the main distractor trap",
+  "questions": [{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"Explain both why the answer is right AND why the distractor is wrong"}]
+}
+Plain clean text only, no <br> or markdown.`
+      : `You are a senior IELTS Reading examiner creating a brand-new, IELTS-qualified, challenging Academic Reading passage (~240-310 words) with dense academic vocabulary and 5 rigorous questions (include at least two TRUE / FALSE / NOT GIVEN or YES / NO / NOT GIVEN items with options ["TRUE","FALSE","NOT GIVEN"], plus inference & synonym paraphrasing).
+${topicLine}
+Return ONLY valid JSON:
+{
+  "title": "Academic passage title",
+  "text": "Nuanced, publication-quality academic prose divided into 3 crisp paragraphs",
+  "tip": "1-sentence senior-teacher reading strategy warning about the biggest trap in this passage",
+  "questions": [{"question":"...","options":["..."],"correctIndex":0,"explanation":"Quote the exact paraphrased clue from the passage"}]
+}
+Plain clean text only, no <br> or markdown.`;
+
+  try {
+    const raw = await generateAiText(
+      systemInstruction,
+      `Generate a fresh, difficult IELTS ${skill} exam drill${topic ? ` on "${topic}"` : ""}. Variation seed: ${Date.now()}-${Math.floor(Math.random() * 99999)}.`,
+      { json: true, temperature: 0.85 },
+    );
+    const parsed = safeParseJson<Record<string, unknown>>(raw);
+    if (!parsed || typeof parsed.text !== "string" || !Array.isArray(parsed.questions)) {
+      res.status(502).json({ error: "Could not generate a fresh practice set right now." });
+      return;
+    }
+    const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    const questions = parsed.questions
+      .map((item: any, i: number) => {
+        const question = cleanStr(item?.question);
+        const options = Array.isArray(item?.options) ? item.options.map(cleanStr).filter(Boolean) : [];
+        if (!question || options.length < 2) return null;
+        const idx = Number(item?.correctIndex);
+        return {
+          id: `rl-${skill}-${Date.now()}-${i}`,
+          question,
+          options,
+          correctIndex: Number.isInteger(idx) && idx >= 0 && idx < options.length ? idx : 0,
+          explanation: cleanStr(item?.explanation) || "Check the paraphrased statement in the text.",
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null)
+      .slice(0, 5);
+
+    if (questions.length < 2) {
+      res.status(502).json({ error: "Generated questions were incomplete. Please retry." });
+      return;
+    }
+
+    res.json({
+      skill,
+      title: cleanStr(parsed.title) || (skill === "listening" ? "Fresh Listening Drill" : "Fresh Reading Passage"),
+      text: cleanStr(parsed.text),
+      tip: cleanStr(parsed.tip),
+      questions,
+    });
+  } catch (err) {
+    logger.error({ err }, "gemini/ielts-reading-listening-generate failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
+  }
+});
+
+// ── Fresh Difficult IELTS Writing Prompt Generator (150+ / 250+ words) ────────
+router.post("/gemini/ielts-writing-generate", requireAuth, async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+  const walletOk = await checkAndChargeWallet(req, res, "ielts_writing_gen");
+  if (!walletOk) return;
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const rawType = typeof body.taskType === "string" ? body.taskType : "Task 2 — Essay";
+  const taskType =
+    rawType === "Task 1 — Academic" || rawType === "Task 1 — General" ? rawType : "Task 2 — Essay";
+  const isTask1 = taskType.startsWith("Task 1");
+  const difficulty =
+    typeof body.difficulty === "string" ? body.difficulty.slice(0, 40) : "Band 8.0+ Challenge";
+  const avoid = Array.isArray(body.avoid)
+    ? body.avoid.filter((x): x is string => typeof x === "string").slice(-40)
+    : [];
+  const avoidNote = avoid.length ? `\nSTRICTLY avoid repeating these existing titles/prompts:\n- ${avoid.join("\n- ")}` : "";
+
+  const systemInstruction = `You are a veteran Cambridge/IELTS-style Writing examiner creating ONE brand-new, exceptionally sharp, difficult (${difficulty}) ${taskType} prompt.${avoidNote}
+Requirements:
+- ${isTask1 ? "Minimum 150 words. Include concrete numbers, dates, process stages, map changes, or exact formal/semi-formal letter bullets so the student can write a genuine exam response." : "Minimum 250 words. Pose a nuanced, thought-provoking contemporary issue (economics, ethics, climate, technology, education, governance, culture) requiring critical synthesis rather than cliché points."}
+- Plain clean English ONLY — zero HTML <br> tags or markdown asterisks.
+Return ONLY valid JSON:
+{
+  "title": "Short crisp title",
+  "domain": "Subject domain",
+  "essayFormat": "e.g. Data Report, Process Diagram, Formal Letter, Opinion, Discuss Both, Problem/Solution, Double Question",
+  "prompt": "Full IELTS-qualified exam prompt ending with (${isTask1 ? "150+" : "250+"} words)",
+  "tips": ["Senior examiner tip 1", "Senior examiner tip 2", "Senior examiner tip 3"]
+}`;
+
+  try {
+    const raw = await generateAiText(
+      systemInstruction,
+      `Generate a challenging fresh ${taskType} prompt (${difficulty}). Seed: ${Date.now()}-${Math.floor(Math.random() * 99999)}.`,
+      { json: true, temperature: 0.9 },
+    );
+    const parsed = safeParseJson<Record<string, unknown>>(raw);
+    if (!parsed || typeof parsed.prompt !== "string") {
+      res.status(502).json({ error: "Could not generate a fresh writing prompt right now." });
+      return;
+    }
+    const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    res.json({
+      id: `ai-w-${Date.now()}`,
+      task: isTask1 ? "Task 1" : "Task 2",
+      taskType,
+      essayFormat: cleanStr(parsed.essayFormat) || (isTask1 ? "Data Report" : "Opinion"),
+      minWords: isTask1 ? 150 : 250,
+      difficulty,
+      domain: cleanStr(parsed.domain) || "Academic",
+      title: cleanStr(parsed.title) || `Fresh ${taskType} Challenge`,
+      prompt: cleanStr(parsed.prompt),
+      tips: Array.isArray(parsed.tips)
+        ? parsed.tips.map(cleanStr).filter(Boolean).slice(0, 4)
+        : ["Answer every part of the prompt directly with concrete evidence and varied cohesion."],
+    });
+  } catch (err) {
+    logger.error({ err }, "gemini/ielts-writing-generate failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
+  }
+});
+
+// ── Real Senior IELTS Teacher Coach (Teach / Solve / Quiz / Answer) ──────────
+router.post("/gemini/ielts-teacher-coach", requireAuth, async (req, res): Promise<void> => {
+  if (!isOpenAIConfigured) {
+    res.status(503).json({ error: AI_NOT_CONFIGURED_MESSAGE, code: "AI_NOT_CONFIGURED" });
+    return;
+  }
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const mode =
+    body.mode === "solve" || body.mode === "quiz" || body.mode === "answer" ? body.mode : "teach";
+  const skill = typeof body.skill === "string" ? body.skill.trim().slice(0, 40) : "Writing";
+  const promptText = typeof body.prompt === "string" ? body.prompt.trim().slice(0, 2200) : "";
+  const studentQuestion =
+    typeof body.studentQuestion === "string" ? body.studentQuestion.trim().slice(0, 1200) : "";
+  const contextText = typeof body.context === "string" ? body.context.trim().slice(0, 3500) : "";
+
+  if (!promptText && !studentQuestion && !contextText) {
+    res.status(400).json({ error: "Please include an IELTS task or question for the teacher." });
+    return;
+  }
+
+  const walletOk = await checkAndChargeWallet(req, res, "ielts_teacher");
+  if (!walletOk) return;
+
+  const modeDirective: Record<string, string> = {
+    teach: `TEACH step by step like a real master IELTS teacher standing at the board:
+1. Decode what the examiner is actually testing and the #1 mistake Band 5.5–6.0 candidates make.
+2. Give a crisp paragraph-by-paragraph or step-by-step strategy plan.
+3. Supply 5 precise Band 8.0+ collocations or sentence stems tailored to this exact topic.
+4. End with ONE sharp challenge question for the student to think through before drafting.`,
+    solve: `SOLVE this task as a senior IELTS teacher showing a genuine Band 8.0–8.5 calibre practice model:
+- Write the complete, natural, cohesive model response (meeting the full 150+ or 250+ word target if Writing).
+- Afterward, explain briefly in 3 numbered points WHY this model earns top marks across Task Achievement, Coherence, Lexical Resource, and Grammar.
+- Clearly remind the student this is a study model, not an official British Council/IDP score.`,
+    quiz: `EXAMINE & QUESTION the student like a strict, encouraging real IELTS teacher:
+- Write 3 challenging diagnostic questions testing the student's thesis/plan, paraphrasing, grammar accuracy, or trap-spotting on this exact task.
+- DO NOT reveal the answers! Invite the student to answer each one before asking for feedback.`,
+    answer: `ANSWER the student's specific question directly like a wise, patient, demanding real IELTS teacher:
+- Give a crystal-clear answer first, then one concrete IELTS example contrasting a weak Band 5.5 attempt vs a sharp Band 8.0 attempt.
+- End with one short follow-up question to check they truly understood.`,
+  };
+
+  const systemInstruction = `You are a world-class senior IELTS teacher (15+ years preparing students for Band 7.5–9.0) working inside the ${skill} studio.
+${modeDirective[mode]}
+Formatting rules:
+- Write in warm, authoritative, crystal-clear plain English.
+- NEVER output HTML <br> tags, raw LaTeX, or messy markdown symbols like ** or ### — use clean numbered points and natural blank lines.
+- Always remain honest that practice band references are estimates for learning, never official British Council/IDP scores.`;
+
+  const userContent = [
+    promptText ? `IELTS Task / Topic:\n${promptText}` : "",
+    contextText ? `Passage / Script / Student Draft:\n${contextText}` : "",
+    studentQuestion ? `Student's Question:\n${studentQuestion}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  try {
+    const raw = await generateAiText(systemInstruction, userContent, {
+      temperature: mode === "quiz" ? 0.65 : 0.45,
+    });
+    const clean = sanitizeAiOutput(raw).replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim();
+    res.json({
+      mode,
+      skill,
+      reply: clean || "Think carefully about the exact wording of the prompt, then draft a clear first line and ask me to check it.",
+    });
+  } catch (err) {
+    logger.error({ err, mode, skill }, "gemini/ielts-teacher-coach failed");
+    const info = extractAiErrorMessage(err);
+    res.status(info.status).json({ error: info.message });
   }
 });
 

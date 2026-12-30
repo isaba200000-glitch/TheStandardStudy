@@ -44,6 +44,36 @@ export function ClassroomFlashcardsTab() {
   // AI generator form
   const [aiTopic, setAiTopic] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
+  const [quotaLabel, setQuotaLabel] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const { getAuthToken } = await import("@workspace/api-client-react");
+        const token = await getAuthToken();
+        if (!token) return;
+        const res = await fetch(apiUrl("/gemini/flashcards-generate/quota"), {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok || !active) return;
+        const q = (await res.json()) as {
+          plan: "free" | "premium" | "owner";
+          period: "lifetime" | "daily" | "unlimited";
+          limit: number | null;
+          remaining: number | null;
+        };
+        if (q.period === "unlimited") setQuotaLabel("Owner: Unlimited AI generations");
+        else if (q.period === "daily" && q.limit !== null) setQuotaLabel(`Premium: ${q.remaining ?? 0}/${q.limit} left today`);
+        else if (q.limit !== null) setQuotaLabel(`Free: ${q.remaining ?? 0}/${q.limit} lifetime left`);
+      } catch {
+        // non-fatal
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -77,10 +107,15 @@ export function ClassroomFlashcardsTab() {
     if (!aiTopic.trim() || aiLoading) return;
     setAiLoading(true);
     try {
+      const { getAuthToken } = await import("@workspace/api-client-react");
+      const token = await getAuthToken();
       const res = await fetch(apiUrl("/gemini/flashcards-generate"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           topic: aiTopic.trim(),
           subject: profile.subjects[0] || "Physics",
@@ -92,7 +127,18 @@ export function ClassroomFlashcardsTab() {
       const data = (await res.json().catch(() => ({}))) as {
         cards?: Array<{ id: string; front: string; back: string; hint?: string }>;
         error?: string;
+        quota?: {
+          plan: "free" | "premium" | "owner";
+          period: "lifetime" | "daily" | "unlimited";
+          limit: number | null;
+          remaining: number | null;
+        };
       };
+      if (data.quota) {
+        if (data.quota.period === "unlimited") setQuotaLabel("Owner: Unlimited AI generations");
+        else if (data.quota.period === "daily" && data.quota.limit !== null) setQuotaLabel(`Premium: ${data.quota.remaining ?? 0}/${data.quota.limit} left today`);
+        else if (data.quota.limit !== null) setQuotaLabel(`Free: ${data.quota.remaining ?? 0}/${data.quota.limit} lifetime left`);
+      }
       if (!res.ok || !Array.isArray(data.cards) || data.cards.length === 0) {
         throw new Error(data.error || "Could not generate flashcards right now.");
       }
@@ -154,14 +200,21 @@ export function ClassroomFlashcardsTab() {
 
         {/* AI flashcard generator */}
         <div className="rounded-2xl border border-primary/25 bg-primary/[0.04] p-5 shadow-sm space-y-3">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" />
-            <h2 className="text-base font-bold font-display text-foreground">
-              AI Flashcard Generator
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-primary" />
+              <h2 className="text-base font-bold font-display text-foreground">
+                AI Flashcard Generator
+              </h2>
+            </div>
+            {quotaLabel && (
+              <span className="text-[11px] font-semibold text-primary">
+                {quotaLabel}
+              </span>
+            )}
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Type any chapter or paste short textbook notes — the AI teacher builds 5 crisp active-recall flashcards tailored to your {profile.qualification} syllabus.
+            Type any chapter or paste short textbook notes — the AI teacher builds 5 crisp active-recall flashcards tailored to your {profile.qualification} syllabus. Free accounts get 5 lifetime AI generations; reviewing and manual cards stay free forever.
           </p>
           <Textarea
             value={aiTopic}

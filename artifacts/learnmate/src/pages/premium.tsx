@@ -144,11 +144,14 @@ const startYearlyPayment = async () => {
   setYearlyPending(true);
 
   try {
+    const { getAuthToken } = await import("@workspace/api-client-react");
+    const token = await getAuthToken();
     const res = await fetch(apiUrl("/premium/whop/checkout/yearly"), {
       method: "POST",
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({}),
     });

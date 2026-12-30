@@ -12,10 +12,15 @@ import {
   type SummaryInputKind,
   type UserPlanTier,
 } from "../lib/ai/credits-policy";
+import { checkAndChargeWallet } from "../lib/ai/wallet-service";
 import {
   buildStudentRagContext,
   RELIABILITY_GROUNDING_INSTRUCTION,
 } from "../lib/ai/rag-context";
+import {
+  PLAIN_STUDENT_TEACHING_RULE,
+  sanitizeAiOutput,
+} from "../lib/ai/response-cleaner";
 import {
   activeOrchestratorProvider,
   activeOrchestratorTextModel,
@@ -610,29 +615,37 @@ router.post("/ai/language-challenge", async (req, res): Promise<void> => {
   const excludePrompts = Array.isArray(body.excludePrompts)
     ? body.excludePrompts
         .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
-        .slice(0, 14)
+        .slice(-30)
         .map((x) => x.slice(0, 120))
     : [];
 
   const avoidLine =
     excludePrompts.length > 0
-      ? `\nDO NOT repeat or closely paraphrase these previously practiced phrases:\n- ${excludePrompts.join("\n- ")}`
+      ? `\nDO NOT repeat, translate identically, or closely paraphrase ANY of these previously practiced phrases:\n- ${excludePrompts.join("\n- ")}`
       : "";
 
-  const systemInstruction = `You are a native-level ${language} curriculum designer creating a culturally authentic CEFR ${cefrLevel} lesson for Unit ${unitNumber}: "${unitTitle}" (${unitTopic}).
+  const difficultyGuidance =
+    unitNumber === 1 && cefrLevel === "A1"
+      ? "This is Day 1 absolute beginner: start from the very first essential sounds, greetings, yes/no, thank you, and introducing yourself with crystal-clear phonetic tips."
+      : `Match genuine CEFR ${cefrLevel} rigor with realistic distractors that test true comprehension — never make the answer obvious from length or phrasing.`;
+
+  const systemInstruction = `You are a strict, encouraging native-level ${language} curriculum designer creating a high-quality, challenging CEFR ${cefrLevel} lesson for Unit ${unitNumber}: "${unitTitle}" (${unitTopic}).
+${difficultyGuidance}
 Create 6 varied, engaging, non-repeating exercises tailored specifically to ${language} culture and grammar at CEFR ${cefrLevel}.${avoidLine}
 
 Include a balanced mix of exercise kinds:
-- "choice" (2 items): natural phrase meaning or usage question
+- "choice" (2 items): natural phrase meaning or situational response (NEVER include the literal answer inside the prompt!)
 - "listening" (2 items): audio-first comprehension — learner hears targetPhrase and picks the matching meaning/reply
-- "build_sentence" (1 item): learner arranges word tiles (3 to 6 words) to build targetPhrase in ${language}
+- "build_sentence" (1 item): learner arranges word tiles (3 to 7 words) to build targetPhrase in ${language}
 - "fill_blank" (1 item): short sentence in ${language} with "___" where the learner chooses the missing word
 
 CRITICAL rules:
 - Use authentic, natural ${language} (for Portuguese, prefer natural European/universal Portuguese; avoid slashes like "Obrigado / Obrigada" in targetPhrase so speech sounds crystal clear — pick one clear natural form and mention variants inside explanation!).
-- For "choice", "listening", and "fill_blank": options MUST have exactly 4 distinct strings, and "answer" MUST exactly match one string in options.
-- For "build_sentence": "wordBank" must contain all exact tokens of "targetPhrase" split by spaces (plus 1-2 plausible distractor words), shuffled; "answer" MUST equal the exact joined words of "targetPhrase".
-- Keep explanations warm, crisp, and memorable (1-2 sentences).
+- For "choice", "listening", and "fill_blank": options MUST have exactly 4 distinct plausible strings, and "answer" MUST exactly match one string in options.
+- For "build_sentence": "wordBank" must contain all exact tokens of "targetPhrase" split by spaces (plus 2 plausible distractor words), shuffled; "answer" MUST equal the exact joined words of "targetPhrase".
+- EVERY exercise MUST include a short, clever "hint" (1 sentence) that helps a stuck learner think through grammar, root word, or context WITHOUT giving away the exact answer string!
+- Keep explanations warm, teacher-like, and memorable (1-2 sentences).
+- Write plain clean text only — NEVER include <br> HTML tags or markdown asterisks.
 
 Return ONLY valid JSON:
 {
@@ -640,9 +653,10 @@ Return ONLY valid JSON:
   "exercises": [
     {
       "kind": "choice",
-      "prompt": "Question shown to the student",
+      "prompt": "Question shown to the student (do not spoil the answer)",
       "targetPhrase": "Clean single natural ${language} phrase (no slashes)",
       "pronunciation": "Easy phonetic guide",
+      "hint": "Helpful clue that does NOT state the exact answer",
       "options": ["Option 1", "Option 2", "Option 3", "Option 4"],
       "answer": "Exact matching option",
       "explanation": "Short helpful feedback"
@@ -652,18 +666,26 @@ Return ONLY valid JSON:
       "prompt": "Translate into ${language}: ...",
       "targetPhrase": "Eu gosto de café",
       "pronunciation": "eh-oo GOHS-too deh kah-FEH",
-      "wordBank": ["café", "Eu", "de", "gosto", "chá"],
+      "hint": "Start with the pronoun 'I', followed by the verb 'like' and the preposition 'of'.",
+      "wordBank": ["café", "Eu", "de", "gosto", "chá", "você"],
       "answer": "Eu gosto de café",
       "explanation": "Short helpful feedback"
     }
   ]
 }`;
 
+  const cleanText = (val: unknown): string =>
+    String(val ?? "")
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/[*_`]+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
   try {
     const out = await runOrchestratedInteraction({
       task: "language",
       systemInstruction,
-      userPrompt: `Generate 6 fresh CEFR ${cefrLevel} ${language} exercises for "${unitTitle}" — ${unitTopic}. Variation seed: ${Date.now() % 100000}.`,
+      userPrompt: `Generate 6 fresh CEFR ${cefrLevel} ${language} exercises for "${unitTitle}" — ${unitTopic}. Every item must be distinct from the others and challenging. Variation seed: ${Date.now()}-${Math.floor(Math.random() * 99999)}.`,
       json: true,
     });
 
@@ -684,17 +706,18 @@ Return ONLY valid JSON:
           rawKind === "listening" || rawKind === "build_sentence" || rawKind === "fill_blank"
             ? rawKind
             : "choice";
-        const targetPhrase = String(ex.targetPhrase || "").replace(/\s*\/\s*/g, " ").trim();
-        const prompt = String(ex.prompt || "").trim();
-        const pronunciation = ex.pronunciation ? String(ex.pronunciation).trim() : undefined;
-        const answer = String(ex.answer || "").trim();
-        const explanation = String(ex.explanation || "").trim();
+        const targetPhrase = cleanText(ex.targetPhrase).replace(/\s*\/\s*/g, " ").trim();
+        const prompt = cleanText(ex.prompt);
+        const pronunciation = ex.pronunciation ? cleanText(ex.pronunciation) : undefined;
+        const hint = ex.hint ? cleanText(ex.hint) : "";
+        const answer = cleanText(ex.answer);
+        const explanation = cleanText(ex.explanation);
 
         if (!targetPhrase || !prompt || !answer) return null;
 
         if (kind === "build_sentence") {
           const bank = Array.isArray(ex.wordBank)
-            ? ex.wordBank.map((w) => String(w).trim()).filter(Boolean)
+            ? ex.wordBank.map((w) => cleanText(w)).filter(Boolean)
             : targetPhrase.split(/\s+/);
           const cleanAnswer = targetPhrase.replace(/[.!?¡¿,;:]/g, "").trim();
           const answerWords = cleanAnswer.split(/\s+/).filter(Boolean);
@@ -712,6 +735,7 @@ Return ONLY valid JSON:
             prompt,
             targetPhrase,
             pronunciation,
+            hint: hint || `Try starting with "${answerWords[0]}" and listen to the word order.`,
             wordBank: mergedBank.slice(0, 10),
             options: [],
             answer: answerWords.join(" "),
@@ -720,7 +744,7 @@ Return ONLY valid JSON:
         }
 
         const options = Array.isArray(ex.options)
-          ? Array.from(new Set(ex.options.map((o) => String(o).trim()).filter(Boolean))).slice(0, 4)
+          ? Array.from(new Set(ex.options.map((o) => cleanText(o)).filter(Boolean))).slice(0, 4)
           : [];
         if (options.length < 2) return null;
         const matched =
@@ -732,6 +756,7 @@ Return ONLY valid JSON:
           prompt,
           targetPhrase,
           pronunciation,
+          hint: hint || "Play the audio slowly at 0.75× and eliminate the options that don't fit the context.",
           options,
           wordBank: [],
           answer: matched,
@@ -747,7 +772,7 @@ Return ONLY valid JSON:
     }
 
     res.json({
-      culturalTip: typeof parsed.culturalTip === "string" ? parsed.culturalTip.trim() : "",
+      culturalTip: typeof parsed.culturalTip === "string" ? cleanText(parsed.culturalTip) : "",
       exercises: sanitized,
       cefrLevel,
       language,
@@ -964,6 +989,13 @@ router.post("/ai/summarize-topic", requireAuth, async (req, res): Promise<void> 
     return;
   }
 
+  const walletOk = await checkAndChargeWallet(
+    req,
+    res,
+    inputKind === "photo" ? "topic_summary_photo" : "topic_summary_text",
+  );
+  if (!walletOk) return;
+
   const tier = await resolveUserTier(req, userId);
   const dayKey = dhakaDay();
   const creditCheck = await tryConsumeSummaryCredits(userId, tier, inputKind, dayKey);
@@ -1036,6 +1068,8 @@ FORMATTING RULES:
 - Write with clarity, authority, and zero fluff. Every bullet should help the student score higher marks.
 - Always distinguish any AI-added background explanation from what appeared verbatim in the student's uploaded photo/text.
 
+${PLAIN_STUDENT_TEACHING_RULE}
+
 ${RELIABILITY_GROUNDING_INSTRUCTION}`;
 
     const userPrompt = [
@@ -1053,7 +1087,7 @@ ${RELIABILITY_GROUNDING_INSTRUCTION}`;
     });
 
     res.json({
-      summary: out.text,
+      summary: sanitizeAiOutput(out.text),
       extractedPhotoText: extractedPhotoText || null,
       citations: rag.citations,
       ragStats: {
@@ -1114,12 +1148,13 @@ router.post("/ai/summarize-topic/followup", requireAuth, async (req, res): Promi
       task: "tutor_complex",
       systemInstruction: `You are TheStandardStudy's academic tutor answering a follow-up question about a student's topic summary.
 Be clear, concise, and direct — no filler.
+${PLAIN_STUDENT_TEACHING_RULE}
 ${RELIABILITY_GROUNDING_INSTRUCTION}`,
       userPrompt: `Grounded context:\n${rag.contextBlock || wrapUntrustedContent("summary", summaryContext)}\n\nFollow-up question: ${question}`,
     });
 
     res.json({
-      answer: out.text,
+      answer: sanitizeAiOutput(out.text),
       citations: rag.citations,
       model: out.model,
     });

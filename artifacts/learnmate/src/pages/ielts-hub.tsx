@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
   AlertCircle,
@@ -9,13 +9,16 @@ import {
   Crown,
   FileCheck2,
   Headphones,
+  Loader2,
   Map,
   MessageCircle,
   Mic,
   PenTool,
   Phone,
   Sparkles,
+  Square,
   Users,
+  Volume2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,6 +28,21 @@ import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-cour
 import { IeltsMockTests } from "@/components/ielts/ielts-mock-tests";
 import { IeltsSpeakingStudio } from "@/pages/ielts-speaking";
 import { useLearnovaStore } from "@/lib/learnova-store";
+import { useToast } from "@/hooks/use-toast";
+import { apiUrl } from "@/lib/api-url";
+import { getAuthToken } from "@workspace/api-client-react";
+import {
+  IELTS_LISTENING_TOPICS,
+  IELTS_READING_TOPICS,
+  IELTS_WRITING_BANK,
+  pickNextUnseen,
+  type IeltsDifficulty,
+  type IeltsSkillTopic,
+  type IeltsWritingExercise,
+  type IeltsWritingTaskType,
+} from "@/lib/ielts-bank";
+import { CreditWalletBadge } from "@/components/shared/credit-wallet-badge";
+import { fetchIeltsCloudSync, pushIeltsCloudSync } from "@/lib/cloud-sync-client";
 import { cn } from "@/lib/utils";
 
 type IeltsTab = "overview" | "mocks" | "roadmap" | "speaking" | "writing" | "reading" | "courses";
@@ -80,56 +98,26 @@ const IELTS_ROADMAP_PHASES: RoadmapPhase[] = [
   },
 ];
 
-interface WritingPrompt {
-  id: string;
-  task: "Task 1" | "Task 2";
-  minWords: number;
-  title: string;
-  prompt: string;
-  tips: string[];
+const WRITING_SEEN_KEY = "thestandardstudy_ielts_writing_seen_v1";
+const RL_SEEN_KEY = "thestandardstudy_ielts_rl_seen_v1";
+
+function loadIdList(key: string): string[] {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
 }
 
-const WRITING_PROMPTS: WritingPrompt[] = [
-  {
-    id: "t2-remote-edu",
-    task: "Task 2",
-    minWords: 250,
-    title: "Online Education vs Classroom Learning",
-    prompt:
-      "Some people believe that online learning will eventually replace traditional classroom education completely. To what extent do you agree or disagree?",
-    tips: [
-      "State a clear position in your introduction and sustain it through the conclusion.",
-      "Dedicate one body paragraph to each main supporting argument with specific examples.",
-      "Use balanced academic cohesion (however, moreover, consequently, in contrast).",
-    ],
-  },
-  {
-    id: "t2-env-tech",
-    task: "Task 2",
-    minWords: 250,
-    title: "Technology & Environmental Responsibility",
-    prompt:
-      "Many argue that technological innovation is the only realistic solution to global climate challenges, while others insist lifestyle changes matter more. Discuss both views and give your own opinion.",
-    tips: [
-      "Address BOTH views fairly before committing to your own stance.",
-      "Avoid repeating simple verbs like 'make', 'do', or 'get' — vary academic vocabulary.",
-      "Reserve 4–5 minutes to check articles, subject-verb agreement, and punctuation.",
-    ],
-  },
-  {
-    id: "t1-energy-report",
-    task: "Task 1",
-    minWords: 150,
-    title: "Academic Summary Structure (Energy Shift)",
-    prompt:
-      "A fictional report compares electricity generation across three sources between 2010 and 2025: coal fell from 55% to 28%, solar rose from 5% to 32%, and hydro remained near 40%. Write an Academic Task 1 summary highlighting the overview and key comparisons.",
-    tips: [
-      "Include an explicit Overview paragraph summarizing the biggest upward and downward trends.",
-      "Group data logically rather than listing every percentage sequentially.",
-      "Never speculate on causes — report only what the data states.",
-    ],
-  },
-];
+function saveIdList(key: string, ids: string[]) {
+  try {
+    localStorage.setItem(key, JSON.stringify(ids.slice(-300)));
+  } catch {
+    // ignore storage limits
+  }
+}
 
 const COHESION_MARKERS = [
   "however",
@@ -217,13 +205,375 @@ function getInitialIeltsTab(): IeltsTab {
 
 export default function IeltsHubPage() {
   const { teacherListings } = useLearnovaStore();
+  const { toast } = useToast();
   const [tab, setTab] = useState<IeltsTab>(getInitialIeltsTab);
-  const [selectedPromptId, setSelectedPromptId] = useState(WRITING_PROMPTS[0].id);
+
+  // Writing 165-exercise bank + filters + non-repeating seen tracker
+  const [writingFilter, setWritingFilter] = useState<"All" | IeltsWritingTaskType>("All");
+  const [writingDiffFilter, setWritingDiffFilter] = useState<"All" | IeltsDifficulty>("All");
+  const [customWritingPrompts, setCustomWritingPrompts] = useState<IeltsWritingExercise[]>([]);
+  const [writingSeenIds, setWritingSeenIds] = useState<string[]>(() => loadIdList(WRITING_SEEN_KEY));
+  const [selectedPromptId, setSelectedPromptId] = useState<string>(IELTS_WRITING_BANK[0].id);
+  const [generatingWritingPrompt, setGeneratingWritingPrompt] = useState(false);
+
   const [essay, setEssay] = useState("");
   const [showAnalysis, setShowAnalysis] = useState(false);
+  const [gradingEssay, setGradingEssay] = useState(false);
+  const [essayEval, setEssayEval] = useState<{
+    estimatedBandRange: string;
+    criteria: Array<{ name: string; band: string; comment: string }>;
+    strengths: string[];
+    corrections: Array<{ original: string; corrected: string; reason: string }>;
+    upgradedParagraph: string;
+    nextFocus: string;
+  } | null>(null);
+
+  // Real Senior IELTS Teacher Coach state (Writing & Reading/Listening)
+  const [teacherReply, setTeacherReply] = useState<{
+    mode: string;
+    skill: string;
+    reply: string;
+  } | null>(null);
+  const [teacherLoading, setTeacherLoading] = useState<string | null>(null);
+  const [teacherQuestion, setTeacherQuestion] = useState("");
 
   const [readingAnswers, setReadingAnswers] = useState<Record<string, number>>({});
   const [readingSubmitted, setReadingSubmitted] = useState(false);
+  const [rlSkill, setRlSkill] = useState<"reading" | "listening">("reading");
+  const [rlSeenIds, setRlSeenIds] = useState<string[]>(() => loadIdList(RL_SEEN_KEY));
+  const [selectedReadingTopic, setSelectedReadingTopic] = useState<IeltsSkillTopic>(
+    IELTS_READING_TOPICS[0],
+  );
+  const [selectedListeningTopic, setSelectedListeningTopic] = useState<IeltsSkillTopic>(
+    IELTS_LISTENING_TOPICS[0],
+  );
+  const [generatingRl, setGeneratingRl] = useState(false);
+  const [speakingRlAudio, setSpeakingRlAudio] = useState(false);
+  const [customRl, setCustomRl] = useState<{
+    skill: "reading" | "listening";
+    title: string;
+    text: string;
+    tip: string;
+    questions: Array<{
+      id: string;
+      question: string;
+      options: string[];
+      correctIndex: number;
+      explanation: string;
+    }>;
+  } | null>(null);
+
+  const allWritingPrompts = useMemo(
+    () => [...customWritingPrompts, ...IELTS_WRITING_BANK],
+    [customWritingPrompts],
+  );
+
+  const filteredWritingPrompts = useMemo(
+    () =>
+      allWritingPrompts.filter((p) => {
+        if (writingFilter !== "All" && p.taskType !== writingFilter) return false;
+        if (writingDiffFilter !== "All" && p.difficulty !== writingDiffFilter) return false;
+        return true;
+      }),
+    [allWritingPrompts, writingFilter, writingDiffFilter],
+  );
+
+  const activePrompt =
+    allWritingPrompts.find((p) => p.id === selectedPromptId) ??
+    filteredWritingPrompts[0] ??
+    IELTS_WRITING_BANK[0];
+
+  useEffect(() => {
+    let active = true;
+    fetchIeltsCloudSync().then(({ sync }) => {
+      if (!active) return;
+      if (sync.seenIeltsWriting.length > 0) {
+        setWritingSeenIds((prev) => {
+          const merged = Array.from(new Set([...prev, ...sync.seenIeltsWriting]));
+          saveIdList(WRITING_SEEN_KEY, merged);
+          return merged;
+        });
+      }
+      const remoteRl = [...sync.seenIeltsReading, ...sync.seenIeltsListening];
+      if (remoteRl.length > 0) {
+        setRlSeenIds((prev) => {
+          const merged = Array.from(new Set([...prev, ...remoteRl]));
+          saveIdList(RL_SEEN_KEY, merged);
+          return merged;
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const markWritingSeen = (id: string) => {
+    setWritingSeenIds((prev) => {
+      if (prev.includes(id)) return prev;
+      const next = [...prev, id];
+      saveIdList(WRITING_SEEN_KEY, next);
+      void pushIeltsCloudSync({ seenIeltsWriting: [id] });
+      return next;
+    });
+  };
+
+  const pickNextUnseenWriting = () => {
+    const pool = filteredWritingPrompts.length > 0 ? filteredWritingPrompts : allWritingPrompts;
+    const next = pickNextUnseen(pool, writingSeenIds, activePrompt.id);
+    if (!next) return;
+    setSelectedPromptId(next.id);
+    setShowAnalysis(false);
+    setEssayEval(null);
+    setTeacherReply(null);
+    markWritingSeen(next.id);
+    toast({
+      title: `${next.taskType} · ${next.difficulty}`,
+      description: `${next.title} (${next.minWords}+ words)`,
+    });
+  };
+
+  const handleGenerateWritingPrompt = async () => {
+    setGeneratingWritingPrompt(true);
+    try {
+      const token = await getAuthToken();
+      const targetType: IeltsWritingTaskType =
+        writingFilter === "All" ? "Task 2 — Essay" : writingFilter;
+      const targetDiff: IeltsDifficulty =
+        writingDiffFilter === "All" ? "Band 8.0+ Challenge" : writingDiffFilter;
+      const res = await fetch(apiUrl("/gemini/ielts-writing-generate"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          taskType: targetType,
+          difficulty: targetDiff,
+          avoid: allWritingPrompts.slice(0, 40).map((p) => p.title),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast({
+          title: res.status === 401 ? "Sign in required" : "Could not generate prompt",
+          description: data?.error || "Please try again shortly.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const created = data as IeltsWritingExercise;
+      setCustomWritingPrompts((prev) => [created, ...prev.slice(0, 19)]);
+      setSelectedPromptId(created.id);
+      setShowAnalysis(false);
+      setEssayEval(null);
+      setTeacherReply(null);
+      markWritingSeen(created.id);
+      toast({
+        title: `Fresh ${created.difficulty} prompt ready`,
+        description: created.title,
+      });
+    } catch {
+      toast({
+        title: "Network error",
+        description: "Could not reach the IELTS examiner right now.",
+        variant: "destructive",
+      });
+    } finally {
+      setGeneratingWritingPrompt(false);
+    }
+  };
+
+  const askTeacherCoach = async (
+    mode: "teach" | "solve" | "quiz" | "answer",
+    skill: "Writing" | "Reading" | "Listening",
+    prompt: string,
+    context?: string,
+    question?: string,
+  ) => {
+    setTeacherLoading(mode);
+    try {
+      const token = await getAuthToken();
+      const res = await fetch(apiUrl("/gemini/ielts-teacher-coach"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          mode,
+          skill,
+          prompt,
+          context,
+          studentQuestion: question,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast({
+          title: res.status === 401 ? "Sign in required" : "Teacher unavailable",
+          description: data?.error || "Please try again shortly.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setTeacherReply(data);
+      if (mode === "answer") setTeacherQuestion("");
+    } catch {
+      toast({
+        title: "Network error",
+        description: "Could not reach your IELTS teacher right now.",
+        variant: "destructive",
+      });
+    } finally {
+      setTeacherLoading(null);
+    }
+  };
+
+  const activeRlQuestions = customRl ? customRl.questions : READING_QUESTIONS;
+  const activeRlTitle = customRl ? customRl.title : "Urban Heat Islands & Passive Cooling";
+  const activeRlText = customRl ? customRl.text : READING_PASSAGE;
+  const activeRlTip = customRl
+    ? customRl.tip
+    : "Read this paragraph once while paraphrasing key verbs, then notice how exam questions substitute synonyms rather than repeating exact words.";
+
+  const handleGradeEssay = async () => {
+    if (essay.trim().length < 25) return;
+    setGradingEssay(true);
+    setEssayEval(null);
+    setShowAnalysis(true);
+    try {
+      const token = await getAuthToken();
+      const res = await fetch(apiUrl("/gemini/ielts-writing-eval"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          task: activePrompt.task,
+          prompt: activePrompt.prompt,
+          essay: essay.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast({
+          title: res.status === 401 ? "Sign in required" : "Could not grade essay",
+          description: data?.error || "Please try again shortly.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setEssayEval(data);
+    } catch {
+      toast({
+        title: "Network error",
+        description: "Could not reach the IELTS Writing examiner right now.",
+        variant: "destructive",
+      });
+    } finally {
+      setGradingEssay(false);
+    }
+  };
+
+  const handleGenerateRl = async (skill: "reading" | "listening", topicOverride?: IeltsSkillTopic) => {
+    const pool = skill === "listening" ? IELTS_LISTENING_TOPICS : IELTS_READING_TOPICS;
+    const chosen =
+      topicOverride ??
+      pickNextUnseen(
+        pool,
+        rlSeenIds,
+        skill === "listening" ? selectedListeningTopic.id : selectedReadingTopic.id,
+      ) ??
+      pool[0];
+
+    if (skill === "listening") setSelectedListeningTopic(chosen);
+    else setSelectedReadingTopic(chosen);
+
+    setGeneratingRl(true);
+    setRlSkill(skill);
+    setTeacherReply(null);
+    try {
+      window.speechSynthesis?.cancel();
+      setSpeakingRlAudio(false);
+      const token = await getAuthToken();
+      const res = await fetch(apiUrl("/gemini/ielts-reading-listening-generate"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          skill,
+          topic: chosen.title,
+          section: chosen.section,
+          focus: chosen.focus,
+          difficulty: chosen.difficulty,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast({
+          title: res.status === 401 ? "Sign in required" : "Could not generate drill",
+          description: data?.error || "Please try again shortly.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setCustomRl(data);
+      setReadingAnswers({});
+      setReadingSubmitted(false);
+      setRlSeenIds((prev) => {
+        if (prev.includes(chosen.id)) return prev;
+        const next = [...prev, chosen.id];
+        saveIdList(RL_SEEN_KEY, next);
+        void pushIeltsCloudSync(
+          chosen.skill === "listening"
+            ? { seenIeltsListening: [chosen.id] }
+            : { seenIeltsReading: [chosen.id] },
+        );
+        return next;
+      });
+      toast({
+        title: `New ${chosen.section} · ${chosen.difficulty}`,
+        description: data.title,
+      });
+    } catch {
+      toast({
+        title: "Network error",
+        description: "Could not generate a fresh practice set right now.",
+        variant: "destructive",
+      });
+    } finally {
+      setGeneratingRl(false);
+    }
+  };
+
+  const toggleRlAudio = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    if (synth.speaking) {
+      synth.cancel();
+      setSpeakingRlAudio(false);
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(activeRlText);
+    const voices = synth.getVoices();
+    const british =
+      voices.find((v) => /en-GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
+    if (british) utter.voice = british;
+    utter.lang = british?.lang || "en-GB";
+    utter.rate = 0.94;
+    utter.onend = () => setSpeakingRlAudio(false);
+    utter.onerror = () => setSpeakingRlAudio(false);
+    setSpeakingRlAudio(true);
+    synth.speak(utter);
+  };
 
   const ieltsTeachers = useMemo(
     () =>
@@ -232,9 +582,6 @@ export default function IeltsHubPage() {
       ),
     [teacherListings],
   );
-
-  const activePrompt =
-    WRITING_PROMPTS.find((p) => p.id === selectedPromptId) ?? WRITING_PROMPTS[0];
 
   const writingAnalysis = useMemo(() => {
     const trimmed = essay.trim();
@@ -267,11 +614,11 @@ export default function IeltsHubPage() {
   }, [essay, activePrompt.minWords]);
 
   const readingScore = useMemo(() => {
-    return READING_QUESTIONS.reduce(
+    return activeRlQuestions.reduce(
       (acc, q) => (readingAnswers[q.id] === q.correctIndex ? acc + 1 : acc),
       0,
     );
-  }, [readingAnswers]);
+  }, [readingAnswers, activeRlQuestions]);
 
   return (
     <div className="space-y-6 pb-8">
@@ -355,12 +702,17 @@ export default function IeltsHubPage() {
         </div>
       </section>
 
-      {/* Unofficial Practice Notice */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-xs text-foreground/85">
-        <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
-        <span>
-          <strong>Unofficial Preparation Notice:</strong> TheStandardStudy is an independent study platform and is not affiliated with British Council, IDP, or Cambridge Assessment English. All mock tests, Writing, Speaking, and Reading feedback are practice estimates for study improvement — never official IELTS band scores.
-        </span>
+      {/* Unofficial Practice Notice + Unified AI Credit Wallet */}
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-xs text-foreground/85">
+        <div className="flex items-start gap-2.5 min-w-0">
+          <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+          <span>
+            <strong>Unofficial Preparation Notice:</strong> TheStandardStudy is an independent study platform and is not affiliated with British Council, IDP, or Cambridge Assessment English. All mock tests, Writing, Speaking, and Reading feedback are practice estimates for study improvement — never official IELTS band scores.
+          </span>
+        </div>
+        <div className="shrink-0">
+          <CreditWalletBadge />
+        </div>
       </div>
 
       {/* TAB: FULL MOCK TESTS */}
@@ -525,32 +877,92 @@ export default function IeltsHubPage() {
       {tab === "writing" && (
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-3">
-              <div className="flex flex-wrap gap-2">
-                {WRITING_PROMPTS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedPromptId(p.id);
-                      setShowAnalysis(false);
-                    }}
-                    className={cn(
-                      "rounded-xl px-3 py-1.5 text-xs font-semibold transition",
-                      p.id === activePrompt.id
-                        ? "bg-primary text-white"
-                        : "bg-muted text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {p.task}: {p.title}
-                  </button>
-                ))}
-              </div>
-              <div className="rounded-xl bg-muted/60 p-4 space-y-1.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                  {activePrompt.task} · Minimum {activePrompt.minWords} words
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
+              {/* Header + Bank Progress + Filters */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <h2 className="text-sm font-bold text-foreground">
+                    165+ Challenging IELTS Writing Exercises (150+ &amp; 250+ Words)
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    Practiced {writingSeenIds.length} of {allWritingPrompts.length} unique prompts — rotates unseen topics automatically.
+                  </p>
                 </div>
-                <p className="text-sm font-medium text-foreground leading-relaxed">
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={pickNextUnseenWriting}
+                    className="rounded-xl gap-1.5 text-xs font-semibold"
+                  >
+                    Next Unseen Exercise <ArrowRight className="h-3.5 w-3.5" />
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={generatingWritingPrompt}
+                    onClick={() => void handleGenerateWritingPrompt()}
+                    className="rounded-xl gap-1.5 text-xs font-semibold"
+                  >
+                    {generatingWritingPrompt ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                    New AI Hard Prompt
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filter writing task type"
+                  value={writingFilter}
+                  onChange={(e) => setWritingFilter(e.target.value as "All" | IeltsWritingTaskType)}
+                  className="h-8 rounded-xl border border-border bg-background px-2.5 text-xs font-semibold text-foreground"
+                >
+                  <option value="All">All Tasks ({allWritingPrompts.length})</option>
+                  <option value="Task 1 — Academic">Task 1 — Academic (150+)</option>
+                  <option value="Task 1 — General">Task 1 — General Letters (150+)</option>
+                  <option value="Task 2 — Essay">Task 2 — Essays (250+)</option>
+                </select>
+                <select
+                  aria-label="Filter writing difficulty"
+                  value={writingDiffFilter}
+                  onChange={(e) => setWritingDiffFilter(e.target.value as "All" | IeltsDifficulty)}
+                  className="h-8 rounded-xl border border-border bg-background px-2.5 text-xs font-semibold text-foreground"
+                >
+                  <option value="All">All Difficulties</option>
+                  <option value="Band 6.5+">Band 6.5+</option>
+                  <option value="Band 7.5+">Band 7.5+</option>
+                  <option value="Band 8.0+ Challenge">Band 8.0+ Challenge</option>
+                </select>
+                <select
+                  aria-label="Select IELTS writing prompt"
+                  value={activePrompt.id}
+                  onChange={(e) => {
+                    setSelectedPromptId(e.target.value);
+                    setShowAnalysis(false);
+                    setEssayEval(null);
+                    setTeacherReply(null);
+                    markWritingSeen(e.target.value);
+                  }}
+                  className="h-8 flex-1 min-w-[220px] rounded-xl border border-border bg-background px-2.5 text-xs font-medium text-foreground"
+                >
+                  {filteredWritingPrompts.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {writingSeenIds.includes(p.id) ? "✓ " : ""}[{p.difficulty}] {p.task} · {p.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="rounded-xl bg-muted/60 p-4 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-primary">
+                  <span>{activePrompt.taskType} · {activePrompt.essayFormat} · Min {activePrompt.minWords} words</span>
+                  <Badge variant="outline" className="text-[10px] font-semibold">
+                    {activePrompt.difficulty}
+                  </Badge>
+                </div>
+                <h3 className="text-sm font-bold text-foreground">{activePrompt.title}</h3>
+                <p className="text-sm font-medium text-foreground/95 leading-relaxed">
                   {activePrompt.prompt}
                 </p>
               </div>
@@ -581,16 +993,26 @@ export default function IeltsHubPage() {
                 <div className="flex flex-wrap gap-2">
                   <Button
                     size="sm"
+                    onClick={() => void handleGradeEssay()}
+                    disabled={essay.trim().length < 25 || gradingEssay}
+                    className="rounded-xl gap-1.5"
+                  >
+                    {gradingEssay ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                    {gradingEssay ? "Examiner Grading…" : "Grade with AI IELTS Teacher"}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
                     onClick={() => setShowAnalysis(true)}
                     disabled={writingAnalysis.wordCount < 10}
                     className="rounded-xl gap-1.5"
                   >
-                    <Sparkles className="h-3.5 w-3.5" /> Analyze Draft Structure
+                    Draft Metrics
                   </Button>
                   <Button
                     asChild
                     size="sm"
-                    variant="outline"
+                    variant="ghost"
                     className="rounded-xl gap-1.5"
                   >
                     <Link
@@ -598,12 +1020,77 @@ export default function IeltsHubPage() {
                         `Review my IELTS ${activePrompt.task} draft below for Task Achievement, Coherence, Lexical Resource, and Grammar. Do NOT give an official band score; give an honest study critique and improved sentences.\n\nPrompt: ${activePrompt.prompt}\n\nDraft:\n${essay.trim() || "[Paste your essay here]"}`,
                       )}`}
                     >
-                      <Bot className="h-3.5 w-3.5" /> Deep Review in AI Tutor
+                      <Bot className="h-3.5 w-3.5" /> Open in AI Tutor
                     </Link>
                   </Button>
                 </div>
               </div>
             </div>
+
+            {essayEval && (
+              <div className="rounded-2xl border border-emerald-500/35 bg-emerald-500/[0.05] p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-bold font-display text-foreground">
+                    IELTS Teacher Evaluation
+                  </h3>
+                  <Badge className="bg-emerald-600/15 text-emerald-800 dark:text-emerald-200 border-0 font-bold">
+                    {essayEval.estimatedBandRange}
+                  </Badge>
+                </div>
+                {essayEval.criteria.length > 0 && (
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    {essayEval.criteria.map((c) => (
+                      <div key={c.name} className="rounded-xl border border-border bg-card p-3 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-foreground">{c.name}</span>
+                          <span className="text-xs font-extrabold text-primary">Band {c.band}</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-snug">{c.comment}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {essayEval.strengths.length > 0 && (
+                  <div className="space-y-1 text-xs">
+                    <div className="font-bold text-emerald-700 dark:text-emerald-300">Strengths</div>
+                    <ul className="space-y-0.5 text-foreground/90">
+                      {essayEval.strengths.map((s) => (
+                        <li key={s}>• {s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {essayEval.corrections.length > 0 && (
+                  <div className="rounded-xl border border-rose-500/25 bg-card p-3.5 space-y-2">
+                    <div className="text-xs font-bold text-rose-700 dark:text-rose-300">
+                      Sentence-by-Sentence Corrections
+                    </div>
+                    {essayEval.corrections.map((c, idx) => (
+                      <div key={idx} className="text-xs space-y-0.5 border-b border-border/50 pb-2 last:border-0 last:pb-0">
+                        <div>
+                          <span className="line-through text-rose-600 dark:text-rose-400">“{c.original}”</span>{" "}
+                          → <span className="font-semibold text-emerald-700 dark:text-emerald-300">“{c.corrected}”</span>
+                        </div>
+                        <div className="text-muted-foreground">{c.reason}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {essayEval.upgradedParagraph && (
+                  <div className="rounded-xl border border-border bg-card p-3.5 space-y-1">
+                    <div className="text-xs font-bold text-primary">Band 7.5+ Upgraded Paragraph</div>
+                    <p className="text-xs leading-relaxed text-foreground/90 italic">
+                      {essayEval.upgradedParagraph}
+                    </p>
+                  </div>
+                )}
+                {essayEval.nextFocus && (
+                  <p className="text-xs text-foreground/85">
+                    <strong>Next focus:</strong> {essayEval.nextFocus}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="space-y-4 lg:col-span-5">
@@ -674,6 +1161,100 @@ export default function IeltsHubPage() {
               )}
             </div>
 
+            {/* Real Senior IELTS Teacher Panel */}
+            <div className="rounded-2xl border border-primary/25 bg-primary/[0.04] p-5 shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold font-display text-foreground flex items-center gap-1.5">
+                  <Bot className="h-4 w-4 text-primary" /> Real IELTS Teacher Coach
+                </h3>
+                <Badge variant="outline" className="text-[10px]">Teach · Solve · Quiz</Badge>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Ask your teacher to break down the task, write a Band 8.0+ practice model, quiz your plan before drafting, or answer any question.
+              </p>
+              <div className="grid grid-cols-3 gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={teacherLoading !== null}
+                  onClick={() =>
+                    void askTeacherCoach("teach", "Writing", `${activePrompt.taskType}: ${activePrompt.prompt}`, essay.trim())
+                  }
+                  className="rounded-xl text-xs"
+                >
+                  {teacherLoading === "teach" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Teach Me"}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={teacherLoading !== null}
+                  onClick={() =>
+                    void askTeacherCoach("solve", "Writing", `${activePrompt.taskType}: ${activePrompt.prompt}`)
+                  }
+                  className="rounded-xl text-xs"
+                >
+                  {teacherLoading === "solve" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Band 8+ Model"}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={teacherLoading !== null}
+                  onClick={() =>
+                    void askTeacherCoach("quiz", "Writing", `${activePrompt.taskType}: ${activePrompt.prompt}`, essay.trim())
+                  }
+                  className="rounded-xl text-xs"
+                >
+                  {teacherLoading === "quiz" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Quiz Me"}
+                </Button>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={teacherQuestion}
+                  onChange={(e) => setTeacherQuestion(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && teacherQuestion.trim()) {
+                      e.preventDefault();
+                      void askTeacherCoach(
+                        "answer",
+                        "Writing",
+                        `${activePrompt.taskType}: ${activePrompt.prompt}`,
+                        essay.trim(),
+                        teacherQuestion.trim(),
+                      );
+                    }
+                  }}
+                  placeholder="Ask your IELTS teacher anything…"
+                  className="h-9 flex-1 rounded-xl border border-border bg-background px-3 text-xs text-foreground"
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={!teacherQuestion.trim() || teacherLoading !== null}
+                  onClick={() =>
+                    void askTeacherCoach(
+                      "answer",
+                      "Writing",
+                      `${activePrompt.taskType}: ${activePrompt.prompt}`,
+                      essay.trim(),
+                      teacherQuestion.trim(),
+                    )
+                  }
+                  className="rounded-xl text-xs px-3.5"
+                >
+                  {teacherLoading === "answer" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Ask"}
+                </Button>
+              </div>
+              {teacherReply && teacherReply.skill === "Writing" && (
+                <div className="rounded-xl border border-border bg-card p-3.5 text-xs leading-relaxed text-foreground/90 whitespace-pre-wrap max-h-[340px] overflow-y-auto">
+                  {teacherReply.reply}
+                </div>
+              )}
+            </div>
+
             <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-2">
               <h3 className="text-sm font-bold font-display text-foreground">
                 Checklist for {activePrompt.task}
@@ -693,100 +1274,232 @@ export default function IeltsHubPage() {
 
       {/* TAB: READING & LISTENING */}
       {tab === "reading" && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <article className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-3 lg:col-span-6">
-            <Badge variant="secondary">Original Practice Passage</Badge>
-            <h2 className="text-lg font-bold font-display text-foreground">
-              Urban Heat Islands &amp; Passive Cooling
-            </h2>
-            <p className="text-sm leading-relaxed text-foreground/90">
-              {READING_PASSAGE}
-            </p>
-            <div className="pt-2 border-t border-border/60 text-xs text-muted-foreground">
-              Listening drill tip: read this paragraph aloud once while paraphrasing key verbs, then notice how exam questions substitute synonyms rather than repeating exact words.
-            </div>
-          </article>
-
-          <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-4 lg:col-span-6">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold font-display text-foreground">
-                Comprehension Check
-              </h3>
-              {readingSubmitted && (
-                <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20">
-                  Score: {readingScore}/{READING_QUESTIONS.length}
-                </Badge>
-              )}
+        <div className="space-y-5">
+          <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <h2 className="text-sm font-bold text-foreground">
+                  60 Reading + 60 Listening Qualified IELTS Topics
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Pick any topic or let the platform rotate an unseen topic — every generation writes a brand-new passage or audio script with 5 exam-style questions and realistic distractors.
+                </p>
+              </div>
+              <Badge variant="outline" className="text-[11px] font-semibold">
+                Visited {rlSeenIds.length} / {IELTS_READING_TOPICS.length + IELTS_LISTENING_TOPICS.length} topics
+              </Badge>
             </div>
 
-            {READING_QUESTIONS.map((q, idx) => {
-              const chosen = readingAnswers[q.id];
-              return (
-                <div key={q.id} className="space-y-2 border-b border-border/60 pb-4 last:border-b-0">
-                  <p className="text-sm font-semibold text-foreground">
-                    {idx + 1}. {q.question}
-                  </p>
-                  <div className="space-y-1.5">
-                    {q.options.map((opt, optIdx) => {
-                      const isSelected = chosen === optIdx;
-                      const isCorrect = q.correctIndex === optIdx;
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() =>
-                            !readingSubmitted &&
-                            setReadingAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
-                          }
-                          className={cn(
-                            "w-full rounded-xl border px-3 py-2 text-left text-xs transition",
-                            readingSubmitted
-                              ? isCorrect
-                                ? "border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 font-semibold"
-                                : isSelected
-                                  ? "border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                                  : "border-border/70 text-muted-foreground"
-                              : isSelected
-                                ? "border-primary bg-primary/[0.08] font-semibold text-primary"
-                                : "border-border/80 hover:border-primary/40",
-                          )}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {readingSubmitted && (
-                    <p className="text-xs text-muted-foreground pt-1">
-                      <strong>Explanation:</strong> {q.explanation}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="flex gap-2">
-              {!readingSubmitted ? (
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 bg-muted/30 p-3">
+                <select
+                  aria-label="Choose IELTS Reading topic"
+                  value={selectedReadingTopic.id}
+                  onChange={(e) => {
+                    const found = IELTS_READING_TOPICS.find((t) => t.id === e.target.value);
+                    if (found) setSelectedReadingTopic(found);
+                  }}
+                  className="h-9 flex-1 min-w-[180px] rounded-xl border border-border bg-background px-2.5 text-xs font-medium text-foreground"
+                >
+                  {IELTS_READING_TOPICS.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {rlSeenIds.includes(t.id) ? "✓ " : ""}{t.section} · {t.title} ({t.difficulty})
+                    </option>
+                  ))}
+                </select>
                 <Button
                   size="sm"
-                  onClick={() => setReadingSubmitted(true)}
-                  disabled={Object.keys(readingAnswers).length < READING_QUESTIONS.length}
-                  className="rounded-xl"
+                  variant={rlSkill === "reading" ? "default" : "outline"}
+                  disabled={generatingRl}
+                  onClick={() => void handleGenerateRl("reading")}
+                  className="rounded-xl gap-1.5 whitespace-nowrap"
                 >
-                  Check Answers
+                  {generatingRl && rlSkill === "reading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <BookOpen className="h-3.5 w-3.5" />}
+                  Next Unseen Reading
                 </Button>
-              ) : (
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 bg-muted/30 p-3">
+                <select
+                  aria-label="Choose IELTS Listening scenario"
+                  value={selectedListeningTopic.id}
+                  onChange={(e) => {
+                    const found = IELTS_LISTENING_TOPICS.find((t) => t.id === e.target.value);
+                    if (found) setSelectedListeningTopic(found);
+                  }}
+                  className="h-9 flex-1 min-w-[180px] rounded-xl border border-border bg-background px-2.5 text-xs font-medium text-foreground"
+                >
+                  {IELTS_LISTENING_TOPICS.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {rlSeenIds.includes(t.id) ? "✓ " : ""}{t.section} · {t.title} ({t.difficulty})
+                    </option>
+                  ))}
+                </select>
                 <Button
+                  size="sm"
+                  variant={rlSkill === "listening" ? "default" : "outline"}
+                  disabled={generatingRl}
+                  onClick={() => void handleGenerateRl("listening")}
+                  className="rounded-xl gap-1.5 whitespace-nowrap"
+                >
+                  {generatingRl && rlSkill === "listening" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Headphones className="h-3.5 w-3.5" />}
+                  Next Unseen Listening
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            <article className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-3 lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Badge variant="secondary">
+                  {customRl?.skill === "listening" ? "Fresh AI Listening Drill" : customRl ? "Fresh AI Reading Passage" : "Original Practice Passage"}
+                </Badge>
+                <Button
+                  type="button"
                   size="sm"
                   variant="outline"
-                  onClick={() => {
-                    setReadingAnswers({});
-                    setReadingSubmitted(false);
-                  }}
-                  className="rounded-xl"
+                  onClick={toggleRlAudio}
+                  className="rounded-xl gap-1.5 text-xs"
                 >
-                  Try Again
+                  {speakingRlAudio ? <Square className="h-3 w-3" /> : <Volume2 className="h-3.5 w-3.5" />}
+                  {speakingRlAudio ? "Stop Audio" : customRl?.skill === "listening" ? "Play Listening Audio" : "Listen Aloud"}
                 </Button>
+              </div>
+              <h2 className="text-lg font-bold font-display text-foreground">
+                {activeRlTitle}
+              </h2>
+              <p className="text-sm leading-relaxed text-foreground/90 whitespace-pre-wrap">
+                {activeRlText}
+              </p>
+              <div className="pt-2 border-t border-border/60 text-xs text-muted-foreground">
+                <strong>Strategy tip:</strong> {activeRlTip}
+              </div>
+            </article>
+
+            <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-sm space-y-4 lg:col-span-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold font-display text-foreground">
+                  Comprehension Check
+                </h3>
+                {readingSubmitted && (
+                  <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20">
+                    Score: {readingScore}/{activeRlQuestions.length}
+                  </Badge>
+                )}
+              </div>
+
+              {activeRlQuestions.map((q, idx) => {
+                const chosen = readingAnswers[q.id];
+                return (
+                  <div key={q.id} className="space-y-2 border-b border-border/60 pb-4 last:border-b-0">
+                    <p className="text-sm font-semibold text-foreground">
+                      {idx + 1}. {q.question}
+                    </p>
+                    <div className="space-y-1.5">
+                      {q.options.map((opt, optIdx) => {
+                        const isSelected = chosen === optIdx;
+                        const isCorrect = q.correctIndex === optIdx;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() =>
+                              !readingSubmitted &&
+                              setReadingAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
+                            }
+                            className={cn(
+                              "w-full rounded-xl border px-3 py-2 text-left text-xs transition",
+                              readingSubmitted
+                                ? isCorrect
+                                  ? "border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 font-semibold"
+                                  : isSelected
+                                    ? "border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300"
+                                    : "border-border/70 text-muted-foreground"
+                                : isSelected
+                                  ? "border-primary bg-primary/[0.08] font-semibold text-primary"
+                                  : "border-border/80 hover:border-primary/40",
+                            )}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {readingSubmitted && (
+                      <p className="text-xs text-muted-foreground pt-1">
+                        <strong>Explanation:</strong> {q.explanation}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+
+              <div className="flex flex-wrap gap-2">
+                {!readingSubmitted ? (
+                  <Button
+                    size="sm"
+                    onClick={() => setReadingSubmitted(true)}
+                    disabled={Object.keys(readingAnswers).length < activeRlQuestions.length}
+                    className="rounded-xl"
+                  >
+                    Check Answers
+                  </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setReadingAnswers({});
+                      setReadingSubmitted(false);
+                    }}
+                    className="rounded-xl"
+                  >
+                    Try Again
+                  </Button>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/60">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={teacherLoading !== null}
+                  onClick={() =>
+                    void askTeacherCoach(
+                      "teach",
+                      rlSkill === "listening" ? "Listening" : "Reading",
+                      activeRlTitle,
+                      activeRlText,
+                    )
+                  }
+                  className="rounded-xl gap-1.5 text-xs"
+                >
+                  {teacherLoading === "teach" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Bot className="h-3.5 w-3.5 text-primary" />}
+                  Teach Traps &amp; Strategy
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  disabled={teacherLoading !== null}
+                  onClick={() =>
+                    void askTeacherCoach(
+                      "quiz",
+                      rlSkill === "listening" ? "Listening" : "Reading",
+                      activeRlTitle,
+                      activeRlText,
+                    )
+                  }
+                  className="rounded-xl gap-1.5 text-xs"
+                >
+                  {teacherLoading === "quiz" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Quiz Me on Synonyms"}
+                </Button>
+              </div>
+              {teacherReply && (teacherReply.skill === "Reading" || teacherReply.skill === "Listening") && (
+                <div className="rounded-xl border border-primary/25 bg-primary/[0.04] p-3.5 text-xs leading-relaxed text-foreground/90 whitespace-pre-wrap max-h-[280px] overflow-y-auto">
+                  {teacherReply.reply}
+                </div>
               )}
             </div>
           </div>

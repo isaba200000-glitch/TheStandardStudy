@@ -13,6 +13,7 @@ import {
   PenTool,
   Play,
   RotateCcw,
+  Sparkles,
   Square,
   Volume2,
 } from "lucide-react";
@@ -20,8 +21,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { usePremium } from "@/hooks/use-premium";
+import { useAppAuth } from "@/lib/auth-context";
+import { useToast } from "@/hooks/use-toast";
 import { apiUrl } from "@/lib/api-url";
+import { getAuthToken } from "@workspace/api-client-react";
 import { awardXp } from "@/lib/rewards";
+import { parseListeningSegments, selectVoiceForRole } from "@/lib/ielts-audio";
+import { scoreToPracticeBand } from "@/lib/band-analytics";
 import { cn } from "@/lib/utils";
 
 type MockSection = "listening" | "reading" | "writing" | "speaking";
@@ -40,6 +46,7 @@ interface IeltsMockTest {
   title: string;
   subtitle: string;
   isFree: boolean;
+  isAiGenerated?: boolean;
   durationMinutes: number;
   listeningScript: string;
   listeningQuestions: MockMcq[];
@@ -355,7 +362,20 @@ function loadMockHistory(): Record<string, number> {
 
 export function IeltsMockTests() {
   const { isOwner, isPremium } = usePremium();
+  const { isSignedIn } = useAppAuth();
+  const { toast } = useToast();
   const hasFullAccess = isOwner || isPremium;
+
+  const [aiMocks, setAiMocks] = useState<IeltsMockTest[]>([]);
+  const [generatingMock, setGeneratingMock] = useState(false);
+  const [mockQuota, setMockQuota] = useState<{
+    plan: "free" | "premium" | "owner";
+    period: "daily" | "unlimited";
+    limit: number | null;
+    used: number;
+    remaining: number | null;
+  } | null>(null);
+  const [mockTrack, setMockTrack] = useState<"Academic" | "General Training">("Academic");
 
   const [activeMockId, setActiveMockId] = useState<string>("mock-1");
   const [attemptSeed, setAttemptSeed] = useState<number>(() => Math.floor(Math.random() * 100000));
@@ -366,13 +386,86 @@ export function IeltsMockTests() {
   const [task2Text, setTask2Text] = useState("");
   const [showTranscript, setShowTranscript] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [activeSpeaker, setActiveSpeaker] = useState<string | null>(null);
+  const [audioPlaysCount, setAudioPlaysCount] = useState(0);
+  const [strictExamMode, setStrictExamMode] = useState(false);
+  const [savedToCloud, setSavedToCloud] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(60 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [aiWritingFeedback, setAiWritingFeedback] = useState<string | null>(null);
   const [loadingFeedback, setLoadingFeedback] = useState(false);
 
-  const baseMock = IELTS_MOCK_TESTS.find((m) => m.id === activeMockId) || IELTS_MOCK_TESTS[0];
+  const allMocks = useMemo(() => [...aiMocks, ...IELTS_MOCK_TESTS], [aiMocks]);
+  const baseMock = allMocks.find((m) => m.id === activeMockId) || allMocks[0];
+
+  useEffect(() => {
+    if (!isSignedIn) {
+      setMockQuota(null);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const token = await getAuthToken();
+        const res = await fetch(apiUrl("/gemini/ielts-mock-generate/quota"), {
+          credentials: "same-origin",
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        if (res.ok && !cancelled) {
+          setMockQuota(await res.json());
+        }
+      } catch {
+        // ignore quota fetch errors
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isSignedIn]);
+
+  const generateFreshAiMock = async () => {
+    setGeneratingMock(true);
+    try {
+      const token = await getAuthToken();
+      const res = await fetch(apiUrl("/gemini/ielts-mock-generate"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ track: mockTrack }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data?.quota) setMockQuota(data.quota);
+      if (!res.ok) {
+        toast({
+          title: res.status === 401 ? "Sign in required" : "Could not generate mock test",
+          description: data?.error || "Please try again shortly.",
+          variant: "destructive",
+        });
+        return;
+      }
+      if (data?.mock) {
+        const fresh = data.mock as IeltsMockTest;
+        setAiMocks((prev) => [fresh, ...prev.slice(0, 4)]);
+        resetMock(fresh.id);
+        toast({
+          title: `Brand-new ${mockTrack} mock ready!`,
+          description: fresh.title,
+        });
+      }
+    } catch {
+      toast({
+        title: "Network error",
+        description: "Could not reach the mock test generator. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setGeneratingMock(false);
+    }
+  };
   const mock = useMemo<IeltsMockTest>(() => {
     const variantIdx = (attemptSeed + (mockHistory[baseMock.id] ?? 0)) % EXTRA_SPEAKING_POOLS.cueCards.length;
     const isRepeatAttempt = (mockHistory[baseMock.id] ?? 0) > 0;
@@ -438,32 +531,75 @@ export function IeltsMockTests() {
     secondsLeft % 60,
   ).padStart(2, "0")}`;
 
+  const listeningSegments = useMemo(
+    () => parseListeningSegments(mock.listeningScript),
+    [mock.listeningScript],
+  );
+
   const playListeningAudio = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     const synth = window.speechSynthesis;
     try {
       if (synth.paused) synth.resume();
-      if (synth.speaking) {
+      if (isPlayingAudio || synth.speaking) {
         synth.cancel();
         setIsPlayingAudio(false);
+        setActiveSpeaker(null);
         return;
       }
-      const utter = new SpeechSynthesisUtterance(mock.listeningScript);
+      if (strictExamMode && audioPlaysCount >= 1) {
+        toast({
+          title: "Strict Exam Mode",
+          description: "In the real IELTS exam, Listening audio plays only once. Switch off Strict Mode if you want another replay.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const segments = listeningSegments;
+      if (segments.length === 0) return;
+
       const voices = synth.getVoices();
-      const british =
-        voices.find((v) => /en-GB/i.test(v.lang)) ||
-        voices.find((v) => /^en/i.test(v.lang));
-      if (british) utter.voice = british;
-      utter.lang = british?.lang || "en-GB";
-      utter.rate = 0.94;
-      utter.onend = () => setIsPlayingAudio(false);
-      utter.onerror = () => setIsPlayingAudio(false);
       setIsPlayingAudio(true);
-      setTimeout(() => {
+      setAudioPlaysCount((n) => n + 1);
+
+      let cancelled = false;
+      const playAt = (index: number) => {
+        if (cancelled || index >= segments.length) {
+          setIsPlayingAudio(false);
+          setActiveSpeaker(null);
+          return;
+        }
+        const seg = segments[index];
+        setActiveSpeaker(`${seg.speakerName} (${seg.role})`);
+        const utter = new SpeechSynthesisUtterance(seg.text);
+        const chosenVoice = selectVoiceForRole(voices, seg.role);
+        if (chosenVoice) {
+          utter.voice = chosenVoice;
+          utter.lang = chosenVoice.lang;
+        } else {
+          utter.lang = "en-GB";
+        }
+        utter.rate = seg.rate;
+        utter.pitch = seg.pitch;
+        utter.onend = () => {
+          if (cancelled) return;
+          if (seg.pauseAfterMs > 0) {
+            setTimeout(() => playAt(index + 1), seg.pauseAfterMs);
+          } else {
+            playAt(index + 1);
+          }
+        };
+        utter.onerror = () => {
+          setIsPlayingAudio(false);
+          setActiveSpeaker(null);
+        };
         synth.speak(utter);
-      }, 30);
+      };
+
+      setTimeout(() => playAt(0), 40);
     } catch {
       setIsPlayingAudio(false);
+      setActiveSpeaker(null);
     }
   };
 
@@ -472,14 +608,17 @@ export function IeltsMockTests() {
       window.speechSynthesis.cancel();
     }
     if (nextId) setActiveMockId(nextId);
-    setAttemptSeed(Math.floor(Math.random() * 100000) + Date.now() % 997);
+    setAttemptSeed(Math.floor(Math.random() * 100000) + (Date.now() % 997));
     setSection("listening");
     setAnswers({});
     setTask1Text("");
     setTask2Text("");
     setShowTranscript(false);
     setIsPlayingAudio(false);
-    setSecondsLeft(60 * 60);
+    setActiveSpeaker(null);
+    setAudioPlaysCount(0);
+    setSavedToCloud(false);
+    setSecondsLeft(strictExamMode ? 10 * 60 : 60 * 60);
     setTimerRunning(false);
     setSubmitted(false);
     setAiWritingFeedback(null);
@@ -490,15 +629,19 @@ export function IeltsMockTests() {
     if (combined.length < 30) return;
     setLoadingFeedback(true);
     try {
+      const token = await getAuthToken();
       const res = await fetch(apiUrl("/gemini/tutor"), {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           qualification: "IELTS",
           subject: "Writing Task 1 & 2",
           mode: "simple",
-          message: `You are a friendly IELTS writing teacher. Review this student's mock test writing honestly and kindly. Give: (1) 2 strengths, (2) 3 simple fixes for grammar & vocabulary, (3) one short upgraded paragraph example. Remind them this is a practice estimate, not an official score.\n\n${combined}`,
+          message: `You are a real IELTS writing teacher. Evaluate this student's mock test writing strictly and constructively across Task Achievement, Coherence, Lexical Resource, and Grammar. Give: (1) estimated practice band range (not an official score), (2) 2 concrete strengths, (3) 3 specific grammar/vocabulary corrections, (4) one short Band 7.5+ upgraded paragraph. Plain clean English only, no <br> tags or markdown symbols.\n\n${combined}`,
         }),
       });
       if (res.ok) {
@@ -509,6 +652,43 @@ export function IeltsMockTests() {
       setAiWritingFeedback("Could not reach the writing teacher right now. Please try again shortly.");
     } finally {
       setLoadingFeedback(false);
+    }
+  };
+
+  const saveAttemptToCloud = async (lCorrect: number, rCorrect: number) => {
+    if (!isSignedIn) return;
+    try {
+      const lBand = scoreToPracticeBand(lCorrect, mock.listeningQuestions.length);
+      const rBand = scoreToPracticeBand(rCorrect, mock.readingQuestions.length);
+      const overall = Math.round(((lBand + rBand) / 2) * 2) / 2;
+      const token = await getAuthToken();
+      const res = await fetch(apiUrl("/cloud/mock-attempts"), {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          examType: "IELTS",
+          mockId: baseMock.id,
+          mockTitle: mock.title,
+          practiceBandEstimate: overall.toFixed(1),
+          listeningScore: lCorrect,
+          readingScore: rCorrect,
+          writingFeedback: aiWritingFeedback,
+          answersJson: {
+            listeningTotal: mock.listeningQuestions.length,
+            readingTotal: mock.readingQuestions.length,
+            listeningBand: lBand,
+            readingBand: rBand,
+            strictExamMode,
+          },
+        }),
+      });
+      if (res.ok) setSavedToCloud(true);
+    } catch {
+      // ignore cloud sync failures
     }
   };
 
@@ -525,6 +705,7 @@ export function IeltsMockTests() {
       return next;
     });
     awardXp(45, `Completed IELTS ${mock.title}`, true);
+    void saveAttemptToCloud(scoreSummary.lCorrect, scoreSummary.rCorrect);
     if (task1Text.trim().length > 20 || task2Text.trim().length > 20) {
       void requestWritingFeedback();
     }
@@ -532,9 +713,50 @@ export function IeltsMockTests() {
 
   return (
     <div className="space-y-6">
+      {/* Fresh AI Unique Mock Generator Bar */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-primary/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-0.5 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-foreground">
+            <Sparkles className="h-4 w-4 text-primary shrink-0" />
+            <span>Generate a Brand-New Unique IELTS Mock Test</span>
+            {mockQuota && (
+              <Badge variant="outline" className="text-[10px] font-semibold">
+                {mockQuota.period === "unlimited"
+                  ? "Unlimited (Owner)"
+                  : `${mockQuota.remaining} / ${mockQuota.limit} left today (${mockQuota.plan})`}
+              </Badge>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Every click creates a completely fresh Listening script, Reading passage, Writing tasks &amp; Speaking cards. Free: 2/day · Premium: 20/day.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <select
+            value={mockTrack}
+            onChange={(e) => setMockTrack(e.target.value as "Academic" | "General Training")}
+            aria-label="IELTS mock track"
+            className="h-9 rounded-xl border border-border bg-background px-3 text-xs font-semibold text-foreground"
+          >
+            <option value="Academic">Academic</option>
+            <option value="General Training">General Training</option>
+          </select>
+          <Button
+            type="button"
+            size="sm"
+            disabled={generatingMock || (mockQuota !== null && mockQuota.remaining === 0)}
+            onClick={() => void generateFreshAiMock()}
+            className="rounded-xl gap-1.5 font-semibold"
+          >
+            {generatingMock ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+            {generatingMock ? "Creating Mock…" : "Generate Fresh Mock"}
+          </Button>
+        </div>
+      </div>
+
       {/* Mock Test Picker */}
       <div className="grid gap-4 md:grid-cols-3">
-        {IELTS_MOCK_TESTS.map((item) => {
+        {allMocks.map((item) => {
           const locked = !item.isFree && !hasFullAccess;
           const active = item.id === activeMockId;
           return (
@@ -551,9 +773,13 @@ export function IeltsMockTests() {
             >
               <div className="flex items-center justify-between gap-2 w-full">
                 <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Mock #{item.number} · 4 Sections
+                  {item.isAiGenerated ? "Fresh AI Mock · 4 Sections" : `Mock #${item.number} · 4 Sections`}
                 </span>
-                {item.isFree ? (
+                {item.isAiGenerated ? (
+                  <Badge className="bg-primary/15 text-primary border-0 text-[10px]">
+                    New Unique
+                  </Badge>
+                ) : item.isFree ? (
                   <Badge className="bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border-0 text-[10px]">
                     Free
                   </Badge>
@@ -647,6 +873,26 @@ export function IeltsMockTests() {
               </Button>
               <Button
                 size="sm"
+                variant={strictExamMode ? "default" : "outline"}
+                onClick={() => {
+                  const next = !strictExamMode;
+                  setStrictExamMode(next);
+                  setSecondsLeft(
+                    next
+                      ? section === "listening"
+                        ? 10 * 60
+                        : section === "reading"
+                          ? 20 * 60
+                          : 30 * 60
+                      : 60 * 60,
+                  );
+                }}
+                className="rounded-xl h-8 text-xs"
+              >
+                {strictExamMode ? "Strict Exam: ON" : "Strict Exam Mode"}
+              </Button>
+              <Button
+                size="sm"
                 variant="ghost"
                 onClick={() => resetMock()}
                 className="rounded-xl h-8 text-xs gap-1"
@@ -660,30 +906,48 @@ export function IeltsMockTests() {
           {section === "listening" && (
             <div className="grid gap-5 lg:grid-cols-12">
               <div className="lg:col-span-5 rounded-2xl border border-border bg-card p-5 space-y-4">
-                <div className="flex items-center gap-2">
-                  <Headphones className="h-5 w-5 text-sky-600" />
-                  <h3 className="text-base font-bold font-display">Listening Audio Track</h3>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Headphones className="h-5 w-5 text-sky-600" />
+                    <h3 className="text-base font-bold font-display">Multi-Voice Listening Audio</h3>
+                  </div>
+                  <Badge variant="outline" className="text-[10px]">
+                    {listeningSegments.length} turns
+                  </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Listen carefully to the spoken recording before answering the questions. Just like the real exam, take quick notes while you listen.
+                  Distinct speaker voices (Narrator, Presenter &amp; Co-Host with UK/AU/US accent pacing) mirror real IELTS Listening transitions.
+                  {strictExamMode ? " Strict Exam Mode allows 1 play only." : ""}
                 </p>
+                {activeSpeaker && (
+                  <div className="flex items-center gap-2 rounded-xl border border-sky-500/35 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-800 dark:text-sky-200">
+                    <Volume2 className="h-3.5 w-3.5 animate-pulse" />
+                    Now speaking: {activeSpeaker}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2">
                   <Button onClick={playListeningAudio} className="rounded-xl gap-2">
                     {isPlayingAudio ? <Square className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                    {isPlayingAudio ? "Stop Audio" : "Play Audio"}
+                    {isPlayingAudio ? "Stop Audio" : strictExamMode && audioPlaysCount >= 1 ? "Audio Played (1/1)" : "Play Multi-Voice Audio"}
                   </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => setShowTranscript((v) => !v)}
-                    className="rounded-xl gap-1.5"
-                  >
-                    <Volume2 className="h-4 w-4" />
-                    {showTranscript ? "Hide Script" : "Show Script"}
-                  </Button>
+                  {!strictExamMode && (
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowTranscript((v) => !v)}
+                      className="rounded-xl gap-1.5"
+                    >
+                      <Volume2 className="h-4 w-4" />
+                      {showTranscript ? "Hide Script" : "Show Script"}
+                    </Button>
+                  )}
                 </div>
-                {showTranscript && (
-                  <div className="rounded-xl bg-muted/60 p-4 text-xs leading-relaxed text-foreground/90">
-                    {mock.listeningScript}
+                {showTranscript && !strictExamMode && (
+                  <div className="rounded-xl bg-muted/60 p-4 space-y-2 text-xs leading-relaxed text-foreground/90">
+                    {listeningSegments.map((seg) => (
+                      <p key={seg.id}>
+                        <strong className="text-foreground">{seg.speakerName}:</strong> {seg.text}
+                      </p>
+                    ))}
                   </div>
                 )}
               </div>
@@ -942,6 +1206,38 @@ export function IeltsMockTests() {
                   </p>
                 </div>
               )}
+
+              {/* Auto-Fix Weak Spots Action Panel */}
+              <div className="rounded-xl border border-primary/25 bg-card p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-bold text-foreground">
+                    Auto-Fix Weak Spots After This Mock
+                  </div>
+                  {savedToCloud && (
+                    <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-500/40">
+                      Synced to Band Trajectory
+                    </Badge>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {scoreSummary.lCorrect < mock.listeningQuestions.length && (
+                    <Button asChild size="sm" variant="outline" className="rounded-xl text-xs">
+                      <Link href="/ielts?tab=reading">Fix Listening Traps →</Link>
+                    </Button>
+                  )}
+                  {scoreSummary.rCorrect < mock.readingQuestions.length && (
+                    <Button asChild size="sm" variant="outline" className="rounded-xl text-xs">
+                      <Link href="/ielts?tab=reading">Drill Reading Paraphrasing →</Link>
+                    </Button>
+                  )}
+                  <Button asChild size="sm" variant="outline" className="rounded-xl text-xs">
+                    <Link href="/ielts?tab=writing">Practice Challenging Writing →</Link>
+                  </Button>
+                  <Button asChild size="sm" className="rounded-xl text-xs">
+                    <Link href="/progress">View Band Trajectory &amp; PDF Report →</Link>
+                  </Button>
+                </div>
+              </div>
             </div>
           )}
         </div>

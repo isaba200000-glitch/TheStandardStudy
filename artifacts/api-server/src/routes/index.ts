@@ -23,6 +23,8 @@ import whopWebhookRouter from "./whop-webhook";
 import geminiRouter from "./gemini";
 import databaseRouter from "./database";
 import aiEngineRouter from "./ai-engine";
+import pastPapersRouter from "./past-papers";
+import masterySyncRouter from "./mastery-sync";
 import { createRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
@@ -61,5 +63,7 @@ router.use(coursesRouter);
 router.use(examCalendarRouter);
 router.use(pushNotificationsRouter);
 router.use(databaseRouter);
+router.use(pastPapersRouter);
+router.use(masterySyncRouter);
 
 export default router;

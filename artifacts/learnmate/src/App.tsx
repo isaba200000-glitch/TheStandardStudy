@@ -23,6 +23,7 @@ import NotFound from "./pages/not-found";
 const DashboardPage = lazy(() => import("./pages/dashboard"));
 const PastPapersPage = lazy(() => import("./pages/past-papers"));
 const QualificationHubPage = lazy(() => import("./pages/qualification-hub"));
+const ChapterMasteryPage = lazy(() => import("./pages/chapter-mastery"));
 const IeltsHubPage = lazy(() => import("./pages/ielts-hub"));
 const SatHubPage = lazy(() => import("./pages/sat-hub"));
 const StudyMaterialsPage = lazy(() => import("./pages/study-materials"));
@@ -181,6 +182,25 @@ function AboutRoute() {
   return <AboutPage isPublic />;
 }
 
+function FocusStudioRoute() {
+  const { isSignedIn, authReady } = useAppAuth();
+  if (!authReady) return <PageLoader />;
+  if (isSignedIn) {
+    return (
+      <AppLayout>
+        <FocusStudioPage />
+      </AppLayout>
+    );
+  }
+  return (
+    <div className="min-h-[100dvh] bg-background">
+      <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+        <FocusStudioPage />
+      </div>
+    </div>
+  );
+}
+
 function ClerkAuthConfigurator() {
   const { getToken } = useAuth();
   useEffect(() => {
@@ -257,6 +277,7 @@ function AppRoutes() {
         <Route path="/alevel" component={() => <ProtectedRoute component={() => <QualificationHubPage level="A-Level" />} />} />
         <Route path="/ssc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="SSC" />} />} />
         <Route path="/hsc" component={() => <ProtectedRoute component={() => <QualificationHubPage level="HSC" />} />} />
+        <Route path="/chapter-mastery" component={() => <ProtectedRoute component={ChapterMasteryPage} />} />
         <Route path="/ielts" component={() => <ProtectedRoute component={IeltsHubPage} />} />
         <Route path="/ielts-hub" component={() => <Redirect to="/ielts" />} />
         <Route path="/ielts-courses" component={() => <Redirect to="/ielts" />} />
@@ -267,7 +288,7 @@ function AppRoutes() {
         <Route path="/study-materials" component={() => <ProtectedRoute component={StudyMaterialsPage} />} />
         <Route path="/question-solver" component={() => <ProtectedRoute component={QuestionSolverPage} />} />
         <Route path="/ielts-speaking" component={() => <Redirect to="/ielts?tab=speaking" />} />
-        <Route path="/tutor" component={() => <ProtectedRoute component={FocusStudioPage} />} />
+        <Route path="/tutor" component={FocusStudioRoute} />
         <Route path="/focus-studio" component={() => <Redirect to="/tutor" />} />
         <Route path="/notes" component={() => <ProtectedRoute component={NotesPage} />} />
         <Route path="/flashcards" component={() => <Redirect to="/study-materials?tab=flashcards" />} />
