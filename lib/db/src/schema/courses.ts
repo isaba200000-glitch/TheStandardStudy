@@ -1,4 +1,4 @@
-import { pgTable, serial, text, integer, timestamp, unique } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, timestamp, unique, uniqueIndex } from "drizzle-orm/pg-core";
 
 // Shared AI-generated lesson content cache (same content for all students)
 export const courseLessonCacheTable = pgTable(
@@ -11,7 +11,7 @@ export const courseLessonCacheTable = pgTable(
     imageUrl: text("image_url"), // nullable — AI illustration generated on first view
     generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique("course_lesson_cache_topic_lesson_idx").on(t.topic, t.lessonIndex)],
+  (t) => [uniqueIndex("course_lesson_cache_topic_lesson_idx").on(t.topic, t.lessonIndex)],
 );
 
 // AI-generated hero image per course topic (generated once, cached globally)
@@ -37,7 +37,7 @@ export const courseLessonImagesTable = pgTable(
     photographerUrl: text("photographer_url"),
     generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique("course_lesson_images_topic_lesson_idx").on(t.topic, t.lessonIndex)],
+  (t) => [uniqueIndex("course_lesson_images_topic_lesson_idx").on(t.topic, t.lessonIndex)],
 );
 
 // Step-by-step visual guide images per lesson (concept → process → real-world)
@@ -55,7 +55,7 @@ export const courseLessonStepImagesTable = pgTable(
     photographerUrl: text("photographer_url"),
     generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique("course_lesson_step_images_uq").on(t.topic, t.lessonIndex, t.stepNumber)],
+  (t) => [uniqueIndex("course_lesson_step_images_uq").on(t.topic, t.lessonIndex, t.stepNumber)],
 );
 
 // Per-student lesson completion tracking
@@ -68,7 +68,7 @@ export const courseProgressTable = pgTable(
     lessonIndex: integer("lesson_index").notNull(),
     completedAt: timestamp("completed_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique("course_progress_user_topic_lesson_idx").on(t.userId, t.topic, t.lessonIndex)],
+  (t) => [uniqueIndex("course_progress_user_topic_lesson_idx").on(t.userId, t.topic, t.lessonIndex)],
 );
 
 // Daily lesson usage for free-tier limiting
@@ -80,5 +80,5 @@ export const courseUsageTable = pgTable(
     day: text("day").notNull(), // "YYYY-MM-DD" in Asia/Dhaka
     lessonsGenerated: integer("lessons_generated").notNull().default(0),
   },
-  (t) => [unique("course_usage_user_day_idx").on(t.userId, t.day)],
+  (t) => [uniqueIndex("course_usage_user_day_idx").on(t.userId, t.day)],
 );

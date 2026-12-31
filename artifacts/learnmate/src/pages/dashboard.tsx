@@ -29,18 +29,19 @@ import {
   useLearnovaStore,
 } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
+import { useLang } from "@/lib/i18n";
 import { useToast } from "@/hooks/use-toast";
 import { ExamCountdownWidget } from "@/components/dashboard/exam-countdown-widget";
 import { StudyStreakWidget } from "@/components/dashboard/study-streak-widget";
 import { computeStreakStatus, formatLocalDateKey, recordDailyStudy } from "@/lib/study-streak";
 
 const STUDY_TOOLS = [
-  { label: "Past Papers",     href: "/past-papers",                   icon: FileText,     bg: "bg-emerald-500/12", iconColor: "text-emerald-600 dark:text-emerald-400" },
-  { label: "Question Solver", href: "/question-solver",               icon: CheckSquare,  bg: "bg-amber-500/12",   iconColor: "text-amber-600 dark:text-amber-400" },
-  { label: "Flashcards",      href: "/study-materials?tab=flashcards", icon: Layers,      bg: "bg-blue-500/12",    iconColor: "text-blue-600 dark:text-blue-400" },
-  { label: "Study Planner",   href: "/planner",                       icon: CalendarDays, bg: "bg-violet-500/12",  iconColor: "text-violet-600 dark:text-violet-400" },
-  { label: "Revision Notes",  href: "/study-materials",               icon: NotebookPen,  bg: "bg-orange-500/12",  iconColor: "text-orange-600 dark:text-orange-400" },
-  { label: "Classrooms",      href: "/classrooms",                    icon: Trophy,       bg: "bg-rose-500/12",    iconColor: "text-rose-600 dark:text-rose-400" },
+  { key: "dash.pastPapers",     fallback: "Past Papers",     href: "/past-papers",     icon: FileText,     bg: "bg-emerald-500/12", iconColor: "text-emerald-600 dark:text-emerald-400" },
+  { key: "dash.mockExams",      fallback: "Mock Exams",      href: "/mock-exams",      icon: Gamepad2,     bg: "bg-indigo-500/12",  iconColor: "text-indigo-600 dark:text-indigo-400" },
+  { key: "dash.chapterMastery", fallback: "Chapter Mastery", href: "/chapter-mastery", icon: Layers,       bg: "bg-blue-500/12",    iconColor: "text-blue-600 dark:text-blue-400" },
+  { key: "dash.studyResources", fallback: "Study Resources", href: "/study-materials", icon: NotebookPen,  bg: "bg-orange-500/12",  iconColor: "text-orange-600 dark:text-orange-400" },
+  { key: "dash.studyPlanner",   fallback: "Study Planner",   href: "/planner",         icon: CalendarDays, bg: "bg-violet-500/12",  iconColor: "text-violet-600 dark:text-violet-400" },
+  { key: "dash.classrooms",     fallback: "Classrooms",      href: "/classrooms",      icon: Trophy,       bg: "bg-rose-500/12",    iconColor: "text-rose-600 dark:text-rose-400" },
 ];
 
 const AI_QUICK_ACTIONS = [
@@ -48,13 +49,14 @@ const AI_QUICK_ACTIONS = [
   { label: "Ask AI Teacher",         href: "/assistant",         icon: Lightbulb,    color: "text-amber-600 dark:text-amber-400" },
   { label: "Study Slide Maker",      href: "/presentations",     icon: Presentation, color: "text-primary" },
   { label: "Daily Language Path",    href: "/languages",         icon: Languages,    color: "text-teal-700 dark:text-teal-400" },
-  { label: "Paper-Sheet Solver",     href: "/question-solver",   icon: CheckSquare,  color: "text-slate-700 dark:text-slate-300" },
-  { label: "Quick Practice Quiz",    href: "/quizzes",           icon: Gamepad2,     color: "text-sky-700 dark:text-sky-400" },
+  { label: "Question Solver",        href: "/question-solver",   icon: CheckSquare,  color: "text-slate-700 dark:text-slate-300" },
+  { label: "Timed Mock Exams",       href: "/mock-exams",        icon: Gamepad2,     color: "text-sky-700 dark:text-sky-400" },
 ];
 
 export default function DashboardPage() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const { t } = useLang();
   const { profile, teacherListings, papers } = useLearnovaStore();
   const { user } = useAppAuth();
   const isOwner = isOwnerAccount(user?.email) || isOwnerAccount(profile?.email);
@@ -110,7 +112,7 @@ export default function DashboardPage() {
           <div className="relative z-10 flex h-full flex-col justify-between gap-3 sm:gap-4 p-4 sm:p-6 sm:flex-row sm:items-center">
             <div className="space-y-2 sm:space-y-2.5 max-w-xl min-w-0">
               <h1 className="text-xl sm:text-3xl font-bold tracking-tight font-display">
-                Welcome back, {firstName}
+                {t("dash.welcome", "Welcome back")}, {firstName}
               </h1>
               <p className="text-sm sm:text-[15px] text-slate-100/90 leading-relaxed">
                 {profile.qualification} ({profile.examBoard}) · {profile.gradeYear} · Official board links, science-backed roadmaps, full IELTS mocks, and a kind AI teacher.
@@ -141,7 +143,7 @@ export default function DashboardPage() {
         <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-3">
           <div className="flex items-center gap-2 text-sm font-bold text-foreground font-display">
             <Trophy className="h-4 w-4 text-amber-500" />
-            <span>Your Learning Stats</span>
+            <span>{t("dash.learningStats", "Your Learning Stats")}</span>
           </div>
 
           <div className="mt-4 flex items-end justify-between gap-3">
@@ -150,7 +152,7 @@ export default function DashboardPage() {
                 {profile.overallProgress}%
               </div>
               <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                <span>Overall Progress</span>
+                <span>{t("dash.overallProgress", "Overall Progress")}</span>
                 <span className="font-semibold text-emerald-600 dark:text-emerald-400">+12%</span>
               </div>
             </div>
@@ -178,7 +180,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 text-base sm:text-[17px] font-bold text-foreground font-display min-w-0">
               <Sparkles className="h-5 w-5 text-primary shrink-0" />
-              <span className="truncate">AI Study Tutor</span>
+              <span className="truncate">{t("dash.aiTutor", "AI Study Tutor")}</span>
             </div>
             <Link
               href="/assistant"
@@ -230,12 +232,12 @@ export default function DashboardPage() {
         {/* Your Courses (2x3 Grid matching mockup) */}
         <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-5 flex flex-col">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <h2 className="text-[17px] font-bold text-foreground font-display">Your Courses</h2>
+            <h2 className="text-[17px] font-bold text-foreground font-display">{t("dash.yourCourses", "Your Courses")}</h2>
             <Link
               href="/courses"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline whitespace-nowrap"
             >
-              View All <ArrowRight className="h-3.5 w-3.5" />
+              {t("dash.viewAll", "View All")} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -337,12 +339,12 @@ export default function DashboardPage() {
         {/* Upcoming Classes (from published Admin teacher listings) */}
         <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-3 flex flex-col">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <h2 className="text-[17px] font-bold text-foreground font-display">Upcoming Classes</h2>
+            <h2 className="text-[17px] font-bold text-foreground font-display">{t("dash.upcomingClasses", "Upcoming Classes")}</h2>
             <Link
               href="/courses"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline whitespace-nowrap"
             >
-              View All <ArrowRight className="h-3.5 w-3.5" />
+              {t("dash.viewAll", "View All")} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -385,12 +387,12 @@ export default function DashboardPage() {
         {/* My Progress */}
         <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-4 flex flex-col">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-foreground font-display">My Progress</h2>
+            <h2 className="text-base font-bold text-foreground font-display">{t("dash.myProgress", "My Progress")}</h2>
             <Link
               href="/progress"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline whitespace-nowrap"
             >
-              View Details <ArrowRight className="h-3.5 w-3.5" />
+              {t("dash.viewDetails", "View Details")} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -453,19 +455,19 @@ export default function DashboardPage() {
         <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] xl:col-span-3 flex flex-col">
           <div className="mb-3 sm:mb-4 flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-primary" />
-            <h2 className="text-base font-bold text-foreground font-display">Study Tools</h2>
+            <h2 className="text-base font-bold text-foreground font-display">{t("dash.studyTools", "Study Tools")}</h2>
           </div>
 
           <div className="grid grid-cols-3 gap-2 sm:gap-2.5 flex-1">
             {STUDY_TOOLS.map((tool) => (
               <Link
-                key={tool.label}
+                key={tool.key}
                 href={tool.href}
                 className={`flex flex-col items-center justify-center gap-1.5 rounded-xl p-2 sm:p-2.5 text-center transition hover:-translate-y-0.5 min-w-0 ${tool.bg}`}
               >
                 <tool.icon className={`h-5 w-5 shrink-0 ${tool.iconColor}`} />
                 <span className="text-[10.5px] sm:text-[11px] font-semibold text-foreground leading-tight break-words">
-                  {tool.label}
+                  {t(tool.key, tool.fallback)}
                 </span>
               </Link>
             ))}
@@ -609,7 +611,7 @@ export default function DashboardPage() {
         {/* Daily Study Focus (replaces old quote card — no fake testimonials) */}
         <div className="min-w-0 w-full rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_6px_22px_-12px_rgba(23,32,74,0.12)] lg:col-span-2 flex flex-col justify-between text-center">
           <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
-            Daily Exam Tip
+            {t("dash.dailyTip", "Daily Exam Tip")}
           </div>
           <p className="my-2 text-xs font-medium text-foreground leading-relaxed">
             Solve 2 past-paper questions daily and write out every formula with SI units before checking the answer sheet.
@@ -618,7 +620,7 @@ export default function DashboardPage() {
             href="/question-solver"
             className="text-[11px] font-semibold text-primary hover:underline"
           >
-            Open Paper-Sheet Solver →
+            {t("dash.questionSolver", "Question Solver")} →
           </Link>
         </div>
 

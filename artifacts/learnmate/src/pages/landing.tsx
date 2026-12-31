@@ -25,7 +25,6 @@ import {
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { PWAInstallButton } from "@/components/shared/pwa-install-button";
 import {
   useLearnovaStore,
   buildWhatsAppUrl,
@@ -45,8 +44,8 @@ const FAQS = [
     a: "Yes. Tap Sign In to log in with Google or your email and password. Signing in unlocks your homepage dashboard, AI tutor, mock tests, saved notes, and study streaks across your phone and computer.",
   },
   {
-    q: "Is TheStandardStudy a phone app I can download?",
-    a: "Yes! You can install TheStandardStudy straight to your phone home screen. On iPhone (Safari), tap Share → Add to Home Screen. On Android (Chrome), tap Install App or the ⋮ menu → Install app / Add to Home screen.",
+    q: "Do I need to download or install anything to use TheStandardStudy?",
+    a: "No installation needed. Open TheStandardStudy directly in any modern browser on your phone, tablet, or computer — your progress, notes, and streaks sync automatically across devices.",
   },
   {
     q: "Are the IGCSE, GCSE, A-Level, SSC, and HSC past papers genuine?",
@@ -77,8 +76,8 @@ const FAQS = [
     a: "Yes. Tap the microphone in Speaking Voice Coach to answer Part 1, 2, or 3 questions aloud. The tutor listens, replies like a real examiner, and shares practical fluency, vocabulary, and grammar feedback (practice estimates only, not official IELTS scores).",
   },
   {
-    q: "Can I use TheStandardStudy offline on my phone?",
-    a: "Once installed to your home screen, core screens load quickly even on weak connections. Live AI tutoring, photo reading, speaking practice, and cloud sync need an active internet connection.",
+    q: "Can I use TheStandardStudy on both phone and laptop?",
+    a: "Yes. Everything works right inside your mobile or desktop browser with cloud sync. Live AI tutoring, photo reading, speaking practice, and cloud sync need an active internet connection.",
   },
 ];
 
@@ -116,9 +115,6 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:block">
-              <PWAInstallButton variant="outline" />
-            </div>
             <Link href="/register">
               <Button variant="outline" size="sm" className="hidden sm:inline-flex rounded-xl whitespace-nowrap">
                 Create Account
@@ -160,7 +156,6 @@ export default function LandingPage() {
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
-                <PWAInstallButton variant="outline" className="h-12 border-white/25 bg-white/10 text-white hover:bg-white/20 px-5" />
                 <a href="#faq">
                   <Button size="lg" variant="ghost" className="h-12 rounded-xl text-white hover:bg-white/10">
                     Read FAQs

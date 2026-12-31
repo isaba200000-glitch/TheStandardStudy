@@ -1,7 +1,7 @@
 import { getAuth } from "@clerk/express";
 import { type Request, type Response, type NextFunction } from "express";
 import { db, usersTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { adminAuth } from "../lib/firebase-admin";
 
 export interface AuthRequest extends Request {
@@ -33,8 +33,10 @@ async function upsertUserRecord(
       .onConflictDoUpdate({
         target: usersTable.userId,
         set: {
-          email: email || undefined,
-          name: name || undefined,
+          email: email
+            ? sql`CASE WHEN ${usersTable.email} = '' THEN EXCLUDED.email ELSE ${usersTable.email} END`
+            : usersTable.email,
+          name: sql`CASE WHEN ${usersTable.name} IN ('', 'Learner', 'Student') THEN EXCLUDED.name ELSE ${usersTable.name} END`,
           photoUrl: photoUrl ?? undefined,
           lastActiveAt: new Date(),
         },

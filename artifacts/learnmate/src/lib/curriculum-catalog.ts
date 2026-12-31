@@ -32,14 +32,21 @@ export type SubjectCategory =
   | "Creative & Applied"
   | "Optional / 4th Subject";
 
+import {
+  EXTRA_SUBJECT_DEFINITIONS,
+  RESEARCHED_SYLLABUS_TOPICS,
+} from "./syllabus-chapters-data";
+
 export interface CurriculumTopic {
   id: string;
   code: string;
   title: string;
+  titleBn?: string;
   summary: string;
   keyFormulas?: string[];
   subtopics: string[];
   examTip: string;
+  cqFocus?: string;
 }
 
 export interface CurriculumSubject {
@@ -385,7 +392,7 @@ export const CURRICULUM_CATALOG: Record<HubLevel, CurriculumSubject[]> = {
       ],
     },
     // Cambridge IGCSE — Languages & English
-    caieSubject("caie-igcse-0500", "English — First Language", "Languages & English", "International GCSE", "0500", "Reading & Directed Writing", "cambridge-igcse-english-first-language-0500", "Comprehension, summary writing, writer's effect analysis, directed writing, and composition.", ["Implicit & explicit meaning", "Summary writing discipline", "Language effect analysis", "Descriptive & narrative composition"], "Quote short embedded phrases rather than copying whole sentences when analysing writer's effect."),
+    caieSubject("caie-igcse-0500", "English — First Language", "Languages & English", "International GCSE", "0500", "Reading & Directed Writing (Note: Cambridge has no 'English Language B' — see Edexcel 4EB1)", "cambridge-igcse-english-first-language-0500", "Comprehension, summary writing, writer's effect analysis, directed writing, and composition.", ["Implicit & explicit meaning", "Summary writing discipline", "Language effect analysis", "Descriptive & narrative composition"], "Quote short embedded phrases rather than copying whole sentences when analysing writer's effect."),
     caieSubject("caie-igcse-0510", "English as a Second Language (Speaking Endorsement)", "Languages & English", "International GCSE", "0510", "Reading, Writing, Listening & Speaking", "cambridge-igcse-english-second-language-oral-endorsement-0510", "Practical English communication with speaking graded separately from the main grade.", ["Note-taking & skimming", "Formal & informal email/article writing", "Listening comprehension", "Oral endorsement speaking"], "Match register to audience — avoid slang in reports and formal letters."),
     caieSubject("caie-igcse-0511", "English as a Second Language (Count-in Speaking)", "Languages & English", "International GCSE", "0511", "Speaking counts toward final grade", "cambridge-igcse-english-second-language-count-in-oral-0511", "Same core skills as 0510 with speaking marks included in the overall grade calculation.", ["Reading & writing accuracy", "Listening detail capture", "Structured speaking conversation", "Tone & coherence"], "Stick strictly to word limits on summary and writing tasks to protect content marks."),
     caieSubject("caie-igcse-0475", "Literature in English", "Languages & English", "International GCSE", "0475", "Poetry, Prose & Drama", "english-literature-0475", "Close textual analysis of set poetry, novels, plays, and unseen commentary.", ["Quotation integration", "Form, structure & language", "Character & theme arcs", "Unseen poetry/prose"], "Explain HOW a literary device shapes reader response — never just name the device."),
@@ -1093,6 +1100,29 @@ export const CURRICULUM_CATALOG: Record<HubLevel, CurriculumSubject[]> = {
     nctbSubject("nctb-hsc-239", "Agriculture Studies 1st & 2nd Paper", "Optional / 4th Subject", "HSC (English Version)", "HSC-239/240", "CQ (50) + MCQ (25) + Practical (25)", "Agronomy, soil science, horticulture, fisheries, livestock, and agricultural economics.", ["Soil chemistry & irrigation", "Crop breeding & diseases", "Aquaculture & dairy", "Agribusiness management"], "Review practical crop/disease identification notes ahead of lab viva."),
   ],
 };
+
+// Apply verified official chapter lists & append Pearson Edexcel 4EB1 / IAL WEN01–04
+for (const hub of Object.keys(CURRICULUM_CATALOG) as HubLevel[]) {
+  CURRICULUM_CATALOG[hub] = CURRICULUM_CATALOG[hub].map((subject) => {
+    const researched = RESEARCHED_SYLLABUS_TOPICS[subject.id];
+    if (!researched || researched.length === 0) return subject;
+    return {
+      ...subject,
+      topics: researched,
+    };
+  });
+}
+
+for (const extra of EXTRA_SUBJECT_DEFINITIONS) {
+  const target = CURRICULUM_CATALOG[extra.hub];
+  if (target && !target.some((s) => s.id === extra.id)) {
+    const { hub: _hub, ...subjectBase } = extra;
+    target.push({
+      ...subjectBase,
+      topics: RESEARCHED_SYLLABUS_TOPICS[extra.id] ?? [],
+    });
+  }
+}
 
 export interface OfficialBoardPortal {
   name: string;

@@ -22,6 +22,7 @@ import {
   Database,
 } from "lucide-react";
 import { SqlDatabaseBrowser } from "@/components/admin/sql-database-browser";
+import { AdminMockExamsTab } from "@/components/admin/admin-mock-exams-tab";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -48,7 +49,7 @@ import {
 } from "@/lib/learnova-store";
 import { cn } from "@/lib/utils";
 
-type AdminTab = "overview" | "teachers" | "papers" | "users" | "database" | "ai" | "audit";
+type AdminTab = "overview" | "teachers" | "papers" | "mocks" | "users" | "database" | "ai" | "audit";
 
 const EMPTY_TEACHER: Omit<TeacherCourseListing, "id"> = {
   teacherName: "",
@@ -528,6 +529,7 @@ export default function AdminPage() {
               { id: "overview", label: "Overview", icon: LayoutDashboard },
               { id: "teachers", label: `Teacher Listings (${store.teacherListings.length})`, icon: GraduationCap },
               { id: "papers", label: `Past Papers & PDFs (${store.papers.length})`, icon: FileText },
+              { id: "mocks", label: "Mock Exam Bank", icon: CheckCircle2 },
               { id: "users", label: "Users & Premium", icon: Users },
               { id: "database", label: "SQL Database", icon: Database },
               { id: "ai", label: "AI & System", icon: Sparkles },
@@ -1152,6 +1154,8 @@ export default function AdminPage() {
             </div>
           </div>
         )}
+        {/* MOCK EXAM BANK */}
+        {activeTab === "mocks" && <AdminMockExamsTab />}
         {/* SQL DATABASE */}
         {activeTab === "database" && <SqlDatabaseBrowser />}
       </div>

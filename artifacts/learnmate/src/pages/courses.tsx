@@ -45,6 +45,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useAppAuth } from "@/lib/auth-context";
 import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
+import { TechQuizStudio } from "@/components/courses/tech-quiz-studio";
 
 type CourseTab = "ALL" | "IELTS" | "SAT" | "TECH";
 
@@ -505,6 +506,12 @@ export default function CoursesPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
+              <a href="#tech-quiz-studio">
+                <Button variant="secondary" className="rounded-xl gap-2">
+                  <Zap className="h-4 w-4 text-primary" />
+                  Take Tech Course Quizzes (40 Qs)
+                </Button>
+              </a>
               <Link href="/about">
                 <Button variant="outline" className="rounded-xl">
                   About TheStandardStudy
@@ -673,6 +680,9 @@ export default function CoursesPage() {
           </div>
         </section>
       )}
+
+      {/* Interactive Tech Course Quizzes (Robotics, Electronics, Python, C++) */}
+      {(activeTab === "ALL" || activeTab === "TECH") && <TechQuizStudio />}
 
       {/* Paid Tech Course Sample Excerpt Modal */}
       {previewTech && (

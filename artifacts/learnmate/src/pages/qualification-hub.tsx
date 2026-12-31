@@ -28,6 +28,7 @@ import {
   STREAM_OVERVIEW,
   STRUCTURED_SUBJECT_GROUPS,
 } from "@/lib/exam-subjects-data";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface QualificationHubProps {
@@ -106,6 +107,7 @@ const ALL_HUBS: { level: HubLevel; label: string; href: string }[] = [
 ];
 
 export default function QualificationHubPage({ level }: QualificationHubProps) {
+  const { lang } = useLang();
   const subjects = CURRICULUM_CATALOG[level];
   const meta = HUB_META[level];
   const { papers } = useLearnovaStore();
@@ -551,49 +553,89 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
         </div>
       )}
 
-      {/* Main Split View: Subjects List + Topic Explorer */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <aside className="space-y-2.5 lg:col-span-4 min-w-0">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1">
+      {/* Configured Specifications — Clean Scannable Table */}
+      <section className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
+          <h2 className="text-sm font-bold font-display text-foreground">
             Configured Specifications ({filteredSubjects.length})
           </h2>
-          <div className="space-y-2.5 lg:max-h-[780px] lg:overflow-y-auto lg:pr-1">
-          {filteredSubjects.map((sub) => {
-            const active = activeSubject?.id === sub.id;
-            return (
-              <button
-                key={sub.id}
-                type="button"
-                onClick={() => setSelectedSubjectId(sub.id)}
-                className={cn(
-                  "w-full rounded-2xl border p-4 text-left transition",
-                  active
-                    ? "border-primary bg-primary/[0.06] shadow-sm"
-                    : "border-border/80 bg-card hover:border-primary/40",
-                )}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-primary">
-                    {sub.specCode}
-                  </span>
-                  <span className="rounded-md bg-muted px-2 py-0.5 text-[10.5px] font-semibold text-muted-foreground">
-                    {sub.qualification}
-                  </span>
-                </div>
-                <div className="mt-1 text-base font-bold font-display text-foreground">
-                  {sub.name}
-                </div>
-                <div className="text-xs text-muted-foreground">
-                  {sub.board} · {sub.tierLabel}
-                </div>
-              </button>
-            );
-          })}
-          </div>
-        </aside>
+          <span className="text-xs text-muted-foreground">
+            Click any row to inspect full chapters, formulas &amp; exam questions below
+          </span>
+        </div>
+        <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur text-[11px] uppercase tracking-wider text-muted-foreground">
+              <tr>
+                <th className="px-4 py-2.5 font-semibold">Code</th>
+                <th className="px-4 py-2.5 font-semibold">Subject</th>
+                <th className="px-4 py-2.5 font-semibold">Board</th>
+                <th className="px-4 py-2.5 font-semibold hidden md:table-cell">Tier / Format</th>
+                <th className="px-4 py-2.5 font-semibold text-center">Chapters</th>
+                <th className="px-4 py-2.5 font-semibold text-center">Official PDFs</th>
+                <th className="px-4 py-2.5 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/70">
+              {filteredSubjects.map((sub) => {
+                const active = activeSubject?.id === sub.id;
+                return (
+                  <tr
+                    key={sub.id}
+                    onClick={() => setSelectedSubjectId(sub.id)}
+                    className={cn(
+                      "cursor-pointer transition",
+                      active ? "bg-primary/10" : "hover:bg-muted/50",
+                    )}
+                  >
+                    <td className="px-4 py-2.5 font-mono font-bold text-primary whitespace-nowrap">
+                      {sub.specCode}
+                    </td>
+                    <td className="px-4 py-2.5 font-semibold text-foreground">
+                      {sub.name}
+                    </td>
+                    <td className="px-4 py-2.5 text-muted-foreground whitespace-nowrap">
+                      {sub.board}
+                    </td>
+                    <td className="px-4 py-2.5 text-muted-foreground hidden md:table-cell max-w-[220px] truncate">
+                      {sub.tierLabel}
+                    </td>
+                    <td className="px-4 py-2.5 text-center font-bold tabular-nums text-foreground">
+                      {sub.topics.length}
+                    </td>
+                    <td className="px-4 py-2.5 text-center whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                      <a
+                        href={sub.officialPapersUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                      >
+                        Portal <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </td>
+                    <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                      <span
+                        className={cn(
+                          "inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold",
+                          active
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-foreground",
+                        )}
+                      >
+                        {active ? "Viewing" : "Inspect"}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <div className="space-y-5 lg:col-span-8">
-          {activeSubject && (
+      {/* Active Subject Detailed Chapters & Mastery Panel */}
+      <div className="space-y-5">
+        {activeSubject && (
             <>
               <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -715,8 +757,18 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
                           Topic {topic.code}
                         </div>
                         <h4 className="text-lg font-bold font-display text-foreground">
-                          {topic.title}
+                          {lang === "bn" && topic.titleBn ? `${topic.titleBn} (${topic.title})` : topic.title}
                         </h4>
+                        {topic.titleBn && lang !== "bn" && (
+                          <div className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                            {topic.titleBn}
+                          </div>
+                        )}
+                        {topic.cqFocus && (
+                          <div className="mt-1.5 inline-flex items-center rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 text-[11px] font-medium text-amber-900 dark:text-amber-200">
+                            {topic.cqFocus}
+                          </div>
+                        )}
                       </div>
                       <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5 text-xs">
                         <Link
@@ -782,7 +834,6 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
               </div>
             </>
           )}
-        </div>
       </div>
     </div>
   );

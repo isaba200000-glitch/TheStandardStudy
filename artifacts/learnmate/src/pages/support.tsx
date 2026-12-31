@@ -11,8 +11,8 @@ const faqs = [
     a: "Yes. Sign in with Google or your email and password to enter your dashboard, save your study progress, access your roadmaps, and keep your streak synced across phone and computer.",
   },
   {
-    q: "How do I install TheStandardStudy on my iPhone or Android phone?",
-    a: "On Android (Chrome), tap the Install App button or the ⋮ menu → Install app / Add to Home screen. On iPhone or iPad (Safari), tap the Share icon (square with arrow up) → Add to Home Screen → Add. TheStandardStudy then opens full-screen like a real app.",
+    q: "Do I need to install TheStandardStudy on my phone?",
+    a: "No installation is required. Just open TheStandardStudy directly in your browser on Android, iPhone, tablet, or computer and sign in to access your dashboard and saved progress.",
   },
   {
     q: "What if the AI Tutor shows an error or takes too long?",

@@ -12,11 +12,12 @@ import {
   FileText,
   BookOpen,
   FolderOpen,
+  LogOut,
+  User as UserIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useTheme } from "@/components/theme-provider";
-import { PWAInstallButton } from "@/components/shared/pwa-install-button";
 import { CreditWalletBadge } from "@/components/shared/credit-wallet-badge";
 import { updateLearnovaStore, useLearnovaStore } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
@@ -38,7 +39,7 @@ export default function Header() {
   const { theme, toggleTheme } = useTheme();
   const { lang, toggleLang, t } = useLang();
   const { toast } = useToast();
-  const { user } = useAppAuth();
+  const { user, signOut, isSignedIn, isSigningOut } = useAppAuth();
   const { profile, papers, revisionTopics, teacherListings, notifications } = useLearnovaStore();
   const { isPremium, isOwner } = usePremium();
   const [pushState, setPushState] = useState(() => getBrowserPushState());
@@ -236,7 +237,6 @@ export default function Header() {
           )}
           <div className="hidden md:flex items-center gap-2">
             {user && <CreditWalletBadge className="hidden md:inline-flex" />}
-            <PWAInstallButton variant="outline" />
           </div>
 
           <button
@@ -354,24 +354,72 @@ export default function Header() {
           <Globe className="h-[18px] w-[18px]" />
         </Link>
 
-        <Link
-          href="/profile"
-          className="flex items-center gap-2.5 rounded-full border border-border/70 bg-background py-1 pl-1 pr-1 sm:pr-3 transition hover:border-primary/40"
-        >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-            {(profile.name || user.firstName || "S").charAt(0).toUpperCase()}
-          </div>
-          <div className="hidden sm:flex flex-col leading-tight min-w-0">
-            <span className="max-w-[120px] truncate text-xs font-bold text-foreground">
-              {profile.name}
-            </span>
-            <span className="flex items-center gap-1 text-[10.5px] font-semibold text-primary">
-              <Crown className="h-2.5 w-2.5" />
-              {profile.plan}
-            </span>
-          </div>
-          <ChevronDown className="hidden sm:block h-3.5 w-3.5 text-muted-foreground" />
-        </Link>
+        <Popover>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              className="flex items-center gap-2.5 rounded-full border border-border/70 bg-background py-1 pl-1 pr-1 sm:pr-3 transition hover:border-primary/40 cursor-pointer"
+              aria-label="Open account menu"
+            >
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                {(profile.name || user.firstName || "S").charAt(0).toUpperCase()}
+              </div>
+              <div className="hidden sm:flex flex-col items-start leading-tight min-w-0">
+                <span className="max-w-[120px] truncate text-xs font-bold text-foreground">
+                  {profile.name}
+                </span>
+                <span className="flex items-center gap-1 text-[10.5px] font-semibold text-primary">
+                  <Crown className="h-2.5 w-2.5" />
+                  {profile.plan}
+                </span>
+              </div>
+              <ChevronDown className="hidden sm:block h-3.5 w-3.5 text-muted-foreground" />
+            </button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-60 rounded-2xl p-2 space-y-1">
+            <div className="px-3 py-2 border-b border-border/70 mb-1">
+              <div className="truncate text-sm font-bold text-foreground">{profile.name}</div>
+              <div className="truncate text-[11px] text-muted-foreground">{profile.email || user.email}</div>
+            </div>
+            <Link
+              href="/profile"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-foreground transition hover:bg-muted"
+            >
+              <UserIcon className="h-4 w-4 text-primary" />
+              <span>{lang === "bn" ? "প্রোফাইল ও সেটিংস" : "Profile & Settings"}</span>
+            </Link>
+            {!isPremium && !isOwner && (
+              <Link
+                href="/premium"
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 transition hover:bg-amber-500/10"
+              >
+                <Crown className="h-4 w-4" />
+                <span>{lang === "bn" ? "প্রিমিয়ামে আপগ্রেড" : "Upgrade to Premium"}</span>
+              </Link>
+            )}
+            {isSignedIn && (
+              <div className="mt-1 border-t border-border/70 pt-1">
+                <button
+                  type="button"
+                  disabled={isSigningOut}
+                  onClick={() => void signOut("/login")}
+                  className="flex w-full items-center gap-2.5 rounded-xl bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-600 dark:text-rose-400 transition hover:bg-rose-500/20 disabled:opacity-60 cursor-pointer"
+                >
+                  <LogOut className="h-4 w-4 shrink-0" />
+                  <span>
+                    {isSigningOut
+                      ? lang === "bn"
+                        ? "লগ আউট হচ্ছে..."
+                        : "Logging out..."
+                      : lang === "bn"
+                        ? "লগ আউট"
+                        : "Log Out"}
+                  </span>
+                </button>
+              </div>
+            )}
+          </PopoverContent>
+        </Popover>
         </div>
       </div>
 

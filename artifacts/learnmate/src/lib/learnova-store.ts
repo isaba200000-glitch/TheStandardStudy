@@ -1612,6 +1612,84 @@ export const DEFAULT_STATE: LearnovaState = {
         sections: [{ title: "CQ 1 & CQ 2 + Full Solutions", body: "Vectors · Banking of Roads · Rotational Dynamics", marks: 20 }],
       },
     },
+    /* ── Embedded Multi-Page Exam-Format PDFs: Pearson Edexcel IGCSE English Language B (4EB1/01) ── */
+    {
+      id: "pdf-edexcel-4eb1-01-qp",
+      title: "Edexcel IGCSE English Language B (4EB1/01) — Full 3-Hour Practice Paper (Sections A, B & C)",
+      qualification: "IGCSE",
+      board: "Edexcel",
+      syllabusCode: "4EB1",
+      subject: "English Language B",
+      session: "May/Jun",
+      year: 2026,
+      paper: "Paper 1 (4EB1/01)",
+      variant: "Full 100m",
+      resourceType: "Question Paper",
+      tier: "Higher",
+      topicMapping: [
+        "Section A: Reading & Comparison (40 marks)",
+        "Section B: Directed Writing — Magazine Article (30 marks)",
+        "Section C: Imaginative / Discursive Writing (30 marks)",
+      ],
+      pages: 2,
+      fileSize: "11.2 KB",
+      pdfUrl: "/papers/edexcel-igcse-4eb1-01-qp.pdf",
+      durationMinutes: 180,
+      officialUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/english-language-b-2016.html",
+      source: "TheStandardStudy 4EB1-Format Practice PDF (original source booklet & tasks)",
+      licenseStatus: "Authorized",
+      allowedUse: "Direct in-app PDF viewer, split QP/MS mode, and student download.",
+      attribution: "Original TheStandardStudy 4EB1-format practice paper (official past papers hosted on Pearson Edexcel).",
+      isTeacherReviewed: true,
+      uploadedAt: "2026-12-31",
+      previewContent: {
+        heading: "Edexcel International GCSE English Language B (4EB1/01)",
+        instructions: "Time: 3 hours · Total: 100 marks · Answer all questions in Sections A & B, and one question in Section C.",
+        sections: [
+          { title: "Section A — Reading (40 marks)", body: "Q1–Q7 on two unseen non-fiction extracts (retrieval, inference, language analysis & comparison).", marks: 40 },
+          { title: "Section B — Directed Writing (30 marks)", body: "Q8 Magazine article synthesising ideas from BOTH source texts for students and parents.", marks: 30 },
+          { title: "Section C — Writing (30 marks)", body: "Choose 1 of 3 prompts: discursive essay, narrative story, or descriptive scene.", marks: 30 },
+        ],
+      },
+    },
+    {
+      id: "pdf-edexcel-4eb1-01-ms",
+      title: "Edexcel IGCSE English Language B (4EB1/01) — Mark Scheme & Band Descriptors",
+      qualification: "IGCSE",
+      board: "Edexcel",
+      syllabusCode: "4EB1",
+      subject: "English Language B",
+      session: "May/Jun",
+      year: 2026,
+      paper: "Paper 1 (4EB1/01)",
+      variant: "Full 100m",
+      resourceType: "Mark Scheme",
+      tier: "Higher",
+      topicMapping: [
+        "AO1 Retrieval & Synthesis",
+        "AO2 Language & Structure Analysis",
+        "AO3 Cross-Text Comparison",
+        "AO4/AO5 Writing Craft & SPaG",
+      ],
+      pages: 2,
+      fileSize: "9.0 KB",
+      pdfUrl: "/papers/edexcel-igcse-4eb1-01-ms.pdf",
+      durationMinutes: 180,
+      officialUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/english-language-b-2016.html",
+      source: "TheStandardStudy 4EB1-Format Mark Scheme",
+      licenseStatus: "Authorized",
+      allowedUse: "Direct in-app PDF viewer, split QP/MS mode, and student download.",
+      attribution: "Original examiner-style band descriptors aligned to Pearson 4EB1 assessment objectives.",
+      isTeacherReviewed: true,
+      uploadedAt: "2026-12-31",
+      previewContent: {
+        heading: "Edexcel 4EB1/01 — Complete Mark Scheme & Grade Guidance",
+        instructions: "Includes indicative level descriptors for Sections A, B, and C plus indicative grade thresholds.",
+        sections: [
+          { title: "Sections A, B & C Marking Criteria", body: "Model points for Q1–Q7, Level 3–5 bands for Q8, and AO4/AO5 rubrics for Q9–Q11.", marks: 100 },
+        ],
+      },
+    },
   ],
   revisionTopics: [
     {
@@ -2185,6 +2263,22 @@ function notify() {
 export function updateLearnovaStore(updater: (prev: LearnovaState) => LearnovaState) {
   memoryState = updater(memoryState);
   notify();
+}
+
+export function resetLearnovaStore() {
+  memoryState = {
+    ...DEFAULT_STATE,
+    profile: { ...DEFAULT_STATE.profile },
+    aiSettings: { ...DEFAULT_STATE.aiSettings, ownerEmail: OWNER_EMAIL },
+    focusShield: { ...DEFAULT_STATE.focusShield },
+    isAdminUnlocked: false,
+  };
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+  listeners.forEach((fn) => fn());
 }
 
 export function appendAuditLog(action: string, target: string, actor = OWNER_EMAIL) {

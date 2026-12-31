@@ -10,9 +10,14 @@ import { ThemeProvider } from "./components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LocalAuthProvider, ClerkAuthBridge, useAppAuth } from "./lib/auth-context";
+import { performGlobalSignOut } from "./lib/logout";
+import { logOutFirebase } from "./lib/firebase";
+import { resetLearnovaStore } from "./lib/learnova-store";
 import { resolveApiBaseUrl } from "./lib/api-url";
 import { FocusModeProvider } from "./components/focus/focus-mode";
 import { OfflineIndicator } from "./components/shared/offline-indicator";
+import { I18nProvider } from "./lib/i18n";
+import { AccountCloudSyncProvider } from "./components/shared/account-cloud-sync";
 import AppLayout from "./components/layout/app-layout";
 
 // Eager landing & fallback
@@ -27,6 +32,7 @@ const ChapterMasteryPage = lazy(() => import("./pages/chapter-mastery"));
 const IeltsHubPage = lazy(() => import("./pages/ielts-hub"));
 const SatHubPage = lazy(() => import("./pages/sat-hub"));
 const StudyMaterialsPage = lazy(() => import("./pages/study-materials"));
+const MockExamsPage = lazy(() => import("./pages/mock-exams"));
 const QuestionSolverPage = lazy(() => import("./pages/question-solver"));
 const FocusStudioPage = lazy(() => import("./pages/focus-studio"));
 const NotesPage = lazy(() => import("./pages/notes"));
@@ -219,6 +225,7 @@ function ClerkAuthConfigurator() {
 function ClerkBridgeWrapper({ children }: { children: ReactNode }) {
   const { user, isSignedIn, isLoaded } = useUser();
   const { signOut } = useClerk();
+  const queryClient = useQueryClient();
   const firstName = user?.firstName || user?.fullName?.split(" ")[0] || "Student";
   return (
     <ClerkAuthBridge
@@ -231,8 +238,15 @@ function ClerkBridgeWrapper({ children }: { children: ReactNode }) {
         email: user?.primaryEmailAddress?.emailAddress || "",
         imageUrl: user?.imageUrl || null,
       }}
-      onSignOut={(redirectUrl) => {
-        void signOut({ redirectUrl: redirectUrl || "/" });
+      onSignOut={async (redirectUrl) => {
+        await performGlobalSignOut({
+          clearTokenGetter: () => setAuthTokenGetter(null),
+          firebaseSignOut: () => logOutFirebase(),
+          clerkSignOut: (target) => signOut({ redirectUrl: target || "/" }),
+          resetStore: resetLearnovaStore,
+          clearQueryCache: () => queryClient.clear(),
+          redirectUrl: redirectUrl || "/",
+        });
       }}
     >
       {children}
@@ -285,6 +299,7 @@ function AppRoutes() {
         <Route path="/sat-hub" component={() => <Redirect to="/sat" />} />
         <Route path="/sat-courses" component={() => <Redirect to="/sat" />} />
         <Route path="/past-papers" component={() => <ProtectedRoute component={PastPapersPage} />} />
+        <Route path="/mock-exams" component={() => <ProtectedRoute component={MockExamsPage} />} />
         <Route path="/study-materials" component={() => <ProtectedRoute component={StudyMaterialsPage} />} />
         <Route path="/question-solver" component={() => <ProtectedRoute component={QuestionSolverPage} />} />
         <Route path="/ielts-speaking" component={() => <Redirect to="/ielts?tab=speaking" />} />
@@ -331,42 +346,48 @@ const queryClient = new QueryClient({
 function App() {
   return (
     <ThemeProvider>
-      <WouterRouter base={basePath}>
-        {isClerkConfigured ? (
-          <ClerkProvider
-            publishableKey={clerkPubKey}
-            proxyUrl={clerkProxyUrl}
-            appearance={clerkAppearance}
-            signInUrl={`${basePath}/sign-in`}
-            signUpUrl={`${basePath}/sign-up`}
-          >
+      <I18nProvider>
+        <WouterRouter base={basePath}>
+          {isClerkConfigured ? (
+            <ClerkProvider
+              publishableKey={clerkPubKey}
+              proxyUrl={clerkProxyUrl}
+              appearance={clerkAppearance}
+              signInUrl={`${basePath}/sign-in`}
+              signUpUrl={`${basePath}/sign-up`}
+            >
+              <QueryClientProvider client={queryClient}>
+                <ClerkAuthConfigurator />
+                <ClerkQueryClientCacheInvalidator />
+                <ClerkBridgeWrapper>
+                  <AccountCloudSyncProvider>
+                    <TooltipProvider>
+                      <FocusModeProvider>
+                        <AppRoutes />
+                      </FocusModeProvider>
+                      <Toaster />
+                    </TooltipProvider>
+                  </AccountCloudSyncProvider>
+                </ClerkBridgeWrapper>
+              </QueryClientProvider>
+            </ClerkProvider>
+          ) : (
             <QueryClientProvider client={queryClient}>
-              <ClerkAuthConfigurator />
-              <ClerkQueryClientCacheInvalidator />
-              <ClerkBridgeWrapper>
-                <TooltipProvider>
-                  <FocusModeProvider>
-                    <AppRoutes />
-                  </FocusModeProvider>
-                  <Toaster />
-                </TooltipProvider>
-              </ClerkBridgeWrapper>
+              <LocalAuthProvider>
+                <AccountCloudSyncProvider>
+                  <TooltipProvider>
+                    <FocusModeProvider>
+                      <AppRoutes />
+                    </FocusModeProvider>
+                    <Toaster />
+                  </TooltipProvider>
+                </AccountCloudSyncProvider>
+              </LocalAuthProvider>
             </QueryClientProvider>
-          </ClerkProvider>
-        ) : (
-          <QueryClientProvider client={queryClient}>
-            <LocalAuthProvider>
-              <TooltipProvider>
-                <FocusModeProvider>
-                  <AppRoutes />
-                </FocusModeProvider>
-                <Toaster />
-              </TooltipProvider>
-            </LocalAuthProvider>
-          </QueryClientProvider>
-        )}
-      </WouterRouter>
-      <OfflineIndicator />
+          )}
+        </WouterRouter>
+        <OfflineIndicator />
+      </I18nProvider>
     </ThemeProvider>
   );
 }

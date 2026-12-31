@@ -155,6 +155,9 @@ export function awardXp(amount: number, reason: string, celebrate = false): { le
   if (celebrate || leveledUp) {
     launchConfetti();
   }
+  void import("@/components/shared/account-cloud-sync")
+    .then((m) => m.syncXpToCloud(amount))
+    .catch(() => {});
   return { leveledUp, newLevel };
 }
 

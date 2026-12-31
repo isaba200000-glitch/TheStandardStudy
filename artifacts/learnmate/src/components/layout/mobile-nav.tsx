@@ -1,9 +1,8 @@
 import { Link, useLocation } from "wouter";
-import { Globe, Crown, Check, ShieldCheck } from "lucide-react";
+import { Globe, Crown, Check, ShieldCheck, LogOut } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { NAV_SECTIONS } from "./nav-items";
-import { PWAInstallButton } from "@/components/shared/pwa-install-button";
 import { isOwnerAccount, useLearnovaStore } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
 import { useLang } from "@/lib/i18n";
@@ -16,8 +15,8 @@ interface MobileNavProps {
 export default function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const [location] = useLocation();
   const { profile } = useLearnovaStore();
-  const { user } = useAppAuth();
-  const { t } = useLang();
+  const { user, signOut, isSignedIn, isSigningOut } = useAppAuth();
+  const { t, lang } = useLang();
   const isOwner = isOwnerAccount(user?.email) || isOwnerAccount(profile?.email);
   const hasPremium = isOwner || profile.plan === "Premium";
 
@@ -105,17 +104,14 @@ export default function MobileNav({ open, onOpenChange }: MobileNavProps) {
         </nav>
 
         <div className="border-t border-white/10 p-3.5 space-y-2.5">
-          <div className="grid grid-cols-2 gap-2">
-            <PWAInstallButton variant="sidebar" />
-            <Link
-              href="/"
-              onClick={() => onOpenChange(false)}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.07] px-2.5 py-2 text-xs font-semibold text-slate-100 hover:bg-white/[0.14]"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              Website
-            </Link>
-          </div>
+          <Link
+            href="/"
+            onClick={() => onOpenChange(false)}
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.07] px-2.5 py-2 text-xs font-semibold text-slate-100 hover:bg-white/[0.14]"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            Website
+          </Link>
           <Link
             href="/premium"
             onClick={() => onOpenChange(false)}
@@ -132,6 +128,28 @@ export default function MobileNav({ open, onOpenChange }: MobileNavProps) {
               </div>
             </div>
           </Link>
+          {isSignedIn && (
+            <button
+              type="button"
+              disabled={isSigningOut}
+              onClick={() => {
+                onOpenChange(false);
+                void signOut("/login");
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-400/45 bg-rose-500/20 px-3 py-2.5 text-xs font-bold text-rose-100 shadow-sm transition hover:bg-rose-500/35 hover:text-white disabled:opacity-60 cursor-pointer"
+            >
+              <LogOut className="h-4 w-4 shrink-0" />
+              <span>
+                {isSigningOut
+                  ? lang === "bn"
+                    ? "লগ আউট হচ্ছে..."
+                    : "Logging out..."
+                  : lang === "bn"
+                    ? "লগ আউট"
+                    : "Log Out"}
+              </span>
+            </button>
+          )}
         </div>
       </SheetContent>
     </Sheet>

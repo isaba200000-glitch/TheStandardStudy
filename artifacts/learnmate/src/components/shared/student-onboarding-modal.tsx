@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Bell, Check, IdCard, ShieldCheck, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Bell, Check, ShieldCheck, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -10,6 +10,8 @@ import {
   type Qualification,
 } from "@/lib/learnova-store";
 import { useAppAuth } from "@/lib/auth-context";
+import { useCloudProfile } from "@/components/shared/account-cloud-sync";
+import { useLang } from "@/lib/i18n";
 import {
   awardXp,
   getBrowserPushState,
@@ -35,22 +37,19 @@ const BOARDS: ExamBoard[] = [
   "College Board",
 ];
 
-function generateSuggestedStudentId(): string {
-  const num = Math.floor(100000 + Math.random() * 900000);
-  return `TSS-${num}`;
-}
-
 export function StudentOnboardingModal() {
   const { toast } = useToast();
   const { profile } = useLearnovaStore();
   const { isSignedIn, authReady, user } = useAppAuth();
+  const { hydrated, onboardingDone, saveCloudProfile, markOnboardingComplete } = useCloudProfile();
+  const { lang, setLang } = useLang();
 
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [studentId, setStudentId] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [qualification, setQualification] = useState<Qualification>(profile.qualification);
   const [examBoard, setExamBoard] = useState<ExamBoard>(profile.examBoard);
@@ -64,54 +63,71 @@ export function StudentOnboardingModal() {
       return;
     }
 
+    // Wait for permanent Cloud SQL profile hydration before ever popping up setup
+    if (!hydrated) {
+      setOpen(false);
+      return;
+    }
+
+    // Server says setup was already completed permanently — NEVER show again
+    if (onboardingDone === true) {
+      setOpen(false);
+      return;
+    }
+
     const authEmail = user?.email?.trim() || "";
     const authName = user?.fullName?.trim() || "";
     const existingName =
-      authName && authName !== "Student"
-        ? authName
-        : profile.name && profile.name !== "Ahmed Rahman"
-          ? profile.name
+      profile.name && !["Student", "Learner", "Ahmed Rahman"].includes(profile.name.trim())
+        ? profile.name.trim()
+        : authName && !["Student", "Learner"].includes(authName)
+          ? authName
           : "";
     const existingEmail =
       authEmail ||
       (profile.email && profile.email !== "student@thestandardstudy.com" ? profile.email : "");
-    const existingId = profile.studentId?.trim() || "";
 
     setName((prev) => prev || existingName);
     setEmail((prev) => prev || existingEmail);
-    setStudentId((prev) => prev || existingId);
 
-    try {
-      const doneKey = `${ONBOARDING_KEY}:${user?.id || existingEmail || "local"}`;
-      const done = localStorage.getItem(doneKey) === "1";
-      const missingEssential = !existingName || !existingEmail || !existingId;
-      if (!done || missingEssential) {
-        setPushState(getBrowserPushState());
-        setOpen(true);
-      } else {
-        setOpen(false);
+    // If server check couldn't confirm (onboardingDone === null), respect local cache
+    if (onboardingDone === null) {
+      try {
+        const doneKey = `${ONBOARDING_KEY}:${user?.id || existingEmail || "local"}`;
+        if (localStorage.getItem(doneKey) === "1" && existingName && existingEmail) {
+          setOpen(false);
+          return;
+        }
+      } catch {
+        // fall through
       }
-    } catch {
-      setOpen(true);
     }
-  }, [authReady, isSignedIn, user?.id, user?.email, user?.fullName, profile.name, profile.email, profile.studentId]);
+
+    setPushState(getBrowserPushState());
+    setOpen(true);
+  }, [
+    authReady,
+    isSignedIn,
+    hydrated,
+    onboardingDone,
+    user?.id,
+    user?.email,
+    user?.fullName,
+    profile.name,
+    profile.email,
+  ]);
 
   if (!open) return null;
 
   const isValidStep1 = () => {
     const cleanName = name.trim();
     const cleanEmail = email.trim();
-    const cleanId = studentId.trim();
     if (cleanName.length < 2) {
       setErrorMsg("Please enter your full name (at least 2 characters).");
       return false;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setErrorMsg("Please enter a valid email address.");
-      return false;
-    }
-    if (cleanId.length < 4 || !/^[A-Za-z0-9\-_]+$/.test(cleanId)) {
-      setErrorMsg("Please enter a valid Student ID (at least 4 letters/numbers, e.g., TSS-482910).");
       return false;
     }
     setErrorMsg(null);
@@ -135,14 +151,14 @@ export function StudentOnboardingModal() {
     }
   };
 
-  const finish = () => {
+  const finish = async () => {
     if (!isValidStep1()) {
       setStep(1);
       return;
     }
+    setSaving(true);
     const finalName = name.trim();
     const finalEmail = email.trim();
-    const finalId = studentId.trim().toUpperCase();
     const owner = isOwnerAccount(finalEmail) || isOwnerAccount(user?.email);
 
     updateLearnovaStore((prev) => ({
@@ -151,7 +167,6 @@ export function StudentOnboardingModal() {
         ...prev.profile,
         name: finalName,
         email: finalEmail,
-        studentId: finalId,
         qualification,
         examBoard,
         plan: owner ? "Premium" : prev.profile.plan,
@@ -159,6 +174,23 @@ export function StudentOnboardingModal() {
       ...(owner ? { isAdminUnlocked: true } : {}),
     }));
     setSoundEnabled(soundOn);
+
+    const savedToCloud = await saveCloudProfile({
+      name: finalName,
+      email: finalEmail,
+      qualification,
+      examBoard,
+      dailyGoalMinutes: dailyMinutes,
+      uiLang: lang,
+      onboardingDone: true,
+      subjects: profile.subjects,
+      country: profile.country,
+      gradeGroup: profile.gradeGroup,
+      gradeYear: profile.gradeYear,
+      academicYear: profile.academicYear,
+    });
+
+    markOnboardingComplete();
     try {
       const doneKey = `${ONBOARDING_KEY}:${user?.id || finalEmail || "local"}`;
       localStorage.setItem(doneKey, "1");
@@ -166,11 +198,15 @@ export function StudentOnboardingModal() {
     } catch {
       // ignore storage quota errors
     }
+
+    setSaving(false);
     setOpen(false);
     awardXp(25, `Welcome to TheStandardStudy, ${finalName.split(" ")[0]}!`, true);
     toast({
-      title: `Student ID verified: ${finalId}`,
-      description: `Your ${qualification} (${examBoard}) workspace is ready. (+25 XP)`,
+      title: `Welcome, ${finalName}!`,
+      description: savedToCloud
+        ? `Saved permanently to your account. You will not see this setup again.`
+        : `Your ${qualification} (${examBoard}) workspace is ready. (+25 XP)`,
     });
   };
 
@@ -206,10 +242,10 @@ export function StudentOnboardingModal() {
                 id="student-id-setup-title"
                 className="mt-1 text-2xl font-bold font-display text-foreground"
               >
-                Set up your Student ID
+                Set up your student profile
               </h2>
               <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                This quick setup is required before entering your workspace so your progress, study plans, and exam history stay linked to your account.
+                Confirm your name and email once so your study plans, mock tests, and progress stay linked to your account.
               </p>
             </div>
 
@@ -248,34 +284,6 @@ export function StudentOnboardingModal() {
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-foreground inline-flex items-center gap-1">
-                    <IdCard className="h-3.5 w-3.5 text-primary" />
-                    Student ID <span className="text-destructive">*</span>
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStudentId(generateSuggestedStudentId());
-                      if (errorMsg) setErrorMsg(null);
-                    }}
-                    className="text-xs font-semibold text-primary hover:underline"
-                  >
-                    Generate Student ID
-                  </button>
-                </div>
-                <Input
-                  value={studentId}
-                  onChange={(e) => {
-                    setStudentId(e.target.value.toUpperCase());
-                    if (errorMsg) setErrorMsg(null);
-                  }}
-                  placeholder="e.g., TSS-482910 or your school roll ID"
-                  className="mt-1.5 rounded-xl font-mono uppercase tracking-wide"
-                  required
-                />
-              </div>
 
               {errorMsg && (
                 <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">
@@ -361,6 +369,36 @@ export function StudentOnboardingModal() {
                   className="mt-2 w-full accent-primary"
                 />
               </div>
+
+              <div>
+                <label className="text-xs font-semibold text-foreground">App language / ভাষা</label>
+                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setLang("en")}
+                    className={cn(
+                      "rounded-xl border px-3 py-2 text-xs font-semibold transition",
+                      lang === "en"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background hover:border-primary/40",
+                    )}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang("bn")}
+                    className={cn(
+                      "rounded-xl border px-3 py-2 text-xs font-semibold transition",
+                      lang === "bn"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background hover:border-primary/40",
+                    )}
+                  >
+                    বাংলা (Bangla)
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center justify-between pt-2">
@@ -445,10 +483,11 @@ export function StudentOnboardingModal() {
                 Back
               </Button>
               <Button
-                onClick={finish}
+                onClick={() => void finish()}
+                disabled={saving}
                 className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 font-bold text-white gap-1.5"
               >
-                Complete Setup (+25 XP) <ArrowRight className="h-4 w-4" />
+                {saving ? "Saving to account..." : "Complete Setup (+25 XP)"} <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>

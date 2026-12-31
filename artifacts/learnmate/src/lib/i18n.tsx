@@ -56,6 +56,59 @@ const DICTIONARY: Record<string, { en: string; bn: string }> = {
     en: "Bangla interface enabled for navigation and NCTB SSC/HSC study guidance.",
     bn: "বাংলা মোড চালু হয়েছে — নেভিগেশন এবং এনসিটিবি (SSC/HSC) নির্দেশিকা বাংলায় দেখানো হচ্ছে।",
   },
+
+  // Dashboard
+  "dash.welcome": { en: "Welcome back", bn: "স্বাগতম" },
+  "dash.tagline": {
+    en: "Read Clearly. Practice Daily. Walk In Ready.",
+    bn: "পরিষ্কারভাবে পড়ুন। প্রতিদিন অনুশীলন করুন। আত্মবিশ্বাসের সাথে পরীক্ষায় বসুন।",
+  },
+  "dash.learningStats": { en: "Your Learning Stats", bn: "আপনার পড়াশোনার পরিসংখ্যান" },
+  "dash.overallProgress": { en: "Overall Progress", bn: "মোট অগ্রগতি" },
+  "dash.aiTutor": { en: "AI Study Tutor", bn: "এআই স্টাডি শিক্ষক" },
+  "dash.yourCourses": { en: "Your Courses", bn: "আপনার কোর্সসমূহ" },
+  "dash.upcomingClasses": { en: "Upcoming Classes", bn: "আসন্ন ক্লাস" },
+  "dash.viewAll": { en: "View All", bn: "সব দেখুন" },
+  "dash.myProgress": { en: "My Progress", bn: "আমার অগ্রগতি" },
+  "dash.viewDetails": { en: "View Details", bn: "বিস্তারিত দেখুন" },
+  "dash.studyTools": { en: "Study Tools", bn: "পড়াশোনার টুলস" },
+  "dash.dailyChallenge": { en: "Daily Challenge", bn: "দৈনিক চ্যালেঞ্জ" },
+  "dash.startChallenge": { en: "Start Challenge", bn: "চ্যালেঞ্জ শুরু করুন" },
+  "dash.practiseMore": { en: "Practise More", bn: "আরও অনুশীলন করুন" },
+  "dash.leaderboard": { en: "Leaderboard", bn: "লিডারবোর্ড" },
+  "dash.needHelp": { en: "Need Help?", bn: "সাহায্য প্রয়োজন?" },
+  "dash.support": { en: "Support", bn: "সাপোর্ট" },
+  "dash.dailyTip": { en: "Daily Exam Tip", bn: "দৈনিক পরীক্ষার টিপস" },
+  "dash.explorePremium": { en: "Explore Our Premium Features", bn: "আমাদের প্রিমিয়াম সুবিধাসমূহ দেখুন" },
+  "dash.mockExams": { en: "Mock Exams", bn: "মক পরীক্ষা" },
+  "dash.chapterMastery": { en: "Chapter Mastery", bn: "অধ্যায় দক্ষতা" },
+  "dash.studyResources": { en: "Study Resources", bn: "স্টাডি রিসোর্স" },
+  "dash.questionSolver": { en: "Question Solver", bn: "প্রশ্ন সমাধানকারী" },
+  "dash.pastPapers": { en: "Past Papers", bn: "বিগত প্রশ্নপত্র" },
+  "dash.studyPlanner": { en: "Study Planner", bn: "স্টাডি প্ল্যানার" },
+  "dash.classrooms": { en: "Classrooms", bn: "ক্লাসরুম" },
+
+  // Chapter mastery steps
+  "mastery.step1": { en: "1. Pick Exam & Subject", bn: "১. পরীক্ষা ও বিষয় নির্বাচন করুন" },
+  "mastery.step2": { en: "2. Tick Chapters & Subtopics", bn: "২. অধ্যায় ও উপ-বিষয় টিক দিন" },
+  "mastery.step3": { en: "3. Score 80%+ in Exam Questions", bn: "৩. পরীক্ষার প্রশ্নে ৮০%+ স্কোর করুন" },
+  "mastery.subtitle": {
+    en: "Track every official syllabus chapter, study with structured notes, and test yourself before viewing mark-scheme answers.",
+    bn: "অফিসিয়াল সিলেবাসের প্রতিটি অধ্যায় ট্র্যাক করুন, সাজানো নোট পড়ুন এবং উত্তর দেখার আগে নিজে পরীক্ষা দিন।",
+  },
+
+  // Study materials
+  "study.subtitle": {
+    en: "65+ structured, teacher-style revision guides, built-in flashcards, and AI guide builder with photo upload.",
+    bn: "৬৫+ সাজানো শিক্ষক-মানের রিভিশন গাইড, ফ্ল্যাশকার্ড এবং ছবি আপলোডসহ এআই গাইড বিল্ডার।",
+  },
+  "study.talkTeacher": { en: "Discuss with Course Teacher", bn: "কোর্স শিক্ষকের সাথে আলোচনা করুন" },
+
+  // Mock exams
+  "mocks.subtitle": {
+    en: "27 IELTS mocks, 27 Digital SAT mocks, and 25+ board-aligned mocks across IGCSE, GCSE, A-Level, SSC & HSC with timed runner and Real Teacher AI inspection.",
+    bn: "২৭টি IELTS মক, ২৭টি Digital SAT মক এবং IGCSE, GCSE, A-Level, SSC ও HSC এর ২৫+ বোর্ড-ভিত্তিক মডেল টেস্ট — সময় নির্ধারিত রানার ও এআই শিক্ষক মূল্যায়নসহ।",
+  },
 };
 
 interface I18nContextValue {

@@ -25,6 +25,7 @@ import databaseRouter from "./database";
 import aiEngineRouter from "./ai-engine";
 import pastPapersRouter from "./past-papers";
 import masterySyncRouter from "./mastery-sync";
+import mockExamsRouter from "./mock-exams";
 import { createRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
@@ -64,6 +65,8 @@ router.use(examCalendarRouter);
 router.use(pushNotificationsRouter);
 router.use(databaseRouter);
 router.use(pastPapersRouter);
+router.use("/mock-exams/generate", aiLimiter);
+router.use(mockExamsRouter);
 router.use(masterySyncRouter);
 
 export default router;

@@ -20,3 +20,4 @@ export * from "./push_subscriptions";
 export * from "./push_reminder_logs";
 export * from "./learnova";
 export * from "./thestandardstudy";
+export * from "./mock_exams";

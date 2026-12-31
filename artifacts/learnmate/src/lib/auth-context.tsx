@@ -1,8 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { onAuthStateChanged, type User as FirebaseUser } from "firebase/auth";
 import { setAuthTokenGetter } from "@workspace/api-client-react";
-import { isOwnerAccount, updateLearnovaStore, useLearnovaStore } from "./learnova-store";
+import {
+  isOwnerAccount,
+  resetLearnovaStore,
+  updateLearnovaStore,
+  useLearnovaStore,
+} from "./learnova-store";
 import { firebaseAuth, logOutFirebase } from "./firebase";
+import { performGlobalSignOut } from "./logout";
 
 export interface AppAuthUser {
   id: string;
@@ -17,8 +23,9 @@ interface AppAuthContextValue {
   isFirebaseSignedIn: boolean;
   isSignedIn: boolean;
   authReady: boolean;
+  isSigningOut: boolean;
   user: AppAuthUser;
-  signOut: (redirectUrl?: string) => void;
+  signOut: (redirectUrl?: string) => Promise<void>;
 }
 
 const AppAuthContext = createContext<AppAuthContextValue | null>(null);
@@ -33,6 +40,7 @@ export function LocalAuthProvider({
   const { profile } = useLearnovaStore();
   const [fbUser, setFbUser] = useState<FirebaseUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   useEffect(() => {
     setAuthTokenGetter(async () => {
@@ -52,16 +60,22 @@ export function LocalAuthProvider({
       if (user) {
         const displayName = user.displayName || user.email?.split("@")[0] || "Student";
         const owner = isOwnerAccount(user.email);
-        updateLearnovaStore((prev) => ({
-          ...prev,
-          profile: {
-            ...prev.profile,
-            name: displayName || prev.profile.name,
-            email: user.email || prev.profile.email,
-            plan: owner ? "Premium" : prev.profile.plan,
-          },
-          ...(owner ? { isAdminUnlocked: true } : {}),
-        }));
+        updateLearnovaStore((prev) => {
+          const hasCustomName =
+            prev.profile.name &&
+            prev.profile.name.trim() !== "" &&
+            !["Student", "Learner", "Ahmed Rahman"].includes(prev.profile.name.trim());
+          return {
+            ...prev,
+            profile: {
+              ...prev.profile,
+              name: hasCustomName ? prev.profile.name : displayName,
+              email: prev.profile.email || user.email || "",
+              plan: owner ? "Premium" : prev.profile.plan,
+            },
+            ...(owner ? { isAdminUnlocked: true } : {}),
+          };
+        });
       }
     });
     return () => {
@@ -73,6 +87,19 @@ export function LocalAuthProvider({
   const displayName = fbUser?.displayName || profile.name || "Student";
   const firstName = displayName.split(" ")[0] || "Student";
 
+  const handleGlobalSignOut = async (redirectUrl?: string) => {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    setFbUser(null);
+    onSignOut?.();
+    await performGlobalSignOut({
+      clearTokenGetter: () => setAuthTokenGetter(null),
+      firebaseSignOut: () => logOutFirebase(),
+      resetStore: resetLearnovaStore,
+      redirectUrl: redirectUrl || "/login",
+    });
+  };
+
   return (
     <AppAuthContext.Provider
       value={{
@@ -80,6 +107,7 @@ export function LocalAuthProvider({
         isFirebaseSignedIn: Boolean(fbUser),
         isSignedIn: Boolean(fbUser),
         authReady,
+        isSigningOut,
         user: {
           id: fbUser?.uid || "local-student",
           fullName: displayName,
@@ -87,11 +115,7 @@ export function LocalAuthProvider({
           email: fbUser?.email || profile.email,
           imageUrl: fbUser?.photoURL || null,
         },
-        signOut: (redirectUrl) => {
-          void logOutFirebase().catch(() => {});
-          onSignOut?.();
-          if (redirectUrl) window.location.href = redirectUrl;
-        },
+        signOut: handleGlobalSignOut,
       }}
     >
       {children}
@@ -110,8 +134,20 @@ export function ClerkAuthBridge({
   user: AppAuthUser;
   isSignedIn: boolean;
   authReady?: boolean;
-  onSignOut: (redirectUrl?: string) => void;
+  onSignOut: (redirectUrl?: string) => void | Promise<void>;
 }) {
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
+  const handleSignOut = async (redirectUrl?: string) => {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    try {
+      await onSignOut(redirectUrl || "/login");
+    } finally {
+      setIsSigningOut(false);
+    }
+  };
+
   return (
     <AppAuthContext.Provider
       value={{
@@ -119,8 +155,9 @@ export function ClerkAuthBridge({
         isFirebaseSignedIn: false,
         isSignedIn,
         authReady,
+        isSigningOut,
         user,
-        signOut: onSignOut,
+        signOut: handleSignOut,
       }}
     >
       {children}
@@ -136,6 +173,7 @@ export function useAppAuth(): AppAuthContextValue {
     isFirebaseSignedIn: false,
     isSignedIn: false,
     authReady: true,
+    isSigningOut: false,
     user: {
       id: "local-student",
       fullName: "Student",
@@ -143,8 +181,13 @@ export function useAppAuth(): AppAuthContextValue {
       email: "",
       imageUrl: null,
     },
-    signOut: () => {
-      window.location.href = "/";
+    signOut: async (redirectUrl?: string) => {
+      await performGlobalSignOut({
+        clearTokenGetter: () => setAuthTokenGetter(null),
+        firebaseSignOut: () => logOutFirebase(),
+        resetStore: resetLearnovaStore,
+        redirectUrl: redirectUrl || "/login",
+      });
     },
   };
 }

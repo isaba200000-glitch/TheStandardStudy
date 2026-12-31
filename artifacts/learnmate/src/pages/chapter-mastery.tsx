@@ -23,6 +23,7 @@ import {
 import { computeBoardMasterySummary } from "@/lib/chapter-mastery";
 import { SubjectMasteryPanel } from "@/components/shared/subject-mastery-panel";
 import { CreditWalletBadge } from "@/components/shared/credit-wallet-badge";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const ALL_HUBS: HubLevel[] = ["IGCSE", "GCSE", "A-Level", "SSC", "HSC"];
@@ -36,6 +37,7 @@ const PAPERS_HREF: Record<HubLevel, string> = {
 };
 
 export default function ChapterMasteryPage() {
+  const { t, lang } = useLang();
   const [hub, setHub] = useState<HubLevel>("IGCSE");
   const [boardFilter, setBoardFilter] = useState<string>("All");
   const [search, setSearch] = useState("");
@@ -121,10 +123,13 @@ export default function ChapterMasteryPage() {
                 Board-Isolated Mastery Studio
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
-                Chapter Mastery, Topic Checklists &amp; Quizzes
+                {t("mastery.title", "Chapter Mastery, Topic Checklists & Quizzes")}
               </h1>
               <p className="text-sm text-white/85 leading-relaxed">
-                Track every syllabus chapter and subtopic across IGCSE, GCSE, A-Level, SSC, and HSC. Practice with board-strict quizzes and auto-sync your progress to your account.
+                {t(
+                  "mastery.subtitle",
+                  "Track every syllabus chapter and subtopic across IGCSE, GCSE, A-Level, SSC, and HSC. Practice with board-strict quizzes and auto-sync your progress to your account.",
+                )}
               </p>
             </div>
 
@@ -137,6 +142,20 @@ export default function ChapterMasteryPage() {
                 </Link>
               </Button>
             </div>
+          </div>
+
+          {/* Clear 3-Step Flow Banner */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {[
+              { label: t("mastery.step1", "1. Pick Exam & Subject"), detail: lang === "bn" ? "IGCSE, GCSE, A-Level, SSC বা HSC বেছে নিন" : "Board codes stay strictly isolated" },
+              { label: t("mastery.step2", "2. Tick Chapters & Subtopics"), detail: lang === "bn" ? "ক্লাউড অ্যাকাউন্টে অটো-সেভ হয়" : "Progress auto-saves to your cloud account" },
+              { label: t("mastery.step3", "3. Score 80%+ in Exam Questions"), detail: lang === "bn" ? "উত্তর দেখার আগে নিজে সমাধান করুন" : "Attempt-first MCQ + written / CQ practice" },
+            ].map((item) => (
+              <div key={item.label} className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 backdrop-blur-sm">
+                <div className="text-xs font-bold text-white">{item.label}</div>
+                <div className="text-[11px] text-white/75 mt-0.5">{item.detail}</div>
+              </div>
+            ))}
           </div>
 
           {/* Qualification Hub Switcher */}
