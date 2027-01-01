@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Eye,
   Flame,
@@ -12,6 +13,7 @@ import {
   Lightbulb,
   Loader2,
   Lock,
+  Mic,
   RefreshCw,
   RotateCcw,
   Sparkles,
@@ -39,6 +41,7 @@ import { computeStreakStatus, formatLocalDateKey, recordDailyStudy } from "@/lib
 import {
   LANGUAGE_TRACKS,
   calculateComboBonusXp,
+  computeFluencyPillars,
   getAvailableUnitsForLanguage,
   getFallbackExercisesForUnit,
   getFluencyTier,
@@ -989,98 +992,170 @@ export default function LanguagePage() {
         </div>
       </div>
 
-      {/* Distinct winding CEFR + Endless Mastery Path */}
+      {/* 4-Pillar Fluency Readiness Meter */}
+      {(() => {
+        const pillars = computeFluencyPillars(completedCount, langEntry.bestCombo, langEntry.xpEarned);
+        const rows = [
+          { label: "Listening", val: pillars.listening, color: "bg-sky-500" },
+          { label: "Speaking & Shadowing", val: pillars.speaking, color: "bg-emerald-500" },
+          { label: "Vocabulary Breadth", val: pillars.vocabulary, color: "bg-amber-500" },
+          { label: "Grammar Precision", val: pillars.grammar, color: "bg-violet-500" },
+        ];
+        return (
+          <div className="rounded-2xl border bg-card p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-extrabold">Fluency Readiness Score</h2>
+                <p className="text-xs text-muted-foreground">
+                  Structured CEFR checkpoints + speaking shadowing + speed recall push you past memorising to fluent speech.
+                </p>
+              </div>
+              <span className="text-lg font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">
+                {pillars.overallPct}% Fluent
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {rows.map((p) => (
+                <div key={p.label} className="space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-semibold">
+                    <span className="text-muted-foreground">{p.label}</span>
+                    <span className="tabular-nums text-foreground">{p.val}%</span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                    <div className={cn("h-full rounded-full transition-all duration-500", p.color)} style={{ width: `${p.val}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Distinct winding CEFR + Checkpoints + Endless Mastery Path */}
       <div className="rounded-2xl border bg-card p-5 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-extrabold">{track.name} Roadmap (A1 → C2 + Endless)</h2>
+            <h2 className="text-lg font-extrabold">{track.name} Fluency Roadmap (A1 → C2 + Checkpoints)</h2>
             <p className="text-xs text-muted-foreground">
-              Every lesson generates fresh listening, translation, fill-in-the-blank, and sentence-building exercises with natural pronunciation.
+              14 structured milestones combining Core Lessons, Listening Labs, Speaking Shadowing, Speed Sprints &amp; Dialogue Bosses — plus Endless Mastery.
             </p>
           </div>
           <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-            <InfinityIcon className="h-3.5 w-3.5" /> Never stops early
+            <InfinityIcon className="h-3.5 w-3.5" /> Fluency Path
           </span>
         </div>
 
-        <div className="mx-auto flex max-w-xl flex-col items-center gap-5 py-2">
+        <div className="relative mx-auto flex max-w-xl flex-col items-center gap-4 py-2">
+          <div aria-hidden="true" className="pointer-events-none absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-0.5 bg-border/80" />
           {units.map((unit, idx) => {
             const isCompleted = langEntry.completedUnits.includes(unit.id);
             const prevCompleted =
               idx === 0 || langEntry.completedUnits.includes(units[idx - 1].id);
             const isUnlocked = isCompleted || prevCompleted || idx === 0;
+            const prevCefr = idx > 0 ? units[idx - 1].cefr : null;
+            const showBandBanner = idx === 0 || (!unit.isEndless && unit.cefr !== prevCefr) || (unit.isEndless && !units[idx - 1]?.isEndless);
+            const bandNames: Record<string, string> = {
+              A1: "Section 1 · A1 Foundations & First Conversations",
+              A2: "Section 2 · A2 Everyday Travel & Routines",
+              B1: "Section 3 · B1 Independent Storytelling & Study",
+              B2: "Section 4 · B2 Academic & Career Precision",
+              C1: "Section 5 · C1 Nuance, Debate & Complex Grammar",
+              C2: "Section 6 · C2 Native Idioms & Fluency Mastery",
+            };
+
+            const renderNodeIcon = () => {
+              if (isCompleted) return <Check className="h-6 w-6" />;
+              if (!isUnlocked) return <Lock className="h-5 w-5" />;
+              if (unit.nodeKind === "checkpoint" || unit.nodeKind === "dialogue_boss") return <Trophy className="h-5 w-5" />;
+              if (unit.nodeKind === "speaking_shadow") return <Mic className="h-5 w-5" />;
+              if (unit.nodeKind === "listening_lab") return <Headphones className="h-5 w-5" />;
+              if (unit.nodeKind === "speed_sprint") return <Zap className="h-5 w-5" />;
+              if (unit.isEndless) return <InfinityIcon className="h-5 w-5" />;
+              return <BookOpen className="h-5 w-5" />;
+            };
 
             return (
-              <div
-                key={unit.id}
-                className={cn(
-                  "flex w-full items-center gap-3.5 rounded-2xl border p-3.5 transition sm:p-4",
-                  unit.offsetClass,
-                  isCompleted
-                    ? "border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/30"
-                    : isUnlocked
-                      ? "border-border bg-background shadow-sm hover:border-emerald-500"
-                      : "border-border/60 bg-muted/30 opacity-75",
+              <div key={unit.id} className="relative z-10 w-full space-y-3">
+                {showBandBanner && (
+                  <div className="mx-auto w-full rounded-xl bg-[#142642] px-4 py-2 text-center text-xs font-bold tracking-wide text-white shadow-xs dark:bg-[#c2923e] dark:text-[#142642]">
+                    {unit.isEndless ? "Endless Mastery · Keep Fluency Sharp Forever" : bandNames[unit.cefr]}
+                  </div>
                 )}
-              >
                 <div
                   className={cn(
-                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold shadow-xs",
-                    isCompleted
-                      ? "bg-emerald-600 text-white"
-                      : isUnlocked
-                        ? "bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950"
-                        : "bg-muted text-muted-foreground",
+                    "flex w-full items-center gap-3.5 rounded-2xl border p-3.5 transition sm:p-4",
+                    unit.offsetClass,
+                    unit.nodeKind === "checkpoint" || unit.nodeKind === "dialogue_boss"
+                      ? isCompleted
+                        ? "border-amber-400 bg-amber-50/70 dark:border-amber-700 dark:bg-amber-950/35"
+                        : isUnlocked
+                          ? "border-amber-400/70 bg-amber-50/40 shadow-sm hover:border-amber-500 dark:bg-amber-950/20"
+                          : "border-border/60 bg-muted/30 opacity-75"
+                      : isCompleted
+                        ? "border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/30"
+                        : isUnlocked
+                          ? "border-border bg-background shadow-sm hover:border-emerald-500"
+                          : "border-border/60 bg-muted/30 opacity-75",
                   )}
                 >
-                  {isCompleted ? (
-                    <Check className="h-6 w-6" />
-                  ) : !isUnlocked ? (
-                    <Lock className="h-5 w-5" />
-                  ) : unit.isEndless ? (
-                    <InfinityIcon className="h-5 w-5" />
-                  ) : (
-                    unit.number
-                  )}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={cn(
-                        "rounded px-1.5 py-0.5 text-[10px] font-bold",
-                        CEFR_BADGE_STYLE[unit.cefr],
-                      )}
-                    >
-                      {unit.cefr}
-                    </span>
-                    {unit.isEndless && (
-                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                        Mastery Round
-                      </span>
+                  <div
+                    className={cn(
+                      "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold shadow-xs",
+                      isCompleted
+                        ? "bg-emerald-600 text-white"
+                        : !isUnlocked
+                          ? "bg-muted text-muted-foreground"
+                          : unit.nodeKind === "checkpoint" || unit.nodeKind === "dialogue_boss"
+                            ? "bg-amber-500 text-slate-950"
+                            : "bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950",
                     )}
-                    <span className="text-[11px] font-medium text-muted-foreground">
-                      +{unit.xp} XP
-                    </span>
+                  >
+                    {renderNodeIcon()}
                   </div>
-                  <h3 className="mt-0.5 truncate text-sm font-bold sm:text-base">
-                    {unit.title}
-                  </h3>
-                  <p className="truncate text-xs text-muted-foreground">{unit.subtitle}</p>
-                </div>
 
-                <Button
-                  size="sm"
-                  disabled={!isUnlocked}
-                  variant={isCompleted ? "outline" : "default"}
-                  className={cn(
-                    "shrink-0",
-                    !isCompleted && isUnlocked && "bg-emerald-600 hover:bg-emerald-700",
-                  )}
-                  onClick={() => void startUnit(unit)}
-                >
-                  {isCompleted ? "Replay" : isUnlocked ? "Start" : "Locked"}
-                </Button>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={cn(
+                          "rounded px-1.5 py-0.5 text-[10px] font-bold",
+                          CEFR_BADGE_STYLE[unit.cefr],
+                        )}
+                      >
+                        {unit.cefr}
+                      </span>
+                      {unit.skillLabel && (
+                        <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-foreground/80">
+                          {unit.skillLabel}
+                        </span>
+                      )}
+                      {unit.isEndless && (
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                          Endless Round
+                        </span>
+                      )}
+                      <span className="text-[11px] font-medium text-muted-foreground">
+                        +{unit.xp} XP
+                      </span>
+                    </div>
+                    <h3 className="mt-0.5 truncate text-sm font-bold sm:text-base">
+                      {unit.number}. {unit.title}
+                    </h3>
+                    <p className="truncate text-xs text-muted-foreground">{unit.subtitle}</p>
+                  </div>
+
+                  <Button
+                    size="sm"
+                    disabled={!isUnlocked}
+                    variant={isCompleted ? "outline" : "default"}
+                    className={cn(
+                      "shrink-0",
+                      !isCompleted && isUnlocked && "bg-emerald-600 hover:bg-emerald-700",
+                    )}
+                    onClick={() => void startUnit(unit)}
+                  >
+                    {isCompleted ? "Replay" : isUnlocked ? "Start" : "Locked"}
+                  </Button>
+                </div>
               </div>
             );
           })}

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
+  BookOpen,
   ChevronDown,
   ChevronUp,
   Printer,
@@ -9,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
+  formatSourceSummaryLabel,
   sourceTypeLabel,
   type MarkedMockReport,
 } from "@/lib/mock-exams-api";
@@ -17,6 +20,7 @@ interface ExamResultsProps {
   report: MarkedMockReport;
   onBackToBuilder: () => void;
   onAttemptFreshPaper: () => void;
+  onContinueNextPaper?: (nextPaperCode: string) => void;
   startingFresh: boolean;
 }
 
@@ -39,6 +43,7 @@ export function ExamResults({
   report,
   onBackToBuilder,
   onAttemptFreshPaper,
+  onContinueNextPaper,
   startingFresh,
 }: ExamResultsProps) {
   const [expandedSlug, setExpandedSlug] = useState<string | null>(
@@ -76,7 +81,7 @@ export function ExamResults({
               className="rounded-lg bg-[#142642] text-white hover:bg-[#1e3760]"
             >
               <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", startingFresh && "animate-spin")} />
-              Attempt Another Full Paper
+              Next Curated Paper
             </Button>
           </div>
         </div>
@@ -113,10 +118,38 @@ export function ExamResults({
           </div>
           <p>{report.overallFeedback}</p>
           <p className="text-xs text-muted-foreground pt-1">
-            Source: {report.sourceSummary.label} · Marking: {report.markingSource}
+            Source: {formatSourceSummaryLabel(report.sourceSummary)} · Marking: {report.markingSource}
           </p>
         </div>
       </div>
+
+      {/* Prominent Paper 1 → Paper 2 Continuation Banner */}
+      {report.nextPaperCode && onContinueNextPaper && (
+        <div className="rounded-2xl border-2 border-[#c2923e]/50 bg-[#142642] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#f0c975]">
+              <BookOpen className="h-3.5 w-3.5" />
+              Complete Your Full Exam Series
+            </div>
+            <h2 className="font-display text-xl font-bold">
+              Ready for {report.nextPaperLabel || "PAPER 2"} ({report.nextPaperCode})?
+            </h2>
+            <p className="text-xs text-white/80 tabular-nums">
+              {report.subject} · {report.nextPaperMarks ?? 70} marks ·{" "}
+              {report.nextPaperDurationMinutes ?? 75} min
+              {report.nextPaperPagesLabel ? ` · ${report.nextPaperPagesLabel}` : ""} · Opens with authentic Cover Sheet (Page 1)
+            </p>
+          </div>
+          <Button
+            onClick={() => onContinueNextPaper(report.nextPaperCode!)}
+            disabled={startingFresh}
+            className="bg-[#c2923e] text-[#142642] hover:bg-[#d4a34c] font-bold rounded-lg px-5 h-11 shrink-0"
+          >
+            Start {report.nextPaperLabel || "Paper 2"} Now
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      )}
 
       {/* Topic Breakdown */}
       {report.topicBreakdown.length > 0 && (

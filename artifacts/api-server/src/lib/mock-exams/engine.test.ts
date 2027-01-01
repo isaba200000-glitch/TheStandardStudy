@@ -15,8 +15,10 @@ import { CURATED_SEED_QUESTIONS } from "./curated-seed-bank";
 import { getAllTaxonomySubjects } from "./taxonomy";
 import { classifySubjectDiscipline } from "./subject-profiles";
 
-describe("100-Mark Curated Seed Bank Integrity (QC Suite)", () => {
-  it("every curated subject group sums to EXACTLY 100 marks with valid subquestions", () => {
+import { resolveExpectedPaperMarks } from "./twenty-paper-catalog";
+
+describe("Board-Calibrated Curated Seed Bank Integrity (QC Suite)", () => {
+  it("every curated subject group sums to its EXACT official board paper marks with valid subquestions", () => {
     const groups = new Map<string, ExamQuestionRecord[]>();
     for (const q of CURATED_SEED_QUESTIONS) {
       const key = `${q.board}::${q.qualification}::${q.syllabusCode}::${q.paperCode}`;
@@ -25,16 +27,31 @@ describe("100-Mark Curated Seed Bank Integrity (QC Suite)", () => {
       groups.set(key, list);
     }
 
-    assert.ok(groups.size >= 10, `Expected at least 10 curated full 100-mark subject papers, got ${groups.size}`);
+    assert.ok(groups.size >= 27, `Expected at least 27 curated board-calibrated subject papers (incl. Paper 2), got ${groups.size}`);
+
+    const PAPER_CODE_EXACT_MARKS: Record<string, number> = {
+      "4PH1/2P": 70,
+      "4CH1/2C": 70,
+      "4BI1/2B": 70,
+      "4HB1/02": 90,
+      "1PH0/1H": 100,
+      "1PH0/2H": 100,
+      "9702/02": 60,
+    };
 
     for (const [key, questions] of groups.entries()) {
-      const result = validateExamPaper(questions, "full", MANDATORY_FULL_MOCK_MARKS);
+      const syllabusCode = questions[0].syllabusCode;
+      const paperCode = questions[0].paperCode;
+      const expectedMarks =
+        PAPER_CODE_EXACT_MARKS[paperCode] ??
+        resolveExpectedPaperMarks(syllabusCode, MANDATORY_FULL_MOCK_MARKS);
+      const result = validateExamPaper(questions, "full", expectedMarks);
       assert.equal(
         result.valid,
         true,
-        `Curated paper ${key} FAILED 100-mark QC: ${result.errors.join("; ")}`,
+        `Curated paper ${key} FAILED ${expectedMarks}-mark QC: ${result.errors.join("; ")}`,
       );
-      assert.equal(result.totalMarks, 100, `${key} total marks must be 100, got ${result.totalMarks}`);
+      assert.equal(result.totalMarks, expectedMarks, `${key} total marks must be ${expectedMarks}, got ${result.totalMarks}`);
     }
   });
 

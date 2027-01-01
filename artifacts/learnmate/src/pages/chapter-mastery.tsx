@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
+  ArrowRight,
+  BookOpen,
+  Bot,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Cloud,
+  ExternalLink,
   FileText,
   GraduationCap,
+  Layers,
   Search,
   Sparkles,
   Target,
@@ -15,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { CURRICULUM_CATALOG, type HubLevel } from "@/lib/curriculum-catalog";
+import { useLearnovaStore } from "@/lib/learnova-store";
 import {
   fetchCloudMastery,
   masteryKey,
@@ -22,6 +30,7 @@ import {
 } from "@/lib/cloud-sync-client";
 import { computeBoardMasterySummary } from "@/lib/chapter-mastery";
 import { SubjectMasteryPanel } from "@/components/shared/subject-mastery-panel";
+import { ChapterMasteryStages } from "@/components/shared/chapter-mastery-stages";
 import { CreditWalletBadge } from "@/components/shared/credit-wallet-badge";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -38,12 +47,34 @@ const PAPERS_HREF: Record<HubLevel, string> = {
 
 export default function ChapterMasteryPage() {
   const { t, lang } = useLang();
-  const [hub, setHub] = useState<HubLevel>("IGCSE");
+  const { papers } = useLearnovaStore();
+  const [hub, setHub] = useState<HubLevel>(() => {
+    if (typeof window !== "undefined") {
+      const q = new URLSearchParams(window.location.search).get("hub")?.toLowerCase();
+      const match = ALL_HUBS.find((h) => h.toLowerCase() === q);
+      if (match) return match;
+    }
+    return "IGCSE";
+  });
   const [boardFilter, setBoardFilter] = useState<string>("All");
   const [search, setSearch] = useState("");
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
-    () => CURRICULUM_CATALOG.IGCSE[0]?.id ?? "",
-  );
+  const [specsOpen, setSpecsOpen] = useState(false);
+  const [initialSubjectParam] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("subject") ?? "";
+  });
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("hub")?.toLowerCase();
+      const subj = params.get("subject");
+      const match = ALL_HUBS.find((h) => h.toLowerCase() === q);
+      const list = match ? CURRICULUM_CATALOG[match] : CURRICULUM_CATALOG.IGCSE;
+      if (subj && list.some((s) => s.id === subj)) return subj;
+      return list[0]?.id ?? "";
+    }
+    return CURRICULUM_CATALOG.IGCSE[0]?.id ?? "";
+  });
   const [masteryMap, setMasteryMap] = useState<Record<string, TopicMasteryEntry>>({});
   const [cloudSynced, setCloudSynced] = useState(false);
 
@@ -69,8 +100,13 @@ export default function ChapterMasteryPage() {
   useEffect(() => {
     setBoardFilter("All");
     setSearch("");
-    setSelectedSubjectId(CURRICULUM_CATALOG[hub][0]?.id ?? "");
-  }, [hub]);
+    const list = CURRICULUM_CATALOG[hub];
+    if (initialSubjectParam && list.some((s) => s.id === initialSubjectParam)) {
+      setSelectedSubjectId(initialSubjectParam);
+    } else {
+      setSelectedSubjectId((prev) => (list.some((s) => s.id === prev) ? prev : list[0]?.id ?? ""));
+    }
+  }, [hub, initialSubjectParam]);
 
   const filteredSubjects = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -87,6 +123,18 @@ export default function ChapterMasteryPage() {
   const activeSubject = useMemo(() => {
     return filteredSubjects.find((s) => s.id === selectedSubjectId) ?? filteredSubjects[0] ?? null;
   }, [filteredSubjects, selectedSubjectId]);
+
+  const linkedPapers = useMemo(() => {
+    if (!activeSubject) return [];
+    const code = activeSubject.specCode.toLowerCase();
+    return papers.filter(
+      (p) =>
+        p.licenseStatus !== "Takedown" &&
+        (p.syllabusCode.toLowerCase().includes(code) ||
+          (p.qualification === hub &&
+            p.subject.toLowerCase().includes(activeSubject.name.toLowerCase().split(" ")[0]))),
+    );
+  }, [papers, activeSubject, hub]);
 
   const hubSummaries = useMemo(() => {
     const out: Record<HubLevel, ReturnType<typeof computeBoardMasterySummary>> = {} as Record<
@@ -239,6 +287,100 @@ export default function ChapterMasteryPage() {
         </div>
       </div>
 
+      {/* Configured Specifications Directory (Moved cleanly inside Chapter Mastery) */}
+      <section className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setSpecsOpen((v) => !v)}
+          className="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-left hover:bg-muted/40 transition cursor-pointer"
+        >
+          <div className="space-y-0.5">
+            <h2 className="text-sm font-bold font-display text-foreground">
+              Configured {hub} Specifications &amp; Paper Structures ({filteredSubjects.length})
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Inspect exact board codes, tier/format breakdowns (e.g. Paper 1–6 or CQ + MCQ + Practical), chapter counts, and official portals.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary shrink-0">
+            {specsOpen ? "Hide Table" : "Browse All Specs"}
+            {specsOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </span>
+        </button>
+
+        {specsOpen && (
+          <div className="border-t border-border overflow-x-auto max-h-[360px] overflow-y-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur text-[11px] uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-2.5 font-semibold">Code</th>
+                  <th className="px-4 py-2.5 font-semibold">Subject</th>
+                  <th className="px-4 py-2.5 font-semibold">Board</th>
+                  <th className="px-4 py-2.5 font-semibold">Tier / Paper Format</th>
+                  <th className="px-4 py-2.5 font-semibold text-center">Chapters</th>
+                  <th className="px-4 py-2.5 font-semibold text-center">Official Portal</th>
+                  <th className="px-4 py-2.5 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {filteredSubjects.map((sub) => {
+                  const active = activeSubject?.id === sub.id;
+                  return (
+                    <tr
+                      key={sub.id}
+                      onClick={() => {
+                        setSelectedSubjectId(sub.id);
+                        setSpecsOpen(false);
+                      }}
+                      className={cn(
+                        "cursor-pointer transition",
+                        active ? "bg-primary/10" : "hover:bg-muted/50",
+                      )}
+                    >
+                      <td className="px-4 py-2.5 font-mono font-bold text-primary whitespace-nowrap">
+                        {sub.specCode}
+                      </td>
+                      <td className="px-4 py-2.5 font-semibold text-foreground">
+                        {sub.name}
+                      </td>
+                      <td className="px-4 py-2.5 text-muted-foreground whitespace-nowrap">
+                        {sub.board}
+                      </td>
+                      <td className="px-4 py-2.5 text-muted-foreground">
+                        {sub.tierLabel}
+                      </td>
+                      <td className="px-4 py-2.5 text-center font-bold tabular-nums text-foreground">
+                        {sub.topics.length}
+                      </td>
+                      <td className="px-4 py-2.5 text-center whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                        <a
+                          href={sub.officialPapersUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                        >
+                          Portal <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </td>
+                      <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                        <span
+                          className={cn(
+                            "inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold",
+                            active ? "bg-primary text-primary-foreground" : "bg-muted text-foreground",
+                          )}
+                        >
+                          {active ? "Viewing" : "Open"}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       {/* Main Split Workspace: Subject List + Interactive Checklist & Quizzes */}
       <div className="grid gap-5 lg:grid-cols-12 items-start">
         <aside className="lg:col-span-4 rounded-2xl border border-border/70 bg-card p-4 space-y-3 lg:sticky lg:top-20">
@@ -329,26 +471,211 @@ export default function ChapterMasteryPage() {
         <div className="lg:col-span-8 min-w-0 space-y-4">
           {activeSubject ? (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/70 bg-card px-4 py-3">
-                <div>
-                  <div className="text-xs font-semibold text-primary">
-                    {activeSubject.board} · {activeSubject.qualification} ({activeSubject.specCode})
+              <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-semibold text-primary">
+                      {activeSubject.board} · {activeSubject.qualification} · Code{" "}
+                      <span className="font-mono">{activeSubject.specCode}</span>
+                    </div>
+                    <h2 className="mt-0.5 text-xl sm:text-2xl font-extrabold font-display text-foreground">
+                      {activeSubject.name}
+                    </h2>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Paper Structure / Format: <strong className="text-foreground">{activeSubject.tierLabel}</strong> ·{" "}
+                      {activeSubject.topics.length} syllabus chapters
+                    </p>
                   </div>
-                  <h2 className="text-lg font-extrabold font-display text-foreground">
-                    {activeSubject.name}
-                  </h2>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={activeSubject.officialSpecUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted"
+                    >
+                      Official Spec <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={activeSubject.officialPapersUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-white hover:bg-primary/90"
+                    >
+                      Official Portal <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <ClipboardCheck className="h-4 w-4 text-emerald-600" />
-                  <span>{activeSubject.topics.length} syllabus chapters ready for quizzing</span>
+
+                {/* Quick Study Actions */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-border/60">
+                  <Link
+                    href={`/past-papers?q=${encodeURIComponent(activeSubject.linkedPaperQuery)}`}
+                    className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" />
+                    <span>{linkedPapers.length} Practice PDFs</span>
+                  </Link>
+                  <Link
+                    href={`/mock-exams?hub=${encodeURIComponent(hub)}`}
+                    className="flex items-center gap-2 rounded-xl bg-amber-500/10 px-3 py-2.5 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/15"
+                  >
+                    <ClipboardCheck className="h-4 w-4 shrink-0" />
+                    <span>20 Mock Papers</span>
+                  </Link>
+                  <Link
+                    href={`/question-solver?q=${encodeURIComponent(`${activeSubject.specCode} ${activeSubject.name}`)}`}
+                    className="flex items-center gap-2 rounded-xl bg-teal-500/10 px-3 py-2.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/15"
+                  >
+                    <BookOpen className="h-4 w-4 shrink-0" />
+                    <span>Question Solver</span>
+                  </Link>
+                  <Link
+                    href="/study-materials?tab=flashcards"
+                    className="flex items-center gap-2 rounded-xl bg-blue-500/10 px-3 py-2.5 text-xs font-semibold text-blue-700 dark:text-blue-400 hover:bg-blue-500/15"
+                  >
+                    <Layers className="h-4 w-4 shrink-0" />
+                    <span>Flashcards</span>
+                  </Link>
                 </div>
+
+                {linkedPapers.length > 0 && (
+                  <div className="pt-3 border-t border-border/60 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-foreground">
+                        Matched {activeSubject.specCode} Past Papers
+                      </span>
+                      <Link
+                        href={`/past-papers?q=${encodeURIComponent(activeSubject.linkedPaperQuery)}`}
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        View all ({linkedPapers.length})
+                      </Link>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {linkedPapers.slice(0, 4).map((paper) => (
+                        <Link
+                          key={paper.id}
+                          href={`/past-papers?q=${encodeURIComponent(paper.syllabusCode || activeSubject.specCode)}`}
+                          className="rounded-xl border border-border/70 bg-background/60 px-3 py-2.5 text-xs hover:border-primary/40 transition flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="font-semibold text-foreground truncate">{paper.title}</div>
+                            <div className="text-[11px] text-muted-foreground">
+                              {paper.board} · {paper.session} {paper.year} · {paper.paper}
+                              {paper.variant ? ` (${paper.variant})` : ""}
+                            </div>
+                          </div>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-primary mt-0.5" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
+
+              <ChapterMasteryStages
+                subjectId={activeSubject.id}
+                subjectName={activeSubject.name}
+                specCode={activeSubject.specCode}
+              />
 
               <SubjectMasteryPanel
                 hubLevel={hub}
                 subject={activeSubject}
                 papersHref={PAPERS_HREF[hub]}
               />
+
+              {/* Detailed Syllabus Notes & Formulae (Moved cleanly inside Chapter Mastery) */}
+              <div className="space-y-3 pt-2">
+                <h3 className="text-sm font-bold font-display text-foreground px-1">
+                  Detailed Syllabus Notes &amp; Formulae ({activeSubject.topics.length} Chapters)
+                </h3>
+                {activeSubject.topics.map((topic) => (
+                  <article
+                    key={topic.id}
+                    className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-3"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="font-mono text-xs font-bold text-primary">
+                          Topic {topic.code}
+                        </div>
+                        <h4 className="text-lg font-bold font-display text-foreground">
+                          {lang === "bn" && topic.titleBn ? `${topic.titleBn} (${topic.title})` : topic.title}
+                        </h4>
+                        {topic.titleBn && lang !== "bn" && (
+                          <div className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                            {topic.titleBn}
+                          </div>
+                        )}
+                        {topic.cqFocus && (
+                          <div className="mt-1.5 inline-flex items-center rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 text-[11px] font-medium text-amber-900 dark:text-amber-200">
+                            {topic.cqFocus}
+                          </div>
+                        )}
+                      </div>
+                      <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5 text-xs">
+                        <Link
+                          href={`/assistant?prompt=${encodeURIComponent(
+                            `Explain ${activeSubject.board} ${activeSubject.qualification} ${activeSubject.name} (${activeSubject.specCode}) topic "${topic.title}" step by step with an exam-focused worked example.`,
+                          )}`}
+                        >
+                          <Bot className="h-3.5 w-3.5 text-primary" />
+                          Ask AI Tutor
+                        </Link>
+                      </Button>
+                    </div>
+
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {topic.summary}
+                    </p>
+
+                    {topic.keyFormulas && topic.keyFormulas.length > 0 && (
+                      <div className="rounded-xl bg-muted/60 p-3 space-y-1.5">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Key Equations &amp; Formulae
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {topic.keyFormulas.map((f) => (
+                            <code
+                              key={f}
+                              className="rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground"
+                            >
+                              {f}
+                            </code>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <ul className="grid gap-1.5 sm:grid-cols-2 text-xs text-foreground/85">
+                      {topic.subtopics.map((st) => (
+                        <li key={st} className="flex items-start gap-1.5">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                          <span>{st}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <div className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-300 max-w-xl">
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          <strong>Exam Tip:</strong> {topic.examTip}
+                        </span>
+                      </div>
+                      <Link
+                        href={`/question-solver?q=${encodeURIComponent(
+                          `${activeSubject.specCode} ${activeSubject.name}: ${topic.title}`,
+                        )}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0"
+                      >
+                        Solve Questions <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </>
           ) : (
             <div className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">

@@ -51,6 +51,14 @@ export function shouldRevealTargetPhrase(
   return false;
 }
 
+export type FluencyNodeKind =
+  | "lesson"
+  | "listening_lab"
+  | "speaking_shadow"
+  | "speed_sprint"
+  | "dialogue_boss"
+  | "checkpoint";
+
 export interface LanguageUnitNode {
   id: string;
   number: number;
@@ -61,6 +69,8 @@ export interface LanguageUnitNode {
   xp: number;
   offsetClass: string;
   isEndless?: boolean;
+  nodeKind?: FluencyNodeKind;
+  skillLabel?: string;
 }
 
 export interface LanguageTrackMeta {
@@ -321,7 +331,7 @@ export function getAvailableUnitsForLanguage(
   completedIds: string[],
 ): LanguageUnitNode[] {
   const track = getLanguageTrack(languageId);
-  const baseUnits: LanguageUnitNode[] = track.culturalUnits.map((u, idx) => ({
+  const rawBase: LanguageUnitNode[] = track.culturalUnits.map((u, idx) => ({
     id: `${track.id.toLowerCase()}-u${idx + 1}`,
     number: idx + 1,
     title: u.title,
@@ -330,7 +340,70 @@ export function getAvailableUnitsForLanguage(
     cefr: u.cefr,
     xp: u.xp,
     offsetClass: PATH_OFFSETS[idx % PATH_OFFSETS.length],
+    nodeKind: idx % 3 === 1 ? "listening_lab" : "lesson",
+    skillLabel: idx % 3 === 1 ? "Listening + Core" : "Core Lesson",
   }));
+
+  // Inject 4 structured CEFR Fluency Milestone nodes between bands without breaking existing IDs
+  const milestonesAfterIndex: Record<number, Omit<LanguageUnitNode, "number" | "offsetClass">> = {
+    2: {
+      id: `${track.id.toLowerCase()}-cp-a1`,
+      title: `A1 Fluency Checkpoint`,
+      subtitle: "Timed mixed recall across greetings, cafés & numbers",
+      topic: `${track.name} A1 checkpoint: rapid greetings, ordering, numbers, time, and everyday politeness`,
+      cefr: "A1",
+      xp: 45,
+      nodeKind: "checkpoint",
+      skillLabel: "Checkpoint Boss",
+    },
+    4: {
+      id: `${track.id.toLowerCase()}-lab-a2`,
+      title: `A2 Speaking & Shadowing Lab`,
+      subtitle: "Repeat aloud with native pacing & natural rhythm",
+      topic: `${track.name} A2 speaking fluency: directions, daily routines, natural connectors, and shadowing drills`,
+      cefr: "A2",
+      xp: 50,
+      nodeKind: "speaking_shadow",
+      skillLabel: "Speaking Studio",
+    },
+    6: {
+      id: `${track.id.toLowerCase()}-sprint-b1`,
+      title: `B1 Speed Recall Sprint`,
+      subtitle: "Spaced retrieval under real conversation tempo",
+      topic: `${track.name} B1 speed drill: past narration, study/career talk, and instant comprehension`,
+      cefr: "B1",
+      xp: 55,
+      nodeKind: "speed_sprint",
+      skillLabel: "Speed Recall",
+    },
+    9: {
+      id: `${track.id.toLowerCase()}-boss-c2`,
+      title: `C2 Native Dialogue Boss`,
+      subtitle: "Full-nuance debate, idioms & rapid listening",
+      topic: `${track.name} C2 fluency capstone: idiomatic nuance, persuasive debate, and rapid native comprehension`,
+      cefr: "C2",
+      xp: 90,
+      nodeKind: "dialogue_boss",
+      skillLabel: "Fluency Boss",
+    },
+  };
+
+  const baseUnits: LanguageUnitNode[] = [];
+  rawBase.forEach((unit, idx) => {
+    baseUnits.push({
+      ...unit,
+      number: baseUnits.length + 1,
+      offsetClass: PATH_OFFSETS[baseUnits.length % PATH_OFFSETS.length],
+    });
+    const milestone = milestonesAfterIndex[idx];
+    if (milestone) {
+      baseUnits.push({
+        ...milestone,
+        number: baseUnits.length + 1,
+        offsetClass: PATH_OFFSETS[baseUnits.length % PATH_OFFSETS.length],
+      });
+    }
+  });
 
   // Count how many mastery cycles have already been unlocked/completed
   const completedSet = new Set(completedIds);
@@ -360,10 +433,35 @@ export function getAvailableUnitsForLanguage(
       xp: 65 + cycle * 10,
       offsetClass: PATH_OFFSETS[(baseUnits.length + i) % PATH_OFFSETS.length],
       isEndless: true,
+      nodeKind: i % 2 === 0 ? "listening_lab" : "dialogue_boss",
+      skillLabel: i % 2 === 0 ? "Immersion Lab" : "Mastery Boss",
     });
   }
 
   return [...baseUnits, ...masteryUnits];
+}
+
+export interface FluencyPillars {
+  listening: number;
+  speaking: number;
+  vocabulary: number;
+  grammar: number;
+  overallPct: number;
+}
+
+export function computeFluencyPillars(
+  completedUnits: number,
+  bestCombo: number,
+  xpEarned: number,
+): FluencyPillars {
+  const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+  const unitRatio = completedUnits / 14;
+  const listening = clamp(unitRatio * 82 + Math.min(18, xpEarned / 60));
+  const speaking = clamp(unitRatio * 78 + Math.min(22, bestCombo * 3.5));
+  const vocabulary = clamp(unitRatio * 86 + Math.min(14, xpEarned / 90));
+  const grammar = clamp(unitRatio * 76 + Math.min(24, bestCombo * 4));
+  const overallPct = clamp((listening + speaking + vocabulary + grammar) / 4);
+  return { listening, speaking, vocabulary, grammar, overallPct };
 }
 
 export function cleanPhraseForSpeech(raw: string): string {

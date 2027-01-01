@@ -2,23 +2,22 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
   ArrowRight,
-  BookOpen,
   Bot,
   CalendarClock,
+  CalendarRange,
   CheckCircle2,
+  Crown,
   ExternalLink,
+  FileCheck2,
   FileText,
-  Layers,
   Search,
   ShieldCheck,
-  Sparkles,
   Target,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CURRICULUM_CATALOG, type HubLevel } from "@/lib/curriculum-catalog";
-import { useLearnovaStore } from "@/lib/learnova-store";
-import { SubjectMasteryPanel } from "@/components/shared/subject-mastery-panel";
+import { ExamEightWeekRoadmap } from "@/components/shared/exam-eight-week-roadmap";
 import {
   HSC_PROJECTS,
   SSC_PROJECTS,
@@ -28,7 +27,6 @@ import {
   STREAM_OVERVIEW,
   STRUCTURED_SUBJECT_GROUPS,
 } from "@/lib/exam-subjects-data";
-import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface QualificationHubProps {
@@ -107,10 +105,8 @@ const ALL_HUBS: { level: HubLevel; label: string; href: string }[] = [
 ];
 
 export default function QualificationHubPage({ level }: QualificationHubProps) {
-  const { lang } = useLang();
   const subjects = CURRICULUM_CATALOG[level];
   const meta = HUB_META[level];
-  const { papers } = useLearnovaStore();
 
   const boards = useMemo(
     () => Array.from(new Set(subjects.map((s) => s.board))),
@@ -125,16 +121,13 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
   const [selectedBoard, setSelectedBoard] = useState<string>("All");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [subjectSearch, setSubjectSearch] = useState<string>("");
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
-    () => subjects[0]?.id ?? "",
-  );
+  const [roadmapOpen, setRoadmapOpen] = useState(false);
 
   // Reset filters cleanly when switching between /igcse, /gcse, /alevel, /ssc, /hsc
   useEffect(() => {
     setSelectedBoard("All");
     setSelectedCategory("All");
     setSubjectSearch("");
-    setSelectedSubjectId(CURRICULUM_CATALOG[level][0]?.id ?? "");
   }, [level]);
 
   const filteredSubjects = useMemo(() => {
@@ -143,29 +136,12 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
       if (selectedBoard !== "All" && s.board !== selectedBoard) return false;
       if (selectedCategory !== "All" && s.category !== selectedCategory) return false;
       if (q) {
-        const hay = `${s.name} ${s.specCode} ${s.board} ${s.category} ${s.tierLabel}`.toLowerCase();
+        const hay = `${s.name} ${s.specCode} ${s.board} ${s.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
   }, [subjects, selectedBoard, selectedCategory, subjectSearch]);
-
-  const activeSubject = useMemo(() => {
-    const match = filteredSubjects.find((s) => s.id === selectedSubjectId);
-    return match ?? filteredSubjects[0] ?? null;
-  }, [filteredSubjects, selectedSubjectId]);
-
-  const linkedPapers = useMemo(() => {
-    if (!activeSubject) return [];
-    const code = activeSubject.specCode.toLowerCase();
-    return papers.filter(
-      (p) =>
-        p.licenseStatus !== "Takedown" &&
-        (p.syllabusCode.toLowerCase().includes(code) ||
-          (p.qualification === level &&
-            p.subject.toLowerCase().includes(activeSubject.name.toLowerCase().split(" ")[0]))),
-    );
-  }, [papers, activeSubject, level]);
 
   return (
     <div className="space-y-6 pb-8 min-w-0">
@@ -229,11 +205,6 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
                 type="button"
                 onClick={() => {
                   setSelectedBoard(board);
-                  const first =
-                    board === "All"
-                      ? subjects[0]
-                      : subjects.find((s) => s.board === board);
-                  if (first) setSelectedSubjectId(first.id);
                 }}
                 className={cn(
                   "rounded-xl px-4 py-2 text-xs font-semibold transition whitespace-nowrap",
@@ -265,6 +236,138 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
           </div>
         </div>
         </div>
+      </section>
+
+      {/* 4-Box Exam Command Grid */}
+      <section
+        aria-label={`${level} Core Exam Actions`}
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+      >
+        {/* Top-Left: Past Papers */}
+        <Link
+          href={meta.papersHref}
+          className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-xs transition hover:border-[#142642]/40 hover:shadow-md dark:hover:border-[#c2923e]/50"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-700 dark:text-emerald-400">
+                <FileText className="h-5 w-5" />
+              </div>
+              <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                Official Board Links
+              </span>
+            </div>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              {level} Past Papers
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Browse genuine {level} question papers, mark schemes, and specifications organized strictly by board portal.
+            </p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-0.5 transition-transform">
+            Open Past Papers <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </Link>
+
+        {/* Top-Right: Chapter Mastery */}
+        <Link
+          href={`/chapter-mastery?hub=${encodeURIComponent(level)}`}
+          className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-xs transition hover:border-[#142642]/40 hover:shadow-md dark:hover:border-[#c2923e]/50"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#142642]/10 text-[#142642] dark:bg-[#c2923e]/15 dark:text-[#f0c975]">
+                <Target className="h-5 w-5" />
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                <Crown className="h-2.5 w-2.5" />
+                Premium: Full Mastery Plan
+              </span>
+            </div>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              {level} Chapter Mastery
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Structured 11-stage mastery pathway per chapter. Stages 1–3 free; Stages 4–11 unlocked with Premium.
+            </p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-0.5 transition-transform">
+            Open Mastery Pathway <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </Link>
+
+        {/* Bottom-Left: Scientific 8-Week Roadmap */}
+        <button
+          type="button"
+          onClick={() => setRoadmapOpen(true)}
+          className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 text-left shadow-xs transition hover:border-[#142642]/40 hover:shadow-md dark:hover:border-[#c2923e]/50 cursor-pointer"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/12 text-sky-700 dark:text-sky-400">
+                <CalendarRange className="h-5 w-5" />
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                <Crown className="h-2.5 w-2.5" />
+                Premium
+              </span>
+            </div>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              Scientific 8-Week Roadmap
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Research-backed {level} revision schedule using spaced repetition, retrieval drills, and timed mocks. Week 1 free preview.
+            </p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-0.5 transition-transform">
+            View 8-Week Plan <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </button>
+
+        {/* Bottom-Right: Mock Tests */}
+        <Link
+          href={`/mock-exams?hub=${encodeURIComponent(level)}`}
+          className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-xs transition hover:border-[#142642]/40 hover:shadow-md dark:hover:border-[#c2923e]/50"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#c2923e]/15 text-[#9b7024] dark:text-[#f0c975]">
+                <FileCheck2 className="h-5 w-5" />
+              </div>
+              <span className="text-[11px] font-semibold text-foreground tabular-nums">
+                20 Papers / Subject
+              </span>
+            </div>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              {level} Mock Tests (20 Papers/Subject)
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Full 100-mark practice mock examinations with board-strict marking. Papers 1–3 free; Papers 4–20 Premium.
+            </p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-0.5 transition-transform">
+            Start Mock Exam <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </Link>
+      </section>
+
+      {/* Structured Configured Specifications Box (Clean Launcher into Chapter Mastery) */}
+      <section className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-xs flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-primary">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <span>Configured {level} Specifications ({subjects.length} Subjects · {boards.length} {boards.length === 1 ? "Board" : "Boards"})</span>
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
+            Paper structures, tier/format breakdowns, full chapter checklists, syllabus notes, and formulae are neatly organized inside{" "}
+            <strong className="text-foreground">{level} Chapter Mastery</strong> so this page stays clear and focused.
+          </p>
+        </div>
+        <Button asChild size="sm" className="rounded-xl bg-[#142642] text-white hover:bg-[#1e3760] whitespace-nowrap shrink-0">
+          <Link href={`/chapter-mastery?hub=${encodeURIComponent(level)}`}>
+            Open Full Specs &amp; Mastery <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+          </Link>
+        </Button>
       </section>
 
       {/* Integrity Banner */}
@@ -347,53 +450,6 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
         </div>
       </section>
 
-      {/* Direct link to Study Planner instead of duplicate 8-week roadmap */}
-      <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-primary">
-              Attempt First · Work It Yourself
-            </div>
-            <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
-              How to Prepare for {level}
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Pick a subject below, tick off syllabus subtopics, attempt real board-style questions before checking mark schemes, and log your week in Study Planner.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5">
-              <Link href="/chapter-mastery">
-                <Target className="h-3.5 w-3.5 text-primary" /> Open Chapter Mastery
-              </Link>
-            </Button>
-            <Button asChild size="sm" className="rounded-xl bg-primary text-primary-foreground gap-1.5">
-              <Link href="/planner">
-                <CalendarClock className="h-3.5 w-3.5" /> Open Study Planner
-              </Link>
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {PRACTICAL_STUDY_STEPS.map((st) => (
-            <div
-              key={st.step}
-              className="rounded-2xl border border-border bg-background/70 p-4 space-y-2 flex flex-col"
-            >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-bold text-primary">
-                  {st.step}
-                </span>
-                <span className="text-[11px] text-muted-foreground">{st.window}</span>
-              </div>
-              <h3 className="text-sm font-bold font-display text-foreground">{st.title}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">{st.summary}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Dedicated Official Past Paper PDFs & Mark Schemes Directory */}
       <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -466,25 +522,23 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
                     {sub.name}
                   </h3>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {sub.category} · {sub.tierLabel}
+                    {sub.category}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+                  <Link
+                    href={`/chapter-mastery?hub=${encodeURIComponent(level)}&subject=${encodeURIComponent(sub.id)}`}
+                    className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
+                  >
+                    Chapter Mastery <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                   <a
                     href={sub.officialPapersUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
-                  >
-                    Past Papers <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                  <a
-                    href={sub.officialSpecUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-muted whitespace-nowrap"
                   >
-                    Syllabus
+                    Past Papers <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -553,288 +607,60 @@ export default function QualificationHubPage({ level }: QualificationHubProps) {
         </div>
       )}
 
-      {/* Configured Specifications — Clean Scannable Table */}
-      <section className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
-          <h2 className="text-sm font-bold font-display text-foreground">
-            Configured Specifications ({filteredSubjects.length})
-          </h2>
-          <span className="text-xs text-muted-foreground">
-            Click any row to inspect full chapters, formulas &amp; exam questions below
-          </span>
+      {/* Full Specifications, Paper Breakdowns, Chapter Mastery & Syllabus Notes now live inside /chapter-mastery */}
+
+      {/* Moved to bottom: Practical Study Method Guide */}
+      <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
+              Attempt First · Work It Yourself
+            </div>
+            <h2 className="text-xl font-bold font-display text-foreground mt-0.5">
+              How to Prepare for {level}
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+              Pick a subject above, tick off syllabus subtopics, attempt real board-style questions before checking mark schemes, and log your week in Study Planner.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5">
+              <Link href={`/chapter-mastery?hub=${encodeURIComponent(level)}`}>
+                <Target className="h-3.5 w-3.5 text-primary" /> Open Chapter Mastery
+              </Link>
+            </Button>
+            <Button asChild size="sm" className="rounded-xl bg-primary text-primary-foreground gap-1.5">
+              <Link href="/planner">
+                <CalendarClock className="h-3.5 w-3.5" /> Open Study Planner
+              </Link>
+            </Button>
+          </div>
         </div>
-        <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur text-[11px] uppercase tracking-wider text-muted-foreground">
-              <tr>
-                <th className="px-4 py-2.5 font-semibold">Code</th>
-                <th className="px-4 py-2.5 font-semibold">Subject</th>
-                <th className="px-4 py-2.5 font-semibold">Board</th>
-                <th className="px-4 py-2.5 font-semibold hidden md:table-cell">Tier / Format</th>
-                <th className="px-4 py-2.5 font-semibold text-center">Chapters</th>
-                <th className="px-4 py-2.5 font-semibold text-center">Official PDFs</th>
-                <th className="px-4 py-2.5 font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/70">
-              {filteredSubjects.map((sub) => {
-                const active = activeSubject?.id === sub.id;
-                return (
-                  <tr
-                    key={sub.id}
-                    onClick={() => setSelectedSubjectId(sub.id)}
-                    className={cn(
-                      "cursor-pointer transition",
-                      active ? "bg-primary/10" : "hover:bg-muted/50",
-                    )}
-                  >
-                    <td className="px-4 py-2.5 font-mono font-bold text-primary whitespace-nowrap">
-                      {sub.specCode}
-                    </td>
-                    <td className="px-4 py-2.5 font-semibold text-foreground">
-                      {sub.name}
-                    </td>
-                    <td className="px-4 py-2.5 text-muted-foreground whitespace-nowrap">
-                      {sub.board}
-                    </td>
-                    <td className="px-4 py-2.5 text-muted-foreground hidden md:table-cell max-w-[220px] truncate">
-                      {sub.tierLabel}
-                    </td>
-                    <td className="px-4 py-2.5 text-center font-bold tabular-nums text-foreground">
-                      {sub.topics.length}
-                    </td>
-                    <td className="px-4 py-2.5 text-center whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
-                      <a
-                        href={sub.officialPapersUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-                      >
-                        Portal <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </td>
-                    <td className="px-4 py-2.5 text-right whitespace-nowrap">
-                      <span
-                        className={cn(
-                          "inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold",
-                          active
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-foreground",
-                        )}
-                      >
-                        {active ? "Viewing" : "Inspect"}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          {PRACTICAL_STUDY_STEPS.map((st) => (
+            <div
+              key={st.step}
+              className="rounded-2xl border border-border bg-background/70 p-4 space-y-2 flex flex-col"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-bold text-primary">
+                  {st.step}
+                </span>
+                <span className="text-[11px] text-muted-foreground">{st.window}</span>
+              </div>
+              <h3 className="text-sm font-bold font-display text-foreground">{st.title}</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">{st.summary}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Active Subject Detailed Chapters & Mastery Panel */}
-      <div className="space-y-5">
-        {activeSubject && (
-            <>
-              <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <div className="text-xs font-semibold text-primary">
-                      {activeSubject.board} · {activeSubject.qualification} · Code{" "}
-                      <span className="font-mono">{activeSubject.specCode}</span>
-                    </div>
-                    <h2 className="mt-0.5 text-xl sm:text-2xl font-extrabold font-display text-foreground">
-                      {activeSubject.name} ({activeSubject.tierLabel})
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={activeSubject.officialSpecUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted"
-                    >
-                      Official Board <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={activeSubject.officialPapersUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-white hover:bg-primary/90"
-                    >
-                      Official Portal <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Quick Study Actions */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-border/60">
-                  <Link
-                    href={`/past-papers?q=${encodeURIComponent(activeSubject.linkedPaperQuery)}`}
-                    className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15"
-                  >
-                    <FileText className="h-4 w-4 shrink-0" />
-                    <span>{linkedPapers.length} Practice PDFs</span>
-                  </Link>
-                  <Link
-                    href="/chapter-mastery"
-                    className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2.5 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-500/15"
-                  >
-                    <Target className="h-4 w-4 shrink-0" />
-                    <span>Exam Questions</span>
-                  </Link>
-                  <Link
-                    href={`/question-solver?q=${encodeURIComponent(`${activeSubject.specCode} ${activeSubject.name}`)}`}
-                    className="flex items-center gap-2 rounded-xl bg-teal-500/10 px-3 py-2.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/15"
-                  >
-                    <BookOpen className="h-4 w-4 shrink-0" />
-                    <span>Question Solver</span>
-                  </Link>
-                  <Link
-                    href="/study-materials?tab=flashcards"
-                    className="flex items-center gap-2 rounded-xl bg-blue-500/10 px-3 py-2.5 text-xs font-semibold text-blue-700 dark:text-blue-400 hover:bg-blue-500/15"
-                  >
-                    <Layers className="h-4 w-4 shrink-0" />
-                    <span>Flashcards</span>
-                  </Link>
-                </div>
-
-                {linkedPapers.length > 0 && (
-                  <div className="pt-3 border-t border-border/60 space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-foreground">
-                        Matched {activeSubject.specCode} Past Papers to Attempt
-                      </span>
-                      <Link
-                        href={`/past-papers?q=${encodeURIComponent(activeSubject.linkedPaperQuery)}`}
-                        className="font-semibold text-primary hover:underline"
-                      >
-                        View all ({linkedPapers.length})
-                      </Link>
-                    </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {linkedPapers.slice(0, 4).map((paper) => (
-                        <Link
-                          key={paper.id}
-                          href={`/past-papers?q=${encodeURIComponent(paper.syllabusCode || activeSubject.specCode)}`}
-                          className="rounded-xl border border-border/70 bg-background/60 px-3 py-2.5 text-xs hover:border-primary/40 transition flex items-start justify-between gap-2"
-                        >
-                          <div className="min-w-0">
-                            <div className="font-semibold text-foreground truncate">{paper.title}</div>
-                            <div className="text-[11px] text-muted-foreground">
-                              {paper.board} · {paper.session} {paper.year} · {paper.paper}
-                              {paper.variant ? ` (${paper.variant})` : ""}
-                            </div>
-                          </div>
-                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-primary mt-0.5" />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <SubjectMasteryPanel
-                hubLevel={level}
-                subject={activeSubject}
-                papersHref={meta.papersHref}
-              />
-
-              <div className="space-y-3">
-                <h3 className="text-sm font-bold font-display text-foreground px-1">
-                  Detailed Syllabus Notes &amp; Formulae ({activeSubject.topics.length})
-                </h3>
-                {activeSubject.topics.map((topic) => (
-                  <article
-                    key={topic.id}
-                    className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-3"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <div className="font-mono text-xs font-bold text-primary">
-                          Topic {topic.code}
-                        </div>
-                        <h4 className="text-lg font-bold font-display text-foreground">
-                          {lang === "bn" && topic.titleBn ? `${topic.titleBn} (${topic.title})` : topic.title}
-                        </h4>
-                        {topic.titleBn && lang !== "bn" && (
-                          <div className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                            {topic.titleBn}
-                          </div>
-                        )}
-                        {topic.cqFocus && (
-                          <div className="mt-1.5 inline-flex items-center rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 text-[11px] font-medium text-amber-900 dark:text-amber-200">
-                            {topic.cqFocus}
-                          </div>
-                        )}
-                      </div>
-                      <Button asChild size="sm" variant="outline" className="rounded-xl gap-1.5 text-xs">
-                        <Link
-                          href={`/assistant?prompt=${encodeURIComponent(
-                            `Explain ${activeSubject.board} ${activeSubject.qualification} ${activeSubject.name} (${activeSubject.specCode}) topic "${topic.title}" step by step with an exam-focused worked example.`,
-                          )}`}
-                        >
-                          <Bot className="h-3.5 w-3.5 text-primary" />
-                          Ask AI Tutor
-                        </Link>
-                      </Button>
-                    </div>
-
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {topic.summary}
-                    </p>
-
-                    {topic.keyFormulas && topic.keyFormulas.length > 0 && (
-                      <div className="rounded-xl bg-muted/60 p-3 space-y-1.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                          Key Equations &amp; Formulae
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {topic.keyFormulas.map((f) => (
-                            <code
-                              key={f}
-                              className="rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground"
-                            >
-                              {f}
-                            </code>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    <ul className="grid gap-1.5 sm:grid-cols-2 text-xs text-foreground/85">
-                      {topic.subtopics.map((st) => (
-                        <li key={st} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                          <span>{st}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
-                      <div className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-300 max-w-xl">
-                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                        <span>
-                          <strong>Exam Tip:</strong> {topic.examTip}
-                        </span>
-                      </div>
-                      <Link
-                        href={`/question-solver?q=${encodeURIComponent(
-                          `${activeSubject.specCode} ${activeSubject.name}: ${topic.title}`,
-                        )}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0"
-                      >
-                        Solve Questions <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </>
-          )}
-      </div>
+      <ExamEightWeekRoadmap
+        level={level}
+        open={roadmapOpen}
+        onClose={() => setRoadmapOpen(false)}
+      />
     </div>
   );
 }

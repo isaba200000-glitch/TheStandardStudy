@@ -36,9 +36,14 @@ type PageTab = "builder" | "history";
 
 export default function MockExamsPage() {
   const { toast } = useToast();
-  const { isSignedIn, authReady } = useAppAuth();
+  const { isSignedIn, authReady, user } = useAppAuth();
+  const studentDisplayName = user?.fullName && user.fullName !== "Student" ? user.fullName : "";
 
   const [tab, setTab] = useState<PageTab>("builder");
+  const [initialHub] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("hub") ?? "";
+  });
   const [taxonomy, setTaxonomy] = useState<TaxonomyResponse | null>(null);
   const [taxLoading, setTaxLoading] = useState(true);
   const [taxError, setTaxError] = useState<string | null>(null);
@@ -114,9 +119,11 @@ export default function MockExamsPage() {
           : "Unable to generate your mock exam right now. Please try again.";
       toast({
         title:
-          err instanceof MockApiError && err.status === 403
-            ? "Plan limit reached"
-            : "Could not start mock exam",
+          err instanceof MockApiError && err.code === "PREMIUM_PAPER_LOCKED"
+            ? "Premium paper locked"
+            : err instanceof MockApiError && err.status === 403
+              ? "Plan limit reached"
+              : "Could not start mock exam",
         description: msg,
         variant: "destructive",
       });
@@ -179,7 +186,8 @@ export default function MockExamsPage() {
 
   const handleAttemptFreshPaper = () => {
     if (lastPayload) {
-      void handleStartExam({ ...lastPayload, preferFreshAi: true });
+      const nextNum = ((lastPayload.paperNumber ?? 1) % 20) + 1;
+      void handleStartExam({ ...lastPayload, paperNumber: nextNum, preferFreshAi: false });
       return;
     }
     if (report) {
@@ -199,7 +207,35 @@ export default function MockExamsPage() {
           syllabusYear: report.syllabusYear,
           examMode: report.examMode,
           difficulty: "Target",
-          preferFreshAi: true,
+          preferFreshAi: false,
+        });
+        return;
+      }
+    }
+    setReport(null);
+    setTab("builder");
+  };
+
+  const handleContinueNextPaper = (nextPaperCode: string) => {
+    if (report) {
+      const matched = taxonomy?.subjects.find(
+        (s) =>
+          s.board === report.board &&
+          s.qualification === report.qualification &&
+          s.syllabusCode === report.syllabusCode,
+      );
+      if (matched) {
+        void handleStartExam({
+          board: report.board,
+          qualification: report.qualification,
+          syllabusCode: report.syllabusCode,
+          subjectId: matched.id,
+          paperCode: nextPaperCode,
+          paperNumber: lastPayload?.paperNumber ?? 1,
+          syllabusYear: report.syllabusYear,
+          examMode: "full",
+          difficulty: lastPayload?.difficulty ?? "Target",
+          preferFreshAi: false,
         });
         return;
       }
@@ -258,6 +294,7 @@ export default function MockExamsPage() {
       {activeAttempt ? (
         <ExamRunner
           attempt={activeAttempt}
+          studentName={studentDisplayName}
           submitting={submitting}
           onSubmitAnswers={handleSubmitAnswers}
           onExit={() => {
@@ -271,6 +308,7 @@ export default function MockExamsPage() {
           report={report}
           startingFresh={starting}
           onAttemptFreshPaper={handleAttemptFreshPaper}
+          onContinueNextPaper={handleContinueNextPaper}
           onBackToBuilder={() => {
             setReport(null);
             setTab("builder");
@@ -286,7 +324,7 @@ export default function MockExamsPage() {
       ) : taxLoading ? (
         <div className="rounded-2xl border border-border bg-card p-14 text-center text-sm text-muted-foreground flex items-center justify-center gap-2.5">
           <Loader2 className="h-4 w-4 animate-spin" />
-          Loading official boards, qualifications, and 100-mark examination banks...
+          Loading official boards, qualifications, and curated examination banks...
         </div>
       ) : taxError || !taxonomy ? (
         <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-8 text-center space-y-3">
@@ -306,6 +344,7 @@ export default function MockExamsPage() {
           limits={limits}
           isSignedIn={isSignedIn}
           starting={starting}
+          initialHub={initialHub}
           onStartExam={handleStartExam}
         />
       )}

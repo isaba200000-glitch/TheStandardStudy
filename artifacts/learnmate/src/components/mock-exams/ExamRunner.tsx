@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Clock,
   Flag,
@@ -18,13 +19,16 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
   autosaveMockAttempt,
+  formatSourceSummaryLabel,
   sourceTypeLabel,
   type ActiveMockAttempt,
   type StudentSafeSubquestion,
 } from "@/lib/mock-exams-api";
+import { ExamCoverSheet } from "./ExamCoverSheet";
 
 interface ExamRunnerProps {
   attempt: ActiveMockAttempt;
+  studentName?: string;
   onExit: () => void;
   onSubmitAnswers: (answers: Record<string, string>) => Promise<void>;
   submitting: boolean;
@@ -48,11 +52,14 @@ function formatClock(totalSeconds: number): string {
 
 export function ExamRunner({
   attempt,
+  studentName,
   onExit,
   onSubmitAnswers,
   submitting,
 }: ExamRunnerProps) {
   const storageKey = `tss_mock_draft_${attempt.attemptUid}`;
+  const hasExistingAnswers = Object.keys(attempt.answers || {}).length > 0;
+  const [showCover, setShowCover] = useState(!hasExistingAnswers);
 
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
     try {
@@ -198,6 +205,22 @@ export function ExamRunner({
 
   const isLowTime = secondsLeft > 0 && secondsLeft <= 300;
   const isTimeUp = secondsLeft === 0;
+  const totalBookletPages =
+    attempt.estimatedPages ?? Math.max(16, attempt.questions.length * 3 + 2);
+  const paperRefCode = attempt.paperReference || attempt.paperCode || attempt.syllabusCode;
+
+  if (showCover) {
+    return (
+      <ExamCoverSheet
+        attempt={attempt}
+        studentName={studentName}
+        onStartBooklet={() => {
+          setShowCover(false);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -237,6 +260,16 @@ export function ExamRunner({
 
           <button
             type="button"
+            onClick={() => setShowCover(true)}
+            className="hidden md:inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+            title="View exam booklet cover sheet (Page 1)"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>Cover (p.1)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => void flushAutosave()}
             className="hidden sm:inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground px-2 py-1 rounded-md"
             title="Save progress now"
@@ -271,7 +304,7 @@ export function ExamRunner({
       {/* Collapsible Instructions Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground px-1">
         <span>
-          {attempt.title} · {attempt.sourceSummary.label} · Answers hidden until submit
+          {attempt.title} · {formatSourceSummaryLabel(attempt.sourceSummary)} · Answers hidden until submit
         </span>
         <button
           type="button"
@@ -354,7 +387,7 @@ export function ExamRunner({
                 >
                   <div>Q{q.questionNumber}</div>
                   <div className={cn("text-[10px] font-normal", isActive ? "opacity-80" : "text-muted-foreground")}>
-                    {q.marks}m
+                    {q.marks}m · p.{q.pageStart ?? idx + 3}
                   </div>
                 </button>
               );
@@ -387,8 +420,18 @@ export function ExamRunner({
           </div>
         </aside>
 
-        {/* Active Question Paper Sheet */}
-        <article className="lg:col-span-9 rounded-2xl border border-border bg-card p-5 sm:p-7 space-y-6">
+        {/* Active Question Paper Sheet (Booklet-Styled) */}
+        <article className="lg:col-span-9 rounded-md border-2 border-neutral-300 dark:border-neutral-700 bg-card p-5 sm:p-7 space-y-6 shadow-sm">
+          {/* Printed Booklet Running Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted-foreground border-b border-dashed border-border pb-2.5">
+            <span className="font-semibold text-foreground/80">
+              {paperRefCode} · {attempt.subject} ({attempt.paperNumberLabel || "PAPER 1"})
+            </span>
+            <span className="tabular-nums">
+              {currentQuestion.pageRangeLabel || `Page ${currentIdx + 3}`} of {totalBookletPages}
+            </span>
+          </div>
+
           {/* Question Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
             <div className="space-y-1">
@@ -651,6 +694,17 @@ export function ExamRunner({
                 <Send className="ml-1.5 h-4 w-4" />
               </Button>
             )}
+          </div>
+          {/* Printed Booklet Running Footer */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted-foreground border-t border-dashed border-border pt-3">
+            <span>
+              *{paperRefCode.replace(/[^A-Z0-9]/gi, "").toUpperCase()}Q{currentQuestion.questionNumber}*
+            </span>
+            <span className="font-semibold text-foreground/80">
+              {currentIdx < attempt.questions.length - 1
+                ? `Turn over ▶ (Next: ${attempt.questions[currentIdx + 1]?.pageRangeLabel || `Page ${currentIdx + 4}`})`
+                : `END OF PAPER · TOTAL FOR PAPER IS ${attempt.totalMarks} MARKS`}
+            </span>
           </div>
         </article>
       </div>

@@ -92,10 +92,10 @@ export function TechQuizStudio() {
             Interactive Technology Assessment · 40 Curated Questions
           </div>
           <h2 className="mt-1 text-xl sm:text-2xl font-extrabold font-display text-foreground">
-            Tech Courses Quiz Studio
+            Completed a course? Select your course quiz below
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Challenge yourself with real Robotics, Electronics, Python &amp; C++ questions. Answers stay hidden until you submit.
+            Pick your finished track — Robotics, Electronics, Python, or C++ — to test mastery. Answers stay hidden until you submit.
           </p>
         </div>
 

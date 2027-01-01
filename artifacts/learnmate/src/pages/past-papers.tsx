@@ -97,6 +97,18 @@ function matchCatalogBoard(boardFilter: "All" | ExamBoard, catalogBoard: string)
 }
 
 const HUB_LEVELS: HubLevel[] = ["IGCSE", "GCSE", "A-Level", "SSC", "HSC"];
+const ARCHIVE_YEARS = [
+  "2026",
+  "2025",
+  "2024",
+  "2023",
+  "2022",
+  "2021",
+  "2020",
+  "2019",
+  "2018",
+] as const;
+const SESSION_FILTERS = ["All", "May/June", "Oct/Nov", "Feb/March", "Jan / Specimen"] as const;
 const RESOURCE_TYPES: Array<"All" | PaperResourceType> = [
   "All",
   "Question Paper",
@@ -141,6 +153,7 @@ export default function PastPapersPage() {
   const [subject, setSubject] = useState("All");
   const [resourceType, setResourceType] = useState<"All" | PaperResourceType>("All");
   const [yearFilter, setYearFilter] = useState("All");
+  const [sessionFilter, setSessionFilter] = useState<string>("All");
   const [savedOnly, setSavedOnly] = useState(false);
 
   const [previewPaper, setPreviewPaper] = useState<PastPaperRecord | null>(null);
@@ -211,15 +224,13 @@ export default function PastPapersPage() {
     return ["All", ...Array.from(set).sort()];
   }, [visibleCatalog]);
 
-  const years = useMemo(
-    () => [
-      "All",
-      ...Array.from(new Set(visibleCatalog.map((p) => String(p.year)))).sort(
-        (a, b) => Number(b) - Number(a),
-      ),
-    ],
-    [visibleCatalog],
-  );
+  const years = useMemo(() => {
+    const merged = new Set<string>([...ARCHIVE_YEARS]);
+    for (const p of visibleCatalog) {
+      if (p.year >= 2018 && p.year <= 2026) merged.add(String(p.year));
+    }
+    return ["All", ...Array.from(merged).sort((a, b) => Number(b) - Number(a))];
+  }, [visibleCatalog]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -229,6 +240,13 @@ export default function PastPapersPage() {
       if (subject !== "All" && !p.subject.toLowerCase().includes(subject.toLowerCase())) return false;
       if (resourceType !== "All" && p.resourceType !== resourceType) return false;
       if (yearFilter !== "All" && String(p.year) !== yearFilter) return false;
+      if (sessionFilter !== "All") {
+        const sess = (p.session || "").toLowerCase();
+        if (sessionFilter === "May/June" && !/may|jun/.test(sess)) return false;
+        if (sessionFilter === "Oct/Nov" && !/oct|nov/.test(sess)) return false;
+        if (sessionFilter === "Feb/March" && !/feb|mar/.test(sess)) return false;
+        if (sessionFilter === "Jan / Specimen" && !/jan|spec/.test(sess)) return false;
+      }
       if (savedOnly && !profile.bookmarkedPaperIds.includes(p.id)) return false;
       if (q) {
         const hay = `${p.title} ${p.syllabusCode} ${p.subject} ${p.board} ${p.qualification} ${p.session} ${p.year} ${p.topicMapping.join(" ")}`.toLowerCase();
@@ -243,6 +261,7 @@ export default function PastPapersPage() {
     subject,
     resourceType,
     yearFilter,
+    sessionFilter,
     savedOnly,
     search,
     profile.bookmarkedPaperIds,
@@ -309,6 +328,7 @@ export default function PastPapersPage() {
     setSubject("All");
     setResourceType("All");
     setYearFilter("All");
+    setSessionFilter("All");
     setSavedOnly(false);
   };
 
@@ -487,10 +507,45 @@ export default function PastPapersPage() {
           </select>
         </div>
 
+        {/* 2018–2026 Exam Year Category Strip + Session Filter */}
+        <div className="flex flex-col gap-2.5 pt-2 border-t border-border/70 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+              Archive Year (2018–2026):
+            </span>
+            {["All", ...ARCHIVE_YEARS].map((y) => (
+              <button
+                key={`yr-${y}`}
+                type="button"
+                onClick={() => setYearFilter(y)}
+                className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold tabular-nums transition ${
+                  yearFilter === y
+                    ? "border-[#142642] bg-[#142642] text-white dark:border-[#c2923e] dark:bg-[#c2923e] dark:text-[#142642]"
+                    : "border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                }`}
+              >
+                {y === "All" ? "2018–2026 All" : y}
+              </button>
+            ))}
+          </div>
+          <select
+            value={sessionFilter}
+            onChange={(e) => setSessionFilter(e.target.value)}
+            className="h-8 rounded-lg border border-input bg-background px-2.5 text-xs shrink-0"
+            aria-label="Exam session"
+          >
+            {SESSION_FILTERS.map((sf) => (
+              <option key={sf} value={sf}>
+                {sf === "All" ? "All Sessions" : sf}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-3">
             <span className="tabular-nums font-medium">
-              Showing {filtered.length} of {visibleCatalog.length} PDFs
+              Showing {filtered.length} of {visibleCatalog.length} PDFs{yearFilter !== "All" ? ` (${yearFilter})` : " (2018–2026)"}
             </span>
             <button
               type="button"
@@ -552,7 +607,7 @@ export default function PastPapersPage() {
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px] font-semibold">
                     <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-400">
-                      QP + Mark Scheme Portal
+                      {yearFilter === "All" ? "2018–2026 QP + MS" : `${yearFilter} Series`}
                     </span>
                     {dbRows.some((r) => r.syllabusCode === sub.specCode && r.isOfficial) && (
                       <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-sky-700 dark:text-sky-400">

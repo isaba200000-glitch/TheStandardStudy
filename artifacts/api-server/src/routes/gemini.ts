@@ -36,6 +36,10 @@ import { isOwnerRequest } from "../lib/owner";
 import { isPremiumActive } from "../lib/premium";
 import { dhakaDay } from "../lib/language";
 import { checkAndChargeWallet } from "../lib/ai/wallet-service";
+import {
+  formatBandRangeLabel,
+  normalizeCriteriaList,
+} from "../lib/ai/ielts-band-rubric";
 
 const router: IRouter = Router();
 
@@ -124,6 +128,9 @@ async function generateAiText(
       model: GEMINI_MODEL,
       input: userPrompt,
       system_instruction: systemInstruction,
+      ...(options?.json
+        ? { response_format: { type: "text" as const, mime_type: "application/json" } }
+        : {}),
       store: false,
     });
     return (interaction as { output_text?: string }).output_text?.trim() ?? "";
@@ -584,10 +591,44 @@ router.post("/gemini/ielts-speaking-eval", async (req, res): Promise<void> => {
     return;
   }
 
-  const systemInstruction = `You are a real, warm, attentive IELTS Speaking teacher examining a student's mistake-by-mistake transcript (NOT an official British Council/IDP examiner — always treat scores as an estimated practice range).
+  const systemInstruction = `You are a real, warm, attentive senior IELTS Speaking examiner evaluating a student's transcript strictly against the 4 OFFICIAL IELTS Speaking Band Descriptors (NOT an official British Council/IDP examiner — always treat scores as estimated practice bands).
+Note on Pronunciation: since this is transcript-based, estimate pronunciation intelligibility conservatively from word complexity, phrasing rhythm, and naturalness, and explicitly mention that live audio stress/intonation cannot be fully heard from text alone.
 Return ONLY valid JSON:
 {
-  "estimatedBandRange": "e.g. 6.0 – 6.5 (Practice Estimate)",
+  "criteria": [
+    {
+      "key": "fluency_coherence",
+      "name": "Fluency and Coherence",
+      "band": 6.5,
+      "comment": "Specific feedback on flow, hesitation/fillers, discourse markers, and idea expansion.",
+      "evidence": "Short exact quote from the student's transcript",
+      "actionTip": "One concrete drill to reach the next 0.5 band"
+    },
+    {
+      "key": "lexical_resource",
+      "name": "Lexical Resource",
+      "band": 6.0,
+      "comment": "Specific feedback on collocation, precision, idiomatic language, and paraphrasing.",
+      "evidence": "Short exact quote from the student's transcript",
+      "actionTip": "One concrete vocabulary upgrade action"
+    },
+    {
+      "key": "grammatical_range",
+      "name": "Grammatical Range and Accuracy",
+      "band": 6.0,
+      "comment": "Specific feedback on complex structures, tense control, and error frequency.",
+      "evidence": "Short exact quote from the student's transcript",
+      "actionTip": "One concrete grammar accuracy habit"
+    },
+    {
+      "key": "pronunciation",
+      "name": "Pronunciation",
+      "band": 6.5,
+      "comment": "Text-estimated intelligibility note covering likely word stress, endings, and connected speech (remind student to practice aloud).",
+      "evidence": "Specific phrase or multi-syllable word they used",
+      "actionTip": "One focused stress/intonation practice step"
+    }
+  ],
   "strengths": ["2 short specific strengths from the student's actual words"],
   "improvements": ["2 to 3 clear actionable fixes covering Fluency, Vocabulary, Grammar, and Cohesion"],
   "grammarCorrections": [
@@ -608,7 +649,7 @@ Return ONLY valid JSON:
   "upgradedSample": "A natural, human-sounding Band 7.5–8.0 rewrite of the student's own idea (3–5 sentences).",
   "nextTip": "One encouraging sentence to try on their next recording."
 }
-Always give concrete, honest corrections tailored strictly to the student's transcript (up to 3 grammarCorrections and 3 vocabUpgrades).`;
+Score each criterion realistically in 0.5 increments between 0.0 and 9.0 (never inflate weak/short answers). Provide up to 3 grammarCorrections and 3 vocabUpgrades.`;
 
   try {
     const raw = await generateAiText(
@@ -617,6 +658,7 @@ Always give concrete, honest corrections tailored strictly to the student's tran
       { json: true, temperature: 0.35 },
     );
     const parsed = safeParseJson<{
+      criteria?: Array<{ key?: string; name?: string; band?: number | string; comment?: string; evidence?: string; actionTip?: string }>;
       estimatedBandRange?: string;
       strengths?: string[];
       improvements?: string[];
@@ -633,18 +675,23 @@ Always give concrete, honest corrections tailored strictly to the student's tran
       return;
     }
 
+    const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    const { criteria, overallBand } = normalizeCriteriaList("speaking", parsed.criteria, cleanStr);
+
     res.json({
-      estimatedBandRange: parsed.estimatedBandRange || "Practice feedback ready",
-      strengths: Array.isArray(parsed.strengths) ? parsed.strengths.slice(0, 4) : [],
-      improvements: Array.isArray(parsed.improvements) ? parsed.improvements.slice(0, 4) : [],
+      overallBand,
+      estimatedBandRange: formatBandRangeLabel(overallBand),
+      criteria,
+      strengths: Array.isArray(parsed.strengths) ? parsed.strengths.map(cleanStr).filter(Boolean).slice(0, 4) : [],
+      improvements: Array.isArray(parsed.improvements) ? parsed.improvements.map(cleanStr).filter(Boolean).slice(0, 4) : [],
       grammarCorrections: Array.isArray(parsed.grammarCorrections)
         ? parsed.grammarCorrections
             .filter((g) => g && g.original && g.corrected)
             .slice(0, 4)
             .map((g) => ({
-              original: String(g.original),
-              corrected: String(g.corrected),
-              reason: String(g.reason || "More natural phrasing."),
+              original: cleanStr(g.original),
+              corrected: cleanStr(g.corrected),
+              reason: cleanStr(g.reason || "More natural phrasing."),
             }))
         : [],
       vocabUpgrades: Array.isArray(parsed.vocabUpgrades)
@@ -652,14 +699,14 @@ Always give concrete, honest corrections tailored strictly to the student's tran
             .filter((v) => v && v.basic && v.better)
             .slice(0, 4)
             .map((v) => ({
-              basic: String(v.basic),
-              better: String(v.better),
+              basic: cleanStr(v.basic),
+              better: cleanStr(v.better),
             }))
         : [],
-      fluencyTip: typeof parsed.fluencyTip === "string" ? parsed.fluencyTip : "",
-      pronunciationTip: typeof parsed.pronunciationTip === "string" ? parsed.pronunciationTip : "",
-      upgradedSample: typeof parsed.upgradedSample === "string" ? parsed.upgradedSample : "",
-      nextTip: typeof parsed.nextTip === "string" ? parsed.nextTip : "Keep speaking naturally every day!",
+      fluencyTip: cleanStr(parsed.fluencyTip),
+      pronunciationTip: cleanStr(parsed.pronunciationTip),
+      upgradedSample: cleanStr(parsed.upgradedSample),
+      nextTip: cleanStr(parsed.nextTip) || "Keep speaking naturally every day!",
       provider: activeAiProvider,
     });
   } catch (err) {
@@ -1846,20 +1893,47 @@ router.post("/gemini/ielts-writing-eval", requireAuth, async (req, res): Promise
       ? `IMPORTANT: The student wrote only ${wordCount} words, which is UNDER the ${minWords}-word IELTS requirement. Explicitly factor this into Task Achievement/Response and coach them on developing paragraphs cleanly.`
       : `The student wrote ${wordCount} words (meets the ${minWords}-word target).`;
 
-  const systemInstruction = `You are a real, strict, fair senior IELTS Writing teacher & examiner marking a student's ${task} practice response.
+  const systemInstruction = `You are a real, strict, fair senior IELTS Writing examiner marking a student's ${task} practice response using the 4 OFFICIAL IELTS Writing Band Descriptors.
 ${lengthNote}
-Grade rigorously across all 4 official-style criteria: Task Achievement/Response, Coherence & Cohesion, Lexical Resource, and Grammatical Range & Accuracy.
-Quote EXACT phrases from the student's draft in your corrections — never invent generic errors.
-Plain student-friendly language ONLY — never use HTML <br> tags or markdown symbols.
+Grade rigorously in 0.5 increments (0.0 to 9.0) across all 4 official criteria: Task Achievement / Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy.
+Quote EXACT phrases from the student's draft in both criterion evidence and corrections — never invent generic errors.
+Plain student-friendly language ONLY — never use HTML tags or markdown symbols.
 Always describe bands as "Estimated practice band" (never claim an official British Council or IDP score).
 Return ONLY valid JSON:
 {
-  "estimatedBandRange": "Estimated practice band: e.g. 6.0 – 6.5",
   "criteria": [
-    {"name": "Task Achievement / Response", "band": "6.0", "comment": "Specific feedback"},
-    {"name": "Coherence & Cohesion", "band": "6.5", "comment": "Specific feedback"},
-    {"name": "Lexical Resource", "band": "6.0", "comment": "Specific feedback"},
-    {"name": "Grammatical Range & Accuracy", "band": "6.0", "comment": "Specific feedback"}
+    {
+      "key": "task_response",
+      "name": "Task Achievement / Task Response",
+      "band": 6.0,
+      "comment": "Specific feedback against official band descriptors",
+      "evidence": "Short exact quote from student essay",
+      "actionTip": "Concrete step to gain +0.5 band"
+    },
+    {
+      "key": "coherence_cohesion",
+      "name": "Coherence and Cohesion",
+      "band": 6.5,
+      "comment": "Specific feedback on paragraphing, progression, and linking",
+      "evidence": "Short exact quote from student essay",
+      "actionTip": "Concrete step to gain +0.5 band"
+    },
+    {
+      "key": "lexical_resource",
+      "name": "Lexical Resource",
+      "band": 6.0,
+      "comment": "Specific feedback on vocabulary range, collocation, and spelling",
+      "evidence": "Short exact quote from student essay",
+      "actionTip": "Concrete step to gain +0.5 band"
+    },
+    {
+      "key": "grammatical_range",
+      "name": "Grammatical Range and Accuracy",
+      "band": 6.0,
+      "comment": "Specific feedback on clause variety, punctuation, and accuracy",
+      "evidence": "Short exact quote from student essay",
+      "actionTip": "Concrete step to gain +0.5 band"
+    }
   ],
   "strengths": ["Concrete strength 1", "Concrete strength 2"],
   "corrections": [{"original": "Exact phrase from student essay", "corrected": "Improved phrase", "reason": "Short grammar/vocab explanation"}],
@@ -1879,15 +1953,14 @@ Return ONLY valid JSON:
       return;
     }
     const cleanStr = (v: unknown) => sanitizeAiOutput(String(v ?? "")).trim();
+    const { criteria, overallBand } = normalizeCriteriaList("writing", parsed.criteria, cleanStr);
+
     res.json({
-      estimatedBandRange: cleanStr(parsed.estimatedBandRange) || "Estimated practice band: 5.5 – 6.5",
-      criteria: Array.isArray(parsed.criteria)
-        ? parsed.criteria.slice(0, 4).map((c: any) => ({
-            name: cleanStr(c?.name),
-            band: cleanStr(c?.band),
-            comment: cleanStr(c?.comment),
-          }))
-        : [],
+      overallBand,
+      wordCount,
+      minWords,
+      estimatedBandRange: formatBandRangeLabel(overallBand),
+      criteria,
       strengths: Array.isArray(parsed.strengths) ? parsed.strengths.map(cleanStr).filter(Boolean).slice(0, 4) : [],
       corrections: Array.isArray(parsed.corrections)
         ? parsed.corrections.slice(0, 5).map((item: any) => ({

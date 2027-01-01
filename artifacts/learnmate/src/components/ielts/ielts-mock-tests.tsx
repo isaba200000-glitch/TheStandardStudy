@@ -13,7 +13,6 @@ import {
   PenTool,
   Play,
   RotateCcw,
-  Sparkles,
   Square,
   Volume2,
 } from "lucide-react";
@@ -28,6 +27,7 @@ import { getAuthToken } from "@workspace/api-client-react";
 import { awardXp } from "@/lib/rewards";
 import { parseListeningSegments, selectVoiceForRole } from "@/lib/ielts-audio";
 import { scoreToPracticeBand } from "@/lib/band-analytics";
+import { ieltsRawToBandEstimate } from "@/components/ielts/ielts-exam-structure";
 import { cn } from "@/lib/utils";
 
 type MockSection = "listening" | "reading" | "writing" | "speaking";
@@ -46,7 +46,6 @@ interface IeltsMockTest {
   title: string;
   subtitle: string;
   isFree: boolean;
-  isAiGenerated?: boolean;
   durationMinutes: number;
   listeningScript: string;
   listeningQuestions: MockMcq[];
@@ -305,12 +304,8 @@ const IELTS_MOCK_TESTS: IeltsMockTest[] = [
   },
 ];
 
-function estimateBandFromPct(pct: number): string {
-  if (pct >= 90) return "8.0 – 8.5 (Practice Estimate)";
-  if (pct >= 75) return "7.0 – 7.5 (Practice Estimate)";
-  if (pct >= 60) return "6.0 – 6.5 (Practice Estimate)";
-  if (pct >= 40) return "5.0 – 5.5 (Practice Estimate)";
-  return "4.0 – 4.5 (Practice Estimate)";
+function formatPracticeBand(band: number): string {
+  return `Est. Band ${band.toFixed(1)} (Practice)`;
 }
 
 const MOCK_HISTORY_KEY = "thestandardstudy_ielts_attempts_v1";
@@ -366,17 +361,6 @@ export function IeltsMockTests() {
   const { toast } = useToast();
   const hasFullAccess = isOwner || isPremium;
 
-  const [aiMocks, setAiMocks] = useState<IeltsMockTest[]>([]);
-  const [generatingMock, setGeneratingMock] = useState(false);
-  const [mockQuota, setMockQuota] = useState<{
-    plan: "free" | "premium" | "owner";
-    period: "daily" | "unlimited";
-    limit: number | null;
-    used: number;
-    remaining: number | null;
-  } | null>(null);
-  const [mockTrack, setMockTrack] = useState<"Academic" | "General Training">("Academic");
-
   const [activeMockId, setActiveMockId] = useState<string>("mock-1");
   const [attemptSeed, setAttemptSeed] = useState<number>(() => Math.floor(Math.random() * 100000));
   const [mockHistory, setMockHistory] = useState<Record<string, number>>(loadMockHistory);
@@ -396,76 +380,8 @@ export function IeltsMockTests() {
   const [aiWritingFeedback, setAiWritingFeedback] = useState<string | null>(null);
   const [loadingFeedback, setLoadingFeedback] = useState(false);
 
-  const allMocks = useMemo(() => [...aiMocks, ...IELTS_MOCK_TESTS], [aiMocks]);
+  const allMocks = IELTS_MOCK_TESTS;
   const baseMock = allMocks.find((m) => m.id === activeMockId) || allMocks[0];
-
-  useEffect(() => {
-    if (!isSignedIn) {
-      setMockQuota(null);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      try {
-        const token = await getAuthToken();
-        const res = await fetch(apiUrl("/gemini/ielts-mock-generate/quota"), {
-          credentials: "same-origin",
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
-        if (res.ok && !cancelled) {
-          setMockQuota(await res.json());
-        }
-      } catch {
-        // ignore quota fetch errors
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isSignedIn]);
-
-  const generateFreshAiMock = async () => {
-    setGeneratingMock(true);
-    try {
-      const token = await getAuthToken();
-      const res = await fetch(apiUrl("/gemini/ielts-mock-generate"), {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ track: mockTrack }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (data?.quota) setMockQuota(data.quota);
-      if (!res.ok) {
-        toast({
-          title: res.status === 401 ? "Sign in required" : "Could not generate mock test",
-          description: data?.error || "Please try again shortly.",
-          variant: "destructive",
-        });
-        return;
-      }
-      if (data?.mock) {
-        const fresh = data.mock as IeltsMockTest;
-        setAiMocks((prev) => [fresh, ...prev.slice(0, 4)]);
-        resetMock(fresh.id);
-        toast({
-          title: `Brand-new ${mockTrack} mock ready!`,
-          description: fresh.title,
-        });
-      }
-    } catch {
-      toast({
-        title: "Network error",
-        description: "Could not reach the mock test generator. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setGeneratingMock(false);
-    }
-  };
   const mock = useMemo<IeltsMockTest>(() => {
     const variantIdx = (attemptSeed + (mockHistory[baseMock.id] ?? 0)) % EXTRA_SPEAKING_POOLS.cueCards.length;
     const isRepeatAttempt = (mockHistory[baseMock.id] ?? 0) > 0;
@@ -524,7 +440,10 @@ export function IeltsMockTests() {
     const totalCorrect = lCorrect + rCorrect;
     const totalQuestions = objectiveQuestions.length;
     const pct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-    return { lCorrect, rCorrect, totalCorrect, totalQuestions, pct };
+    const lBand = ieltsRawToBandEstimate(lCorrect, mock.listeningQuestions.length);
+    const rBand = ieltsRawToBandEstimate(rCorrect, mock.readingQuestions.length);
+    const overallBand = Math.round(((lBand + rBand) / 2) * 2) / 2;
+    return { lCorrect, rCorrect, totalCorrect, totalQuestions, pct, lBand, rBand, overallBand };
   }, [mock, answers, objectiveQuestions]);
 
   const formattedTime = `${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(
@@ -713,44 +632,22 @@ export function IeltsMockTests() {
 
   return (
     <div className="space-y-6">
-      {/* Fresh AI Unique Mock Generator Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-primary/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-0.5 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-foreground">
-            <Sparkles className="h-4 w-4 text-primary shrink-0" />
-            <span>Generate a Brand-New Unique IELTS Mock Test</span>
-            {mockQuota && (
-              <Badge variant="outline" className="text-[10px] font-semibold">
-                {mockQuota.period === "unlimited"
-                  ? "Unlimited (Owner)"
-                  : `${mockQuota.remaining} / ${mockQuota.limit} left today (${mockQuota.plan})`}
-              </Badge>
-            )}
+      {/* Curated Exam-Standard IELTS Mock Tests Header (No AI-generated mock tests) */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1 min-w-0">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9b7024] dark:text-[#e1b866]">
+            Curated Official-Structure Mock Suite
           </div>
-          <p className="text-xs text-muted-foreground">
-            Every click creates a completely fresh Listening script, Reading passage, Writing tasks &amp; Speaking cards. Free: 2/day · Premium: 20/day.
+          <div className="text-base font-bold font-display text-foreground">
+            IELTS 4-Skill Mock Examinations (Listening · Reading · Writing · Speaking)
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Every mock test is curated to mirror real IELTS timing, multi-speaker audio, Academic/General passages, Task 1 &amp; 2 writing, and Speaking Parts 1–3 — with AI Examiner band checking on your Writing &amp; Speaking responses.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <select
-            value={mockTrack}
-            onChange={(e) => setMockTrack(e.target.value as "Academic" | "General Training")}
-            aria-label="IELTS mock track"
-            className="h-9 rounded-xl border border-border bg-background px-3 text-xs font-semibold text-foreground"
-          >
-            <option value="Academic">Academic</option>
-            <option value="General Training">General Training</option>
-          </select>
-          <Button
-            type="button"
-            size="sm"
-            disabled={generatingMock || (mockQuota !== null && mockQuota.remaining === 0)}
-            onClick={() => void generateFreshAiMock()}
-            className="rounded-xl gap-1.5 font-semibold"
-          >
-            {generatingMock ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
-            {generatingMock ? "Creating Mock…" : "Generate Fresh Mock"}
-          </Button>
+        <div className="shrink-0 text-xs text-muted-foreground tabular-nums">
+          <div className="font-semibold text-foreground">Free: Mock Test 1</div>
+          <div>Premium: Full Library</div>
         </div>
       </div>
 
@@ -773,13 +670,9 @@ export function IeltsMockTests() {
             >
               <div className="flex items-center justify-between gap-2 w-full">
                 <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  {item.isAiGenerated ? "Fresh AI Mock · 4 Sections" : `Mock #${item.number} · 4 Sections`}
+                  {`Mock #${item.number} · 4 Sections`}
                 </span>
-                {item.isAiGenerated ? (
-                  <Badge className="bg-primary/15 text-primary border-0 text-[10px]">
-                    New Unique
-                  </Badge>
-                ) : item.isFree ? (
+                {item.isFree ? (
                   <Badge className="bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border-0 text-[10px]">
                     Free
                   </Badge>
@@ -1163,8 +1056,8 @@ export function IeltsMockTests() {
                     Practice Estimate — not an official British Council or IDP score.
                   </p>
                 </div>
-                <Badge className="bg-emerald-600 text-white text-sm px-3 py-1">
-                  {estimateBandFromPct(scoreSummary.pct)}
+                <Badge className="bg-emerald-600 text-white text-sm px-3 py-1 tabular-nums">
+                  {formatPracticeBand(scoreSummary.overallBand)}
                 </Badge>
               </div>
 
@@ -1173,13 +1066,17 @@ export function IeltsMockTests() {
                   <div className="text-xl font-extrabold tabular-nums text-foreground">
                     {scoreSummary.lCorrect}/{mock.listeningQuestions.length}
                   </div>
-                  <div className="text-xs text-muted-foreground">Listening</div>
+                  <div className="text-xs text-muted-foreground">
+                    Listening · Est. {scoreSummary.lBand.toFixed(1)}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-card border border-border p-3 text-center">
                   <div className="text-xl font-extrabold tabular-nums text-foreground">
                     {scoreSummary.rCorrect}/{mock.readingQuestions.length}
                   </div>
-                  <div className="text-xs text-muted-foreground">Reading</div>
+                  <div className="text-xs text-muted-foreground">
+                    Reading · Est. {scoreSummary.rBand.toFixed(1)}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-card border border-border p-3 text-center">
                   <div className="text-xl font-extrabold tabular-nums text-primary">

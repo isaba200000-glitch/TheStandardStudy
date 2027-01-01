@@ -232,11 +232,13 @@ export function validateExamPaper(
     total += subSum;
   }
 
-  if (examMode === "full" && total !== MANDATORY_FULL_MOCK_MARKS) {
-    errors.push(`Full standardised mock MUST equal exactly ${MANDATORY_FULL_MOCK_MARKS} marks (got ${total}).`);
-  }
-  if (expectedTotalMarks !== undefined && total !== expectedTotalMarks) {
-    errors.push(`Expected ${expectedTotalMarks} marks, got ${total}.`);
+  const target = expectedTotalMarks ?? (examMode === "full" ? MANDATORY_FULL_MOCK_MARKS : undefined);
+  if (target !== undefined && total !== target) {
+    errors.push(
+      examMode === "full" && expectedTotalMarks === undefined
+        ? `Full standardised mock MUST equal exactly ${MANDATORY_FULL_MOCK_MARKS} marks (got ${total}).`
+        : `Expected ${target} marks, got ${total}.`,
+    );
   }
 
   return {
@@ -586,4 +588,17 @@ export function buildSourceSummary(questions: Array<{ sourceType: SourceType }>)
     out[q.sourceType] = (out[q.sourceType] ?? 0) + 1;
   }
   return out;
+}
+
+export function formatSourceSummaryLabel(
+  summary: Partial<Record<SourceType, number>> | null | undefined,
+): string {
+  const official = Number(summary?.official_past_paper ?? 0);
+  const original = Number(summary?.original_past_paper_style ?? 0);
+  const ai = Number(summary?.ai_generated ?? 0);
+  const parts: string[] = [];
+  if (official > 0) parts.push(`${official} Official Past Paper`);
+  if (original > 0) parts.push(`${original} Original Exam-Style`);
+  if (ai > 0) parts.push(`${ai} AI-Generated Practice`);
+  return parts.length > 0 ? parts.join(" · ") : "Original Exam-Style";
 }

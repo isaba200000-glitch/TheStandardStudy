@@ -191,34 +191,91 @@ function parseJsonLoose<T>(raw: string): T | null {
   }
 }
 
-async function callAiJson<T>(systemInstruction: string, userPrompt: string): Promise<T | null> {
+async function callAiJson<T>(
+  systemInstruction: string,
+  userPrompt: string,
+  options?: { maxTokens?: number },
+): Promise<T | null> {
   if (!isOpenAIConfigured) return null;
-  try {
-    let raw = "";
+  const startedAt = Date.now();
+  const timeoutMs = 45_000;
+  const maxTokens = options?.maxTokens ?? 8192;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const attemptProviderCall = async (useStrictJsonMode: boolean, modelOverride?: string): Promise<string> => {
     if (activeAiProvider === "gemini" && geminiAi) {
       const interaction = await geminiAi.interactions.create({
         model: GEMINI_MODEL,
         input: userPrompt,
         system_instruction: systemInstruction,
+        response_format: { type: "text", mime_type: "application/json" },
         store: false,
-      });
-      raw = (interaction as { output_text?: string }).output_text?.trim() ?? "";
-    } else {
-      const completion = await openai.chat.completions.create({
-        model: PREMIUM_AI_MODEL,
-        temperature: 0.35,
-        response_format: { type: "json_object" as const },
-        messages: [
-          { role: "system", content: systemInstruction },
-          { role: "user", content: userPrompt },
-        ],
-      });
-      raw = completion.choices[0]?.message?.content?.trim() ?? "";
+      } as any);
+      return (interaction as { output_text?: string }).output_text?.trim() ?? "";
     }
+    const targetModel = modelOverride ?? PREMIUM_AI_MODEL;
+    const isGroqReasoningModel =
+      activeAiProvider === "groq" && targetModel.startsWith("openai/gpt-oss-");
+    const completion = await openai.chat.completions.create({
+      model: targetModel,
+      temperature: 0.3,
+      max_completion_tokens: maxTokens,
+      ...(isGroqReasoningModel ? { reasoning_effort: "low" as const } : {}),
+      ...(useStrictJsonMode ? { response_format: { type: "json_object" as const } } : {}),
+      messages: [
+        { role: "system", content: systemInstruction },
+        { role: "user", content: userPrompt },
+      ],
+    });
+    return completion.choices[0]?.message?.content?.trim() ?? "";
+  };
+
+  try {
+    const run = async (): Promise<string> => {
+      try {
+        return await attemptProviderCall(true);
+      } catch (err: any) {
+        const code = err?.error?.code || err?.code || "";
+        const msg = String(err?.message ?? "");
+        const isJsonTruncated =
+          code === "json_validate_failed" ||
+          msg.includes("json_validate_failed") ||
+          msg.includes("max completion tokens");
+        if (!isJsonTruncated || activeAiProvider === "gemini") {
+          throw err;
+        }
+        logger.warn(
+          { code, provider: activeAiProvider, model: PREMIUM_AI_MODEL },
+          "Strict JSON mode truncated — retrying compactly without json_validate lock",
+        );
+        // Retry with non-strict extraction first (allows partial salvage), then smaller model if needed
+        try {
+          return await attemptProviderCall(false);
+        } catch {
+          if (activeAiProvider === "groq" && PREMIUM_AI_MODEL !== "openai/gpt-oss-20b") {
+            return await attemptProviderCall(false, "openai/gpt-oss-20b");
+          }
+          throw err;
+        }
+      }
+    };
+
+    const raw = await Promise.race([
+      run(),
+      new Promise<string>((_resolve, reject) => {
+        timer = setTimeout(() => reject(new Error(`AI request timed out after ${timeoutMs}ms`)), timeoutMs);
+      }),
+    ]);
+
     return parseJsonLoose<T>(raw);
   } catch (err) {
-    logger.warn({ err }, "AI mock exam JSON call failed");
+    logger.warn(
+      { err, provider: activeAiProvider, elapsedMs: Date.now() - startedAt },
+      "AI mock exam JSON call failed",
+    );
     return null;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
@@ -286,69 +343,95 @@ export async function generateSubjectSpecificAiMock(params: {
       ? [20, 20, 20, 20, 20]
       : [15, 15, 20];
 
-  const systemInstruction = [
-    `You are a senior ${params.subject.board} ${params.subject.qualification} examiner creating an ORIGINAL practice mock examination paper for The Standard Study.`,
-    `DISCIPLINE PROFILE: ${profile.label}`,
-    `ASSESSMENT OBJECTIVES: ${profile.assessmentObjectives.join(" | ")}`,
-    `COMMAND WORDS TO USE: ${profile.commandWords.join(", ")}`,
-    profile.generationInstructions,
-    "STRICT ACADEMIC INTEGRITY RULES:",
-    "- NEVER invent official past-paper codes, years, or pretend these are official exam-board papers.",
-    "- NEVER include raw HTML tags (<p>, <br>, <b>) or raw LaTeX backslashes (\\frac, \\sqrt, $$). Use clean Unicode symbols (x², √, π, θ, Δ, ∑, ∫, ≤, ≥, →, ⇌, Ω, μ).",
-    "- Every question MUST contain substantive multi-part subquestions (a), (b), (c) whose marks sum EXACTLY to that question's marks.",
-    `- CRITICAL ARITHMETIC REQUIREMENT: Generate EXACTLY ${markSplit.length} questions with exact marks [${markSplit.join(", ")}] so the TOTAL equals EXACTLY ${targetMarks} marks.`,
-    "- Return STRICT JSON matching the requested schema.",
-  ].join("\n\n");
+  const buildBatchInstruction = (batchMarks: number[], sectionHint: string) =>
+    [
+      `You are a senior ${params.subject.board} ${params.subject.qualification} examiner creating ORIGINAL practice mock examination questions for The Standard Study.`,
+      `DISCIPLINE PROFILE: ${profile.label}`,
+      `ASSESSMENT OBJECTIVES: ${profile.assessmentObjectives.join(" | ")}`,
+      `COMMAND WORDS TO USE: ${profile.commandWords.join(", ")}`,
+      profile.generationInstructions,
+      "STRICT ACADEMIC INTEGRITY & CONCISENESS RULES:",
+      "- NEVER invent official past-paper codes, years, or pretend these are official exam-board papers.",
+      "- NEVER include raw HTML tags (<p>, <br>, <b>) or raw LaTeX backslashes (\\frac, \\sqrt, $$). Use clean Unicode symbols (x², √, π, θ, Δ, ∑, ∫, ≤, ≥, →, ⇌, Ω, μ).",
+      "- Keep stimulusText (max 70 words), workedSolution (concise [M1]/[A1]/[B1] steps, max 60 words), and markingCriteria (2–3 crisp points) tight and accurate so JSON completes cleanly.",
+      "- Each question MUST have 2 to 3 subquestions ((a), (b), (c)) whose marks sum EXACTLY to that question's marks.",
+      `- CRITICAL: Generate EXACTLY ${batchMarks.length} questions for ${sectionHint} with exact marks [${batchMarks.join(", ")}].`,
+      "- Return STRICT valid JSON only: { \"questions\": [...] }.",
+    ].join("\n\n");
 
-  const userPrompt = JSON.stringify({
-    task: `Create an authentic ${targetMarks}-mark ${params.examMode === "full" ? "Full Standardised Mock Exam" : "Chapter Practice Mock Exam"}.`,
-    board: params.subject.board,
-    qualification: params.subject.qualification,
-    subject: params.subject.subject,
-    syllabusCode: params.subject.syllabusCode,
-    syllabusYear: params.syllabusYear,
-    paperUnit: params.paperCode,
-    difficulty: params.difficulty,
-    chaptersToCover: chapterFocus,
-    avoidRepeatingQuestionsSimilarTo: params.avoidTitles.slice(-12),
-    requiredQuestionMarksArray: markSplit,
-    requiredTotalMarks: targetMarks,
-    responseJsonSchema: {
-      questions: [
-        {
-          title: "Concise academic question title",
-          sectionTitle: "Section A / Section B / Section C",
-          chapter: "Exact chapter name from chaptersToCover",
-          topic: "Specific examinable topic",
-          assessmentObjective: "AO1 / AO2 / AO3",
-          difficulty: params.difficulty,
-          commandContext: "Clear examination instruction",
-          stimulusText: "Original scenario, reading extract, pseudocode, or equation context (no missing external booklets)",
-          stimulusTable: "null OR { caption, headers: string[], rows: string[][] }",
-          marks: markSplit[0],
-          subquestions: [
-            {
-              label: "(a)",
-              prompt: "Complete exam-style subquestion",
-              marks: 6,
-              responseType: "numeric | short_text | long_text | equation | code | mcq",
-              options: "only for mcq: 4 strings",
-              correctOptionIndex: "only for mcq: 0..3",
-              correctAnswer: "Verified exact answer or concise band-descriptor summary",
-              workedSolution: "Full step-by-step [M1]/[A1]/[B1] solution",
-              markingCriteria: ["Criterion 1", "Criterion 2"],
-              commonMistake: "One realistic student trap",
-            },
-          ],
-        },
-      ],
-    },
-  });
+  const buildBatchUserPrompt = (batchMarks: number[], chaptersSlice: string[], sectionHint: string) =>
+    JSON.stringify({
+      task: `Create ${batchMarks.length} authentic exam questions for ${sectionHint} totaling ${batchMarks.reduce((a, b) => a + b, 0)} marks.`,
+      board: params.subject.board,
+      qualification: params.subject.qualification,
+      subject: params.subject.subject,
+      syllabusCode: params.subject.syllabusCode,
+      syllabusYear: params.syllabusYear,
+      paperUnit: params.paperCode,
+      difficulty: params.difficulty,
+      chaptersToCover: chaptersSlice,
+      avoidRepeatingQuestionsSimilarTo: params.avoidTitles.slice(-8),
+      requiredQuestionMarksArray: batchMarks,
+      requiredSchema: {
+        questions: [
+          {
+            title: "Concise academic title",
+            sectionTitle: sectionHint,
+            chapter: "Chapter name",
+            topic: "Specific topic",
+            assessmentObjective: "AO1 / AO2 / AO3",
+            difficulty: params.difficulty,
+            commandContext: "Clear exam instruction",
+            stimulusText: "Brief original scenario/context (no missing booklets)",
+            stimulusTable: "null OR { caption, headers: string[], rows: string[][] }",
+            marks: batchMarks[0],
+            subquestions: [
+              {
+                label: "(a)",
+                prompt: "Exam-style subquestion",
+                marks: Math.round(batchMarks[0] / 2),
+                responseType: "numeric | short_text | long_text | code | mcq",
+                correctAnswer: "Exact answer or concise rubric summary",
+                workedSolution: "Concise [M1]/[A1] step-by-step solution",
+                markingCriteria: ["Criterion 1", "Criterion 2"],
+                commonMistake: "One realistic trap",
+              },
+            ],
+          },
+        ],
+      },
+    });
+
+  // Split 100-mark papers into 2 compact parallel batches ([20,20,20] + [20,20])
+  // so Groq/LLM JSON generation never hits max completion token truncation.
+  const batches: Array<{ marks: number[]; section: string; chapters: string[] }> =
+    markSplit.length === 5
+      ? [
+          {
+            marks: markSplit.slice(0, 3),
+            section: "Section A & B",
+            chapters: chapterFocus.slice(0, Math.max(1, Math.ceil(chapterFocus.length * 0.6))),
+          },
+          {
+            marks: markSplit.slice(3),
+            section: "Section C",
+            chapters: chapterFocus.slice(Math.floor(chapterFocus.length * 0.4)),
+          },
+        ]
+      : [{ marks: markSplit, section: "Section A", chapters: chapterFocus }];
 
   // Up to 2 attempts to satisfy strict 100-mark validation
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const parsed = await callAiJson<AiGeneratedPaperPayload>(systemInstruction, userPrompt);
-    const rawQs = parsed?.questions ?? [];
+    const batchResults = await Promise.all(
+      batches.map((b) =>
+        callAiJson<AiGeneratedPaperPayload>(
+          buildBatchInstruction(b.marks, b.section),
+          buildBatchUserPrompt(b.marks, b.chapters.length ? b.chapters : chapterFocus, b.section),
+          { maxTokens: 8192 },
+        ),
+      ),
+    );
+    const rawQs = batchResults.flatMap((r) => r?.questions ?? []);
     if (rawQs.length < markSplit.length) continue;
 
     const sectionLabels: string[] = [];
@@ -545,25 +628,36 @@ export async function markStudentAttempt(params: {
       "Return strict JSON: { results: [{ id, marksAwarded, feedback }], overallFeedback }.",
     ].join("\n\n");
 
-    const aiRes = await callAiJson<AiMarkResponse>(
-      sys,
-      JSON.stringify({ items: writtenForAi.slice(0, 24) }),
-    );
-    if (aiRes?.results && Array.isArray(aiRes.results)) {
-      usedAi = true;
-      for (const r of aiRes.results) {
-        const existing = initialMap.get(r.id);
-        if (!existing) continue;
-        const clamped = Math.max(0, Math.min(existing.marksAvailable, Math.round(Number(r.marksAwarded) || 0)));
-        initialMap.set(r.id, {
-          ...existing,
-          marksAwarded: clamped,
-          feedback: sanitizeExamText(r.feedback || existing.feedback),
-          gradingMethod: "ai_rubric",
-        });
-      }
-      overallFeedback = sanitizeExamText(aiRes.overallFeedback ?? "");
+    const toMark = writtenForAi.slice(0, 24);
+    const chunks: Array<typeof toMark> = [];
+    for (let i = 0; i < toMark.length; i += 8) {
+      chunks.push(toMark.slice(i, i + 8));
     }
+    const aiResponses = await Promise.all(
+      chunks.map((chunk) =>
+        callAiJson<AiMarkResponse>(sys, JSON.stringify({ items: chunk }), { maxTokens: 8192 }),
+      ),
+    );
+    const feedbackParts: string[] = [];
+    for (const aiRes of aiResponses) {
+      if (aiRes?.results && Array.isArray(aiRes.results)) {
+        usedAi = true;
+        for (const r of aiRes.results) {
+          const existing = initialMap.get(r.id);
+          if (!existing) continue;
+          const clamped = Math.max(0, Math.min(existing.marksAvailable, Math.round(Number(r.marksAwarded) || 0)));
+          initialMap.set(r.id, {
+            ...existing,
+            marksAwarded: clamped,
+            feedback: sanitizeExamText(r.feedback || existing.feedback),
+            gradingMethod: "ai_rubric",
+          });
+        }
+        const fb = sanitizeExamText(aiRes.overallFeedback ?? "");
+        if (fb) feedbackParts.push(fb);
+      }
+    }
+    overallFeedback = feedbackParts[0] ?? "";
   }
 
   const questionResults: GradedQuestionResult[] = params.questions.map((q, idx) => {
@@ -613,66 +707,86 @@ export async function loadQuestionsForSubject(params: {
   qualification: string;
   syllabusCode: string;
   paperCode?: string;
+  strictPaperMatch?: boolean;
   selectedChapters?: string[];
 }): Promise<ExamQuestionRecord[]> {
   await seedCuratedMockQuestions();
+  let mapped: ExamQuestionRecord[] = [];
   if (!isDatabaseConfigured) {
-    return CURATED_SEED_QUESTIONS.filter(
+    mapped = CURATED_SEED_QUESTIONS.filter(
       (q) =>
         q.board === params.board &&
         q.qualification === params.qualification &&
         q.syllabusCode === params.syllabusCode,
     );
-  }
-  const rows = await db
-    .select()
-    .from(mockExamQuestionsTable)
-    .where(
-      and(
-        eq(mockExamQuestionsTable.board, params.board),
-        eq(mockExamQuestionsTable.qualification, params.qualification),
-        eq(mockExamQuestionsTable.syllabusCode, params.syllabusCode),
-        eq(mockExamQuestionsTable.verificationStatus, "approved"),
-        eq(mockExamQuestionsTable.isActive, true),
-      ),
-    );
+  } else {
+    const rows = await db
+      .select()
+      .from(mockExamQuestionsTable)
+      .where(
+        and(
+          eq(mockExamQuestionsTable.board, params.board),
+          eq(mockExamQuestionsTable.qualification, params.qualification),
+          eq(mockExamQuestionsTable.syllabusCode, params.syllabusCode),
+          eq(mockExamQuestionsTable.verificationStatus, "approved"),
+          eq(mockExamQuestionsTable.isActive, true),
+        ),
+      );
 
-  let mapped: ExamQuestionRecord[] = rows.map((r) => ({
-    slug: r.slug,
-    board: r.board,
-    qualification: r.qualification,
-    hubLevel: r.hubLevel,
-    groupName: r.groupName,
-    subject: r.subject,
-    syllabusCode: r.syllabusCode,
-    syllabusYear: r.syllabusYear,
-    paperCode: r.paperCode,
-    discipline: r.discipline,
-    chapter: r.chapter,
-    topic: r.topic,
-    subtopic: r.subtopic,
-    assessmentObjective: r.assessmentObjective,
-    difficulty: (r.difficulty as ExamQuestionRecord["difficulty"]) || "Target",
-    marks: r.marks,
-    title: r.title,
-    commandContext: r.commandContext,
-    stimulusText: r.stimulusText,
-    stimulusTable: r.stimulusTableJson ?? null,
-    diagramHint: r.diagramHint ?? null,
-    subquestions: r.subquestionsJson,
-    sourceType: r.sourceType as ExamQuestionRecord["sourceType"],
-    sourceLabel: r.sourceLabel,
-    examYear: r.examYear,
-    examSession: r.examSession,
-    questionNumberRef: r.questionNumberRef,
-    permissionStatus: r.permissionStatus as ExamQuestionRecord["permissionStatus"],
-    officialReferenceUrl: r.officialReferenceUrl,
-    markSchemeRef: r.markSchemeRef,
-  }));
+    mapped = rows.map((r) => ({
+      slug: r.slug,
+      board: r.board,
+      qualification: r.qualification,
+      hubLevel: r.hubLevel,
+      groupName: r.groupName,
+      subject: r.subject,
+      syllabusCode: r.syllabusCode,
+      syllabusYear: r.syllabusYear,
+      paperCode: r.paperCode,
+      discipline: r.discipline,
+      chapter: r.chapter,
+      topic: r.topic,
+      subtopic: r.subtopic,
+      assessmentObjective: r.assessmentObjective,
+      difficulty: (r.difficulty as ExamQuestionRecord["difficulty"]) || "Target",
+      marks: r.marks,
+      title: r.title,
+      commandContext: r.commandContext,
+      stimulusText: r.stimulusText,
+      stimulusTable: r.stimulusTableJson ?? null,
+      diagramHint: r.diagramHint ?? null,
+      subquestions: r.subquestionsJson,
+      sourceType: r.sourceType as ExamQuestionRecord["sourceType"],
+      sourceLabel: r.sourceLabel,
+      examYear: r.examYear,
+      examSession: r.examSession,
+      questionNumberRef: r.questionNumberRef,
+      permissionStatus: r.permissionStatus as ExamQuestionRecord["permissionStatus"],
+      officialReferenceUrl: r.officialReferenceUrl,
+      markSchemeRef: r.markSchemeRef,
+    }));
+  }
 
   if (params.paperCode && params.paperCode !== "All") {
-    const exactPaper = mapped.filter((q) => q.paperCode === params.paperCode);
-    if (exactPaper.length > 0) mapped = exactPaper;
+    const normReq = params.paperCode.trim().toLowerCase();
+    const isReqPaper2 =
+      /\/2[pcbhm]?$|\/02$|\/22$|paper\s*2|mcq/i.test(normReq);
+    const exactPaper = mapped.filter(
+      (q) => q.paperCode.trim().toLowerCase() === normReq,
+    );
+    if (exactPaper.length > 0) {
+      mapped = exactPaper;
+    } else if (params.strictPaperMatch) {
+      // Allow matching legacy Paper 1 bank entries (e.g. "Paper 1P (110m)" -> "4PH1/1P")
+      // ONLY when not requesting Paper 2.
+      const legacyMatch = isReqPaper2
+        ? []
+        : mapped.filter(
+            (q) =>
+              !/\/2[pcbhm]?$|\/02$|\/22$|paper\s*2/i.test(q.paperCode),
+          );
+      mapped = legacyMatch;
+    }
   }
 
   if (params.selectedChapters && params.selectedChapters.length > 0) {

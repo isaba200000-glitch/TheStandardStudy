@@ -121,4 +121,43 @@ if (frontendDistDir) {
   );
 }
 
+// Global error handler — logs full context server-side and returns clean JSON
+app.use(
+  (
+    err: any,
+    req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction,
+  ) => {
+    const status =
+      typeof err?.status === "number" && err.status >= 400 && err.status < 600
+        ? err.status
+        : typeof err?.statusCode === "number" && err.statusCode >= 400 && err.statusCode < 600
+          ? err.statusCode
+          : 500;
+
+    logger.error(
+      {
+        err: {
+          name: err?.name,
+          code: err?.code,
+          message: err?.message,
+        },
+        method: req.method,
+        path: req.originalUrl?.split("?")[0] ?? req.path,
+        status,
+      },
+      "Unhandled Express request error",
+    );
+
+    if (res.headersSent) return;
+    res.status(status).json({
+      error:
+        status >= 500
+          ? "Something went wrong on our server. Please try again in a moment."
+          : err?.message || "Request could not be processed.",
+    });
+  },
+);
+
 export default app;

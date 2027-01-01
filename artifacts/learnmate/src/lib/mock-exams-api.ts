@@ -13,6 +13,50 @@ export interface TaxonomyPaperOption {
   officialTotalMarks: string;
   durationMinutes: number;
   standardMockNote: string;
+  paperReference?: string;
+  paperNumberLabel?: string;
+  paperIndex?: number;
+  totalPapersInSeries?: number;
+  targetMarks?: number;
+  durationDisplay?: string;
+  estimatedPages?: number;
+  pageRangeLabel?: string;
+  targetQuestionCount?: number;
+  questionCountLabel?: string;
+  tierLabel?: string;
+  equipmentRequired?: string[];
+  instructions?: string[];
+  paperFocus?: string;
+  paperTopics?: string[];
+  hasHandcraftedBank?: boolean;
+  handcraftedQuestionCount?: number;
+  nextPaperCode?: string;
+  nextPaperLabel?: string;
+  nextPaperMarks?: number;
+  nextPaperDurationMinutes?: number;
+  nextPaperPagesLabel?: string;
+  previousPaperCode?: string;
+  previousPaperLabel?: string;
+}
+
+export interface CuratedPaperSlot {
+  paperNumber: number;
+  code: string;
+  title: string;
+  focusLabel: string;
+  difficulty: "Foundation" | "Target" | "Mastery";
+  accessTier: "free" | "premium";
+  isLockedForFree: boolean;
+  officialTotalMarksLabel: string;
+  customPracticeMarks: number;
+  isCustomPracticeFormat: boolean;
+  durationMinutes: number;
+  formatDisclosure: string;
+  sourceClassification: "Curated Original Practice" | "Syllabus-Structured Practice (Non-AI)" | "Verified Official Past-Paper";
+  paperOrigin?: "handcrafted" | "syllabus_structured";
+  isAiGenerated?: boolean;
+  yearRange?: string;
+  seriesLabel: string;
 }
 
 export interface TaxonomySubject {
@@ -30,6 +74,7 @@ export interface TaxonomySubject {
   assessmentObjectives: string[];
   syllabusYears: string[];
   papers: TaxonomyPaperOption[];
+  paperSlots?: CuratedPaperSlot[];
   chapters: string[];
   syllabusStatus: "verified_chapters" | "awaiting_syllabus_verification";
   officialSpecUrl: string;
@@ -37,6 +82,11 @@ export interface TaxonomySubject {
   tierLabel: string;
   questionCount: number;
   curatedTotalMarks: number;
+  expectedPaperMarks?: number;
+  hasHandcraftedBank?: boolean;
+  paperOrigin?: "handcrafted" | "syllabus_structured";
+  isAiGenerated?: boolean;
+  seriesTotalMarks?: number;
   hasCuratedFull100MarkPaper: boolean;
   sourceBreakdown: {
     official_past_paper: number;
@@ -48,8 +98,11 @@ export interface TaxonomySubject {
 export interface TaxonomyResponse {
   officialTitle: string;
   mandatoryFullMarks: number;
+  curatedPapersPerSubject?: number;
+  freePapersPerSubject?: number;
   boards: string[];
   totalSubjects: number;
+  handcraftedSubjects?: number;
   curatedFullSubjects: number;
   subjects: TaxonomySubject[];
 }
@@ -105,6 +158,9 @@ export interface StudentSafeExamQuestion {
   sourceType: SourceType;
   sourceLabel: string;
   officialReferenceUrl?: string | null;
+  pageStart?: number;
+  pageEnd?: number;
+  pageRangeLabel?: string;
   subquestions: StudentSafeSubquestion[];
 }
 
@@ -127,6 +183,25 @@ export interface ActiveMockAttempt {
   syllabusCode: string;
   syllabusYear: string;
   paperCode: string;
+  paperReference?: string;
+  paperNumberLabel?: string;
+  paperIndex?: number;
+  totalPapersInSeries?: number;
+  tierLabel?: string;
+  equipmentRequired?: string[];
+  estimatedPages?: number;
+  pageRangeLabel?: string;
+  durationDisplay?: string;
+  paperFocus?: string;
+  nextPaperCode?: string;
+  nextPaperLabel?: string;
+  nextPaperMarks?: number;
+  nextPaperDurationMinutes?: number;
+  nextPaperPagesLabel?: string;
+  paperNumber?: number;
+  paperOrigin?: "handcrafted" | "syllabus_structured";
+  isAiGenerated?: boolean;
+  formatDisclosure?: string;
   examMode: "full" | "chapter";
   discipline: string;
   supportsEquationToolbar: boolean;
@@ -191,6 +266,13 @@ export interface MarkedMockReport {
   syllabusCode: string;
   syllabusYear: string;
   paperCode: string;
+  paperReference?: string;
+  paperNumberLabel?: string;
+  nextPaperCode?: string;
+  nextPaperLabel?: string;
+  nextPaperMarks?: number;
+  nextPaperDurationMinutes?: number;
+  nextPaperPagesLabel?: string;
   examMode: "full" | "chapter";
   totalMarks: number;
   marksAwarded: number;
@@ -352,6 +434,7 @@ export interface GenerateMockPayload {
   syllabusCode: string;
   subjectId: string;
   paperCode: string;
+  paperNumber?: number;
   syllabusYear: string;
   examMode: "full" | "chapter";
   difficulty: "Foundation" | "Target" | "Mastery";
@@ -500,4 +583,18 @@ export function sourceTypeLabel(sourceType: SourceType): string {
     default:
       return "Original Exam-Style";
   }
+}
+
+export function formatSourceSummaryLabel(
+  summary: Partial<SourceSummary> | null | undefined,
+): string {
+  if (summary?.label && summary.label.trim().length > 0) return summary.label;
+  const official = Number(summary?.official_past_paper ?? 0);
+  const original = Number(summary?.original_past_paper_style ?? 0);
+  const ai = Number(summary?.ai_generated ?? 0);
+  const parts: string[] = [];
+  if (official > 0) parts.push(`${official} Official Past Paper`);
+  if (original > 0) parts.push(`${original} Original Exam-Style`);
+  if (ai > 0) parts.push(`${ai} AI-Generated Practice`);
+  return parts.length > 0 ? parts.join(" · ") : "Original Exam-Style";
 }

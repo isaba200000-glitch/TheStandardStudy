@@ -46,6 +46,25 @@ export interface TaxonomySubject {
 }
 
 const VERIFIED_CHAPTER_MAP: Record<string, string[]> = {
+  "edexcel-igcse-4hb1": [
+    "Cells, biological molecules & nutrition",
+    "Gas exchange & respiration",
+    "Blood & circulation",
+    "Homeostasis, excretion & coordination",
+    "Reproduction, genetics & microorganisms",
+  ],
+  "edexcel-igcse-4mb1": [
+    "Number, sets & matrices",
+    "Algebra, functions & calculus",
+    "Geometry, vectors & trigonometry",
+    "Transformations, statistics & probability",
+  ],
+  "caie-alevel-9700-hb": [
+    "Gas exchange & mammalian transport",
+    "Immunity",
+    "Energy & cellular respiration",
+    "Homeostasis & nervous coordination",
+  ],
   "caie-igcse-0580": [
     "Number & standard form",
     "Algebra & graphs",
@@ -596,30 +615,63 @@ function buildPapersForSubject(s: SeedOfficialSubject): TaxonomyPaperOption[] {
       { code: "Paper 2 (Directed & Comp)", label: "0500/2 — Directed Writing & Composition", officialTotalMarks: "80 marks (official)", durationMinutes: 120, standardMockNote: "Standard Study 100-mark practice mock aligned to Cambridge 0500 Paper 2 skills (official paper is 80 marks, 2h)." },
     ];
   }
+  if (code === "4PH1") {
+    return [
+      { code: "Paper 1P (110m)", label: "4PH1/1P — Physics Paper 1 (110 marks · 2h)", officialTotalMarks: "110 marks (official)", durationMinutes: 120, standardMockNote: "The Standard Study curated 110-mark exam-style paper matching Pearson Edexcel 4PH1/1P official total (110 marks, 2h) across all 8 topics." },
+    ];
+  }
+  if (code === "4CH1") {
+    return [
+      { code: "Paper 1C (110m)", label: "4CH1/1C — Chemistry Paper 1 (110 marks · 2h)", officialTotalMarks: "110 marks (official)", durationMinutes: 120, standardMockNote: "The Standard Study curated 110-mark exam-style paper matching Pearson Edexcel 4CH1/1C official total (110 marks, 2h)." },
+    ];
+  }
+  if (code === "4BI1") {
+    return [
+      { code: "Paper 1B (110m)", label: "4BI1/1B — Biology Paper 1 (110 marks · 2h)", officialTotalMarks: "110 marks (official)", durationMinutes: 120, standardMockNote: "The Standard Study curated 110-mark exam-style paper matching Pearson Edexcel 4BI1/1B official total (110 marks, 2h)." },
+    ];
+  }
+  if (code === "4HB1") {
+    return [
+      { code: "Paper 1 (90m)", label: "4HB1/01 — Human Biology Paper 1 (90 marks · 1h 45m)", officialTotalMarks: "90 marks (official)", durationMinutes: 105, standardMockNote: "The Standard Study curated 90-mark exam-style paper matching Pearson Edexcel 4HB1/01 official total (90 marks, 1h 45m)." },
+    ];
+  }
+  if (code === "4MB1") {
+    return [
+      { code: "Paper 1 (100m)", label: "4MB1/01 & 02 — Mathematics B (100 marks · 2h 30m)", officialTotalMarks: "100 marks (official)", durationMinutes: 150, standardMockNote: "The Standard Study curated 100-mark exam-style paper matching Pearson Edexcel 4MB1 official total (100 marks)." },
+    ];
+  }
+  if (code === "4MA1") {
+    return [
+      { code: "Paper 1H (100m)", label: "4MA1/1H — Higher Tier Paper 1 (100 marks · 2h)", officialTotalMarks: "100 marks (official)", durationMinutes: 120, standardMockNote: "The Standard Study curated 100-mark exam-style paper matching Pearson Edexcel 4MA1/1H official total (100 marks, 2h)." },
+    ];
+  }
+  if (code === "9MA0-B") {
+    return [
+      { code: "Paper 1 (100m)", label: "9MA0-B — Math B Extension Pure, Matrices & Applied (100 marks · 2h)", officialTotalMarks: "100 marks (mapped to Edexcel 9MA0 / WMA11–14)", durationMinutes: 120, standardMockNote: "Curated 100-mark A-Level continuation track for IGCSE Math B (4MB1) students, mapped to official Pearson Edexcel 9MA0 / IAL WMA11–14 (no standalone 'A-Level Math B' code exists)." },
+    ];
+  }
+  if (code === "9700-HB") {
+    return [
+      { code: "Human Systems (100m)", label: "9700-HB — Human Physiology Focus Paper (100 marks · 2h)", officialTotalMarks: "100 marks (focus track on Cambridge 9700)", durationMinutes: 120, standardMockNote: "Curated 100-mark Human Biology focus paper derived from official Cambridge AS & A Level Biology (9700) human-physiology units." },
+    ];
+  }
+  if (code === "8463") {
+    return [
+      { code: "Paper 1 (100m)", label: "8463/1H — Higher Physics Paper 1 (100 marks · 1h 45m)", officialTotalMarks: "100 marks (official)", durationMinutes: 105, standardMockNote: "The Standard Study curated 100-mark exam-style paper matching AQA GCSE Physics 8463 Paper 1 (100 marks, 1h 45m)." },
+    ];
+  }
   if (s.board === "NCTB (Bangladesh)") {
     return [
-      { code: "Full Exam (100m)", label: `${s.specCode} — Written CQ + Short / MCQ Style (100 Marks)`, officialTotalMarks: "100 marks (typical total)", durationMinutes: 150, standardMockNote: `Standard Study 100-mark practice mock aligned to NCTB ${s.hubLevel} English Version ${s.name}.` },
+      { code: "Full Exam (100m)", label: `${s.specCode} — Written CQ + MCQ + Practical Viva (100 Marks)`, officialTotalMarks: "100 marks (50 CQ + 25 MCQ + 25 Practical)", durationMinutes: 150, standardMockNote: `The Standard Study curated 100-mark practice mock aligned to NCTB ${s.hubLevel} English Version ${s.name} (CQ 50 + MCQ 25 + Viva 25).` },
     ];
   }
   return [
-    { code: "Full Mock (100m)", label: `${s.specCode} — Standardised Full Mock Paper (100 Marks)`, officialTotalMarks: "Varies by official component", durationMinutes: 120, standardMockNote: `Standard Study 100-mark practice mock aligned to ${s.board} ${s.qualification} ${s.name} (${s.specCode}). Not an official exam-board paper.` },
+    { code: "Full Mock (100m)", label: `${s.specCode} — Standardised Full Mock Paper (100 Marks)`, officialTotalMarks: "Varies by official component", durationMinutes: 120, standardMockNote: `The Standard Study curated 100-mark practice mock aligned to ${s.board} ${s.qualification} ${s.name} (${s.specCode}). Not an official exam-board paper.` },
   ];
 }
 
-function syllabusYearsFor(s: SeedOfficialSubject): string[] {
-  if (s.board === "Cambridge International") {
-    if (s.specCode === "0500") return ["2027–2029", "2024–2026"];
-    return ["2025–2027", "2026–2028"];
-  }
-  if (s.board === "Pearson Edexcel") {
-    if (s.qualification === "International A-Level") return ["2018 Specification (Current)"];
-    if (s.qualification === "A-Level") return ["2017 UK Specification (Current)"];
-    return ["Current Specification (2025/2026)"];
-  }
-  if (s.board === "NCTB (Bangladesh)") {
-    return ["2025–2026 NCTB Curriculum"];
-  }
-  return ["2025–2026 Current Specification"];
+function syllabusYearsFor(_s: SeedOfficialSubject): string[] {
+  return ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2018–2026 Mixed"];
 }
 
 const SUPPLEMENTAL_VERIFIED_SUBJECTS: SeedOfficialSubject[] = [
@@ -634,6 +686,58 @@ const SUPPLEMENTAL_VERIFIED_SUBJECTS: SeedOfficialSubject[] = [
     specCode: "4EB1",
     tierLabel: "Linear Single Paper 1 (3h, 100m)",
     officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/english-language-b-2016.html",
+    officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+  },
+  // Pearson Edexcel International GCSE Human Biology (4HB1)
+  {
+    id: "edexcel-igcse-4hb1",
+    hubLevel: "IGCSE",
+    name: "Human Biology",
+    category: "Sciences",
+    qualification: "International GCSE",
+    board: "Pearson Edexcel",
+    specCode: "4HB1",
+    tierLabel: "Papers 1 & 2 (90m each, 1h 45m)",
+    officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/human-biology-2017.html",
+    officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+  },
+  // Pearson Edexcel International GCSE Mathematics B (4MB1)
+  {
+    id: "edexcel-igcse-4mb1",
+    hubLevel: "IGCSE",
+    name: "Mathematics B",
+    category: "Mathematics",
+    qualification: "International GCSE",
+    board: "Pearson Edexcel",
+    specCode: "4MB1",
+    tierLabel: "Papers 1 & 2 (100m each)",
+    officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-b-2016.html",
+    officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+  },
+  // Cambridge International A-Level Human Biology Focus (mapped to 9700 Biology human systems)
+  {
+    id: "caie-alevel-9700-hb",
+    hubLevel: "A-Level",
+    name: "Human Biology (9700 Focus)",
+    category: "Sciences",
+    qualification: "A-Level",
+    board: "Cambridge International",
+    specCode: "9700-HB",
+    tierLabel: "Human Physiology Focus (mapped to 9700 Biology)",
+    officialSpecUrl: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-biology-9700/",
+    officialPapersUrl: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-biology-9700/past-papers/",
+  },
+  // Pearson Edexcel A-Level / IAL Mathematics B Extension Track (mapped to 9MA0 / WMA11–14)
+  {
+    id: "edexcel-ial-mathb",
+    hubLevel: "A-Level",
+    name: "Mathematics B (9MA0 / WMA Extension)",
+    category: "Mathematics",
+    qualification: "International A-Level",
+    board: "Pearson Edexcel",
+    specCode: "9MA0-B",
+    tierLabel: "Math B Continuation (mapped to 9MA0 / WMA11–14)",
+    officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.html",
     officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
   },
   // Pearson Edexcel IAL Languages & Geography
@@ -780,6 +884,42 @@ const SUPPLEMENTAL_VERIFIED_SUBJECTS: SeedOfficialSubject[] = [
     specCode: "9ET0",
     tierLabel: "Papers 1, 2 & 3",
     officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/english-literature-2015.html",
+    officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+  },
+  {
+    id: "edexcel-gcse-1ph0",
+    hubLevel: "GCSE",
+    name: "Physics",
+    category: "Sciences",
+    qualification: "GCSE (9-1)",
+    board: "Pearson Edexcel",
+    specCode: "1PH0",
+    tierLabel: "Higher Tier (1PH0/1H & 1PH0/2H)",
+    officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/sciences-2016.html",
+    officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+  },
+  {
+    id: "edexcel-gcse-1ch0",
+    hubLevel: "GCSE",
+    name: "Chemistry",
+    category: "Sciences",
+    qualification: "GCSE (9-1)",
+    board: "Pearson Edexcel",
+    specCode: "1CH0",
+    tierLabel: "Higher Tier (1CH0/1H & 1CH0/2H)",
+    officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/sciences-2016.html",
+    officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+  },
+  {
+    id: "edexcel-gcse-1bi0",
+    hubLevel: "GCSE",
+    name: "Biology",
+    category: "Sciences",
+    qualification: "GCSE (9-1)",
+    board: "Pearson Edexcel",
+    specCode: "1BI0",
+    tierLabel: "Higher Tier (1BI0/1H & 1BI0/2H)",
+    officialSpecUrl: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/sciences-2016.html",
     officialPapersUrl: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
   },
 ];

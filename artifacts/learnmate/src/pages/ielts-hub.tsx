@@ -26,6 +26,12 @@ import { Badge } from "@/components/ui/badge";
 import { RoadmapChecklist, type RoadmapPhase } from "@/components/shared/roadmap-checklist";
 import { LiveTeacherCoursesSection } from "@/components/shared/live-teacher-courses";
 import { IeltsMockTests } from "@/components/ielts/ielts-mock-tests";
+import { IeltsBandScorecard, type ScorecardCriterion } from "@/components/ielts/band-scorecard";
+import {
+  IeltsExamStructureCard,
+  IeltsTask1Visual,
+  ieltsRawToBandEstimate,
+} from "@/components/ielts/ielts-exam-structure";
 import { IeltsSpeakingStudio } from "@/pages/ielts-speaking";
 import { useLearnovaStore } from "@/lib/learnova-store";
 import { useToast } from "@/hooks/use-toast";
@@ -220,8 +226,11 @@ export default function IeltsHubPage() {
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [gradingEssay, setGradingEssay] = useState(false);
   const [essayEval, setEssayEval] = useState<{
+    overallBand?: number;
+    wordCount?: number;
+    minWords?: number;
     estimatedBandRange: string;
-    criteria: Array<{ name: string; band: string; comment: string }>;
+    criteria: ScorecardCriterion[];
     strengths: string[];
     corrections: Array<{ original: string; corrected: string; reason: string }>;
     upgradedParagraph: string;
@@ -763,12 +772,13 @@ export default function IeltsHubPage() {
             },
             {
               title: "Listening (30 min)",
-              desc: "Strategy guides for Sections 1–4 note completion, distractor spotting, and spelling discipline.",
-              cta: "Ask AI Tutor Tips",
-              href: `/assistant?prompt=${encodeURIComponent(
-                "Teach me a practical IELTS Listening Section 3 & 4 strategy focusing on distractors, paraphrasing, and spelling accuracy.",
-              )}`,
-              action: undefined,
+              desc: "4 sections, 40 questions — multi-speaker audio, note completion, distractor spotting, and spelling check.",
+              cta: "Practice Listening",
+              href: undefined,
+              action: () => {
+                setRlSkill("listening");
+                setTab("reading");
+              },
               icon: Headphones,
               color: "text-amber-500 bg-amber-500/10",
             },
@@ -810,6 +820,8 @@ export default function IeltsHubPage() {
             );
           })}
           </div>
+
+          <IeltsExamStructureCard />
 
           {/* Topic-Wise & Syllabus-Wise IELTS AI Drills */}
           <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
@@ -965,6 +977,19 @@ export default function IeltsHubPage() {
                 <p className="text-sm font-medium text-foreground/95 leading-relaxed">
                   {activePrompt.prompt}
                 </p>
+                {activePrompt.taskType === "Task 1 — Academic" && (
+                  <div className="pt-2">
+                    <IeltsTask1Visual
+                      title="Sample Reference Chart — University Study Mode Share (%)"
+                      unit="%"
+                      categories={["2015", "2018", "2021", "2024"]}
+                      series={[
+                        { label: "In-Person Lectures", color: "#142642", values: [78, 66, 32, 48] },
+                        { label: "Hybrid / Online", color: "#c2923e", values: [22, 34, 68, 52] },
+                      ]}
+                    />
+                  </div>
+                )}
               </div>
 
               <Textarea
@@ -1038,17 +1063,19 @@ export default function IeltsHubPage() {
                   </Badge>
                 </div>
                 {essayEval.criteria.length > 0 && (
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    {essayEval.criteria.map((c) => (
-                      <div key={c.name} className="rounded-xl border border-border bg-card p-3 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-foreground">{c.name}</span>
-                          <span className="text-xs font-extrabold text-primary">Band {c.band}</span>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-snug">{c.comment}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <IeltsBandScorecard
+                    skill="Writing"
+                    overallBand={essayEval.overallBand}
+                    estimatedBandRange={essayEval.estimatedBandRange}
+                    criteria={essayEval.criteria}
+                    wordCountNote={
+                      typeof essayEval.wordCount === "number" &&
+                      typeof essayEval.minWords === "number" &&
+                      essayEval.wordCount < essayEval.minWords
+                        ? `Word count note: ${essayEval.wordCount}/${essayEval.minWords} words — under the recommended length, which lowers Task Achievement/Response.`
+                        : undefined
+                    }
+                  />
                 )}
                 {essayEval.strengths.length > 0 && (
                   <div className="space-y-1 text-xs">
@@ -1383,8 +1410,8 @@ export default function IeltsHubPage() {
                   Comprehension Check
                 </h3>
                 {readingSubmitted && (
-                  <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20">
-                    Score: {readingScore}/{activeRlQuestions.length}
+                  <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 tabular-nums">
+                    Score: {readingScore}/{activeRlQuestions.length} · Est. Band {ieltsRawToBandEstimate(readingScore, activeRlQuestions.length).toFixed(1)}
                   </Badge>
                 )}
               </div>

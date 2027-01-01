@@ -39,6 +39,7 @@ import {
   type IeltsSpeakingTopic,
 } from "@/lib/ielts-bank";
 import { fetchIeltsCloudSync, pushIeltsCloudSync } from "@/lib/cloud-sync-client";
+import { IeltsBandScorecard, type ScorecardCriterion } from "@/components/ielts/band-scorecard";
 import { cn } from "@/lib/utils";
 
 const SPEAKING_SEEN_KEY = "thestandardstudy_ielts_speaking_seen_v1";
@@ -76,7 +77,9 @@ const PROMPTS: SpeakingPrompt[] = IELTS_SPEAKING_BANK;
 const FILLER_WORDS = ["um", "uh", "like", "you know", "basically", "actually", "literally", "er"];
 
 interface AiEvaluation {
+  overallBand?: number;
   estimatedBandRange: string;
+  criteria?: ScorecardCriterion[];
   strengths: string[];
   improvements: string[];
   grammarCorrections?: Array<{ original: string; corrected: string; reason: string }>;
@@ -1517,6 +1520,15 @@ export function IeltsSpeakingStudio({ embedded = false }: { embedded?: boolean }
 
           {aiEval && (
             <div className="space-y-4 border-t border-border/60 pt-4">
+              {aiEval.criteria && aiEval.criteria.length > 0 && (
+                <IeltsBandScorecard
+                  skill="Speaking"
+                  overallBand={aiEval.overallBand}
+                  estimatedBandRange={aiEval.estimatedBandRange}
+                  criteria={aiEval.criteria}
+                />
+              )}
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">

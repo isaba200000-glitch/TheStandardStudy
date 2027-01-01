@@ -17,6 +17,7 @@ import {
   buildSourceSummary,
   buildTopicBreakdown,
   estimateGradeBand,
+  formatSourceSummaryLabel,
   MANDATORY_FULL_MOCK_MARKS,
   sanitizeExamText,
   selectQuestionsAvoidingHistory,
@@ -25,6 +26,7 @@ import {
   sumSubquestionMarks,
   validateExamPaper,
   type ExamQuestionRecord,
+  type SourceType,
 } from "../lib/mock-exams/engine";
 import {
   findTaxonomySubject,
@@ -33,7 +35,6 @@ import {
 } from "../lib/mock-exams/taxonomy";
 import { getSubjectProfile } from "../lib/mock-exams/subject-profiles";
 import {
-  generateSubjectSpecificAiMock,
   getMockLimitsConfig,
   loadQuestionsForSubject,
   markStudentAttempt,
@@ -42,6 +43,20 @@ import {
   updateMockLimitsConfig,
 } from "../lib/mock-exams/ai-exam-service";
 import { CURATED_SEED_QUESTIONS } from "../lib/mock-exams/curated-seed-bank";
+import { buildSyllabusStructuredPaper } from "../lib/mock-exams/discipline-blueprint-generator";
+import {
+  assignBookletPageLabels,
+  getEnrichedPapersForSubject,
+  resolveEnrichedPaper,
+} from "../lib/mock-exams/paper-blueprints";
+import {
+  buildTwentyPaperCatalog,
+  CURATED_PAPERS_PER_SUBJECT,
+  FREE_PAPERS_PER_SUBJECT,
+  isPaperLockedForPlan,
+  resolveExpectedPaperMarks,
+  rotateQuestionsForPaperNumber,
+} from "../lib/mock-exams/twenty-paper-catalog";
 
 const router: IRouter = Router();
 
@@ -55,6 +70,21 @@ function ensureSeeded() {
     });
   }
   return initPromise;
+}
+
+function withSourceLabel(raw: Partial<Record<SourceType, number>> | Record<string, unknown> | null | undefined) {
+  const official = Number((raw as Record<string, unknown>)?.official_past_paper ?? 0);
+  const original = Number((raw as Record<string, unknown>)?.original_past_paper_style ?? 0);
+  const ai = Number((raw as Record<string, unknown>)?.ai_generated ?? 0);
+  const summary = {
+    official_past_paper: official,
+    original_past_paper_style: original,
+    ai_generated: ai,
+  };
+  return {
+    ...summary,
+    label: formatSourceSummaryLabel(summary),
+  };
 }
 
 /* ── 1. Public Taxonomy (Board → Qualification → Group → Subject → Year → Paper → Chapter) ─ */
@@ -113,18 +143,67 @@ router.get("/mock-exams/taxonomy", async (_req, res): Promise<void> => {
       ai: 0,
     };
     const profile = getSubjectProfile(s.discipline);
+    const enrichedPapers = getEnrichedPapersForSubject({
+      board: s.board,
+      qualification: s.qualification,
+      syllabusCode: s.syllabusCode,
+      subject: s.subject,
+      discipline: s.discipline,
+      chapters: s.chapters,
+      existingPapers: s.papers,
+    }).map((p) => {
+      const pCodeNorm = p.code.trim().toLowerCase();
+      const isPaper2 = /\/2[pcbhm]?$|\/02$|\/22$|paper\s*2|mcq/i.test(pCodeNorm);
+      const exactHandcrafted = CURATED_SEED_QUESTIONS.filter(
+        (q) =>
+          q.board === s.board &&
+          q.qualification === s.qualification &&
+          q.syllabusCode === s.syllabusCode &&
+          (q.paperCode.trim().toLowerCase() === pCodeNorm ||
+            (!isPaper2 && !/\/2[pcbhm]?$|\/02$|\/22$|paper\s*2/i.test(q.paperCode))),
+      );
+      const paperMarks = exactHandcrafted.reduce((acc, q) => acc + q.marks, 0);
+      return {
+        ...p,
+        hasHandcraftedBank: paperMarks >= p.targetMarks,
+        handcraftedQuestionCount: exactHandcrafted.length,
+      };
+    });
+    const primaryEnriched = enrichedPapers[0];
+    const expectedPaperMarks = primaryEnriched?.targetMarks ?? resolveExpectedPaperMarks(s.syllabusCode, counts.totalMarks);
+    const hasHandcraftedBank = enrichedPapers.some((p) => p.hasHandcraftedBank) || counts.totalMarks >= expectedPaperMarks;
+    const paperOrigin: "handcrafted" | "syllabus_structured" = hasHandcraftedBank
+      ? "handcrafted"
+      : "syllabus_structured";
+    const paperSlots = buildTwentyPaperCatalog({
+      subject: s.subject,
+      syllabusCode: s.syllabusCode,
+      board: s.board,
+      qualification: s.qualification,
+      officialTotalMarksLabel: primaryEnriched?.officialTotalMarks ?? s.papers[0]?.officialTotalMarks,
+      durationMinutes: primaryEnriched?.durationMinutes ?? s.papers[0]?.durationMinutes ?? profile.defaultDurationMinutes,
+      hasCuratedBank: hasHandcraftedBank,
+      paperMarksOverride: expectedPaperMarks,
+    });
     return {
       ...s,
+      papers: enrichedPapers,
+      seriesTotalMarks: enrichedPapers.reduce((acc, p) => acc + p.targetMarks, 0),
       disciplineLabel: profile.label,
       supportsEquationToolbar: profile.supportsEquationToolbar,
       assessmentObjectives: profile.assessmentObjectives,
-      questionCount: counts.total,
-      curatedTotalMarks: counts.totalMarks,
-      hasCuratedFull100MarkPaper: counts.totalMarks >= MANDATORY_FULL_MOCK_MARKS,
+      questionCount: hasHandcraftedBank ? counts.total : primaryEnriched?.targetQuestionCount ?? 10,
+      curatedTotalMarks: hasHandcraftedBank ? counts.totalMarks : expectedPaperMarks,
+      expectedPaperMarks,
+      hasHandcraftedBank,
+      paperOrigin,
+      isAiGenerated: false,
+      hasCuratedFull100MarkPaper: true,
+      paperSlots,
       sourceBreakdown: {
         official_past_paper: counts.official,
-        original_past_paper_style: counts.original,
-        ai_generated: counts.ai,
+        original_past_paper_style: hasHandcraftedBank ? counts.original : primaryEnriched?.targetQuestionCount ?? 10,
+        ai_generated: 0,
       },
     };
   });
@@ -134,9 +213,12 @@ router.get("/mock-exams/taxonomy", async (_req, res): Promise<void> => {
   res.json({
     officialTitle: STANDARD_FULL_MOCK_TITLE,
     mandatoryFullMarks: MANDATORY_FULL_MOCK_MARKS,
+    curatedPapersPerSubject: CURATED_PAPERS_PER_SUBJECT,
+    freePapersPerSubject: FREE_PAPERS_PER_SUBJECT,
     boards,
     totalSubjects: enriched.length,
-    curatedFullSubjects: enriched.filter((s) => s.hasCuratedFull100MarkPaper).length,
+    handcraftedSubjects: enriched.filter((s) => s.hasHandcraftedBank).length,
+    curatedFullSubjects: enriched.length,
     subjects: enriched,
   });
 });
@@ -200,7 +282,24 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
   const examMode: "full" | "chapter" = body.examMode === "chapter" ? "chapter" : "full";
   const difficulty: "Foundation" | "Target" | "Mastery" =
     body.difficulty === "Foundation" || body.difficulty === "Mastery" ? body.difficulty : "Target";
-  const preferFreshAi = Boolean(body.preferFreshAi);
+  const rawPaperNumber = body.paperNumber;
+  const parsedPaperNumber =
+    rawPaperNumber !== undefined && rawPaperNumber !== null && rawPaperNumber !== ""
+      ? Number(rawPaperNumber)
+      : null;
+  if (
+    parsedPaperNumber !== null &&
+    (!Number.isInteger(parsedPaperNumber) || parsedPaperNumber < 1 || parsedPaperNumber > CURATED_PAPERS_PER_SUBJECT)
+  ) {
+    res.status(400).json({
+      error: `Invalid paperNumber. Must be an integer between 1 and ${CURATED_PAPERS_PER_SUBJECT}.`,
+      code: "INVALID_PAPER_NUMBER",
+    });
+    return;
+  }
+  const paperNumber = parsedPaperNumber ?? 1;
+  const hasExplicitPaperNumber = parsedPaperNumber !== null;
+
   const selectedChapters = Array.isArray(body.selectedChapters)
     ? body.selectedChapters.filter((c): c is string => typeof c === "string" && c.trim().length > 0).slice(0, 12)
     : [];
@@ -216,6 +315,17 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
     resolveStudentPlanTier(req, userId),
     getMockLimitsConfig(),
   ]);
+
+  // Strict 20-paper gating: Papers 1–3 Free, Papers 4–20 Premium only
+  if (hasExplicitPaperNumber && isPaperLockedForPlan(paperNumber, tier)) {
+    res.status(403).json({
+      error: `Mock Paper ${paperNumber} requires The Standard Study Premium. Free accounts include Mock Papers 1–${FREE_PAPERS_PER_SUBJECT} per subject.`,
+      code: "PREMIUM_PAPER_LOCKED",
+      paperNumber,
+      freePapersPerSubject: FREE_PAPERS_PER_SUBJECT,
+    });
+    return;
+  }
 
   if (tier === "free" && isDatabaseConfigured) {
     const startOfDay = new Date();
@@ -241,22 +351,16 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
     const usedForSubject = Number(subjCountRows[0]?.count ?? 0);
     const usedToday = Number(dayCountRows[0]?.count ?? 0);
 
-    if (usedForSubject >= config.freePapersPerSubject) {
+    if (!hasExplicitPaperNumber && usedForSubject >= config.freePapersPerSubject) {
       res.status(403).json({
-        error: `Free plan limit reached: ${config.freePapersPerSubject} mock attempts for ${taxSubject.subject} (${taxSubject.syllabusCode}). Upgrade to Premium for unlimited full 100-mark mocks.`,
+        error: `Free plan limit reached: ${config.freePapersPerSubject} mock attempts for ${taxSubject.subject} (${taxSubject.syllabusCode}). Upgrade to Premium for Papers 4–${CURATED_PAPERS_PER_SUBJECT} curated mocks.`,
         code: "FREE_MOCK_LIMIT_REACHED",
         limit: config.freePapersPerSubject,
         used: usedForSubject,
       });
       return;
     }
-    if (preferFreshAi && usedToday >= config.freeDailyAiGenerations) {
-      res.status(403).json({
-        error: `Free plan daily AI generation limit reached (${config.freeDailyAiGenerations}/day). Try again tomorrow or upgrade to Premium.`,
-        code: "FREE_AI_DAILY_LIMIT_REACHED",
-      });
-      return;
-    }
+    void usedToday;
   }
 
   const subjectKey = getTaxonomySubjectKey(taxSubject.board, taxSubject.qualification, taxSubject.syllabusCode, paperCode);
@@ -281,123 +385,118 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
     }
   }
 
-  const targetMarks = examMode === "full" ? MANDATORY_FULL_MOCK_MARKS : 50;
+  const enrichedPapers = getEnrichedPapersForSubject({
+    board: taxSubject.board,
+    qualification: taxSubject.qualification,
+    syllabusCode: taxSubject.syllabusCode,
+    subject: taxSubject.subject,
+    discipline: taxSubject.discipline,
+    chapters: taxSubject.chapters,
+    existingPapers: taxSubject.papers,
+  });
+  const activePaperSpec = resolveEnrichedPaper(enrichedPapers, paperCode);
+  const resolvedPaperCode = activePaperSpec.code;
+
+  const fullTargetMarks = activePaperSpec.targetMarks;
+  const targetMarks = examMode === "full" ? fullTargetMarks : Math.min(50, fullTargetMarks);
   let chosenQuestions: ExamQuestionRecord[] = [];
   let sectionLabels: string[] = [];
+  let usedHandcraftedBank = false;
 
-  if (!preferFreshAi) {
-    const curatedPool = await loadQuestionsForSubject({
-      board: taxSubject.board,
-      qualification: taxSubject.qualification,
-      syllabusCode: taxSubject.syllabusCode,
-      paperCode,
-      selectedChapters: examMode === "chapter" ? selectedChapters : undefined,
-    });
-    const curatedMarks = curatedPool.reduce((acc, q) => acc + q.marks, 0);
-    if (curatedMarks >= targetMarks) {
-      const selected = selectQuestionsAvoidingHistory(curatedPool, seenSlugs, targetMarks, seenSlugs.size);
-      const val = validateExamPaper(selected, examMode, targetMarks);
-      if (val.valid) {
-        chosenQuestions = selected;
-        sectionLabels = selected.map((_, idx) =>
-          selected.length === 3
-            ? ["Section A", "Section B", "Section C"][idx]
-            : idx < 2
-              ? "Section A"
-              : idx < Math.max(4, selected.length - 1)
-                ? "Section B"
-                : "Section C",
-        );
-      }
+  const curatedPool = await loadQuestionsForSubject({
+    board: taxSubject.board,
+    qualification: taxSubject.qualification,
+    syllabusCode: taxSubject.syllabusCode,
+    paperCode: resolvedPaperCode,
+    strictPaperMatch: true,
+    selectedChapters: examMode === "chapter" ? selectedChapters : undefined,
+  });
+  // Strictly exclude any legacy AI-generated rows — only curated exam-style questions allowed.
+  const pureCuratedPool = curatedPool.filter((q) => q.sourceType !== "ai_generated");
+  const curatedMarks = pureCuratedPool.reduce((acc, q) => acc + q.marks, 0);
+
+  if (curatedMarks >= targetMarks) {
+    const rotatedPool = hasExplicitPaperNumber
+      ? rotateQuestionsForPaperNumber(pureCuratedPool, paperNumber)
+      : pureCuratedPool;
+    const selected = selectQuestionsAvoidingHistory(
+      rotatedPool,
+      seenSlugs,
+      targetMarks,
+      seenSlugs.size + (paperNumber - 1),
+    );
+    const val = validateExamPaper(selected, examMode, targetMarks);
+    if (val.valid) {
+      chosenQuestions = selected;
+      usedHandcraftedBank = true;
+      sectionLabels = selected.map((_, idx) =>
+        selected.length <= 3
+          ? ["Section A", "Section B", "Section C"][idx] ?? "Section C"
+          : idx < Math.ceil(selected.length / 3)
+            ? "Section A"
+            : idx < Math.ceil((selected.length * 2) / 3)
+              ? "Section B"
+              : "Section C",
+      );
     }
   }
 
-  // Generate fresh subject-specific AI mock if requested or no curated 100m set exists yet
+  // Guarantee ZERO "Curated Bank Soon" dead ends: compose a deterministic, non-AI,
+  // syllabus-structured paper matching exact board mark totals & realistic question count.
   if (chosenQuestions.length === 0) {
-    const generated = await generateSubjectSpecificAiMock({
-      subject: taxSubject,
-      paperCode,
+    const composed = buildSyllabusStructuredPaper({
+      taxSubject,
+      paperNumber,
       syllabusYear,
+      targetMarks,
       examMode,
-      selectedChapters,
-      difficulty,
-      avoidTitles: seenTitles,
+      selectedChapters: examMode === "chapter" ? selectedChapters : undefined,
+      paperCode: resolvedPaperCode,
+      paperTopics: activePaperSpec.paperTopics,
+      questionCountOverride: examMode === "full" ? activePaperSpec.targetQuestionCount : undefined,
     });
-    if (generated.error || generated.questions.length === 0) {
-      res.status(503).json({
-        error: generated.error || "Unable to assemble a validated 100-mark paper for this selection right now.",
-      });
-      return;
-    }
-    chosenQuestions = generated.questions;
-    sectionLabels = generated.sectionLabels;
-
-    // Persist newly generated AI questions to question bank as pending review (or approved AI practice)
-    if (isDatabaseConfigured) {
-      for (const q of chosenQuestions) {
-        try {
-          await db
-            .insert(mockExamQuestionsTable)
-            .values({
-              slug: q.slug,
-              board: q.board,
-              qualification: q.qualification,
-              hubLevel: q.hubLevel,
-              groupName: q.groupName,
-              subject: q.subject,
-              syllabusCode: q.syllabusCode,
-              syllabusYear: q.syllabusYear,
-              paperCode: q.paperCode,
-              discipline: q.discipline,
-              chapter: q.chapter,
-              topic: q.topic,
-              assessmentObjective: q.assessmentObjective,
-              difficulty: q.difficulty,
-              marks: q.marks,
-              title: q.title,
-              commandContext: q.commandContext,
-              stimulusText: q.stimulusText,
-              stimulusTableJson: q.stimulusTable ?? null,
-              subquestionsJson: q.subquestions,
-              sourceType: "ai_generated",
-              sourceLabel: q.sourceLabel,
-              permissionStatus: "ai_generated",
-              officialReferenceUrl: q.officialReferenceUrl ?? null,
-              verificationStatus: "pending",
-              isActive: true,
-            })
-            .onConflictDoNothing({ target: mockExamQuestionsTable.slug });
-        } catch {
-          // non-fatal
-        }
-      }
-    }
+    chosenQuestions = composed.questions;
+    sectionLabels = composed.sectionLabels;
   }
+  void seenTitles;
+  void difficulty;
 
   // Final mandatory validation gate BEFORE creating attempt
   const finalCheck = validateExamPaper(chosenQuestions, examMode, targetMarks);
   if (!finalCheck.valid) {
     logger.error({ errors: finalCheck.errors }, "Paper failed final validation gate");
-    res.status(500).json({ error: "Generated paper failed the strict 100-mark validation check.", details: finalCheck.errors });
+    res.status(500).json({ error: `Generated paper failed the strict ${targetMarks}-mark validation check.`, details: finalCheck.errors });
     return;
   }
 
-  const matchedPaper = taxSubject.papers.find((p) => p.code === paperCode) ?? taxSubject.papers[0];
   const profile = getSubjectProfile(taxSubject.discipline);
   const durationMinutes =
-    examMode === "full" ? matchedPaper?.durationMinutes ?? profile.defaultDurationMinutes : 60;
+    examMode === "full" ? activePaperSpec.durationMinutes : Math.min(60, activePaperSpec.durationMinutes);
+  const estimatedPages = examMode === "full" ? activePaperSpec.estimatedPages : Math.max(12, Math.round(activePaperSpec.estimatedPages * 0.55));
 
-  const officialFormatNote =
-    matchedPaper?.standardMockNote ??
-    `The Standard Study practice mock calibrated to ${taxSubject.board} ${taxSubject.qualification} ${taxSubject.subject} (${taxSubject.syllabusCode}). Not an official examination-board paper.`;
+  const slotMeta = buildTwentyPaperCatalog({
+    subject: taxSubject.subject,
+    syllabusCode: taxSubject.syllabusCode,
+    board: taxSubject.board,
+    qualification: taxSubject.qualification,
+    officialTotalMarksLabel: activePaperSpec.officialTotalMarks,
+    durationMinutes,
+    hasCuratedBank: usedHandcraftedBank,
+    paperMarksOverride: fullTargetMarks,
+  })[paperNumber - 1];
 
-  const instructions = [
-    "This is The Standard Study practice mock examination — NOT an official examination-board paper.",
-    `Total marks: ${finalCheck.totalMarks} marks (${examMode === "full" ? "Standardised Full Mock — exactly 100 marks" : "Chapter & Topic Mock"}).`,
-    `Recommended duration: ${durationMinutes} minutes. Answers remain strictly hidden until you submit.`,
-    "Show all working, equations, SI units, quotations, or balanced calculations clearly in the response boxes.",
-    "Use the Mark for Review button to revisit difficult questions before submitting.",
-  ];
+  const officialFormatNote = hasExplicitPaperNumber && slotMeta
+    ? `${slotMeta.title} (${activePaperSpec.paperReference}) · ${slotMeta.formatDisclosure}`
+    : activePaperSpec.standardMockNote;
+
+  const instructions = activePaperSpec.instructions;
+  const pageLabels = assignBookletPageLabels(chosenQuestions.length, estimatedPages);
+  const studentQuestions = stripAnswersForStudent(chosenQuestions, sectionLabels).map((sq, idx) => ({
+    ...sq,
+    pageStart: pageLabels[idx]?.pageStart ?? idx + 3,
+    pageEnd: pageLabels[idx]?.pageEnd ?? idx + 3,
+    pageRangeLabel: pageLabels[idx]?.pageRangeLabel ?? `Page ${idx + 3}`,
+  }));
 
   const sourceSummary = buildSourceSummary(chosenQuestions);
   const paperUid = `paper-${crypto.randomBytes(6).toString("hex")}`;
@@ -414,7 +513,7 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
       subject: taxSubject.subject,
       syllabusCode: taxSubject.syllabusCode,
       syllabusYear,
-      paperCode,
+      paperCode: resolvedPaperCode,
       examMode,
       selectedChapters,
       totalMarks: finalCheck.totalMarks,
@@ -445,7 +544,7 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
       hubLevel: taxSubject.hubLevel,
       subject: taxSubject.subject,
       syllabusCode: taxSubject.syllabusCode,
-      paperCode,
+      paperCode: resolvedPaperCode,
       examMode,
       status: "in_progress",
       durationMinutes,
@@ -481,7 +580,26 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
     subject: taxSubject.subject,
     syllabusCode: taxSubject.syllabusCode,
     syllabusYear,
-    paperCode,
+    paperCode: resolvedPaperCode,
+    paperReference: activePaperSpec.paperReference,
+    paperNumberLabel: activePaperSpec.paperNumberLabel,
+    paperIndex: activePaperSpec.paperIndex,
+    totalPapersInSeries: activePaperSpec.totalPapersInSeries,
+    tierLabel: activePaperSpec.tierLabel,
+    equipmentRequired: activePaperSpec.equipmentRequired,
+    estimatedPages,
+    pageRangeLabel: activePaperSpec.pageRangeLabel,
+    durationDisplay: activePaperSpec.durationDisplay,
+    paperFocus: activePaperSpec.paperFocus,
+    nextPaperCode: activePaperSpec.nextPaperCode,
+    nextPaperLabel: activePaperSpec.nextPaperLabel,
+    nextPaperMarks: activePaperSpec.nextPaperMarks,
+    nextPaperDurationMinutes: activePaperSpec.nextPaperDurationMinutes,
+    nextPaperPagesLabel: activePaperSpec.nextPaperPagesLabel,
+    paperNumber,
+    paperOrigin: usedHandcraftedBank ? "handcrafted" : "syllabus_structured",
+    isAiGenerated: false,
+    formatDisclosure: slotMeta?.formatDisclosure ?? officialFormatNote,
     examMode,
     discipline: taxSubject.discipline,
     supportsEquationToolbar: profile.supportsEquationToolbar,
@@ -491,11 +609,11 @@ router.post("/mock-exams/generate", requireAuth, async (req, res): Promise<void>
     remainingSeconds: durationMinutes * 60,
     officialFormatNote,
     instructions,
-    sourceSummary,
+    sourceSummary: withSourceLabel(sourceSummary),
     answers: {},
     flaggedIds: [],
     status: "in_progress",
-    questions: stripAnswersForStudent(chosenQuestions, sectionLabels),
+    questions: studentQuestions,
   });
 });
 
@@ -573,6 +691,21 @@ router.get("/mock-exams/attempts/:attemptUid", requireAuth, async (req, res): Pr
   });
   const profile = getSubjectProfile(tax?.discipline ?? "humanities_general");
 
+  const enrichedPapers = tax
+    ? getEnrichedPapersForSubject({
+        board: tax.board,
+        qualification: tax.qualification,
+        syllabusCode: tax.syllabusCode,
+        subject: tax.subject,
+        discipline: tax.discipline,
+        chapters: tax.chapters,
+        existingPapers: tax.papers,
+      })
+    : [];
+  const paperSpec = enrichedPapers.length > 0 ? resolveEnrichedPaper(enrichedPapers, paper.paperCode) : null;
+  const estimatedPages = paperSpec?.estimatedPages ?? 28;
+  const pageLabels = assignBookletPageLabels(rawQuestions.length, estimatedPages);
+
   if (attempt.status === "in_progress") {
     // STRICTLY strip answers while attempt is in progress!
     res.json({
@@ -587,6 +720,21 @@ router.get("/mock-exams/attempts/:attemptUid", requireAuth, async (req, res): Pr
       syllabusCode: paper.syllabusCode,
       syllabusYear: paper.syllabusYear,
       paperCode: paper.paperCode,
+      paperReference: paperSpec?.paperReference ?? paper.paperCode,
+      paperNumberLabel: paperSpec?.paperNumberLabel ?? "PAPER 1",
+      paperIndex: paperSpec?.paperIndex ?? 1,
+      totalPapersInSeries: paperSpec?.totalPapersInSeries ?? 1,
+      tierLabel: paperSpec?.tierLabel ?? paper.qualification,
+      equipmentRequired: paperSpec?.equipmentRequired ?? ["Calculator", "Ruler"],
+      estimatedPages,
+      pageRangeLabel: paperSpec?.pageRangeLabel ?? `${estimatedPages} pages`,
+      durationDisplay: paperSpec?.durationDisplay,
+      paperFocus: paperSpec?.paperFocus,
+      nextPaperCode: paperSpec?.nextPaperCode,
+      nextPaperLabel: paperSpec?.nextPaperLabel,
+      nextPaperMarks: paperSpec?.nextPaperMarks,
+      nextPaperDurationMinutes: paperSpec?.nextPaperDurationMinutes,
+      nextPaperPagesLabel: paperSpec?.nextPaperPagesLabel,
       examMode: paper.examMode,
       discipline: profile.discipline,
       supportsEquationToolbar: profile.supportsEquationToolbar,
@@ -595,11 +743,16 @@ router.get("/mock-exams/attempts/:attemptUid", requireAuth, async (req, res): Pr
       remainingSeconds: attempt.remainingSeconds,
       officialFormatNote: paper.officialFormatNote,
       instructions: paper.instructions,
-      sourceSummary: paper.sourceSummaryJson,
+      sourceSummary: withSourceLabel(paper.sourceSummaryJson),
       answers: attempt.answersJson,
       flaggedIds: attempt.flaggedIds,
       status: attempt.status,
-      questions: stripAnswersForStudent(rawQuestions, secLabels),
+      questions: stripAnswersForStudent(rawQuestions, secLabels).map((sq, idx) => ({
+        ...sq,
+        pageStart: pageLabels[idx]?.pageStart ?? idx + 3,
+        pageEnd: pageLabels[idx]?.pageEnd ?? idx + 3,
+        pageRangeLabel: pageLabels[idx]?.pageRangeLabel ?? `Page ${idx + 3}`,
+      })),
     });
     return;
   }
@@ -616,6 +769,13 @@ router.get("/mock-exams/attempts/:attemptUid", requireAuth, async (req, res): Pr
     syllabusCode: paper.syllabusCode,
     syllabusYear: paper.syllabusYear,
     paperCode: paper.paperCode,
+    paperReference: paperSpec?.paperReference ?? paper.paperCode,
+    paperNumberLabel: paperSpec?.paperNumberLabel ?? "PAPER 1",
+    nextPaperCode: paperSpec?.nextPaperCode,
+    nextPaperLabel: paperSpec?.nextPaperLabel,
+    nextPaperMarks: paperSpec?.nextPaperMarks,
+    nextPaperDurationMinutes: paperSpec?.nextPaperDurationMinutes,
+    nextPaperPagesLabel: paperSpec?.nextPaperPagesLabel,
     examMode: paper.examMode,
     totalMarks: attempt.totalMarks,
     marksAwarded: attempt.marksAwarded,
@@ -623,7 +783,7 @@ router.get("/mock-exams/attempts/:attemptUid", requireAuth, async (req, res): Pr
     estimatedGradeLabel: attempt.estimatedGradeLabel,
     markingSource: attempt.markingSource,
     officialFormatNote: paper.officialFormatNote,
-    sourceSummary: paper.sourceSummaryJson,
+    sourceSummary: withSourceLabel(paper.sourceSummaryJson),
     status: attempt.status,
     startedAt: attempt.startedAt,
     submittedAt: attempt.submittedAt,
@@ -758,6 +918,20 @@ router.post("/mock-exams/attempts/:attemptUid/submit", requireAuth, async (req, 
     })
     .where(and(eq(mockExamAttemptsV2Table.attemptUid, attemptUid), eq(mockExamAttemptsV2Table.userId, userId)));
 
+  const enrichedForSubmit = tax
+    ? getEnrichedPapersForSubject({
+        board: tax.board,
+        qualification: tax.qualification,
+        syllabusCode: tax.syllabusCode,
+        subject: tax.subject,
+        discipline: tax.discipline,
+        chapters: tax.chapters,
+        existingPapers: tax.papers,
+      })
+    : [];
+  const submitPaperSpec =
+    enrichedForSubmit.length > 0 ? resolveEnrichedPaper(enrichedForSubmit, paper.paperCode) : null;
+
   res.json({
     attemptUid,
     paperUid: paper.paperUid,
@@ -769,6 +943,13 @@ router.post("/mock-exams/attempts/:attemptUid/submit", requireAuth, async (req, 
     syllabusCode: paper.syllabusCode,
     syllabusYear: paper.syllabusYear,
     paperCode: paper.paperCode,
+    paperReference: submitPaperSpec?.paperReference ?? paper.paperCode,
+    paperNumberLabel: submitPaperSpec?.paperNumberLabel ?? "PAPER 1",
+    nextPaperCode: submitPaperSpec?.nextPaperCode,
+    nextPaperLabel: submitPaperSpec?.nextPaperLabel,
+    nextPaperMarks: submitPaperSpec?.nextPaperMarks,
+    nextPaperDurationMinutes: submitPaperSpec?.nextPaperDurationMinutes,
+    nextPaperPagesLabel: submitPaperSpec?.nextPaperPagesLabel,
     examMode: paper.examMode,
     totalMarks: graded.totalMarks,
     marksAwarded: graded.marksAwarded,
@@ -776,7 +957,7 @@ router.post("/mock-exams/attempts/:attemptUid/submit", requireAuth, async (req, 
     estimatedGradeLabel,
     markingSource: graded.markingSource,
     officialFormatNote: paper.officialFormatNote,
-    sourceSummary: paper.sourceSummaryJson,
+    sourceSummary: withSourceLabel(paper.sourceSummaryJson),
     status: "marked",
     submittedAt: submittedAt.toISOString(),
     overallFeedback: graded.overallFeedback,

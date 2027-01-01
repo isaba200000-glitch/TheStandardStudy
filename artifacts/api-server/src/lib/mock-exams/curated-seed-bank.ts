@@ -1,6 +1,9 @@
 import type { ExamQuestionRecord } from "./engine";
 import { CURATED_STEM_QUESTIONS } from "./curated-seed-stem";
 import { CURATED_MULTIDISCIPLINE_QUESTIONS } from "./curated-seed-multidiscipline";
+import { CURATED_BOARD_PAPER_QUESTIONS } from "./curated-seed-board-papers";
+import { CURATED_HUMAN_BIO_MATHB_QUESTIONS } from "./curated-seed-human-bio-mathb";
+import { CURATED_PAPER2_QUESTIONS } from "./curated-seed-paper2";
 
 /* ───────────────────────────────────────────────────────────────────────────
  * Additional Curated 100-Mark Exam-Style Sets:
@@ -642,4 +645,7 @@ export const CURATED_SEED_QUESTIONS: ExamQuestionRecord[] = [
   ...CURATED_STEM_QUESTIONS,
   ...CURATED_MULTIDISCIPLINE_QUESTIONS,
   ...EXTRA_CURATED_QUESTIONS,
+  ...CURATED_BOARD_PAPER_QUESTIONS,
+  ...CURATED_HUMAN_BIO_MATHB_QUESTIONS,
+  ...CURATED_PAPER2_QUESTIONS,
 ];
